@@ -19,3 +19,7 @@ _site/
 
 **/.obsidian/workspace.json
 **/.obsidian/workspace-mobile.json
+
+# OD 题库包原图：CSDN 付费专栏截图，仅本地留存，不入库
+LeetCode-系统复习/09-fast-learn/data/od_pack/images/
+LeetCode-系统复习/09-fast-learn/data/od_pack/ocr_all_raw.txt

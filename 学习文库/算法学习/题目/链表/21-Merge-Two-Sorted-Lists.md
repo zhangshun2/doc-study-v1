@@ -7,23 +7,24 @@ titleCn: "合并两个有序链表"
 titleEn: "Merge Two Sorted Lists"
 difficulty: "Easy"
 sourceUrl: "https://leetcode.cn/problems/merge-two-sorted-lists/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "0a4a3059e9c9ad65708e278629265d321fd6c2ca4999665002a8f2d10bed32e9"
-sourceFactsSha256: "54a7bb000fd5f03d786f1ef2019d70e1be81788ccba816e765ab35a3dff78d64"
+sourceFactsSha256: "6e7357334db888a6d92708aa75c1e4a12c7b5f589fce57d242eef868a7b8b92f"
 sourceSectionHashes:
-  description: "064bd2023cd517a82195cde8263c9fe0af9dcaba46ac3559065faa01d4a462f5"
-  examples: "b7a576a76151fc19c57e56c0734d3e07153435084ac4d808ff701e23ae6eea19"
-  constraints: "457fafa52db674e320f61cacc6c796f29dc263cc24916e2506f42ef938892f56"
+  description: "b4a35e75cded1a444e8e5c51eb08032a49060945c5f8abd86217a5121753d409"
+  examples: "007c8db9f63e2364fdd7294617de5491e590660af7f9ec43f82c402ebda9703f"
+  constraints: "d17207e72e2ff5fdfed177adeb0b8f7bae97934965d618edd6639bc07b5d9ea9"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "fbc2945614367e85ec03aacadb3529f7bdb94367d1550bad26a6b750388944c9"
-  signature: "1648790a475bda3ba491f1581f4698e904dc436864e3791b0b44c9d8b47ad848"
+  tags: "5f04cc9e0736bfd4cbcd2316f8b65d72482695687a79532f016f8d557647e9ff"
+  signature: "c97b6fb553e71161323eea059bd6ccece280d1161203e7fa81829ac13fef25fb"
   javaTemplate: "24b0488464ae9efefd3f8787df3bc341367c3ffeffcff73dc8bbb5a93ca0d8c5"
 primaryPattern: "链表"
 topics: ["链表","递归"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Recursion 递归"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,13 +50,11 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 将两个升序链表合并为一个新的 **升序** 链表并返回。新链表是通过拼接给定的两个链表的所有节点组成的。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -82,7 +81,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - 两个链表的节点数目范围是 `[0, 50]`
 
 - `-100 <= Node.val <= 100`
@@ -90,7 +88,6 @@ independentAttempts: 0
 - `l1` 和 `l2` 均按 **非递减顺序** 排列
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

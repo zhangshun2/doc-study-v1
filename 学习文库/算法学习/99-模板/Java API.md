@@ -6,7 +6,7 @@ topics: ["Java API"]
 sourceUrl: "https://docs.oracle.com/javase/8/docs/api/"
 sourceCheckedAt: "YYYY-MM-DD"
 priority: "P2"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

@@ -21,7 +21,7 @@ primaryPattern: "动态规划"
 topics: ["动态规划","广度优先搜索","数组","背包问题","完全背包"]
 priority: "P0"
 sourceProblem: "题目/动态规划/322-Coin-Change.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

@@ -1,0 +1,89 @@
+{
+ "complexity": [
+  [
+   "暴力消除相邻括号对",
+   "时间 O(n^2)：最多 n/2 轮，每轮 O(n) 扫描并重建字符串；空间 O(n)。"
+  ],
+  [
+   "单计数器 balance（只适用一种括号）",
+   "时间 O(n)，空间 O(1)，但本题会误判 \"(]\"、\"([)]\"，正确性不成立，不能用。"
+  ],
+  [
+   "主解法：栈匹配",
+   "时间 O(n)：for 循环 n 次，每次至多一次 push 或一次 pop；空间 O(n)：最坏全左括号，栈深 n。"
+  ]
+ ],
+ "decisions": [
+  [
+   "用 Deque<Character> 配 ArrayDeque，不用老的 Stack",
+   "Stack 继承 Vector、方法全加锁，慢且已不推荐；ArrayDeque 的 push/pop/peek 都是 O(1) 且无同步开销。"
+  ],
+  [
+   "只压左括号，不压右括号",
+   "栈的语义就变成「等待配对的左括号集合」，弹栈时直接和期望值比，同时 isEmpty 顺手判掉「右括号多余」，一个栈干两件事。"
+  ],
+  [
+   "右括号到左括号的映射写成 private 的 if 分支方法",
+   "三个分支性能与三元完全一样，但平铺写法能背、能一眼看懂；嵌套三元是这题最容易写糊的地方。"
+  ],
+  [
+   "循环里直接 return false 提前退出",
+   "比设 flag 再 break 少一个状态变量、少一处可能写错的地方，且天然支持早停。"
+  ],
+  [
+   "遍历用 charAt(index)，不用 toCharArray()",
+   "省掉一次 O(n) 的数组拷贝，可读性不降；两者都正确，选零拷贝的那个。"
+  ]
+ ],
+ "evolution": "最笨的做法：反复从左到右找相邻的 \"()\"、\"[]\"、\"{}\" 并删掉，删不动了再看字符串是否为空。每轮扫一遍是 O(n)，最多删 n/2 轮，n = 10^4 时约 5×10^3 × 10^4 = 5×10^7 次字符比较，再叠加每轮重建字符串的开销，实际接近 O(n^2) 且常数很大。\n次笨的做法：学「只有一种括号」那题，用一个 balance 计数器，遇左加一、遇右减一，中途不许为负。它 O(n) 也很快，但只剩「数量」一份信息，丢掉了「类型」和「顺序」：\"(]\" 计数始终平衡却非法，\"([)]\" 计数也平衡却非法，所以这题它根本判不对。\n关键观察：一个右括号唯一可能的搭档，就是「它左边最近的、还没被配走的左括号」，而这个位置恰好就是栈顶。于是每遇到一个右括号，只要 O(1) 弹一次栈顶就能确认，把暴力法里「往回扫找搭档」的那一次 O(n) 彻底消掉。\n重复工作是怎么消失的：暴力法每一轮都要重新扫描已经配好的前缀；栈把它们一次性压进去，配完立刻弹出，匹配过的字符永远不再回看，所以每个字符只被处理常数次，总复杂度从 O(n^2) 降到 O(n)。",
+ "hook": "左进栈，右弹验，早空假，末尾空",
+ "idea": "括号只能和「离它最近、还没配上」的那个左括号闭合，这正好是后进先出的栈顶；所以从左到右扫一遍，左括号入栈、右括号弹栈核对，扫完再看栈是否为空即可。",
+ "java": "import java.util.ArrayDeque;\nimport java.util.Deque;\n\nclass Solution {\n    public boolean isValid(String s) {\n        Deque<Character> stack = new ArrayDeque<>();\n\n        for (int index = 0; index < s.length(); index++) {\n            char current = s.charAt(index);\n\n            if (current == '(' || current == '[' || current == '{') {\n                // 左括号还不知道能不能配上，先压栈等它的另一半\n                stack.push(current);\n            } else {\n                // 右括号必须和栈顶配对，栈空说明它前面没有左括号，直接不合法\n                if (stack.isEmpty()) {\n                    return false;\n                }\n\n                char expectedOpen = matchingOpen(current);\n                char actualOpen = stack.pop();\n\n                // 类型不一致，说明闭合顺序或类型错了\n                if (actualOpen != expectedOpen) {\n                    return false;\n                }\n            }\n        }\n\n        // 栈里还有残留左括号，说明它们没被闭合\n        return stack.isEmpty();\n    }\n\n    // 把右括号翻译成它期望的左括号，用 if 分支写清楚，避免三元套娃\n    private char matchingOpen(char closeBracket) {\n        if (closeBracket == ')') {\n            return '(';\n        }\n        if (closeBracket == ']') {\n            return '[';\n        }\n        return '{';\n    }\n}",
+ "mainSolution": "栈存左括号，遇右弹栈比对",
+ "pitfalls": [
+  [
+   "循环结束直接 `return true;`",
+   "`return stack.isEmpty();`",
+   "反例 \"((\" ：没有任何右括号触发失败，循环全程顺利走完，但两个左括号都没闭合；栈空这一条是唯一的兜底检查。"
+  ],
+  [
+   "`char top = stack.pop();` 然后才判 `isEmpty()`",
+   "先 `if (stack.isEmpty()) { return false; }`，再 `stack.pop()`",
+   "反例 \")\" ：ArrayDeque 的 pop 在空栈时抛 NoSuchElementException 而不是返回 false，线上直接崩，不是判错。"
+  ],
+  [
+   "`if (current == '(') balance++; else balance--;` 用计数器代替栈",
+   "栈里存字符，弹栈后与 matchingOpen 的期望值逐一核对",
+   "反例 \"([)]\" 与 \"(]\"：计数全程平衡，却因为类型或顺序错而非法，计数器看不见这两份信息。"
+  ],
+  [
+   "`if (stack.pop() != expectedOpen || stack.isEmpty())`",
+   "`if (stack.isEmpty() || stack.pop() != expectedOpen)`",
+   "`||` 靠左成立才短路；顺序写反后栈空时会先执行 pop 而抛异常，判空必须放在最左边。"
+  ]
+ ],
+ "range": "n = s.length ≤ 10^4，这个量级下 O(n^2) 约 10^8 级操作属于「擦边能过」，但完全没必要，O(n) 稳过且更好写。\n主解法时间 O(n)：外层 for 循环跑 n 次，每次要么一次 push 要么一次 pop，都是 O(1)，没有内层循环也没有回溯，所以总和是线性的。\n主解法空间 O(n)：栈最坏情况是 s 全是左括号（如 \"((((\" ），深度达到 n，约 10^4 个 Character 引用，内存可忽略；最好情况栈深 O(1)。\n补充：n 为奇数时一定不合法，可在开头 return false 剪枝，但不加也不影响 O(n) 的结论；n 只有 10^4，递归写法同样不会爆栈，但没必要。",
+ "selfTest": [
+  "输入 \"(((\" 时，你是在循环里返回 false，还是循环结束后返回 false？为什么这个区别就是这题的一半考点？",
+  "如果把最后的 `return stack.isEmpty();` 改成 `return true;`，请举一个具体输入，并说明它在哪一步被骗过去。",
+  "为什么栈里可以只存左括号？如果右括号也压栈，弹栈后的判断条件要怎么写才不会误判？",
+  "s = \"([{}])\" 走到最后一个字符时，栈里还剩几个元素？依次弹出来的顺序是什么？",
+  "把 matchingOpen 写成三个 if 却漏掉最后的 `return '{';`，javac 会报什么错？这说明编译器替你挡住了哪类 bug？"
+ ],
+ "signals": [
+  "题目出现「配对 / 闭合 / 嵌套 / 成对出现」且强调顺序，几乎必是栈。",
+  "需要找「最近一个还没匹配的左括号」——后进先出，这是栈的定义，不是队列。",
+  "字符串只由成对符号组成，判定条件天然是两条：中途不许弹空 + 结束时栈必须为空。"
+ ],
+ "spaceComplexity": "O(n)",
+ "timeComplexity": "O(n)",
+ "trace": [
+  "以 s = \"([])\" 为例。index = 0 取到 '('，是左括号，压栈，栈 = ['(']。",
+  "index = 1 取到 '['，也是左括号，压栈，栈 = ['[', '(']，栈顶是 '['。",
+  "index = 2 取到 ']'，右括号且栈非空；matchingOpen 翻译出应该配 '['，弹出栈顶 '['，相等，继续，栈回到 ['(']。",
+  "index = 3 取到 ')'，翻译出应该配 '('，弹出栈顶 '('，相等，继续，栈清空。",
+  "循环结束，stack.isEmpty() 为 true，返回 true。",
+  "反例 s = \"([)]\"：index = 2 的 ')' 期望 '('，但栈顶是 '['，两个字符不等，当场 return false，后面的 ']' 根本不用看。"
+ ],
+ "variants": "同源三变：①「使括号有效的最少添加」(LC 921) 只有一种括号，栈退化成计数器，问的是「补几个」而不是「是否合法」；②「最长有效括号」(LC 32) 栈里改存下标而不是字符，靠下标差算长度，还要在栈底垫一个 -1 当哨兵；③「括号生成」(LC 22) 反向做 DFS，合法性判据变成「已用左括号数 ≥ 已用右括号数」。识别信号：题目说「配对 / 嵌套 / 就近匹配」先想栈；一旦要「长度」或「位置」，就把栈里的字符换成下标；只有单一括号类型时，计数器才够用。"
+}

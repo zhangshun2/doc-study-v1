@@ -1,0 +1,19 @@
+{
+ "file": "计算快递主站点",
+ "title": "计算快递主站点",
+ "slug": "计算快递主站点",
+ "md_name": "计算快递主站点.md",
+ "lang_tag": null,
+ "date": "2023-08-14",
+ "sections": {
+  "题目描述": "快递业务范围有N个站点，A站点与B站点可以中转快递，则认为A-B站可达，如果A-B可达，B-C可达，则A-C可达。\n现在给N个站点编号0、1、….n-1，用si门表示讨是否可达，s们0=1表示门可达，S门01-0表示1不可达。\n现用二维数组Q给定N个站点的可达关系，请计算至少选择从几个主站点出发，才能可达所有站点（覆盖所有站点业务）。",
+  "说明": "s［D］与s『门取值相同。",
+  "输入描述": "第一行输入为N（1<N<10000），N表示站点个数。\n之后N行表示站点之间的可达关系，第行第个数值表示编号为和j之间是否可达。",
+  "输出描述": "输出站点个数，表示至少需要多少个主站点。",
+  "用例": "4\n1111\n1110\n输入\n1001\n1\n输出\n选择0号站点作为主站点，0站点可达其他所有站点，"
+ },
+ "code": "1 import java.util.Scanner;\nJava\nimport java.util.Scanner;\npublic class Main {\npublic static void main(String[] args){\nScanner sc= new Scanner(System.in);\nintn= sc.nextInt();\nint[][] matrix= new int[n][n];\nfor (inti=0;1<n; 1++){\nfor (intJ=8;J<n;J++){\nmatr1x[1j[\"= sc.nextInt();\nsystem.out.printIn(getResult(matrix, n));\npublic static int getResult(int[][] matrix,intn){\nUnionFindset ufs= new UnionFindSet(n);\nfor(inti=O;i<n; itt){\nfor (intj=i+1;j<n;j++){\nif (matrix[i][j] == 1){\nufs.union(1,J);\n}\nreturn ufs.count;\n子}\nClass UnionFinaset {\nint[l fa;\nint count;\npublic UnionFindSet(int n){\nthis.count =n;\nthis.fa= new int[n];\nfor(inti=O,i<n; it+)this.fa[i]= i;\n}\npublic int find(Int x){\nif(x l= this.fa[x]){\nreturn (this.fa[x]= this.find(this.fa[x]));\nreturn x;\n}\npublic void union(int x,int y){\nint x_fa = this. find(x);\nint y_fa = this.find(y);\nreturn X;\n子\npublic void union(int x, int y){\nint x_fa = this.find(x);\nint y_fa = this.find(y);\nif (x_fa l= y_fa){\nthis.fa[y_fa]=x_fa;\nthis.count--;\n子\n影 文章知识点与官方知识档案匹配,可进一步学习相关知识",
+ "code_lang": "java",
+ "raw": "华为OD机试 -计算快递主站点 （Java）\n原创】清水乐园 ● 于2023-08-14 23:34:00 发布 •10禽收藏\n尊法\n前端\n题目描述\n快递业务范围有N个站点，A站点与B站点可以中转快递，则认为A-B站可达，如果A-B可达，B-C可达，则A-C可达。\n现在给N个站点编号0、1、….n-1，用si门表示讨是否可达，s们0=1表示门可达，S门01-0表示1不可达。\n现用二维数组Q给定N个站点的可达关系，请计算至少选择从几个主站点出发，才能可达所有站点（覆盖所有站点业务）。\n说明：s［D］与s『门取值相同。\n输入描述\n第一行输入为N（1<N<10000），N表示站点个数。\n之后N行表示站点之间的可达关系，第行第个数值表示编号为和j之间是否可达。\n输出描述\n输出站点个数，表示至少需要多少个主站点。\n用例\n4\n1111\n1110\n输入\n1001\n1\n输出\n选择0号站点作为主站点，0站点可达其他所有站点，\n说明\n所以至少选择1个站点作为主站才能覆盖所有站点业务。\n4\n1100\n输入\n0010\n0001\n3\n输出\n选择0号站点可以覆盖0、1站点，\n选择2号站点可以覆盖2号站点，\n说明\n选择3号站点可以覆盖3号站点，\n所以至少选择3个站点作为主站才能覆盖所有站点业务\nJava\n1 import java.util.Scanner；\n7\nJava\n1\nimport java.util.Scanner；\n2\n3\npublic class Main ｛\n4\npublic static void main（String［］ args）｛\n5\nScanner sc= new Scanner（System.in）；\n7\nintn= sc.nextInt（）；\n8\n9\nint［］［］ matrix= new int［n］［n］；\n10\n11\nfor （inti=0;1<n; 1++）｛\n12\nfor （intJ=8;J<n;J++）｛\n13\nmatr1x［1j［」= sc.nextInt（）；\n14\n15\n16\n17\nsystem.out.printIn（getResult（matrix, n））；\n18\n19\n20\npublic static int getResult（int［］［］ matrix,intn）｛\nUnionFindset ufs= new UnionFindSet（n）；\n21\n22\n23\nfor（inti=O;i<n; itt）｛\n24\nfor （intj=i+1;j<n;j++）｛\n25\nif （matrix［i］［j］ == 1）｛\n26\nufs.union（1,J）；\n27\n28\n29\n｝\n30\nreturn ufs.count；\n31\n32\n子｝\n33\n34\nClass UnionFinaset ｛\n35\n36\nint［l fa；\n37\nint count；\n38\n39\npublic UnionFindSet（int n）｛\n40\nthis.count =n；\n41\nthis.fa= new int［n］；\n42\nfor（inti=O,i<n; it+）this.fa［i］= i；\n43\n｝\n44\n45\npublic int find（Int x）｛\n46\nif（x l= this.fa［x］）｛\n47\nreturn （this.fa［x］= this.find（this.fa［x］））；\n48\n49\nreturn x；\n50\n｝\n51\n52\npublic void union（int x,int y）｛\n53\nint x_fa = this. find（x）；\n54\nint y_fa = this.find（y）；\n49\nreturn X；\n50\n子\n51\n52\npublic void union（int x, int y）｛\nint x_fa = this.find（x）；\n53\n54\nint y_fa = this.find（y）；\n55\n56\nif （x_fa l= y_fa）｛\n57\nthis.fa［y_fa］=x_fa；\nthis.count--；\n58\n59\n60\n子\n61\n影 文章知识点与官方知识档案匹配，可进一步学习相关知识",
+ "origin_title": "计算快递主站点"
+}

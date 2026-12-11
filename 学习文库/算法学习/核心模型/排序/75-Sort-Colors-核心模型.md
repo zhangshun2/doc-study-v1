@@ -14,7 +14,7 @@ topics: ["排序", "数组", "双指针", "冒泡排序", "快速排序"]
 priority: "P0"
 problemPath: "题目/排序/75-Sort-Colors.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

@@ -14,7 +14,7 @@ topics: ["矩阵与模拟", "数组", "数学", "矩阵"]
 priority: "P1"
 problemPath: "题目/矩阵与模拟/48-Rotate-Image.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

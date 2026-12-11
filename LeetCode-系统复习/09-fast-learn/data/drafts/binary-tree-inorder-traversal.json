@@ -1,0 +1,74 @@
+{
+ "complexity": [
+  [
+   "递归：时间 O(n)，空间 O(h) 的调用栈；链状树 h = n，n = 10⁵ 时爆栈"
+  ],
+  [
+   "标记法（每个节点进栈两次）：时间 O(n) 但常数翻倍，约 4n 次栈操作，空间 O(n)"
+  ],
+  [
+   "主解法（显式栈 + 当前指针）：时间 O(n)，共 2n 次栈操作；空间 O(h)，h 为树高，最坏 O(n)"
+  ]
+ ],
+ "decisions": [
+  [
+   "用 Deque<TreeNode> + ArrayDeque 而不是 Stack：Stack 的每个方法都带 synchronized，ArrayDeque 的 push/pop 更快；代价是它拒绝 null，所以靠内层 while (current != null) 保证只压非空节点。"
+  ],
+  [
+   "栈里只存 TreeNode，不存「节点 + 是否已访问」的 pair：中序的位置关系已经隐含了「弹出时左子树必然完成」，不需要额外标记，省一半空间也省一个分支。"
+  ],
+  [
+   "外层条件 current != null || !stack.isEmpty()，两个都不能删：只看栈会漏掉「刚弹出节点、要转向右子树」那一步；只看 current 会漏掉「current 走到底、需要回弹祖先」那一步。"
+  ],
+  [
+   "选迭代而不是递归：本题 n ≤ 100 递归也能过，但迭代版本能停在任意一个节点上（BST 迭代器、第 k 小），且不怕深树。"
+  ],
+  [
+   "结果直接按弹出顺序 add 进 ArrayList：中序的弹出顺序就是答案顺序，不需要任何后处理或排序。"
+  ]
+ ],
+ "evolution": "① 最笨：递归。代码最短，但递归深度等于树高，本题 n ≤ 100 没事；若把规模换成 10⁵ 的链状树，约 1 万层就 StackOverflowError（JVM 默认栈约 512KB～1MB），而且递归一旦开始就停不下来，做不了迭代器。\n② 次笨：标记法（每个节点进栈两次，先压「未访问」，弹出后再压「已访问」）。能模拟递归，但每个节点 2 次 push + 2 次 pop = 4n 次栈操作，还多一个分支判断，容易写错。\n③ 主解法：既然中序永远是「左子树 → 根 → 右子树」，「一路向左」的那串祖先天然就是等待队列——弹栈时它的左子树必然已经输出完，于是直接输出根、再转右即可。每个节点恰好 push 一次、pop 一次，2n 次操作，正好把标记法里「第二次入栈」那份重复工作消除掉。\n④ Morris：把右空指针临时当线索，空间 O(1)，但要改树再恢复，写法难背，本题 n ≤ 100 收益为零，只在 variants 里提一句。",
+ "hook": "一路向左压栈，弹出即输出，再转右",
+ "idea": "中序就是「左-根-右」：一个节点必须等自己整棵左子树输出完才轮得到。于是用栈把「还没轮到的祖先」按顺序存起来，走到最左再一路弹出，弹一个输出一个，然后转它的右子树。",
+ "java": "import java.util.ArrayDeque;\nimport java.util.ArrayList;\nimport java.util.Deque;\nimport java.util.List;\n\nclass Solution {\n    public List<Integer> inorderTraversal(TreeNode root) {\n        List<Integer> result = new ArrayList<Integer>();\n        Deque<TreeNode> stack = new ArrayDeque<TreeNode>();\n        TreeNode current = root;\n\n        // 只要还有没走过的节点，或者栈里还有「左孩子走完、等着输出」的祖先，就继续\n        while (current != null || !stack.isEmpty()) {\n            // 一路向左压栈：把中序里排在当前节点前面的祖先都记下来\n            while (current != null) {\n                stack.push(current);\n                current = current.left;\n            }\n\n            // 左边走到底了，栈顶就是当前最左的节点，它的左子树已经完成，可以输出\n            current = stack.pop();\n            result.add(current.val);\n\n            // 根输出完了，下一轮去处理它的右子树\n            current = current.right;\n        }\n\n        return result;\n    }\n}",
+ "mainSolution": "显式栈迭代中序",
+ "pitfalls": [
+  [
+   "错误：外层只写 while (!stack.isEmpty()) ｜ 正确：while (current != null || !stack.isEmpty()) ｜ 原因：刚开始 current = root 还没压栈，栈是空的，root 非空也会一次都不循环直接返回 []；另外弹出 1 后 current 可能非空而栈已空（如 [1,null,2]），会提前收工漏掉 2。"
+  ],
+  [
+   "错误：内层压栈后写 current = current.right ｜ 正确：内层必须写 current = current.left，右子树留到弹出之后再转 ｜ 原因：中序是「左-根-右」，先走右就把根排到了左子树前面，顺序整体崩掉。"
+  ],
+  [
+   "错误：用 stack.push(current.right) 代替 current = current.right ｜ 正确：current = current.right，让下一轮内层重新「一路向左」 ｜ 原因：直接压右孩子会跳过右孩子整条左链；更糟的是右孩子被反复压栈，会重复输出甚至死循环，左子树一个都没访问。"
+  ],
+  [
+   "错误：用 ArrayDeque 却在内层不做判空就 stack.push(current)（或把内层写成 do-while）｜ 正确：内层 while (current != null) 保证只压非空节点 ｜ 原因：ArrayDeque 不允许 null，压进去立刻 NullPointerException——递归版开头的 if (root == null) return 就是同一个保护。"
+  ]
+ ],
+ "range": "官方约束：节点数 n ∈ [0, 100]，节点值 ∈ [-100, 100]。\n① 规模判断：n 最多 100，连 O(n²)=10⁴ 次操作都绰绰有余，所以本题「能不能过」不是难点，真正的难点是写对、能默写；递归写法的最大深度也只有 100，完全安全。\n② 按面试口径仍要写成 O(n)：每个节点至少要读一次，O(n) 就是理论下界，不可能更快。\n③ 主解法时间 O(n)：外层 while 每轮至少弹出一个节点（共 n 次弹出）；内层 while 每条「父 → 左孩子」的边只走一次（每个节点只被压入一次，共 n 次压栈）。合计 2n 次基本操作，所以是 O(n)，不是 O(n²)。\n④ 空间 O(h)：栈里存的是「从根到当前节点」这条祖先链，最长为树高 h——平衡树 h = log₂n（n = 100 时约 7），链状树最坏 h = n = 100。返回的 result 装 n 个元素，属于输出本身，不计入额外空间。",
+ "selfTest": [
+  "对 root = [1,null,2,3]，遍历过程中栈里的内容依次变成什么？（答：[1] → 空 → [2] → [2,3] → [2] → 空）",
+  "把内层的 current = current.left 改成 current = current.right，输出会变成什么？为什么？（答：会先输出最右下的节点，且右孩子被反复压栈，顺序完全不是中序）",
+  "栈最深的时候是什么时刻？深度等于什么？（答：刚压完最左叶子时，深度 = 从根到该叶子的节点数 = 树高 h）",
+  "外层条件里的 current != null 能不能删掉？举一个删了会出错的输入。（答：不能；root = [1,null,2]，弹出 1 后 current = 2 而栈为空，会被误判为结束，只输出 [1]）",
+  "这题和「验证二叉搜索树」是什么关系？（答：中序序列严格递增 ⇔ 是 BST；把 result.add 换成「与前一个值比较」就是判定逻辑）"
+ ],
+ "signals": [
+  "题目要求按「左-根-右」的顺序输出节点值，而不是层序或前序",
+  "需要在中途暂停遍历（BST 迭代器、找第 k 小），递归写法无法停在某个节点上",
+  "输入是二叉搜索树却要求「升序输出」或「验证是否有序」——中序正好就是有序序列"
+ ],
+ "spaceComplexity": "O(h)，h 为树高，链状树最坏 O(n)",
+ "timeComplexity": "O(n)",
+ "trace": [
+  "current = 1，栈为空，进入外层循环。",
+  "内层一路向左：压入 1，current 变成 1 的左孩子 null，内层结束，此时栈 [1]。",
+  "弹出 1 并写入结果，result = [1]；current 转向 1 的右孩子 2。",
+  "内层再向左：压 2，current = 2 的左孩子 3，再压 3，current = null；栈变成 [2, 3]，3 在栈顶。",
+  "弹出 3，result = [1, 3]；current = 3 的右孩子 null。",
+  "current 为 null 但栈不空，内层空转；弹出 2，result = [1, 3, 2]；current = 2 的右孩子 null。",
+  "栈空且 current 为 null，外层结束，返回 [1, 3, 2]。"
+ ],
+ "variants": "① 前序/后序遍历：同一套栈骨架，只是「输出」的位置不同——前序在压栈时输出，后序按「根-右-左」压栈再整体反转。② BST 迭代器（LeetCode 173）：把「一路向左压栈」抽成 pushAllLeft，next() 弹一个后对它的右孩子再 pushAllLeft，完全同骨架。③ 第 k 小的元素（LeetCode 230）：每弹一个计数加一，数到 k 直接返回，不用走完整棵树。④ Morris 中序：题目要求 O(1) 空间时的标准答案。识别信号：出现「按顺序访问每个节点一次」「不许用递归 / 空间要 O(1)」「BST + 升序」就往这几条上想。"
+}

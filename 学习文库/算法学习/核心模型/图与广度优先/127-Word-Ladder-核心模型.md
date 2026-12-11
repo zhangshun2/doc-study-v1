@@ -14,7 +14,7 @@ topics: ["图与广度优先", "广度优先搜索", "哈希表", "字符串", "
 priority: "P0"
 problemPath: "题目/图与广度优先/127-Word-Ladder.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

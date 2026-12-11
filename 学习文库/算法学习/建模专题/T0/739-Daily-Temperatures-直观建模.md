@@ -21,7 +21,7 @@ primaryPattern: "单调结构"
 topics: ["单调结构","栈","数组","单调栈"]
 priority: "P0"
 sourceProblem: "题目/单调结构/739-Daily-Temperatures.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

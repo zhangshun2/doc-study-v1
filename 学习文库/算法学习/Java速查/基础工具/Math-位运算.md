@@ -6,7 +6,7 @@ topics: ["Java API","数学","位运算"]
 sourceUrl: "https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html"
 sourceCheckedAt: "2026-09-12"
 priority: "P2"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

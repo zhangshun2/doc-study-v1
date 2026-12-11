@@ -1,0 +1,84 @@
+{
+ "complexity": [
+  [
+   "暴力双层循环",
+   "时间 O(n^2)：两层 for 各扫一遍数组；空间 O(1)"
+  ],
+  [
+   "排序 + 双指针",
+   "时间 O(n log n)：排序主导；空间 O(n)：要额外存 (值, 原下标)"
+  ],
+  [
+   "主解法 一遍哈希表",
+   "时间 O(n)：单层 for 跑 n 次，get/put 平均 O(1)；空间 O(n)：最坏存 n-1 个键值对"
+  ]
+ ],
+ "decisions": [
+  [
+   "用 HashMap，不用排序 + 双指针",
+   "排序是 O(n log n) 还打乱下标，得额外打包 (值, 原下标)、再处理重复值；题目要原下标，排序纯属自找麻烦。"
+  ],
+  [
+   "边遍历边存，而不是先把整张表建好再查",
+   "先建全表会让元素配到自己（[3,3]、target=6 → [0,0]）；先查后存天然保证表里只有前面的数，搭档下标一定更小。"
+  ],
+  [
+   "用 Integer 接 get 的返回值判 null，而不是 containsKey + get 查两次",
+   "一次哈希查找就够，判 null 又天然区分了「下标 0」和「没找到」，不会把 0 当成无效哨兵值。"
+  ],
+  [
+   "命中就 return new int[]{partnerIndex, i}，小的下标在前",
+   "循环从左往右，partnerIndex 必然小于 i，正好是本地对拍期望的升序 [0,1]、[2,4]；写反了力扣能过，自己的测试会挂。"
+  ]
+ ],
+ "evolution": "最笨：两层 for 枚举所有 (i, j)，i < j，检查 nums[i] + nums[j] == target。n = 10^4 时约 10^4 × 10^4 / 2 = 5×10^7 次比较，能过但心虚；n = 10^5 就是 5×10^9，铁定超时。\n第一步看清重复：固定 i 之后，内层循环干的事其实只有一件 —— 「在数组里找 target - nums[i] 在哪」。也就是说，内层那一整圈只是一次查找，却被每个 i 重扫了一遍。\n第二步换容器：把「值 -> 下标」攒进 HashMap，查找从 O(n) 降到 O(1)，两层循环直接塌成一层，n 次 get + n 次 put = O(n)。\n第三步修细节：不能先把整张表建好再查，否则 i 会查到自己（[3,3]、target=6 会返回 [0,0]）；改成边走边存、先查后存，顺带保证返回的下标一定递增。\n被消除的重复工作：对每个 i 不再重扫整个数组，每个数只被登记一次、只被查询一次。",
+ "hook": "边扫边记，查补数即返回",
+ "idea": "题目要的是「我缺谁」，不是「谁和谁相加」。所以不该双层循环硬试：把走过的数连同下标记进哈希表，每来一个新数就反查它的补数 target - x 在不在表里，命中即结束。",
+ "java": "import java.util.HashMap;\nimport java.util.Map;\n\nclass Solution {\n    public int[] twoSum(int[] nums, int target) {\n        // 键是已经扫过的数字，值是它在原数组里的下标\n        Map<Integer, Integer> indexByValue = new HashMap<Integer, Integer>();\n\n        for (int i = 0; i < nums.length; i++) {\n            int current = nums[i];\n            int needed = target - current;\n\n            // 先查：看需要的搭档是否在前面出现过，出现就凑齐了\n            Integer partnerIndex = indexByValue.get(needed);\n            if (partnerIndex != null) {\n                return new int[]{partnerIndex, i};\n            }\n\n            // 后存：把当前数字登记进表，留给后面的元素来配\n            indexByValue.put(current, i);\n        }\n\n        // 题目保证有唯一答案，这里只是兜底\n        return new int[0];\n    }\n}",
+ "mainSolution": "一遍哈希表（先查后存）",
+ "pitfalls": [
+  [
+   "错误：先 for 一遍把全部 nums[i] 都 put 进表，再 for 一遍查 target - nums[i]",
+   "正确：同一个 for 里，先 get(needed) 再 put(current, i)",
+   "先存全表时，i = 0 的补数可能正是它自己：nums=[3,3]、target=6 会返回 [0,0]，两个下标相同，直接错。"
+  ],
+  [
+   "错误：int partnerIndex = indexByValue.get(needed);",
+   "正确：Integer partnerIndex = indexByValue.get(needed); 然后 if (partnerIndex != null)",
+   "get 未命中返回 null，赋给 int 会触发自动拆箱，抛 NullPointerException —— 这个异常只在「找不到」时出现，最容易漏测。"
+  ],
+  [
+   "错误：想用数组当桶，例如 int[] pos = new int[target + 1]，拿 nums[i] 当下标",
+   "正确：用 HashMap<Integer, Integer>，键是数值本身",
+   "nums[i] 可达 ±10^9，当下标必然越界；按 target 开数组也会因为 target 是负数或过大直接崩，而表里最多只存 n 个键值对，与值域无关。"
+  ],
+  [
+   "错误：找到后只记下答案、不 return，循环继续跑（或只 break 掉内层）",
+   "正确：命中立刻 return，后面的元素一个都不看",
+   "继续跑会让后面的 put 覆盖 key，也可能把 answer 改成别的对；本题答案唯一，越早返回越安全也越快。"
+  ]
+ ],
+ "range": "约束翻译：n ≤ 10^4，暴力双层循环约 10^4 × 10^4 / 2 = 5×10^7 次比较，Java 勉强能过；但只要 n 上到 10^5，就是 5×10^9，必超时 —— 所以必须按 O(n) 设计，O(n log n) 也安全。\n值域 nums[i]、target 都是 ±10^9：不能开数组当下标桶（那要 2×10^9 个格子，直接 OOM），只能用 HashMap；好在 target - nums[i] 最极端是 -2×10^9，仍在 int 范围内（下限约 -2.147×10^9），不需要上 long。\n主解法时间 O(n)：就是那一个 for 循环跑 n 次，每次做一次 get、一次 put，平均 O(1)。\n主解法空间 O(n)：最坏情况答案在最后两个数，前面 n-1 个数全被 put 进表，表里存 n-1 个键值对。\n结论：n ≤ 10^4 时 O(n^2) 属于「能过但不该写」，O(n) 几乎瞬间；n 提到 10^5 或 10^6，O(n) 依然稳，O(n^2) 直接爆。",
+ "selfTest": [
+  "把循环体里 get 和 put 的顺序调换，nums=[3,3]、target=6 会返回什么？为什么会这样？",
+  "如果题目只要求返回「两个数值」而不是「下标」，还需要哈希表吗？改成排序 + 双指针后空间能降到多少？",
+  "按这份代码跑 nums=[2,2,5]、target=7 会返回哪一对？题面说「只会存在一个有效答案」时，这种输入还可能出现吗？",
+  "如果要返回「所有」和为 target 的下标对，一命中就 return 的写法要怎么改？时间还能保持 O(n) 吗？"
+ ],
+ "signals": [
+  "题目要找「一对」元素，判定条件是 a + b == target，既不是连续区间、也不要求保持原顺序。",
+  "数组无序但答案要原下标 —— 排序会把下标弄丢，这正是哈希表的主场。",
+  "n 到 10^4 以上，双重循环是 10^8 量级；只要看到「配对查找」，就该把内层循环换成 O(1) 查表。"
+ ],
+ "spaceComplexity": "O(n)：最坏答案在末尾，前 n-1 个数全被 put 进表",
+ "timeComplexity": "O(n)：单层 for 跑 n 次，循环体里 HashMap 的 get 和 put 平均各 O(1)",
+ "trace": [
+  "建一张空表 indexByValue，准备记「值 -> 下标」。",
+  "i = 0，current = 2，needed = 9 - 2 = 7；表里没有 7，把 (2, 0) 存进去。",
+  "i = 1，current = 7，needed = 9 - 7 = 2；表里查到 2，对应下标 0。",
+  "凑齐了，直接 return [0, 1]，后面的 11 和 15 根本不用看。",
+  "换成 [3, 3]、target = 6：i = 0 先存 (3, 0)；i = 1 查 needed = 3 命中下标 0，返回 [0, 1]，重复值也照样能配。",
+  "因为每个 i 都是「先查后存」，表里永远只有 i 之前的元素，所以不可能拿自己配自己。"
+ ],
+ "variants": "① 两数之和 II（输入有序数组）：已排序 → 直接双指针 left/right，空间 O(1)，比哈希更省。\n② 三数之和 / 四数之和：外层固定一个数，内层就退化成两数之和；因为要整体去重，内层更常用排序 + 双指针而不是哈希。\n③ 两数之和 III（数据流，add/find 反复调用）：把 HashMap 提成成员变量，add 时建表，find 时查表。\n④ 和为 target 的连续子数组：不能排序、配对逻辑失效，改用「前缀和 + 哈希表计数」。\n识别信号：看到「两个数满足某个关系」先想哈希表；一旦输入有序，先想双指针。"
+}

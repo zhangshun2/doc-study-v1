@@ -14,7 +14,7 @@ topics: ["动态规划", "数组", "二分查找", "最长上升子序列"]
 priority: "P0"
 problemPath: "题目/动态规划/300-Longest-Increasing-Subsequence.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

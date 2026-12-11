@@ -1,0 +1,111 @@
+{
+ "complexity": [
+  [
+   "线性扫描",
+   "O(n)",
+   "O(1)",
+   "n = 10^4 最坏 10000 次比较；n = 10^9 时直接超时，且违反题干硬性要求"
+  ],
+  [
+   "主解法：闭区间二分",
+   "O(log n)",
+   "O(1)",
+   "时间全在 while 循环，区间每轮减半，n = 10^4 时 14 轮；空间只有 3 个 int"
+  ],
+  [
+   "递归版二分",
+   "O(log n)",
+   "O(log n)",
+   "时间复杂度一样，但多出 14 层调用栈，本题没必要"
+  ]
+ ],
+ "decisions": [
+  [
+   "区间形式",
+   "闭区间 [left, right]，while (left <= right)",
+   "闭区间的退出条件就是最直白的「区间空了」，语义自洽；左闭右开要额外记住 right 那个位置取不到，容易和 ±1 混在一起记错"
+  ],
+  [
+   "中点写法",
+   "left + (right - left) / 2",
+   "本题数值小，(left + right) / 2 不会溢出；但养成减法形式后换到大数题不会翻车，零成本保险"
+  ],
+  [
+   "收缩幅度",
+   "left = middle + 1，right = middle - 1",
+   "nums[middle] 已经比较过、确认不是答案；留它在区间里会让区间在剩一两个元素时缩不动，是二分死循环的头号来源"
+  ],
+  [
+   "命中后的动作",
+   "当场 return middle",
+   "不写「循环结束后再检查 nums[left]」；那样多一个分支，且退出时 left 可能已等于 nums.length，直接访问会越界"
+  ],
+  [
+   "要不要预处理",
+   "不排序、不去重",
+   "题目保证升序且无重复；多排一次把 O(log n) 变成 O(n log n)，等于自毁题目条件"
+  ]
+ ],
+ "evolution": "最笨的做法：从下标 0 扫到 n-1，谁等于 target 就返回谁。n = 10^4 时最坏比较 10000 次，在本题能过，但完全没用上「有序」，一旦 n 变成 10^9 就是 10 亿次操作，必然超时。\n第一个观察：数组是升序的，所以 nums[middle] < target 这条信息不只排除 middle 这一个位置，而是把 middle 以及它左边所有更小的元素一起排除掉。一次比较买到的是「一半候选作废」。\n于是候选数按 10000 → 5000 → 2500 → 1250 → … → 1 递减，14 轮就见底。相比线性扫描，被消除的那份重复工作就是「反复去检查那些已经能推断出偏小 / 偏大的元素」。\n最后一步收边界：既然 nums[middle] 当场就判定过不是答案，下一轮就不该再让它留在区间里，所以 left = middle + 1、right = middle - 1；只写 left = middle 会让区间永远缩不动，n = 2 且 target 不存在时直接死循环。",
+ "hook": "闭区间夹逼，比中点砍一半",
+ "idea": "数组有序且不重复，所以一次比较就能判定「中点左边全小、右边全大」，直接扔掉一半候选。核心是把「答案还可能在的范围」始终写成一个两端都能取到的闭区间 [left, right]，并让这个含义在每轮循环后都不变。",
+ "java": "class Solution {\n    public int search(int[] nums, int target) {\n        // 左右指针圈定「答案可能还在」的闭区间 [left, right]\n        int left = 0;\n        int right = nums.length - 1;\n\n        // 区间还没变空，就一直缩小区间\n        while (left <= right) {\n            // 取中点，用减法形式防止 left + right 相加溢出\n            int middle = left + (right - left) / 2;\n\n            if (nums[middle] == target) {\n                // 中点正好命中，直接返回下标\n                return middle;\n            }\n\n            if (nums[middle] < target) {\n                // 中点太小，答案只可能在右半边，左边界跳到 middle + 1\n                left = middle + 1;\n            } else {\n                // 中点太大，答案只可能在左半边，右边界跳到 middle - 1\n                right = middle - 1;\n            }\n        }\n\n        // 区间被缩空还没命中，说明 target 不存在\n        return -1;\n    }\n}",
+ "mainSolution": "闭区间二分，左右各挪一步",
+ "pitfalls": [
+  [
+   "写 while (left < right) 却把 left 设成 middle",
+   "while (left < right) { ... left = middle; }",
+   "while (left <= right) { ... left = middle + 1; }",
+   "left < right 在 left 和 right 相邻时区间就退出了，配合 left = middle 会漏掉最后一个元素；改成闭区间 + ±1 才自洽"
+  ],
+  [
+   "收缩时忘了加一减一",
+   "left = middle; right = middle;",
+   "left = middle + 1; right = middle - 1;",
+   "nums[middle] 已经确认不等于 target，留着它会让区间永远缩不小，nums = [1, 2]、target = 3 时无限循环"
+  ],
+  [
+   "中点相加溢出",
+   "int middle = (left + right) / 2;",
+   "int middle = left + (right - left) / 2;",
+   "left 和 right 都接近 int 上限时，相加先溢出成负数，再除以 2 得到负下标，直接 ArrayIndexOutOfBounds；本题数值小不会触发，但要养成写法"
+  ],
+  [
+   "退出循环后还去读 nums[left]",
+   "return nums[left] == target ? left : -1;",
+   "return -1;",
+   "target 比所有元素都大时 left 会一路加到 nums.length，此时 nums[left] 越界；区间为空本身就代表「没找到」"
+  ],
+  [
+   "数组没排序就直接二分",
+   "对乱序数组照抄这段代码",
+   "先 Arrays.sort(nums) 或用线性扫描",
+   "二分的每一步推理都依赖升序，乱序时「左边全小」这个前提不成立，答案会随机漏掉"
+  ]
+ ],
+ "range": "n ∈ [1, 10000]，元素值 ∈ [-9999, 9999]，且元素不重复。n 只有 1 万，老实线性扫一遍最多 10^4 次也过得去，但题干写了「必须 O(log n)」，所以这题考的是二分本身，不是能不能过。\n主解法时间 O(log n)：全部开销来自那个 while 循环，每轮区间长度至少减半，最多 ⌈log2(n+1)⌉ 轮，n = 10^4 时就是 14 轮，每轮只做一次比较和一次赋值，O(1)。空间 O(1)：只有 left、right、middle 三个 int，没有递归栈也没有额外数组。\n把 n 放大到 10^9 看差距：线性扫描 10^9 次直接超时，二分仍然只要 30 轮。这就是「数组有序」这个条件真正买到的东西。",
+ "selfTest": [
+  "nums = [1, 2]，target = 3，请写出循环里每一轮的 left、right、middle，并说明退出时 left 等于几，为什么这时候不能返回 nums[left]。",
+  "如果把 while 条件改成 left < right，请给出一组具体输入让它死循环，并指出是哪一行导致的。",
+  "n = 10000 时最多循环几轮？请真的用 log2 算一遍，而不是背一句「log n」。",
+  "target 比数组最小元素还小时，第一轮比较后 right 变成多少？区间在哪一轮变空？",
+  "为什么 nums[middle] < target 时可以把 left 直接设成 middle + 1，而不担心 middle 左边还藏着等于 target 的元素？"
+ ],
+ "signals": [
+  "题干出现「有序数组」+「必须 O(log n)」，或直接要求返回某个值的下标 → 就是这套闭区间二分。",
+  "要定位「第一个 ≥ target 的位置」「最后一个 ≤ target 的位置」（lower_bound / upper_bound）→ 同一骨架，只改命中后往哪边缩。",
+  "答案具有单调性：能写出一句「若 x 可行，则 x 右侧全部不可行」→ 把这句话塞进二分，候选从 10^9 个压到约 30 次判断。"
+ ],
+ "spaceComplexity": "O(1)，只有 left、right、middle 三个 int，无递归栈、无额外数组",
+ "timeComplexity": "O(log n)，while 循环每轮区间减半，n = 10^4 时最多 14 轮",
+ "trace": [
+  "初始 left = 0，right = 5，候选区间是整段 [-1, 0, 3, 5, 9, 12]。",
+  "middle = 0 + (5 - 0) / 2 = 2，nums[2] = 3，3 < 9，说明下标 0..2 全都太小，left 跳到 3。",
+  "现在区间是下标 [3, 5]，即 [5, 9, 12]；middle = 3 + (5 - 3) / 2 = 4，nums[4] = 9 等于 target，返回 4。",
+  "换 target = 2 走一遍：middle = 2，nums[2] = 3 > 2，right 跳到 1，区间变 [-1, 0]。",
+  "middle = 0 + (1 - 0) / 2 = 0，nums[0] = -1 < 2，left 跳到 1，区间变 [1, 1]。",
+  "middle = 1，nums[1] = 0 < 2，left 跳到 2，此时 left = 2 > right = 1，区间为空，退出循环。",
+  "返回 -1，表示整个数组没有任何元素等于 2。"
+ ],
+ "variants": "同骨架的常见换皮：① 搜索插入位置（35 题）—— 命中不返回，继续往左缩，退出时 left 就是插入点；② 查找第一个和最后一个位置（34 题）—— 同一段代码跑两遍，一遍命中也往左收，一遍命中也往右收；③ 搜索旋转排序数组（33 题）—— 每轮先判断 left..middle 和 middle..right 哪半边有序，再看 target 是否落在有序那半边；④ 二分答案（875 吃香蕉、1011 运包裹、410 分割数组）—— 候选从「下标」换成「答案值域」，核心变成写一个单调的 check(mid)。识别信号：题干出现「有序」「O(log n)」「最小化最大值 / 最大化最小值」「第一个满足某条件的位置」。"
+}

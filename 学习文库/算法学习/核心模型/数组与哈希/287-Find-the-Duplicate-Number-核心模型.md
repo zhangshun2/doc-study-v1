@@ -14,7 +14,7 @@ topics: ["数组与哈希", "位运算", "数组", "双指针", "二分查找", 
 priority: "P1"
 problemPath: "题目/数组与哈希/287-Find-the-Duplicate-Number.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

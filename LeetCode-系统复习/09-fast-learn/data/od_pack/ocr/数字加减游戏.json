@@ -1,0 +1,20 @@
+{
+ "file": "数字加减游戏",
+ "title": "数字加减游戏",
+ "slug": "数字加减游戏",
+ "md_name": "数字加减游戏.md",
+ "lang_tag": null,
+ "date": null,
+ "sections": {
+  "题目描述": "小明在玩一个数字加减游戏，只使用加法或者减法，将一个数字s变成数字t。\n每个回合，小明可以用当前的数字加上或减去一个数字。\n现在有两种数字可以用来加减，分别为a,b（al=b），其中b没有使用次数限制。\n请问小明最少可以用多少次a，才能将数字s变成数字t。\n题目保证数字s一定能变成数字t。",
+  "输入描述": "输入的唯一—行包含四个正整数s,t,a,b（1<=S,t,a,b＜=105），并且al=D。",
+  "输出描述": "输出的唯一—行包含一个整数，表示最少需要使用多少次a才能将数字s变成数字t",
+  "用例": "11052\n输入\n1\n输出",
+  "说明": "初始值1加一次a变成6，然后加两次b变成10，因此a的使用次数为1\n11 33410\n输入\n2\n输出",
+  "题目解析": "本题有点像数学问题Q\n比如"
+ },
+ "code": "import java.uti1.*;\npublic class Main {\npublic static void main(Stringl] args){\nScanner sc = new Scanner(System.in);\nint[] arr= new int[4];\nfor (inti=0,i<4;itt){\narri= sc nextTnt(・\npublic static void main(String[] args){\nScanner sC = new Scanner(System.in);\nint[] arr= new iint[4];\nfor(inti=0;i<4;i++){\narr[i\"=sC.nextInt();\nSystem.out.printIn(getResult(arr[o],arr[1], arr[2], arr[3]));\npublic static int getResult(int s, int t, int a, int b){\nint x=0;\nint diff=t- S;\nwnile (true)1\nif((diff-a*x)%b== 0 || (diff +a*x)%b==8){\nreturn Math.abs(x);\nX+十,\n8 文章知识点与官方知识档案匹配,可进一步学习相关知识\nJava技能树>首页>概览 127286 人正在系统学习中",
+ "code_lang": "java",
+ "raw": "华为OD机考 专栏收录该内容\nOD\n题目描述\n小明在玩一个数字加减游戏，只使用加法或者减法，将一个数字s变成数字t。\n每个回合，小明可以用当前的数字加上或减去一个数字。\n现在有两种数字可以用来加减，分别为a,b（al=b），其中b没有使用次数限制。\n请问小明最少可以用多少次a，才能将数字s变成数字t。\n题目保证数字s一定能变成数字t。\n输入描述\n输入的唯一—行包含四个正整数s,t,a,b（1<=S,t,a,b＜=105），并且al=D。\n输出描述\n输出的唯一—行包含一个整数，表示最少需要使用多少次a才能将数字s变成数字t\n用例：\n11052\n输入\n1\n输出\n说明\n初始值1加一次a变成6，然后加两次b变成10，因此a的使用次数为1\n11 33410\n输入\n2\n输出\n说明\n11减两次a变成3，然后加三次b变成33，因Ia的使用次数为2次\n题目解析：\n本题有点像数学问题Q\n比如用例1其实就是求解：\n满足5*x+2*y=9的所有解中绝对值最小x\n比如用例2其实就是求解：\n满足4*x+10*y=22的所有解中绝对值最小的x\n因此，我们可以让x从Q开始尝试，然后尝试1，-1，然后尝试2，-2，直到找到一个x能够让（比如用例1）（9-5*x）/2 为一个整数。\n由于本题1<=S,t,a,b<=105，数量级较小，因此上面逻辑可行。\n1\nimport java.uti1.*；\n2\npublic class Main ｛\n3\n4\npublic static void main（Stringl］ args）｛\nScanner sc = new Scanner（System.in）；\nint［］ arr= new int［4］；\nfor （inti=0,i<4;itt）｛\narri= sc nextTnt（・\n4\npublic static void main（String［］ args）｛\nScanner sC = new Scanner（System.in）；\n5\n6\n7\nint［］ arr= new iint［4］；\n8\nfor（inti=0;i<4;i++）｛\n9\narr［i」=sC.nextInt（）；\n10\n11\n12\nSystem.out.printIn（getResult（arr［o］，arr［1］， arr［2］， arr［3］））；\n13\n14\n15\npublic static int getResult（int s, int t, int a, int b）｛\nint x=0；\n16\nint diff=t- S；\n17\n18\nwnile （true）1\n19\nif（（diff-a*x）%b== 0 || （diff +a*x）%b==8）｛\nreturn Math.abs（x）；\n20\n21\n22\nX+十，\n23\n24\n25\n8 文章知识点与官方知识档案匹配，可进一步学习相关知识\nJava技能树＞首页＞概览 127286 人正在系统学习中",
+ "origin_title": "数字加减游戏"
+}

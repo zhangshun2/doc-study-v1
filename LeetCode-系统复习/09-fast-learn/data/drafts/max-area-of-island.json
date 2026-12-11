@@ -1,0 +1,86 @@
+{
+ "complexity": [
+  [
+   "暴力重复 DFS",
+   "最坏 O((mn)²)：全陆地时同一座岛被反复遍历"
+  ],
+  [
+   "加 visited 的 DFS/BFS",
+   "O(mn) 时间，O(mn) 额外空间"
+  ],
+  [
+   "主解法",
+   "O(mn) 时间、O(mn) 递归栈；时间由外层双重循环加上每格最多进一次 dfs 贡献"
+  ]
+ ],
+ "decisions": [
+  [
+   "选 DFS 不选 BFS",
+   "四行递归平铺就行，不用维护队列，代码更短更好背"
+  ],
+  [
+   "选原地置 0 不选 visited 数组",
+   "省一份 O(mn) 空间，判断条件也只剩一个；代价是修改输入，本题允许"
+  ],
+  [
+   "面积用 1 加四方向返回值，不用全局计数器",
+   "每层递归语义独立，不需要回溯时清理状态"
+  ],
+  [
+   "四个方向写成四次调用，不写方向数组",
+   "少一层循环和下标运算，读代码时方向一目了然"
+  ]
+ ],
+ "evolution": "最笨：对每个 1 都从头 DFS 数它所在的岛。若 50×50 全是陆地，每个格子触发一次 2500 格的遍历，约 2500×2500 = 6.25×10^6 次访问，本题勉强能过，但同一个格子被数了 2500 遍。\n次优：开 visited 数组，每个格子只访问一次，时间降到 O(mn)，但多花 2500 个布尔的空间，而且每次要同时判断 visited 和 grid。\n最优：把访问过的 1 直接改成 0，用原网格兼任 visited。消除的重复工作是「同一座岛被反复遍历」——每格只进 dfs 一次，时间 O(mn)，额外空间只剩递归栈。",
+ "hook": "见 1 就淹，淹完比面积",
+ "idea": "遍历网格，遇到 1 就用 DFS 把整座岛「淹」成 0，同时数出连通块大小；每个格子只访问一次，取最大值即可。",
+ "java": "class Solution {\n    public int maxAreaOfIsland(int[][] grid) {\n        if (grid == null || grid.length == 0) {\n            return 0;\n        }\n        int rowCount = grid.length;\n        int colCount = grid[0].length;\n        int maxArea = 0;\n        for (int row = 0; row < rowCount; row++) {\n            for (int col = 0; col < colCount; col++) {\n                if (grid[row][col] == 1) {\n                    int currentArea = dfs(grid, row, col, rowCount, colCount);\n                    if (currentArea > maxArea) {\n                        maxArea = currentArea;\n                    }\n                }\n            }\n        }\n        return maxArea;\n    }\n\n    private int dfs(int[][] grid, int row, int col, int rowCount, int colCount) {\n        // 越界说明走出了地图，这条路没有面积\n        if (row < 0 || row >= rowCount || col < 0 || col >= colCount) {\n            return 0;\n        }\n        // 遇到水说明这座岛在这里断开\n        if (grid[row][col] == 0) {\n            return 0;\n        }\n        // 访问后立刻改成 0，相当于把它淹掉，防止四处乱走时重复计数\n        grid[row][col] = 0;\n        // 当前这一格先算 1 平方米\n        int area = 1;\n        // 四个方向各淹一次，返回的面积累加起来\n        area += dfs(grid, row - 1, col, rowCount, colCount);\n        area += dfs(grid, row + 1, col, rowCount, colCount);\n        area += dfs(grid, row, col - 1, rowCount, colCount);\n        area += dfs(grid, row, col + 1, rowCount, colCount);\n        return area;\n    }\n}",
+ "mainSolution": "DFS 洪水填充（原地置 0）",
+ "pitfalls": [
+  [
+   "忘记置 0：判断完 `grid[row][col] == 0` 就直接递归，没写 `grid[row][col] = 0;`",
+   "通过判断后第一行就置 0",
+   "相邻两个 1 会互相调用，无限递归导致栈溢出"
+  ],
+  [
+   "面积初值写成 `int area = 0;`，再只加四个方向",
+   "`int area = 1;`",
+   "每座岛少算自己这一格，示例 1 会得到 5 而不是 6"
+  ],
+  [
+   "先写 `if (grid[row][col] == 0)` 再判越界",
+   "先判 `row < 0 || row >= rowCount || col < 0 || col >= colCount`",
+   "越界时已经用非法下标访问数组，抛 ArrayIndexOutOfBoundsException"
+  ],
+  [
+   "在 dfs 内部更新 maxArea",
+   "dfs 只返回面积，外层统一更新 maxArea",
+   "多条递归分支都会比较，容易把「当前岛面积」和「历史最大」混在一起"
+  ]
+ ],
+ "range": "m、n ≤ 50，格子总数 N = m×n ≤ 2500。这个规模下 O(N²) ≈ 6.25×10^6 也能通过，但 O(N) 的洪水填充更稳、更好写。\n主解法时间 O(m×n)：外层双重循环把每个格子看一次，每个 1 最多进入 dfs 一次，每次只做四次常数级递归调用，总访问量不超过 2500。\n主解法空间 O(m×n)：递归栈最深出现在全 1 的 50×50 网格，最多 2500 层，远低于 JVM 默认栈容量；原地置 0 不额外开数组。\n若规模放大到 1000×1000，O(N) 仍是 10^6 级，而重复 DFS 的 O(N²) 会到 10^12，必然超时——这就是必须「访问即置 0」的原因。",
+ "selfTest": [
+  "全 1 的 50×50 网格，dfs 最深会递归多少层？为什么本题不用担心栈溢出？",
+  "如果把 `grid[row][col] = 0;` 移到四次递归之后，会发生什么？用 2×2 全 1 推一遍。",
+  "为什么 dfs 返回 `1 + 四个方向` 不会把同一格重复加两次？关键靠哪一行？",
+  "把四方向改成八方向，需要改哪几行？示例 1 的答案会变大还是变小？",
+  "全 0 网格时 maxArea 的初值为什么必须是 0，设成 1 会错在哪？"
+ ],
+ "signals": [
+  "网格 + 上下左右四方向相邻，问连通块的面积、个数或边界",
+  "同一个格子不能被重复统计，需要「访问即标记」",
+  "m、n ≤ 50，递归深度最多 2500 层，DFS 可以放心写"
+ ],
+ "spaceComplexity": "O(m×n)：最坏全陆地时递归栈深度可达 m×n，原地置 0 不额外开数组",
+ "timeComplexity": "O(m×n)：每个格子最多进入 dfs 一次，每次只做四次常数级递归调用",
+ "trace": [
+  "外层从左上角开始逐行逐列扫，遇到 0 直接跳过。",
+  "扫到第一个 1，调用 dfs，先把这一格改成 0，面积记为 1。",
+  "向上递归：出界或遇到 0 就立刻返回 0，什么也不加。",
+  "向下、向左、向右重复同样的动作，每进一格就先淹掉它。",
+  "某个方向能走的土地全淹完后，把四个方向返回的面积加起来。",
+  "dfs 带着整座岛的面积回到外层，和 maxArea 比较并更新。",
+  "继续扫剩下的格子，最后返回 maxArea；全 0 时它保持 0。"
+ ],
+ "variants": "同题写法：BFS 队列版本时间同为 O(mn)，但需要手写队列、代码更长，只在担心递归深度时替换。\n换皮：200 岛屿数量（问块的个数，dfs 不返回面积只计数）、463 岛屿周长（数每条与海或边界的边）、130 被围绕的区域（从边缘的 1 反向淹，剩下的是被围的）、827 最大人工岛（先给每座岛编号记面积，再枚举填海合并）。识别信号：网格 + 四方向连通 + 问块的大小/个数/边界，都是同一套洪水填充。"
+}

@@ -7,15 +7,16 @@ titleCn: "长度最小的子数组"
 titleEn: "Minimum Size Subarray Sum"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/minimum-size-subarray-sum/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "9c6595054cab2c5b020d4f5cec4af96b7b1c2bf49824d0ae1c59290696fbfcc9"
-sourceFactsSha256: "d00e4a27c91b276049bc1396e3a449196e674ff55434bbf1f69ea5891955884b"
+sourceFactsSha256: "338d930c21384dc1fb99e889871e3f2308911143518351048bac4dddb50e2d12"
 sourceSectionHashes:
-  description: "ce62b621d1c18c3f4497095425b9a0d97f19adb54752ef8afeabb006775586a3"
-  examples: "656fe7c25cf773f1afc859d2670ef65ebe2976a71cff40559474f2b84f6bbcff"
-  constraints: "68934289a29f6355df6de60e15fe4c1a117d99f54c2920cb97ca0c4df7a12d08"
+  description: "26d8bb5f76b0263eeb0db3f9bd5f2922e2b0ec827de2d1d71bd33be92d3d4f0f"
+  examples: "eae6d751f7216e29214ad117bdec739e7775ea31dcb5c7350d4a3b285ac811a6"
+  constraints: "ebd1fc5f99cd9e9f2c8b2f2a6a4338a47055f423cc8179088fb18e0f78058d4c"
+  advanced: "c277ece79acc96f23eceac52455dd20e724b6cf5284a0245bf0eeaf7989280f9"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "d8202844a516cc4d58aea985041589d616c3cb0aa45d8d6afbb4144aa54bdee5"
+  tags: "cbd72191ddbfa4918d7192ad0e6bae8abd108001cff701dadb086f5f12b659e6"
   signature: "804ebaa89d8f670e8ac27b7d375c4a81bec9c651823c8bd9e675c5e8d9a50544"
   javaTemplate: "2915077e15f8b8dad94734527770a047bbd80616aa6abfce1c604a72c04648bb"
 primaryPattern: "滑动窗口"
@@ -23,7 +24,7 @@ topics: ["滑动窗口","数组","二分查找","前缀和"]
 priority: "P1"
 checklistPriorities: ["P1"]
 checklistTags: ["Prefix Sum 前缀和"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,15 +50,13 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
-给定一个含有 `n`** **个正整数的数组和一个正整数 `target`**。**
+给定一个含有 `n`****个正整数的数组和一个正整数 `target`**。**
 
 找出该数组中满足其总和大于等于****`target`****的长度最小的 **子数组** `[nums_l, nums_l+1, ..., nums_r-1, nums_r]` ，并返回其长度**。**如果不存在符合条件的子数组，返回 `0` 。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -83,7 +82,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= target <= 10^9`
 
 - `1 <= nums.length <= 10^5`
@@ -95,7 +93,6 @@ independentAttempts: 0
 - 如果你已经实现**`O(n)` 时间复杂度的解法, 请尝试设计一个 `O(n log(n))` 时间复杂度的解法。
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

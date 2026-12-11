@@ -7,23 +7,24 @@ titleCn: "字母异位词分组"
 titleEn: "Group Anagrams"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/group-anagrams/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "32eb1a3b8905d39dd5b14ee96c18216202374a7bf98c9e78a1daf298ebe48652"
-sourceFactsSha256: "ce2f2b184b8d18071def77c679e5296c4c0254fe73be0603457d23d1e7842a75"
+sourceFactsSha256: "af8b946401ecae35bab93f1a6dee58b370177cef88a27999791c80b0112eb88a"
 sourceSectionHashes:
-  description: "bc77cf25ad6d5a32205d9650bfe295418a6df1dea3520ca4d3b31498307b11ee"
-  examples: "f87908dfe4331255b289a6f93ddff37eb08659aeb46c6ed7574906daf47cc5f5"
-  constraints: "dd0fb29e6ab70fcbd9b7f711f6015f5aea362038e7fe9280c84c3a31ebab5e83"
+  description: "7a6fe536a583da35e2ea5489410e6e29c8927f2e093799046cc481766b913081"
+  examples: "8db9039ef8a35631f51cd4e94f197234ae40a6e486082f1e5f71e434010478cd"
+  constraints: "9450fa72b15a1e0a2bf949ca58e5e766502b109d3cb94728bac5805341ae638f"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "3605fd3553e0594af6ef76ef1c5288153441303045f62168125b5e750d0b90bd"
-  signature: "2eb51680a1a4baafdac789c90957da3e254453b59b478d95c3ced94482ecdc37"
+  tags: "bc6aa78c62575a0ce6c8d0659e748bd50d6fab563212ca50304af32fbb042a02"
+  signature: "74e912885b40dc5366c9d0a8da006fbe93394876ac6f0350c9d96ee1c46a967c"
   javaTemplate: "03270e64abbd87b118cc1cdd34ecd76d036a6fb49d78261a8730e13e652f03e9"
 primaryPattern: "数组与哈希"
 topics: ["数组与哈希","数组","哈希表","字符串","排序"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Hash Table 哈希表"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,13 +50,11 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个字符串数组，请你将 字母异位词 组合在一起。可以按任意顺序返回结果列表。
 
 ## 官方示例
-
 
 **示例 1:**
 
@@ -85,7 +84,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= strs.length <= 10^4`
 
 - `0 <= strs[i].length <= 100`
@@ -93,7 +91,6 @@ independentAttempts: 0
 - `strs[i]` 仅包含小写字母
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

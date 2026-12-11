@@ -14,7 +14,7 @@ topics: ["栈", "递归", "字符串"]
 priority: "P0"
 problemPath: "题目/栈/394-Decode-String.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

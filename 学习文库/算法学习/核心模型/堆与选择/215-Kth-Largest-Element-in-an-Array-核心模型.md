@@ -14,7 +14,7 @@ topics: ["堆与选择", "数组", "分治", "快速选择", "排序", "堆（�
 priority: "P0"
 problemPath: "题目/堆与选择/215-Kth-Largest-Element-in-an-Array.md"
 deepDivePath: "建模专题/T0/215-Kth-Largest-Element-in-an-Array-直观建模.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

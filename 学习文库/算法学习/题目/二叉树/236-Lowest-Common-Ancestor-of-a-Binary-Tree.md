@@ -7,23 +7,24 @@ titleCn: "二叉树的最近公共祖先"
 titleEn: "Lowest Common Ancestor of a Binary Tree"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "615128c16c8427123c2cfb47a3bd740f869565778988597bcafb7f480317a2fc"
-sourceFactsSha256: "bee8794928fac787cbb359b2271ef64f2fae52970fa6d9dcfa1f6470bfc2ada8"
+sourceFactsSha256: "f71105ed52d0a295312d7c47b20cce4914e6942e29add1d6f59aa826c1305550"
 sourceSectionHashes:
-  description: "e0255e1ebecb1bd22e90d4fafe2960e6d149230015df2b5064fc5872f3039262"
-  examples: "92e04bdf0aa830a19325f1654247621284f9539ec51377ee729bd15555b11ce4"
-  constraints: "0a10c013d483a1621952d51dc2048269a8b392055583d421b1a6a3139ba74baa"
+  description: "41d6c2d0c135c99b8e11a56139359da8ac92f6e9e8d96ff2b8ba8c9283e6311b"
+  examples: "443e7fa0f491224cedcbb25d1feb170103127f3a6ba204e3e5dc9c3fc36c8a71"
+  constraints: "6668dc05c81114b9b4735bb52458a6b239fe75dd0cc86a7e7beb2ea6b2aee617"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "867c1be509b399052c3ef56eb4a25d5e4991e5e9a9b53ec673f779b2cd8fecad"
-  signature: "8da2136885a080bacdb9c2a52c25b1d219b0e88749ee6c0db27ae0ea9bbbc1e1"
+  tags: "6b164ae66d0ea2ccbbc6e13ef921397da522d6830fecf6291c8ba04be2b42c86"
+  signature: "ddf9a366e240ee57d959485126ded92379d4bea2fa94d39709e464c9440cba36"
   javaTemplate: "ff659a013c2de165bd73d63013fa23426311940fde2e106e62019247b36d692c"
 primaryPattern: "二叉树"
 topics: ["二叉树","树","深度优先搜索","最近公共祖先","Binary Lifting"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Tree 树","Depth-First Search 深度优先"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,7 +51,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给定一个二叉树, 找到该树中两个指定节点的最近公共祖先。
@@ -58,7 +58,6 @@ independentAttempts: 0
 [百度百科](https://baike.baidu.com/item/%E6%9C%80%E8%BF%91%E5%85%AC%E5%85%B1%E7%A5%96%E5%85%88/8918834?fr=aladdin)中最近公共祖先的定义为：“对于有根树 T 的两个节点 p、q，最近公共祖先表示为一个节点 x，满足 x 是 p、q 的祖先且 x 的深度尽可能大（**一个节点也可以是它自己的祖先**）。”
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -89,7 +88,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - 树中节点数目在范围 `[2, 10^5]` 内。
 
 - `-10^9 <= Node.val <= 10^9`
@@ -101,7 +99,6 @@ independentAttempts: 0
 - `p` 和 `q` 均存在于给定的二叉树中。
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

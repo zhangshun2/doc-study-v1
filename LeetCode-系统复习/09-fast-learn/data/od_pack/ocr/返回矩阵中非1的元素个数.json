@@ -1,0 +1,19 @@
+{
+ "file": "返回矩阵中非1的元素个数",
+ "title": "返回矩阵中非1的元素个数",
+ "slug": "返回矩阵中非1的元素个数",
+ "md_name": "返回矩阵中非1的元素个数.md",
+ "lang_tag": null,
+ "date": "2023-08-26",
+ "sections": {
+  "题目描述": "存在一个m*n的二维数组Q，其成员取值范围为O，1， 2。\n其中值为1的元素具备同化特性，每经过1S，将上下左右值为0的元素同化为1。\n而值为2的元素，免疫同化。\n将数组所有成员随机初始化Q为0或2，再将矩阵的［0，0］元素修改成1，在经过足够长的时间后求矩阵中有多少个元素是0或2（即O和2数\n量之和）。",
+  "输入描述": "输入的前两个数字是矩阵大小。后面是数字矩阵内容。",
+  "输出描述": "返回矩阵中非1的元素个数。",
+  "用例": "44\n0000\n输入\n0222\n0200\n9\n输出\n输入数字前两个数字是矩阵大小。后面的数字是矩阵内容。\n起始位置（0,0）被修改为1后，最终只能同化矩阵为：\n1111",
+  "说明": "1222\n1200\n所以矩阵中非1的元素个数为9\nJava"
+ },
+ "code": "import java.util.LinkedList;\nimport java.util.Scanner;\npublic Class Main {\npublic static void main(String[] args){\nScanner sC= new Scanner(System.in);\nint m= sc.nextInt();\nintn= sc.nextInt();\npublic static void main(String[] args){\nScanner SC =new Scanner(System.in);\nint m = sc.nextInt();\nint n = sc.nextInt();\nint[][] matrix= new int[m][n];\nfor(inti=O;i<m;it+){\nfor (intj=0jくn;j++){\nmatrix[i][j] = sc.nextInt();\nmatrix[o][o]= 1;\nSystem.out.printIn(getResult(m, n, matrix));\npublic static int getResult(int m, int n, int[][] matrix){\n11上、下、左、右编移量\nintDiLl offsets= (1-1, 0},[1, 0},{0,-1),{0,173;\n///授队列\nLinkedList<int[]> queue = new LinkedList<>();\n// 初始时只有矩阵[0,0]位置元素为1\nqueve.add(new int[] (0, o});\n// count 记录矩阵中值为1舶元素前个数\nint count = 1;\nW/广樓\nwnile (queue.size()>@){\nint[] pos= queue.removeFirst();\nint x= pos[Q];\nint y = posL1\";\nfor (int[] offset: offsets){\nint newX = x + offset[o];\nint newr= y + offset[1];\nif(newx >= O&& newx〈 m && newY >= O && newY < n && matrix[newx][newY]==0){\nmatrix[newx][newY]= 1;\ncount++;\nqueve.add (new int[] {newx,newr});\nreturn m*n - count;\n影 文章知识点与官方知识档案匹配,可进一步学习相关知识\n“文章知识点与官方知识档案匹配,可进一步学习相关知识\n笪汁培创树、首而、椰监50919 人正本玄米习由",
+ "code_lang": "java",
+ "raw": "华为OD机试 -返回矩阵中非1的元素个数 （Java）\n原创】清水乐园 ●于2023-08-26 11:48:54发布 ● 13 協收藏\n算法\n华为od\n题目描述\n存在一个m*n的二维数组Q，其成员取值范围为O，1， 2。\n其中值为1的元素具备同化特性，每经过1S，将上下左右值为0的元素同化为1。\n而值为2的元素，免疫同化。\n将数组所有成员随机初始化Q为0或2，再将矩阵的［0，0］元素修改成1，在经过足够长的时间后求矩阵中有多少个元素是0或2（即O和2数\n量之和）。\n输入描述\n输入的前两个数字是矩阵大小。后面是数字矩阵内容。\n输出描述\n返回矩阵中非1的元素个数。\n用例\n44\n0000\n输入\n0222\n0200\n9\n输出\n输入数字前两个数字是矩阵大小。后面的数字是矩阵内容。\n起始位置（0,0）被修改为1后，最终只能同化矩阵为：\n1111\n说明\n1222\n1200\n所以矩阵中非1的元素个数为9\nJava\nimport java.util.LinkedList；\n2\nimport java.util.Scanner；\n3\npublic Class Main ｛\n5\npublic static void main（String［］ args）｛\nScanner sC= new Scanner（System.in）；\n7\nint m= sc.nextInt（）；\n8\nintn= sc.nextInt（）；\n9\n5\npublic static void main（String［］ args）｛\nScanner SC =new Scanner（System.in）；\n8\nint m = sc.nextInt（）；\n9\nint n = sc.nextInt（）；\n10\n11\nint［］［］ matrix= new int［m］［n］；\nfor（inti=O;i<m;it+）｛\n12\nfor （intj=0jくn;j++）｛\n13\nmatrix［i］［j］ = sc.nextInt（）；\n14\n15\n16\n17\n18\nmatrix［o］［o］= 1；\n19\n20\nSystem.out.printIn（getResult（m, n, matrix））；\n21\n22\n23\npublic static int getResult（int m, int n, int［］［］ matrix）｛\n11上、下、左、右编移量\n24\n25\nintDiLl offsets= （1-1, 0｝，［1, 0｝，｛0，-1），｛0，173；\n26\n///授队列\n27\n28\nLinkedList<int［］> queue = new LinkedList<>（）；\n29\n// 初始时只有矩阵［0，0］位置元素为1\n30\n31\nqueve.add（new int［］ （0, o｝）；\n32\n// count 记录矩阵中值为1舶元素前个数\n33\nint count = 1；\n34\n35\nW/广樓\n36\n37\nwnile （queue.size（）>@）｛\n38\nint［］ pos= queue.removeFirst（）；\n39\n40\nint x= pos［Q］；\n41\nint y = posL1」；\n42\nfor （int［］ offset: offsets）｛\n43\n44\nint newX = x + offset［o］；\n45\nint newr= y + offset［1］；\n46\nif（newx >= O&& newx〈 m && newY >= O && newY < n && matrix［newx］［newY］==0）｛\n47\nmatrix［newx］［newY］= 1；\n48\n49\ncount++；\n50\nqueve.add （new int［］ ｛newx,newr｝）；\n51\n52\n53\n54\nreturn m*n - count；\n55\n56\n57\n影 文章知识点与官方知识档案匹配，可进一步学习相关知识\n“文章知识点与官方知识档案匹配，可进一步学习相关知识\n笪汁培创树、首而、椰监50919 人正本玄米习由",
+ "origin_title": "返回矩阵中非1的元素个数"
+}

@@ -1,0 +1,88 @@
+{
+ "complexity": [
+  [
+   "暴力：每层拷贝子数组",
+   "O(n^2) 时间 / O(n^2) 空间"
+  ],
+  [
+   "次优：下标区间 + 线性找根",
+   "O(n^2) 时间 / O(n) 空间"
+  ],
+  [
+   "主解：下标区间 + 哈希定根",
+   "O(n) 时间 / O(n) 空间"
+  ]
+ ],
+ "decisions": [
+  [
+   "传四个下标，不拷贝子数组",
+   "拷贝会把一次 O(n) 复制摊到每一层，时间空间双双退化成 O(n^2)；四个 int 下标零成本，这是本题第一刀。"
+  ],
+  [
+   "用 HashMap 预存中序下标，不用每次线性扫",
+   "题目白送「元素无重复」，不利用等于白丢一个数量级；找根从 O(n) 变 O(1)。"
+  ],
+  [
+   "左子树的先序区间长度直接复用 leftSize",
+   "同一棵子树在两套序列里的节点数必然相等，这是全题唯一需要的等式；改成「先算中序右端点再换算」纯属自找错位。"
+  ],
+  [
+   "四个下标都保留，虽然 inRight 只被传递、不参与任何计算",
+   "它让两次递归调用的参数成对好背；真正的空区间判据是先序的 preLeft > preRight，这点必须钉死，别去背 inRight。"
+  ],
+  [
+   "递归终止用 preLeft > preRight（区间空了），不用「节点是否为 null」",
+   "空树没有下标可指，用区间判空才和下标模型自洽；写成 >= 会把所有叶子丢掉。"
+  ]
+ ],
+ "evolution": "第一步（最笨）：每次递归都把左右子树的中序、先序切片 new 成新数组往下传。每层复制一趟，链状树 n 层，n = 3000 时大约搬 3000 × 平均 1500 ≈ 4.5×10^6 个 int，还要额外分配 3000 个数组——时间 O(n^2)、空间也 O(n^2)。\n第二步（消掉复制）：不复制了，只传四个下标。这一步消除的是「同一段序列被反复拷贝」，但找根还是 for 扫中序，总时间仍 O(n^2)——n = 3000 时约 9×10^6 次比较，本题能过；可一旦 n 换成 10^5 就是 10^10，必挂。\n第三步（消掉扫描）：既然元素互不重复，就一次性把「值 → 中序下标」塞进 HashMap。找根从 O(n) 变 O(1)，重复工作被彻底消除，总时间落到 O(n)：n = 3000 时是 3000 次 put 加 3000 次 get。\n诚实一句：本题 n 只有 3000，O(n^2) 其实也能 AC；选哈希版不是因为它救了这个数据量，而是代码并不更长，且题面放大到 10^5 时不用重写。",
+ "hook": "先序定根，中序切左右",
+ "idea": "先序的第一个元素永远是当前子树的根，拿这个根回中序里劈一刀，左边一段是左子树、右边一段是右子树；切出来的元素个数再原样喂回先序区间，两头就对上了。",
+ "java": "import java.util.HashMap;\nimport java.util.Map;\n\nclass Solution {\n    private Map<Integer, Integer> inorderIndex = new HashMap<>();\n\n    public TreeNode buildTree(int[] preorder, int[] inorder) {\n        // 先把中序里「值 -> 下标」全部存好，之后每次定位根节点都是 O(1)\n        for (int index = 0; index < inorder.length; index++) {\n            inorderIndex.put(inorder[index], index);\n        }\n        return build(preorder, 0, preorder.length - 1, 0, inorder.length - 1);\n    }\n\n    private TreeNode build(int[] preorder, int preLeft, int preRight, int inLeft, int inRight) {\n        // 先序区间空了说明这个位置没有节点，返回 null 让父节点挂上去\n        if (preLeft > preRight) {\n            return null;\n        }\n\n        // 先序区间的第一个值一定是当前这棵子树的根\n        int rootValue = preorder[preLeft];\n        TreeNode root = new TreeNode(rootValue);\n\n        // 回中序里找到根的位置，它左边有几个元素，左子树就有几个节点\n        int rootInInorder = inorderIndex.get(rootValue);\n        int leftSize = rootInInorder - inLeft;\n\n        // 左子树：先序紧接在根后面取 leftSize 个，中序是根左边那一段\n        root.left = build(preorder, preLeft + 1, preLeft + leftSize, inLeft, rootInInorder - 1);\n\n        // 右子树：先序接在左子树的后面直到末尾，中序是根右边那一段\n        root.right = build(preorder, preLeft + leftSize + 1, preRight, rootInInorder + 1, inRight);\n\n        return root;\n    }\n}",
+ "mainSolution": "哈希定根 + 区间切分",
+ "pitfalls": [
+  [
+   "错误 int leftSize = rootInInorder; 正确 int leftSize = rootInInorder - inLeft;",
+   "顶层 inLeft = 0 时两者一样，能骗过第一个用例；一进右子树（inLeft 不再是 0）就多算，先序区间整体右移，整棵树错位。"
+  ],
+  [
+   "错误 root.left = build(preorder, preLeft + 1, preLeft + leftSize + 1, ...); 正确右端点是 preLeft + leftSize。",
+   "多取的那一个正好是右子树的根，它被当成左孩子又造一遍，结果重复节点；极端情况下区间永远不缩小，死循环/栈溢出。"
+  ],
+  [
+   "错误 root.right = build(preorder, preLeft + leftSize + 1, preRight, rootInInorder, inRight); 正确中序左端点是 rootInInorder + 1。",
+   "中序里根自己必须被排除：左边是 [inLeft, k-1]，右边是 [k+1, inRight]；漏掉 +1 就会把根又划进右子树，造出重复节点。"
+  ],
+  [
+   "错误 if (preLeft >= preRight) return null; 正确 if (preLeft > preRight)。",
+   "preLeft == preRight 表示「恰好一个节点」，这么写会直接返回 null，整棵树的叶子全掉光，只剩一条主干。"
+  ]
+ ],
+ "range": "n ≤ 3000，把约束换算成能承受的复杂度：O(n^2) 约 9×10^6 次比较，本题能过；O(n log n) 和 O(n) 绰绰有余；真正过不了的是 O(n^3) 这一档（约 2.7×10^10）。\n主解时间 O(n)：就两段开销——建表那个 for 循环跑 n 次；递归一共 n 次调用（每个节点恰好造一次），每次只做一次 HashMap.get 加几次下标加减，内部没有循环。\n主解空间 O(n)：哈希表装 n 项，加上递归栈；最坏是链状树，深度 3000 层，每层只压几个 int 和一个引用，几十 KB，不会爆栈。",
+ "selfTest": [
+  "preorder = [1,2,3]，inorder = [3,2,1]。根 1 的 leftSize 是多少？右子树的先序区间为什么是空的？把这棵树画出来验证。",
+  "如果把 leftSize 写成 rootInInorder（不减 inLeft），在 preorder = [3,9,20,15,7] / inorder = [9,3,15,20,7] 中「20 的右子树」那次调用里（inLeft = 2，根下标 = 3），会切出什么错误区间？",
+  "只给「先序 + 后序」能不能唯一确定一棵树？举一个两棵形状不同、先序和后序却完全相同的例子。",
+  "代码里 inRight 从头到尾没参与过任何计算，删掉它递归还能正确终止吗？靠哪个参数判断区间为空？",
+  "全是左孩子的链状树（preorder = [5,4,3,2,1]，inorder = [1,2,3,4,5]）递归深度是多少？此时哈希表对时间还有帮助吗、会不会反而更慢？"
+ ],
+ "signals": [
+  "题目同时给了「先序 + 中序」或「后序 + 中序」两种遍历序列，要求还原唯一的那棵树 → 一定是「先找根，再用根在中序里的位置切左右」。",
+  "序列元素互不重复（题目明确保证）→ 可以放心用 HashMap 存「值 → 中序下标」，把找根从扫一遍降到 O(1)。",
+  "递归函数的参数是一串左右闭区间下标（preLeft, preRight, inLeft, inRight），且子树节点数 = 根的下标 − 中序区间左端 → 就是本题模板，直接套。",
+  "若题面改成「给先序 + 后序」，说明树不唯一，不要硬套本题公式。"
+ ],
+ "spaceComplexity": "O(n)",
+ "timeComplexity": "O(n)",
+ "trace": [
+  "以 preorder = [3,9,20,15,7], inorder = [9,3,15,20,7] 走一遍。",
+  "建表：9→0, 3→1, 15→2, 20→3, 7→4。",
+  "顶层区间是整段，先序第一个是 3，造出根 3；查表得 3 在中序的下标 1，leftSize = 1 − 0 = 1。",
+  "递归左子树：先序 [1..1] 就是 [9]，中序 [0..0] 也是 [9]，造出 9；9 的下标 0，leftSize = 0，左右两次递归都拿到空区间返回 null，9 是叶子。",
+  "递归右子树：先序 [2..4] = [20,15,7]，中序 [2..4] = [15,20,7]，造出 20；20 的下标 3，leftSize = 3 − 2 = 1。",
+  "20 的左边：先序 [3..3] = [15]，中序 [2..2] = [15]，leftSize = 0，15 是叶子。",
+  "20 的右边：先序 [4..4] = [7]，中序 [4..4] = [7]，7 是叶子。",
+  "null 一路往返回，先挂好 20 的左右孩子，再挂好 3 的左右孩子，最终返回根 3。"
+ ],
+ "variants": "常见换皮：\n① 106 从中序与后序构造二叉树——根在后序末尾，必须先切右子树再切左子树，leftSize 公式一模一样；\n② 889 根据前序和后序构造二叉树——树不唯一，返回任意一个，左子树长度推不出来，要枚举或固定偏向，识别信号是「没有中序」；\n③ 108 / 109 有序数组（链表）转二叉搜索树——有序序列的中点就是根，本质是「中序 + 平衡」，识别信号是「序列有序」；\n④ 1008 前序构造二叉搜索树——用 BST 的大小关系代替中序定位根，识别信号是「只给一种序列，但限定了 BST」。\n统一识别信号：给两种遍历序列 + 元素互不重复 → 哈希定根、区间切分。"
+}

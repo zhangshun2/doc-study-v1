@@ -7,15 +7,16 @@ titleCn: "盛最多水的容器"
 titleEn: "Container With Most Water"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/container-with-most-water/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "ab88d24e356091a35a8cd2cd4b2f9c82d6914392848c100738fa704b9a34b577"
-sourceFactsSha256: "829357544b8af653c7cb84a6b9c8fefc1b5d49f71fb9174d3e6f414574f39f62"
+sourceFactsSha256: "2511c93d9afc96409f0ecf9db7fe89deb3528fd54fa49be882f88e30fbddbe8b"
 sourceSectionHashes:
-  description: "c1088ed0345bbc0323728d8a47a3e52fbd0e2213a254683496ec6a1278c9234a"
-  examples: "a7728f63e1fff26dc7e4ac9d78fde6de6366af9b8924d4def496c57b3ae233c8"
-  constraints: "f77c567c41a8444cdaa3ed9a071a6a739ac1488c4c209f74950772f0faa5a034"
+  description: "7ccbaf0002895e4652411513db0da788af338028e143bb4d6d30900ccb6be206"
+  examples: "134b0b54232120fb5232368b1a474b3fa839db87a4701e0ad394e6ba9b710800"
+  constraints: "ac0f66824a6f78b9198b30118a268db81da4901431c2e12954f96f5523cf72c7"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "f6807e12eaf4daf39aff8461b5b1752dc94f031cd8c26073985da1309e4e2514"
-  tags: "25b44688c95072ff8891f9cd20712f9076325c5c27d317d86cc02819f7ecfa8b"
+  tags: "4cf81261f71e0ecea80633bc4f2d4773d6582afaaa86c5e96875dcc92ff89959"
   signature: "5c2451b722b757109575ed884d5ee0eab511b91eafe1d1b8350624f2e000377d"
   javaTemplate: "72a4c399ef062ffe215983c921d83f191e046547f375531401acffcdc063809b"
 primaryPattern: "双指针"
@@ -23,7 +24,7 @@ topics: ["双指针","贪心","数组"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Two Pointers 双指针","Greedy 贪心"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

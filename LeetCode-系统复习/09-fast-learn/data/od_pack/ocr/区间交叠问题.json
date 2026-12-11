@@ -1,0 +1,19 @@
+{
+ "file": "区间交叠问题",
+ "title": "区间交叠问题",
+ "slug": "区间交叠问题",
+ "md_name": "区间交叠问题.md",
+ "lang_tag": null,
+ "date": "2023-08-12",
+ "sections": {
+  "题目描述": "给定 坐标轴Q上的一组线段，线段的起点和终点均为整数并且长度不小于1，请你从中找到最少数量的线段，这些线段可以覆盖柱所有线\n段。",
+  "输入描述": "第一行输入为所有线段的数量，不超过10000，后面每行表示条线段，格式为“X,y”，X和y分别表示起点和终点，取值范围是［-10^5，\n10^5］。",
+  "输出描述": "最少线段数量，为正整数",
+  "用例": "3\n1,4\n输入\n2,5\n3,6\n输出\n2",
+  "说明": "无"
+ },
+ "code": "import java.util.Arrays;\nimport java.util.LinkedList;\nimport java.util.Scanner;\npublic class Main {\npublic static void main(String[] args){\nScanner sc = new Scanner(System.in);\nint n= Integer.parseInt(sc.nextLine());\nIntegerLJLJ ranges= new IntegerLnjLl;\nfor(int i=O;i<n; itt) {\nranges[i]=\nArrays.stream(sc.nextLine().split(\",\")).map(Integer::parseInt).toArray(Integer[]::new);\nSystem.out.printin(getResult(ranges));\npublic static int getResult(Integer[iC] ranges) {\nArrays.sort(ranges,(a,D)->alo\"- bL@\");\nlinkedlict<Tntegen\"1> ctark = new Tinkedl ist^>()・\n}\npublic static int getResult(Integer[i[] ranges){\nArrays.sort(ranges,(a,D)-> alo]- b[e]);\nLinkedList<Integer[]> stack= new LinkedLiist<>();\nstack.add (ranges[O]);\nfor(int i= 1;i< ranges.length; i++){\nInteger[] range= ranges[i];\nwhile (true){\nif(stack.size()==0){\nstack.add (range);\nbreak;\nIntegerL\" top = stack.getLast();\nint so = top[o];\nint eo = top[1\";\nint s1= range[0];\nint e1= range[1];\nif(S1<= sO){\nif (el <= so){\nbreak;\n} else if (el< ee){\nbreak;\n} else{\nstack.removeLast();\n}\n} else if (S1<eo){\nif (el<= eo){\nbreak;\n} else {\nstack.add(new Integer[] {eo, e1});\nbreak;\n丁1\n} else {\nstack.add (range);\nbreak;\n}\nreturn stack.size();\n影 文章知识点与官方知识档案匹配,可进一步学习相关知识\nJava技能树〉首页>概览 127291人正在系统学习中\n127291 人正在系统学习中\nJava技能树〉首贞>概览",
+ "code_lang": "java",
+ "raw": "华为OD机试 - 区间交叠问题 （Java）\n原创清水乐园\nJava\nOD\n华为OD机考 专栏收录该内容\n题目描述\n给定 坐标轴Q上的一组线段，线段的起点和终点均为整数并且长度不小于1，请你从中找到最少数量的线段，这些线段可以覆盖柱所有线\n段。\n输入描述\n第一行输入为所有线段的数量，不超过10000，后面每行表示条线段，格式为“X,y”，X和y分别表示起点和终点，取值范围是［-10^5，\n10^5］。\n输出描述\n最少线段数量，为正整数\n用例\n3\n1,4\n输入\n2,5\n3,6\n输出\n2\n说明\n无\nimport java.util.Arrays；\n1\n2\nimport java.util.LinkedList；\n3\nimport java.util.Scanner；\n4\n5\npublic class Main ｛\npublic static void main（String［］ args）｛\nScanner sc = new Scanner（System.in）；\n8\nint n= Integer.parseInt（sc.nextLine（））；\n10\n11\nIntegerLJLJ ranges= new IntegerLnjLl；\nfor（int i=O;i<n; itt） ｛\n12\n13\nranges［i］=\nArrays.stream（sc.nextLine（）.split（\"，\"））.map（Integer：：parseInt）.toArray（Integer［］：：new）；\n14\n15\n16\n17\nSystem.out.printin（getResult（ranges））；\n18\n19\npublic static int getResult（Integer［iC］ ranges） ｛\n20\n21\nArrays.sort（ranges，（a,D）->alo」- bL@」）；\n22\nlinkedlict<Tntegen「1> ctark = new Tinkedl ist^>（）・\n｝\n18\n19\npublic static int getResult（Integer［i［］ ranges）｛\n20\n21\nArrays.sort（ranges，（a,D）-> alo］- b［e］）；\n22\n23\nLinkedList<Integer［］> stack= new LinkedLiist<>（）；\n24\nstack.add （ranges［O］）；\n25\nfor（int i= 1;i< ranges.length; i++）｛\n26\n27\nInteger［］ range= ranges［i］；\n28\nwhile （true）｛\n29\n30\nif（stack.size（）==0）｛\n31\nstack.add （range）；\nbreak；\n32\n33\n34\n35\nIntegerL」 top = stack.getLast（）；\nint so = top［o］；\n36\n37\nint eo = top［1」；\n38\nint s1= range［0］；\n39\nint e1= range［1］；\n40\n41\nif（S1<= sO）｛\n42\nif （el <= so）｛\n43\n44\nbreak；\n45\n｝ else if （el< ee）｛\nbreak；\n46\n47\n｝ else｛\n48\nstack.removeLast（）；\n49\n｝\n｝ else if （S1<eo）｛\n50\nif （el<= eo）｛\n51\nbreak；\n52\n53\n｝ else ｛\n54\nstack.add（new Integer［］ ｛eo, e1｝）；\n55\nbreak；\n56\n丁1\n57\n｝ else ｛\n58\nstack.add （range）；\n59\nbreak；\n60\n61\n62\n｝\n63\n64\nreturn stack.size（）；\n65\n66\n影 文章知识点与官方知识档案匹配，可进一步学习相关知识\nJava技能树〉首页＞概览 127291人正在系统学习中\n127291 人正在系统学习中\nJava技能树〉首贞＞概览",
+ "origin_title": "区间交叠问题"
+}

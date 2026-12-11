@@ -7,15 +7,16 @@ titleCn: "和为 K 的子数组"
 titleEn: "Subarray Sum Equals K"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/subarray-sum-equals-k/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "6f6e05266c57c5c41226e0b0cf1b61e647c6e5171bd7049a70a4a0ee74c5249e"
-sourceFactsSha256: "1708db4719789bf75357d28017d9f5af765db4b18b5597235445665ccb921ae8"
+sourceFactsSha256: "5d08453edf3db917951cc438d6877001a9562df80014f1b8781736c39bfa0d0a"
 sourceSectionHashes:
-  description: "ee5903d9f7ef7256d717dbda738592ab7d6ac883a9d350bf43763128452b7895"
-  examples: "4ee8a35665b2982cea199b6c2cadde236bf13c93d03dc70106bdb920c41f5e31"
-  constraints: "de92e0712c736558bf23a4f447fa096b97f3566794995c534a686fd9518ea1fb"
+  description: "93db9fd9da8d57124e18b0344d852c84e75ac035222120c6fe997e8ca6864315"
+  examples: "592ea7d78bf168bf3e0775d6a5e99fb36840f94a535b06122940ee7b200d5917"
+  constraints: "28fd3f20f439eae16faa413adf89fe9a532793e10a5070fed1521181bba1a08d"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "49f3dbcb18160132878b115769c8111964259330c3b894a1ef22729524caafe3"
-  tags: "a5f94c48ea736b10557a597c4c389c12faa7ea66d6d1071c99eeeebdf754eb5a"
+  tags: "d8826ae4e478a3d6508d85b7a1a030bd4d953868c284c4922aa7d49a2d0603d9"
   signature: "aaa4922f2eb419bcfb052b1067d85fa7de96f24ac9c5de3996e6c9aded5db545"
   javaTemplate: "6dea27a944e68a502c26a40edf6f282eea284ec8a9eea776aff65e2ffda908e1"
 primaryPattern: "数组与哈希"
@@ -23,7 +24,7 @@ topics: ["数组与哈希","数组","哈希表","前缀和"]
 priority: "P0"
 checklistPriorities: ["P0","P1"]
 checklistTags: ["Hash Table 哈希表","Prefix Sum 前缀和"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,15 +51,13 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
-给你一个整数数组 `nums` 和一个整数 `k` ，请你统计并返回 *该数组中和为 `k`** **的子数组的个数 *。
+给你一个整数数组 `nums` 和一个整数 `k` ，请你统计并返回 *该数组中和为 `k`****的子数组的个数*。
 
 子数组是数组中元素的连续非空序列。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -76,7 +75,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= nums.length <= 2 * 10^4`
 
 - `-1000 <= nums[i] <= 1000`
@@ -84,7 +82,6 @@ independentAttempts: 0
 - `-10^7 <= k <= 10^7`
 
 ## 官方额外提示
-
 
 > 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 

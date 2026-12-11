@@ -7,23 +7,24 @@ titleCn: "LRU 缓存"
 titleEn: "LRU Cache"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/lru-cache/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "a6953304ea26bc9dcec368d555067bf9b941268769e921be99256f72194d4c4e"
-sourceFactsSha256: "e78e58bf2a46439a84485b9769e2c8f7e38c65e3e558da60f4e23546acc53fdb"
+sourceFactsSha256: "6cfdee9a23251fdd149fd55f99500b284f52ea7383830c258a6810abe651b6ed"
 sourceSectionHashes:
-  description: "9eef333aa54915a629b0435b23e483eca61f9efff0a7ac946b5dc21d35e3bd7f"
-  examples: "d9d4dc5bd4d5b342f67354923815a9ffbe2e7bc8824016232d36a1c0e4f1f0c7"
-  constraints: "4b15ea45cdd230d49f45f7f10b8c0a1d94edc1eaed9f9787440196ec63ef01dc"
+  description: "d0b9c4e91f83437131df8e33ce3a5e00fd5c1b6b0a22499ae52d8a1fc6bce05b"
+  examples: "369d03b9aea3f19c8838701cc3e94c8577cfb5a6559d2985dbb83fdd82132503"
+  constraints: "d71cdcc8b1c545c96dc8861ff6566ed81f5505aa89e79a18649e8e46866ef3e2"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "0d6527b1c98d2c70a0ef95e8768110951421f4648dcb04cf4064fc2689ec288f"
-  signature: "d0df9c225029774ba399abe189a29b047e29ab726bf8069744497b1f8fa4b54d"
+  tags: "57e9eeed9f640c8ca53a7b21c685d6d972bca7ccf5dd332aa95a426e77318ae4"
+  signature: "48f12d731ea3cc64d5524bc98d342c5cdf613ed30319a593ac3db4578537c110"
   javaTemplate: "b27addc4502d604aac78f518eb282f7f880ad50aa085cb14d3e0ee84f49b62f8"
 primaryPattern: "设计"
 topics: ["设计","哈希表","链表","双向链表"]
 priority: "P1"
 checklistPriorities: ["P1","P2"]
 checklistTags: ["Design 设计题","Doubly-Linked List 双向链表"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 请你设计并实现一个满足  [LRU (最近最少使用) 缓存](https://baike.baidu.com/item/LRU) 约束的数据结构。
@@ -65,7 +65,6 @@ independentAttempts: 0
 函数 `get` 和 `put` 必须以 `O(1)` 的平均时间复杂度运行。
 
 ## 官方示例
-
 
 **示例：**
 
@@ -91,7 +90,6 @@ lRUCache.get(4);    // 返回 4
 
 ## 官方约束
 
-
 - `1 <= capacity <= 3000`
 
 - `0 <= key <= 10000`
@@ -101,7 +99,6 @@ lRUCache.get(4);    // 返回 4
 - 最多调用 `2 * 10^5` 次 `get` 和 `put`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

@@ -7,15 +7,16 @@ titleCn: "最长递增子序列"
 titleEn: "Longest Increasing Subsequence"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/longest-increasing-subsequence/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "7be1570726409ee041690df5817dea8e4f9e1b8a0ee4b44f45c52656a23f2629"
-sourceFactsSha256: "ff921defc4f92f3d8b9ff5649695ed01a2ee2d85957d59e3be6f267495a26012"
+sourceFactsSha256: "cfd04058f8da3a85750178db7c402d9a955eb8400587e0265fdfd29f8ff940e6"
 sourceSectionHashes:
-  description: "7946e0d3935ccabab3eee729abe5d27750026122916c79f986310b15ac467f6a"
-  examples: "a6f4f08e37db2654b1dc4079f8676d738cacf1210c2cf7b810f7892539833b69"
-  constraints: "02def401580033377cb1b121268920bb18be35c8221608f78896e7ec92a90879"
+  description: "7c33a59115663ef03eb14e54305ad9e4083ab08858f4adc1a02cd10d52a3e014"
+  examples: "be04f68877e1d1f299893fb75e9e627c8e4b1a8d585fac88f14e6b7ff85b166b"
+  constraints: "d1eaeba84a3d10fd29930a4430435df6fd163a2621a8ab689f08040adc128bfd"
+  advanced: "6a3a01341dc3d06198077dd7b446fcbf1d06313c18ea17a004466013646dc7e5"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "208e92b3af6d48e91d4859f9105a532ae000e4c8c8f7255284e30a2bbc7aff74"
+  tags: "637b9c679512a7a9ad5d072dd1c9c9f193dd2dea4db2890c7d9776727d3bb69a"
   signature: "8a04e03a9111a8af8ef2f1f5f4ce9d59b64e9374edcdfa7fb3c40abcc8667ab8"
   javaTemplate: "b6750132ab62fa73d07fb6f646c5704c69f0000d540ae17b41ff4eaa8b58740b"
 primaryPattern: "动态规划"
@@ -23,7 +24,7 @@ topics: ["动态规划","数组","二分查找","最长上升子序列"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Dynamic Programming 动态规划"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,15 +50,13 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个整数数组 `nums` ，找到其中最长严格递增子序列的长度。
 
-**子序列 **是由数组派生而来的序列，删除（或不删除）数组中的元素而不改变其余元素的顺序。例如，`[3,6,2,7]` 是数组 `[0,3,1,6,2,2,7]` 的子序列。
+**子序列**是由数组派生而来的序列，删除（或不删除）数组中的元素而不改变其余元素的顺序。例如，`[3,6,2,7]` 是数组 `[0,3,1,6,2,2,7]` 的子序列。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -83,17 +82,11 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= nums.length <= 2500`
 
 - `-10^4 <= nums[i] <= 10^4`
 
-进阶：
-
-- 你能将算法的时间复杂度降低到 `O(n log(n))` 吗?
-
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

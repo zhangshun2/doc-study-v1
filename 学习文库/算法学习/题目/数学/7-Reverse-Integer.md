@@ -7,15 +7,16 @@ titleCn: "整数反转"
 titleEn: "Reverse Integer"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/reverse-integer/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "99f5832a46a9c83a3b4ff8cd4b4fadd868b277ea61daa3423fdbe2fa50109bb7"
-sourceFactsSha256: "84e0d08c126d506418c2f429bacb538f2fadf8151ac4bff4064e443867e61aa8"
+sourceFactsSha256: "49c7e9da059bd688facc76360127788d29375b1c5f7c6f7eecd1a81185386d14"
 sourceSectionHashes:
-  description: "d58f5695a9d0b0c1040a5cc1ab3070de2fb7388a207a68c4e37b92169301200a"
-  examples: "af0613aebafb9c7d840d26e4c7eb79a699a92938c13ef81dcbdcc5dfe76afa13"
-  constraints: "e97e3a4d47ae415bf486be21fcd551f033cdf0ecd06fae730ae4984c8bc2e731"
+  description: "cfc48e84ba93daeaf52d3422f72bc965af6997f1879b396b2ef52d9b5c399b30"
+  examples: "2d0863a9e2811ee04d77f02955810fca265e2a045ee3f7e33d1ef0330c8255e4"
+  constraints: "dee85370ecd3dc697b792b51468329f2cdeedc44f13ecdedefd1e879ffc16cf9"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "06edb80c76ca31f042e090652428b3b46f710393d25f9c95e7e75d8d60e4fd1e"
+  tags: "9fe4b2fe50c2497584bdce5df746c5b3cd1c84bb42c64e0805da5f55e85b3d07"
   signature: "9761ff5cb4ecfb99f272b742dd1bf1538bef684b51740c097a4d27447a700cdc"
   javaTemplate: "10789ded01f9f1a68e09521fad58cfe29b0f9b3aa57821bb2ca2fd19eeef8c3e"
 primaryPattern: "数学"
@@ -23,7 +24,7 @@ topics: ["数学"]
 priority: "P1"
 checklistPriorities: ["P1"]
 checklistTags: ["Math 数学"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个 32 位的有符号整数 `x` ，返回将 `x` 中的数字部分反转后的结果。
@@ -59,7 +59,6 @@ independentAttempts: 0
 **假设环境不允许存储 64 位整数（有符号或无符号）。**
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -91,11 +90,9 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `-2^31 <= x <= 2^31 - 1`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

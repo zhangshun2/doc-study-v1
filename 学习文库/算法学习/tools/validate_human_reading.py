@@ -295,6 +295,106 @@ EARLY_SELECTION_PATTERNS = [
     re.compile(r"(?:最终方向|主方向)(?:就)?(?:是|选)"),
 ]
 
+SLOW_PROCESS_PREMATURE_PATTERNS = [
+    re.compile(
+        r"(?:<=|≤|>=|≥)\s*(?:10\s*\^?\s*\d+|\d{3,})"
+    ),
+    re.compile(
+        r"(?:10\s*\^?\s*\d+|\d{3,})\s*(?:<=|≤|>=|≥)"
+    ),
+    re.compile(r"\b\d+(?:\.\d+)?\s*[eE]\s*\d+\b"),
+    re.compile(r"\bn\s*=\s*\d{3,}\b", re.IGNORECASE),
+    re.compile(
+        r"(?:最多|至多|不超过)\s*"
+        r"(?:(?:10\s*\^\s*\d+|\d{3,})|"
+        r"[一二两三四五六七八九十百千万亿]*(?:十|百|千|万|亿)"
+        r"[一二两三四五六七八九十百千万亿]*\s*"
+        r"(?:个|种|条|次|轮|位|项|名|级|倍))"
+    ),
+    re.compile(
+        r"(?:最大输入|最大规模|最大长度|最大数量|上限|最大)\s*"
+        r"(?:是|为|[:：])?\s*"
+        r"(?:(?:10\s*\^\s*\d+|\d{3,})|"
+        r"[一二两三四五六七八九十百千万亿]*(?:十|百|千|万|亿)"
+        r"[一二两三四五六七八九十百千万亿]*\s*"
+        r"(?:个|种|条|次|轮|位|项|名|级|倍))"
+    ),
+    re.compile(
+        r"(?:约|大约)\s*[一二两三四五六七八九十百千万亿]+"
+        r"(?:\s*万|\s*亿)?\s*次"
+    ),
+    re.compile(r"\bO\s*\("),
+    re.compile(
+        r"官方约束\s*(?:是|为|[:：])|数据范围\s*(?:是|为|[:：])|"
+        r"最坏[^\n]{0,20}(?:约|大约|是|为)?[^\n]{0,12}"
+        r"(?:\d+|n\s*\(|n\s*\^)|"
+        r"(?:约|大约)\s*\d[\d,]*\s*(?:亿|万)?\s*次|"
+        r"复杂度\s*(?:是|为|约|达到)\s*O|"
+        r"(?:平方|线性|对数|指数)级"
+    ),
+]
+
+SLOW_PROCESS_EVIDENCE_TERMS = [
+    "逐行",
+    "手算",
+    "人工过程",
+    "最小完整例子",
+    "步骤",
+]
+
+SECOND_CHANGE_PROCESS_TERMS = [
+    "交接 4",
+    "同一条",
+    "同一过程",
+    "同一输入",
+    "最小例子",
+    "回到过程",
+    "重看",
+]
+
+SECOND_CHANGE_BUDGET_TERMS = [
+    "预算",
+    "代价",
+    "最坏",
+    "复杂度",
+    "太贵",
+    "超预算",
+]
+
+SECOND_CHANGE_EVENT_TERMS = [
+    "重复",
+    "失效",
+    "复用",
+    "顺序",
+    "保序",
+    "过期",
+    "作废",
+    "再次",
+]
+
+SECOND_CHANGE_OPERATION_TERMS = [
+    "加入",
+    "插入",
+    "查询",
+    "读取",
+    "删除",
+    "结算",
+    "取极值",
+    "恢复",
+    "保序",
+    "排除",
+    "淘汰",
+    "移动",
+]
+
+DIRECTION_COMPARISON_TERM_GROUPS = [
+    ["候选"],
+    ["支持", "能承担", "能按", "能保存", "能满足", "能证明", "符合", "吻合"],
+    ["缺少", "缺口", "丢失", "不能", "无法", "不够"],
+    ["失效", "丢失", "改变", "不能", "无法", "不满足", "会错"],
+    ["代价", "时间", "空间", "维护", "平方级", "线性级", "O("],
+]
+
 STALE_APP_PATTERNS = [
     "HUMAN_ACCEPTANCE_STANDARD",
     "问题 3",
@@ -1031,6 +1131,101 @@ def validate_candidate_gate(chain: list[Handoff]) -> None:
         )
 
 
+def normalize_evidence(text: str) -> str:
+    return re.sub(r"[\s，。；、,:：（）()]+", "", text)
+
+
+def validate_slow_process_gate(handoff: Handoff) -> None:
+    """交接 4 只能留人工过程，不能提前出现范围或预算结论。"""
+    if handoff.index != 4:
+        return
+
+    for pattern in SLOW_PROCESS_PREMATURE_PATTERNS:
+        match = pattern.search(handoff.block)
+        if match:
+            raise ValidationError(
+                f"{handoff.location} 交接 4 提前出现范围、预算或复杂度证据："
+                f"{match.group(0)}"
+            )
+
+    if not any(term in handoff.block for term in SLOW_PROCESS_EVIDENCE_TERMS):
+        raise ValidationError(
+            f"{handoff.location} 交接 4 没有留下逐行人工过程证据"
+        )
+
+
+def validate_second_change_gate(chain: list[Handoff]) -> None:
+    """交接 7 必须带预算回到原过程并产生新事件证据。"""
+    handoff_five = chain[4]
+    handoff_seven = chain[6]
+
+    if not any(
+        term in handoff_seven.block for term in SECOND_CHANGE_PROCESS_TERMS
+    ):
+        raise ValidationError(
+            f"{handoff_seven.location} 交接 7 没有回到交接 4 的同一条过程"
+        )
+    if not any(
+        term in handoff_seven.block for term in SECOND_CHANGE_BUDGET_TERMS
+    ):
+        raise ValidationError(
+            f"{handoff_seven.location} 交接 7 没有带上交接 6 的预算或代价"
+        )
+    if not any(
+        term in handoff_seven.block for term in SECOND_CHANGE_EVENT_TERMS
+    ):
+        raise ValidationError(
+            f"{handoff_seven.location} 交接 7 没有留下重复、失效、"
+            "复用或顺序事件的真实证据"
+        )
+    if not any(
+        term in handoff_seven.block
+        for term in SECOND_CHANGE_OPERATION_TERMS
+    ):
+        raise ValidationError(
+            f"{handoff_seven.location} 交接 7 没有把变化翻译成操作动词"
+        )
+
+    previous_evidence = normalize_evidence(
+        diagnostic_values(handoff_five)["做完后新增了什么证据"]
+    )
+    current_evidence = normalize_evidence(
+        diagnostic_values(handoff_seven)["做完后新增了什么证据"]
+    )
+    if previous_evidence and previous_evidence in current_evidence:
+        raise ValidationError(
+            f"{handoff_seven.location} 交接 7 复制或包了一段交接 5 的证据，"
+            "没有产生第二次变化"
+        )
+
+
+def validate_direction_confirmation_gate(chain: list[Handoff]) -> None:
+    """交接 8 必须先比较支持、缺口、失效和代价，再确认方向。"""
+    handoff_eight = chain[7]
+    missing = [
+        group[0]
+        for group in DIRECTION_COMPARISON_TERM_GROUPS
+        if not any(term in handoff_eight.block for term in group)
+    ]
+    if missing:
+        raise ValidationError(
+            f"{handoff_eight.location} 交接 8 缺少方向确认证据："
+            + "、".join(missing)
+        )
+
+
+def validate_derivation_gates(
+    chain: list[Handoff],
+    *,
+    allow_instructional_template: bool = False,
+) -> None:
+    if allow_instructional_template:
+        return
+    validate_slow_process_gate(chain[3])
+    validate_second_change_gate(chain)
+    validate_direction_confirmation_gate(chain)
+
+
 def validate_document(path: Path) -> int:
     text = read_text(path)
     handoffs = extract_handoffs(text, path)
@@ -1058,6 +1253,10 @@ def validate_document(path: Path) -> int:
             allow_instructional_template=path == REAL_PROBLEM_TEMPLATE,
         )
         validate_candidate_gate(chain)
+        validate_derivation_gates(
+            chain,
+            allow_instructional_template=path == REAL_PROBLEM_TEMPLATE,
+        )
 
     if path == REPO_SKILL:
         for marker in ("七阶段、九次交接", "本步由上一份证据逼出的疑问", "交接 9"):
@@ -1154,7 +1353,7 @@ def validate_site_stage_gate(script: str) -> None:
         "${renderBankStageContent(record, stage, experiment)}",
         'state.bankDetailActive = Boolean(selected);',
         '"bank-stage-focus",',
-        "state.bankDetailActive && state.bankStage < 6",
+        'state.bankDetailActive && (state.bankStage < 6 || state.bankMode === "blind")',
     ]
     missing_route = missing_markers(script, required_route_markers)
     if missing_route:
@@ -1194,8 +1393,11 @@ def validate_site_stage_gate(script: str) -> None:
         raise ValidationError("主分类和官方标签没有锁定到阶段 6")
 
     navigation = extract_js_function_source(script, "renderBankStageNavigation")
-    if "const isAvailable = item.index <= stage;" not in navigation:
-        raise ValidationError("阶段导航没有锁住后续阶段")
+    if (
+        "availableStages.includes(item.index)" not in navigation
+        or "item.index <= stage" not in navigation
+    ):
+        raise ValidationError("阶段导航没有同时检查链内阶段与当前到达位置")
 
     content = extract_js_function_source(script, "renderBankStageContent")
     for marker in (
@@ -1224,6 +1426,7 @@ def validate_site_stage_gate(script: str) -> None:
     experiment_mappings = extract_js_function_source(
         script, "renderExperimentCodeMappings"
     )
+    review_extraction = extract_js_function_source(script, "renderReviewExtraction")
 
     early_fields = (
         "record.constraints",
@@ -1239,6 +1442,7 @@ def validate_site_stage_gate(script: str) -> None:
         "firstSeenStage",
         "earliestFailure",
         "path.scores",
+        "reviewExtraction",
     )
     for label, source in (
         ("阶段 1", stage_one),
@@ -1282,7 +1486,7 @@ def validate_site_stage_gate(script: str) -> None:
 
     fact_bank_render = extract_js_function_source(script, "renderFactBank")
     for marker in (
-        "selected && state.bankStage === 6",
+        'selected && state.bankView === "analysis" && state.bankStage === 6',
         "loadAnalysisExperiment(selected.id)",
     ):
         if marker not in fact_bank_render:
@@ -1293,7 +1497,7 @@ def validate_site_stage_gate(script: str) -> None:
 
     if "record.solution" not in stage_six:
         raise ValidationError("阶段 6 没有在方向确认后提供题解关联")
-    if "renderAnalysisExperiment(experiment)" not in stage_six:
+    if "renderAnalysisExperiment(experiment" not in stage_six:
         raise ValidationError("阶段 6 没有渲染候选比较实验")
     for marker in (
         "record.constraints",
@@ -1320,6 +1524,35 @@ def validate_site_stage_gate(script: str) -> None:
         raise ValidationError("六维评分没有声明总分不能代表理解")
     if "renderExperimentCodeMappings(selected, experiment)" not in experiment_compare:
         raise ValidationError("主方向没有接代码映射表")
+    if "renderReviewExtraction(selected, experiment)" not in experiment_compare:
+        raise ValidationError("主方向没有接题目级复习提取")
+    for label, source in (
+        ("阶段 1", stage_one),
+        ("阶段 2", stage_two),
+        ("阶段 3", stage_three),
+        ("阶段 4", stage_four),
+        ("阶段 5", stage_five),
+    ):
+        if "reviewExtraction" in source or "renderReviewExtraction" in source:
+            raise ValidationError(f"{label}提前渲染了复习提取")
+    for marker in (
+        "作者准备的材料，不是本人闭卷记录",
+        "extraction.selectedPath !== selected.id",
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "firstQuestion",
+        "minimumHint",
+        "recoveryEvidence",
+        "earliestReturns",
+        "commonErrors",
+        "nextPaperAction",
+        "userClosedBook",
+        "verifiedRuntime",
+    ):
+        if marker not in review_extraction:
+            raise ValidationError(f"复习提取缺少：{marker}")
 
     for marker in ("record.javaTemplate", "record.officialHints"):
         if marker not in stage_seven:
@@ -1816,6 +2049,69 @@ def fixture_chain(order: list[int]) -> list[Handoff]:
     return handoffs
 
 
+def replace_diagnostic_value(
+    handoff: Handoff,
+    field: str,
+    value: str,
+) -> Handoff:
+    block, count = re.subn(
+        rf"(?m)^{re.escape(field)}：.*$",
+        f"{field}：{value}",
+        handoff.block,
+        count=1,
+    )
+    if count != 1:
+        raise ValidationError(
+            f"{handoff.location} 测试夹具找不到字段：{field}"
+        )
+    return Handoff(
+        path=handoff.path,
+        index=handoff.index,
+        line=handoff.line,
+        block=block,
+    )
+
+
+def append_to_handoff(handoff: Handoff, text: str) -> Handoff:
+    return Handoff(
+        path=handoff.path,
+        index=handoff.index,
+        line=handoff.line,
+        block=f"{handoff.block}\n{text}",
+    )
+
+
+def derivation_gate_fixture() -> list[Handoff]:
+    chain = fixture_chain(list(range(1, 10)))
+    chain[3] = append_to_handoff(
+        chain[3],
+        "逐行手算最小完整例子：按顺序检查每个对象，记录看到谁、做了什么，"
+        "直到得到题目要求的输出。",
+    )
+    chain[4] = replace_diagnostic_value(
+        chain[4],
+        "做完后新增了什么证据",
+        "第一次变化：第一次满足条件时，答案位置从此确定。",
+    )
+    chain[6] = append_to_handoff(
+        chain[6],
+        "回到交接 4 的同一条过程，带着最坏预算重看最小例子：同一个值被"
+        "重复查询；更早的记录一旦失效，需要加入、读取并删除。",
+    )
+    chain[6] = replace_diagnostic_value(
+        chain[6],
+        "做完后新增了什么证据",
+        "第二次变化：同一份历史信息被重复读取，旧记录在条件改变后失效。",
+    )
+    chain[7] = append_to_handoff(
+        chain[7],
+        "候选甲支持加入和读取，缺口是不能保序，并且在旧记录失效时无法删除；"
+        "候选乙支持这些操作，缺口是维护顺序更复杂，时间代价仍在预算内。"
+        "比较后确认候选乙方向。",
+    )
+    return chain
+
+
 def expect_failure(label: str, action) -> None:
     try:
         action()
@@ -2170,6 +2466,111 @@ function renderBankStageGate(record, stage) {
         lambda: validate_candidate_gate(early_selection),
     )
 
+    derivation_positive = derivation_gate_fixture()
+    validate_derivation_gates(derivation_positive)
+    validate_candidate_gate(derivation_positive)
+
+    slow_process_with_range = derivation_gate_fixture()
+    slow_process_with_range[3] = append_to_handoff(
+        slow_process_with_range[3],
+        "数据范围：n <= 10^5。",
+    )
+    expect_failure(
+        "交接 4 提前写入数据范围",
+        lambda: validate_slow_process_gate(slow_process_with_range[3]),
+    )
+
+    slow_process_with_compact_range = derivation_gate_fixture()
+    slow_process_with_compact_range[3] = append_to_handoff(
+        slow_process_with_compact_range[3],
+        "这里共有 n=100000 个对象。",
+    )
+    expect_failure(
+        "交接 4 用紧凑写法提前写入范围",
+        lambda: validate_slow_process_gate(
+            slow_process_with_compact_range[3]
+        ),
+    )
+
+    slow_process_with_chinese_budget = derivation_gate_fixture()
+    slow_process_with_chinese_budget[3] = append_to_handoff(
+        slow_process_with_chinese_budget[3],
+        "整个过程大约五十亿次。",
+    )
+    expect_failure(
+        "交接 4 用中文数量提前写入预算",
+        lambda: validate_slow_process_gate(
+            slow_process_with_chinese_budget[3]
+        ),
+    )
+
+    slow_process_with_current_maximum = derivation_gate_fixture()
+    slow_process_with_current_maximum[3] = append_to_handoff(
+        slow_process_with_current_maximum[3],
+        "当前最大值已经分开，但还没有一次比较能说明最终答案。"
+        "最多能说明这里需要继续比较。",
+    )
+    validate_slow_process_gate(slow_process_with_current_maximum[3])
+
+    slow_process_with_explicit_upper_bound = derivation_gate_fixture()
+    slow_process_with_explicit_upper_bound[3] = append_to_handoff(
+        slow_process_with_explicit_upper_bound[3],
+        "上限 100000。",
+    )
+    expect_failure(
+        "交接 4 用上限提前写入范围",
+        lambda: validate_slow_process_gate(
+            slow_process_with_explicit_upper_bound[3]
+        ),
+    )
+
+    copied_first_change = derivation_gate_fixture()
+    copied_first_change[6] = replace_diagnostic_value(
+        copied_first_change[6],
+        "做完后新增了什么证据",
+        diagnostic_values(copied_first_change[4])["做完后新增了什么证据"],
+    )
+    expect_failure(
+        "交接 7 逐字复制交接 5 的证据",
+        lambda: validate_second_change_gate(copied_first_change),
+    )
+
+    prefixed_first_change = derivation_gate_fixture()
+    prefixed_first_change[6] = replace_diagnostic_value(
+        prefixed_first_change[6],
+        "做完后新增了什么证据",
+        "第二次变化："
+        + diagnostic_values(prefixed_first_change[4])[
+            "做完后新增了什么证据"
+        ],
+    )
+    expect_failure(
+        "交接 7 仅在交接 5 原文前加第二次变化",
+        lambda: validate_second_change_gate(prefixed_first_change),
+    )
+
+    shortcut_optimization = fixture_chain(list(range(1, 10)))
+    shortcut_optimization[6] = append_to_handoff(
+        shortcut_optimization[6],
+        "回到交接 4 的同一条过程，预算显示暴力太慢，所以优化。",
+    )
+    expect_failure(
+        "交接 7 只写暴力太慢所以优化",
+        lambda: validate_second_change_gate(shortcut_optimization),
+    )
+
+    direction_without_comparison = derivation_gate_fixture()
+    direction_without_comparison[7] = append_to_handoff(
+        fixture_chain(list(range(1, 10)))[7],
+        "候选甲已经确定，方向就是它。",
+    )
+    expect_failure(
+        "交接 8 没有支持缺口失效和代价就比较方向",
+        lambda: validate_direction_confirmation_gate(
+            direction_without_comparison
+        ),
+    )
+
     duplicate_questions = (
         "const BEGINNER_QUESTION_CARD = [\n"
         + '  {\n    stage: "对象",\n  },\n'
@@ -2226,7 +2627,7 @@ def main() -> int:
 
     print(
         "OK: 九次交接、阶段 2 扩写、九字段、待验证方向六字段、九问结构"
-        "和页面验收均已通过"
+        "、慢过程越级门控、第二次变化门控、方向确认门控和页面验收均已通过"
         f"（{total_chains} 条完整现场链）"
     )
     return 0

@@ -7,23 +7,24 @@ titleCn: "合并 K 个升序链表"
 titleEn: "Merge k Sorted Lists"
 difficulty: "Hard"
 sourceUrl: "https://leetcode.cn/problems/merge-k-sorted-lists/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "6bd72c15d3fbca887d870b15d6cb8c4d064ee4baa59228499129ae11669ef478"
-sourceFactsSha256: "1195bc95be14d94554d3e21404f367885286b8f02775e688a1bd285561290c5b"
+sourceFactsSha256: "fef51d27e8b11ff9c9dbd1dc9c2a640e9240a5706e2754a99c2cb41498d5a64a"
 sourceSectionHashes:
-  description: "2dcfc151891f3045ac6c222e84678ec00d8942d9daf833554afe00dd70a17e9d"
-  examples: "7a1c116847e23f4dca3c35397a902f084ba23b1f9ef86793a221eaf0d98c36ca"
-  constraints: "bcc8d83bce3bd8e6c381695156df12dfed7c28529d145b71d69cb98ae1d05ac5"
+  description: "14570ca181ead6ecc2959840e2f7a7dce357d637a869ee921c5fb207b675eaa1"
+  examples: "3474f38b618ef13700984af023aa379536e5e22a6b0830b27541d11422a7e782"
+  constraints: "6a4ebf9002f2c2adc7d2e025a79cf5ef3862640c3f7776caa8e2449f61e1485c"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "e92c64b9e9d79310cf3b2e812fdaa049b20e2376f5c4020f3a7f34e2f355fcb7"
-  signature: "a15cc7025e818f6d3ff0ee45c3fd1637a956510eec51b1131498b9cd3930916a"
+  tags: "255770a67e24ab4ff66b791692bdb01b5d87d393dd25aeaab3c07a9703d3d47c"
+  signature: "e64c9be9f6799c8fc9ed52e82f7fa20371915a932bee3b0d41449277ab9c4e58"
   javaTemplate: "f7e5742c791cd5f61866f1240432a4299d3ea13ea7251f624070d5fae6d55bff"
 primaryPattern: "堆与选择"
 topics: ["堆与选择","链表","分治","堆（优先队列）","归并排序","锦标赛排序"]
 priority: "P0"
 checklistPriorities: ["P0","P2"]
 checklistTags: ["Linked List 链表","Heap (Priority Queue) 堆","Divide and Conquer 分治","Merge Sort 归并排序"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个链表数组，每个链表都已经按升序排列。
@@ -57,7 +57,6 @@ independentAttempts: 0
 请你将所有链表合并到一个升序链表中，返回合并后的链表。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -90,7 +89,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `k == lists.length`
 
 - `0 <= k <= 10^4`
@@ -104,7 +102,6 @@ independentAttempts: 0
 - `lists[i].length` 的总和不超过 `10^4`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

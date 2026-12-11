@@ -1,0 +1,416 @@
+{
+ "56": {
+  "fid": "56",
+  "en": "Merge Intervals",
+  "cn": "合并区间",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int[][] merge(int[][] intervals) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "merge-intervals"
+ },
+ "994": {
+  "fid": "994",
+  "en": "Rotting Oranges",
+  "cn": "腐烂的橘子",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int orangesRotting(int[][] grid) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "rotting-oranges"
+ },
+ "3": {
+  "fid": "3",
+  "en": "Longest Substring Without Repeating Characters",
+  "cn": "无重复字符的最长子串",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "longest-substring-without-repeating-characters"
+ },
+ "200": {
+  "fid": "200",
+  "en": "Number of Islands",
+  "cn": "岛屿数量",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int numIslands(char[][] grid) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "number-of-islands"
+ },
+ "46": {
+  "fid": "46",
+  "en": "Permutations",
+  "cn": "全排列",
+  "diff": "Medium",
+  "java": "class Solution {\n    public List<List<Integer>> permute(int[] nums) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "permutations"
+ },
+ "239": {
+  "fid": "239",
+  "en": "Sliding Window Maximum",
+  "cn": "滑动窗口最大值",
+  "diff": "Hard",
+  "java": "class Solution {\n    public int[] maxSlidingWindow(int[] nums, int k) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "sliding-window-maximum"
+ },
+ "347": {
+  "fid": "347",
+  "en": "Top K Frequent Elements",
+  "cn": "前 K 个高频元素",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int[] topKFrequent(int[] nums, int k) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "top-k-frequent-elements"
+ },
+ "78": {
+  "fid": "78",
+  "en": "Subsets",
+  "cn": "子集",
+  "diff": "Medium",
+  "java": "class Solution {\n    public List<List<Integer>> subsets(int[] nums) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "subsets"
+ },
+ "739": {
+  "fid": "739",
+  "en": "Daily Temperatures",
+  "cn": "每日温度",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "daily-temperatures"
+ },
+ "1": {
+  "fid": "1",
+  "en": "Two Sum",
+  "cn": "两数之和",
+  "diff": "Easy",
+  "java": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "two-sum"
+ },
+ "394": {
+  "fid": "394",
+  "en": "Decode String",
+  "cn": "字符串解码",
+  "diff": "Medium",
+  "java": "class Solution {\n    public String decodeString(String s) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "decode-string"
+ },
+ "438": {
+  "fid": "438",
+  "en": "Find All Anagrams in a String",
+  "cn": "找到字符串中所有字母异位词",
+  "diff": "Medium",
+  "java": "class Solution {\n    public List<Integer> findAnagrams(String s, String p) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "find-all-anagrams-in-a-string"
+ },
+ "102": {
+  "fid": "102",
+  "en": "Binary Tree Level Order Traversal",
+  "cn": "二叉树的层序遍历",
+  "diff": "Medium",
+  "java": "/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\nclass Solution {\n    public List<List<Integer>> levelOrder(TreeNode root) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "binary-tree-level-order-traversal"
+ },
+ "208": {
+  "fid": "208",
+  "en": "Implement Trie (Prefix Tree)",
+  "cn": "实现 Trie (前缀树)",
+  "diff": "Medium",
+  "java": "class Trie {\n\n    public Trie() {\n        \n    }\n    \n    public void insert(String word) {\n        \n    }\n    \n    public boolean search(String word) {\n        \n    }\n    \n    public boolean startsWith(String prefix) {\n        \n    }\n}\n\n/**\n * Your Trie object will be instantiated and called as such:\n * Trie obj = new Trie();\n * obj.insert(word);\n * boolean param_2 = obj.search(word);\n * boolean param_3 = obj.startsWith(prefix);\n */",
+  "tier": "A",
+  "slug": "implement-trie-prefix-tree"
+ },
+ "146": {
+  "fid": "146",
+  "en": "LRU Cache",
+  "cn": "LRU 缓存",
+  "diff": "Medium",
+  "java": "class LRUCache {\n\n    public LRUCache(int capacity) {\n        \n    }\n    \n    public int get(int key) {\n        \n    }\n    \n    public void put(int key, int value) {\n        \n    }\n}\n\n/**\n * Your LRUCache object will be instantiated and called as such:\n * LRUCache obj = new LRUCache(capacity);\n * int param_1 = obj.get(key);\n * obj.put(key,value);\n */",
+  "tier": "A",
+  "slug": "lru-cache"
+ },
+ "2": {
+  "fid": "2",
+  "en": "Add Two Numbers",
+  "cn": "两数相加",
+  "diff": "Medium",
+  "java": "/**\n * Definition for singly-linked list.\n * public class ListNode {\n *     int val;\n *     ListNode next;\n *     ListNode() {}\n *     ListNode(int val) { this.val = val; }\n *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }\n * }\n */\nclass Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "add-two-numbers"
+ },
+ "198": {
+  "fid": "198",
+  "en": "House Robber",
+  "cn": "打家劫舍",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int rob(int[] nums) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "house-robber"
+ },
+ "560": {
+  "fid": "560",
+  "en": "Subarray Sum Equals K",
+  "cn": "和为 K 的子数组",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int subarraySum(int[] nums, int k) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "subarray-sum-equals-k"
+ },
+ "207": {
+  "fid": "207",
+  "en": "Course Schedule",
+  "cn": "课程表",
+  "diff": "Medium",
+  "java": "class Solution {\n    public boolean canFinish(int numCourses, int[][] prerequisites) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "course-schedule"
+ },
+ "416": {
+  "fid": "416",
+  "en": "Partition Equal Subset Sum",
+  "cn": "分割等和子集",
+  "diff": "Medium",
+  "java": "class Solution {\n    public boolean canPartition(int[] nums) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "partition-equal-subset-sum"
+ },
+ "84": {
+  "fid": "84",
+  "en": "Largest Rectangle in Histogram",
+  "cn": "柱状图中最大的矩形",
+  "diff": "Hard",
+  "java": "class Solution {\n    public int largestRectangleArea(int[] heights) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "largest-rectangle-in-histogram"
+ },
+ "49": {
+  "fid": "49",
+  "en": "Group Anagrams",
+  "cn": "字母异位词分组",
+  "diff": "Medium",
+  "java": "class Solution {\n    public List<List<String>> groupAnagrams(String[] strs) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "group-anagrams"
+ },
+ "763": {
+  "fid": "763",
+  "en": "Partition Labels",
+  "cn": "划分字母区间",
+  "diff": "Medium",
+  "java": "class Solution {\n    public List<Integer> partitionLabels(String s) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "partition-labels"
+ },
+ "215": {
+  "fid": "215",
+  "en": "Kth Largest Element in an Array",
+  "cn": "数组中的第K个最大元素",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int findKthLargest(int[] nums, int k) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "kth-largest-element-in-an-array"
+ },
+ "169": {
+  "fid": "169",
+  "en": "Majority Element",
+  "cn": "多数元素",
+  "diff": "Easy",
+  "java": "class Solution {\n    public int majorityElement(int[] nums) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "majority-element"
+ },
+ "39": {
+  "fid": "39",
+  "en": "Combination Sum",
+  "cn": "组合总和",
+  "diff": "Medium",
+  "java": "class Solution {\n    public List<List<Integer>> combinationSum(int[] candidates, int target) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "combination-sum"
+ },
+ "238": {
+  "fid": "238",
+  "en": "Product of Array Except Self",
+  "cn": "除了自身以外数组的乘积",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int[] productExceptSelf(int[] nums) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "product-of-array-except-self"
+ },
+ "437": {
+  "fid": "437",
+  "en": "Path Sum III",
+  "cn": "路径总和 III",
+  "diff": "Medium",
+  "java": "/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\nclass Solution {\n    public int pathSum(TreeNode root, int targetSum) {\n        \n    }\n}",
+  "tier": "A",
+  "slug": "path-sum-iii"
+ },
+ "554": {
+  "fid": "554",
+  "en": "Brick Wall",
+  "cn": "砖墙",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int leastBricks(List<List<Integer>> wall) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "brick-wall"
+ },
+ "227": {
+  "fid": "227",
+  "en": "Basic Calculator II",
+  "cn": "基本计算器 II",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int calculate(String s) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "basic-calculator-ii"
+ },
+ "316": {
+  "fid": "316",
+  "en": "Remove Duplicate Letters",
+  "cn": "去除重复字母",
+  "diff": "Medium",
+  "java": "class Solution {\n    public String removeDuplicateLetters(String s) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "remove-duplicate-letters"
+ },
+ "1004": {
+  "fid": "1004",
+  "en": "Max Consecutive Ones III",
+  "cn": "最大连续1的个数 III",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int longestOnes(int[] nums, int k) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "max-consecutive-ones-iii"
+ },
+ "415": {
+  "fid": "415",
+  "en": "Add Strings",
+  "cn": "字符串相加",
+  "diff": "Easy",
+  "java": "class Solution {\n    public String addStrings(String num1, String num2) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "add-strings"
+ },
+ "679": {
+  "fid": "679",
+  "en": "24 Game",
+  "cn": "24 点游戏",
+  "diff": "Hard",
+  "java": "class Solution {\n    public boolean judgePoint24(int[] cards) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "24-game"
+ },
+ "134": {
+  "fid": "134",
+  "en": "Gas Station",
+  "cn": "加油站",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int canCompleteCircuit(int[] gas, int[] cost) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "gas-station"
+ },
+ "820": {
+  "fid": "820",
+  "en": "Short Encoding of Words",
+  "cn": "单词的压缩编码",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int minimumLengthEncoding(String[] words) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "short-encoding-of-words"
+ },
+ "735": {
+  "fid": "735",
+  "en": "Asteroid Collision",
+  "cn": "小行星碰撞",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int[] asteroidCollision(int[] asteroids) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "asteroid-collision"
+ },
+ "329": {
+  "fid": "329",
+  "en": "Longest Increasing Path in a Matrix",
+  "cn": "矩阵中的最长递增路径",
+  "diff": "Hard",
+  "java": "class Solution {\n    public int longestIncreasingPath(int[][] matrix) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "longest-increasing-path-in-a-matrix"
+ },
+ "373": {
+  "fid": "373",
+  "en": "Find K Pairs with Smallest Sums",
+  "cn": "查找和最小的 K 对数字",
+  "diff": "Medium",
+  "java": "class Solution {\n    public List<List<Integer>> kSmallestPairs(int[] nums1, int[] nums2, int k) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "find-k-pairs-with-smallest-sums"
+ },
+ "518": {
+  "fid": "518",
+  "en": "Coin Change II",
+  "cn": "零钱兑换 II",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int change(int amount, int[] coins) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "coin-change-ii"
+ },
+ "410": {
+  "fid": "410",
+  "en": "Split Array Largest Sum",
+  "cn": "分割数组的最大值",
+  "diff": "Hard",
+  "java": "class Solution {\n    public int splitArray(int[] nums, int k) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "split-array-largest-sum"
+ },
+ "539": {
+  "fid": "539",
+  "en": "Minimum Time Difference",
+  "cn": "最小时间差",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int findMinDifference(List<String> timePoints) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "minimum-time-difference"
+ },
+ "451": {
+  "fid": "451",
+  "en": "Sort Characters By Frequency",
+  "cn": "根据字符出现频率排序",
+  "diff": "Medium",
+  "java": "class Solution {\n    public String frequencySort(String s) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "sort-characters-by-frequency"
+ },
+ "400": {
+  "fid": "400",
+  "en": "Nth Digit",
+  "cn": "第 N 位数字",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int findNthDigit(int n) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "nth-digit"
+ },
+ "93": {
+  "fid": "93",
+  "en": "Restore IP Addresses",
+  "cn": "复原 IP 地址",
+  "diff": "Medium",
+  "java": "class Solution {\n    public List<String> restoreIpAddresses(String s) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "restore-ip-addresses"
+ },
+ "剑指 Offer 10- II": {
+  "fid": "LCR 127",
+  "en": "跳跃训练",
+  "cn": "跳跃训练",
+  "diff": "Easy",
+  "java": "class Solution {\n    public int trainWays(int num) {\n        \n    }\n}",
+  "tier": "C",
+  "slug": "qing-wa-tiao-tai-jie-wen-ti-lcof"
+ }
+}

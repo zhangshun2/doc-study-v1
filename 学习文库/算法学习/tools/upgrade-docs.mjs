@@ -23,7 +23,7 @@ function inlineText(html) {
     .replace(/<br\s*\/?\s*>/gi, "\n")
     .replace(/<sup[^>]*>([\s\S]*?)<\/sup>/gi, "^$1")
     .replace(/<sub[^>]*>([\s\S]*?)<\/sub>/gi, "_$1")
-    .replace(/<[^>]+>/g, ""))
+    .replace(/<\/?[A-Za-z][^>]*>/g, ""))
     .replace(/\u00a0/g, " ");
 }
 
@@ -46,17 +46,17 @@ function htmlToMarkdown(html) {
       (_, href, label) => `[${inlineText(label).trim()}](${decodeEntities(href)})`)
     .replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi,
       (_, code) => `\`${inlineText(code).trim()}\``)
-    .replace(/<strong\b[^>]*>([\s\S]*?)<\/strong>/gi,
-      (_, strong) => `**${inlineText(strong).trim()}**`)
-    .replace(/<em\b[^>]*>([\s\S]*?)<\/em>/gi,
-      (_, emphasis) => `*${inlineText(emphasis).trim()}*`)
+    .replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi,
+      (_, _tag, strong) => `**${inlineText(strong).trim()}**`)
+    .replace(/<(em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi,
+      (_, _tag, emphasis) => `*${inlineText(emphasis).trim()}*`)
     .replace(/<sup\b[^>]*>([\s\S]*?)<\/sup>/gi, (_, value) => `^${inlineText(value)}`)
     .replace(/<sub\b[^>]*>([\s\S]*?)<\/sub>/gi, (_, value) => `_${inlineText(value)}`)
     .replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, (_, item) => `\n- ${inlineText(item).trim()}\n`)
     .replace(/<br\s*\/?\s*>/gi, "\n")
     .replace(/<\/(?:p|div|ul|ol|blockquote|h[1-6])>/gi, "\n\n")
     .replace(/<(?:p|div|ul|ol|blockquote|h[1-6])\b[^>]*>/gi, "")
-    .replace(/<[^>]+>/g, "");
+    .replace(/<\/?[A-Za-z][^>]*>/g, "");
 
   markdown = decodeEntities(markdown).replace(/\u00a0/g, " ");
   markdown = markdown.replace(/@@PRE_BLOCK_(\d+)@@/g,
@@ -71,7 +71,12 @@ function splitOfficialContent(html) {
   const markdown = htmlToMarkdown(html);
   const lines = markdown.split("\n");
   const firstExample = lines.findIndex((line) => /^\*\*\s*示例(?:\s*\d+)?[：:]\s*\*\*/.test(line.trim()));
-  const constraints = lines.findIndex((line) => /^\*\*\s*(?:提示|约束)[：:]\s*\*\*/.test(line.trim()));
+  const constraints = lines.findIndex((line) =>
+    /^\*\*\s*(?:提示|约束)[：:]?\s*\*\*$/.test(line.trim()));
+  const advanced = constraints >= 0
+    ? lines.findIndex((line, index) =>
+      index > constraints && /^\*\*\s*进阶\s*[：:]?\s*\*\*$/.test(line.trim()))
+    : -1;
 
   const descriptionEnd = firstExample >= 0 ? firstExample : constraints >= 0 ? constraints : lines.length;
   const examplesEnd = constraints >= 0 ? constraints : lines.length;
@@ -79,8 +84,9 @@ function splitOfficialContent(html) {
   const examples = firstExample >= 0
     ? lines.slice(firstExample, examplesEnd).join("\n").trim()
     : "官方题面未单独列出示例。";
+  const constraintsEnd = advanced >= 0 ? advanced : lines.length;
   const constraintText = constraints >= 0
-    ? lines.slice(constraints + 1).join("\n").trim()
+    ? lines.slice(constraints + 1, constraintsEnd).join("\n").trim()
     : "官方题面未单独列出约束。";
   return { description, examples, constraints: constraintText, full: markdown };
 }

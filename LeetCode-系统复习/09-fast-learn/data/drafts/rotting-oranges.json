@@ -1,0 +1,90 @@
+{
+ "complexity": [
+  [
+   "暴力逐分钟重扫全图",
+   "O(d*m*n)，d 为最大传播距离（最坏达 m+n）",
+   "O(m*n)，但轮数多"
+  ],
+  [
+   "多源 BFS + 层数计时（主解法）",
+   "O(m*n)",
+   "O(m*n) 队列"
+  ],
+  [
+   "本题约束 m,n≤10",
+   "最多 100 格，两种都能过；主解法可无损扩展到 mn≈10^5",
+   "—"
+  ]
+ ],
+ "decisions": [
+  [
+   "用多源 BFS，不用 DFS",
+   "题目问最短时间，DFS 拿到的是单条路径长度还得取最小，既绕又容易错"
+  ],
+  [
+   "用「按层处理、层数当分钟」，不在队列里存时间戳",
+   "省掉 int[3] 节点，代码更短，分钟数天然对齐扩散层"
+  ],
+  [
+   "就地 grid = 2 当访问标记，不另开 visited",
+   "省一份空间，也不会出现「标记了但没同步计数」两套状态不一致"
+  ],
+  [
+   "用新鲜计数判结果，不在 BFS 后再重扫网格找 1",
+   "省一次 O(m*n) 遍历，计数在感染时同步维护，不可能漏"
+  ],
+  [
+   "循环条件同时写 queue 非空与 freshCount>0",
+   "最后一个橘子被感染后立刻停，不会白跑一层多算一分钟"
+  ]
+ ],
+ "evolution": "最笨：每一分钟把整张图重扫一遍，找出「旁边有 2 的 1」标记成 2，直到某轮没有任何变化。设最大传播距离为 d，则 O(d*m*n)；最坏 d≈m+n，一维串长度 5 万时就是 2.5×10^9 次操作，超时。浪费在于：每轮都在重新检查那些早就烂掉的、和周围根本没橘子的格子。\n次优：只记「上一轮刚变烂的位置」再扩展，其实这已经在手搓队列，但代码啰嗦，还容易漏掉初始的多个腐烂源。\n主解法：开头把全部腐烂橘子一次性入队，一次 BFS 同时向外扩散，每个格子只被处理一次——把「逐轮重扫」的重复检查彻底消掉，总代价降到 O(m*n)；层数天然就是分钟数，顺手解决「多源同时开始」这个坑。",
+ "hook": "多源入队，按层数钟",
+ "idea": "所有腐烂橘子同时开始扩散，本质是「多源最短距离」：每个新鲜橘子被烂掉的时刻，就是它到最近腐烂橘子的曼哈顿距离。一次 BFS 按层推进，层数就是分钟数。",
+ "java": "import java.util.ArrayDeque;\nimport java.util.Queue;\n\nclass Solution {\n    public int orangesRotting(int[][] grid) {\n        int rows = grid.length;\n        int cols = grid[0].length;\n        int[] rowStep = {1, -1, 0, 0};\n        int[] colStep = {0, 0, 1, -1};\n\n        Queue<int[]> queue = new ArrayDeque<>();\n        int freshCount = 0;\n\n        // 第一遍扫描：腐烂橘子全部入队当作 BFS 的多源起点，同时数出新鲜橘子总数\n        for (int row = 0; row < rows; row++) {\n            for (int col = 0; col < cols; col++) {\n                if (grid[row][col] == 2) {\n                    queue.offer(new int[]{row, col});\n                } else if (grid[row][col] == 1) {\n                    freshCount++;\n                }\n            }\n        }\n\n        // 一开始就没有新鲜橘子，0 分钟就已经全部腐烂\n        if (freshCount == 0) {\n            return 0;\n        }\n\n        int minutes = 0;\n\n        // 一层 BFS 就是一分钟：先把当前这一层全部出队，才轮到下一分钟\n        while (!queue.isEmpty() && freshCount > 0) {\n            minutes++;\n            int layerSize = queue.size();\n            for (int i = 0; i < layerSize; i++) {\n                int[] current = queue.poll();\n                int row = current[0];\n                int col = current[1];\n                for (int d = 0; d < 4; d++) {\n                    int nextRow = row + rowStep[d];\n                    int nextCol = col + colStep[d];\n                    // 越界就直接跳过\n                    if (nextRow < 0 || nextRow >= rows || nextCol < 0 || nextCol >= cols) {\n                        continue;\n                    }\n                    // 只有新鲜橘子才会被感染，0 和 2 都不用管\n                    if (grid[nextRow][nextCol] != 1) {\n                        continue;\n                    }\n                    // 就地改成 2，等于「已访问」标记，保证每个橘子只入队一次\n                    grid[nextRow][nextCol] = 2;\n                    freshCount--;\n                    queue.offer(new int[]{nextRow, nextCol});\n                }\n            }\n        }\n\n        // 队列跑空了还有新鲜橘子，说明它被空格隔绝，永远烂不掉\n        if (freshCount > 0) {\n            return -1;\n        }\n        return minutes;\n    }\n}",
+ "mainSolution": "多源 BFS 按层计数",
+ "pitfalls": [
+  [
+   "错误：minutes 每弹出一个节点就加一（或写在 while 外层）。正确：minutes++ 放在每层开头，且只处理 layerSize 个节点。",
+   "分钟是「层」的单位，混成「节点」单位会算出远大于答案的数"
+  ],
+  [
+   "错误：while 跑完直接 return minutes。正确：先 if (freshCount > 0) return -1。",
+   "被 0 隔开的新鲜橘子永远进不了队列，队列空 ≠ 全部腐烂"
+  ],
+  [
+   "错误：入队时不改 grid，等出队时再改。正确：一发现是 1 立刻改成 2 再入队。",
+   "四个方向可能同时抢同一个橘子，不立刻标记会重复入队、freshCount 被减两次，最后误判 -1"
+  ],
+  [
+   "错误：漏掉 freshCount==0 的提前返回。正确：先判断返回 0 再进 BFS。",
+   "示例 [[0,2]] 这类全熟图，靠 BFS 收尾的写法很容易多算一分钟"
+  ]
+ ],
+ "range": "官方 m, n ≤ 10，整张图最多 100 个格子，连「每分钟扫全图」的 O((mn)^2) 暴力也只有约 10^4 次操作，随便过。但写法要按大图记：若格子数涨到 10^5，暴力到 10^10 级必超时，主解法仍是线性的 O(m*n)。\n时间 O(m*n)：开头双重 for 扫描 O(m*n)；BFS 里每个格子最多入队一次（改成 2 后不再进队），每次出队只看 4 个邻居，合计 O(4*m*n)。\n空间 O(m*n)：队列最坏塞下几乎全部格子，每项一个 int[2]。",
+ "selfTest": [
+  "示例 1 里 (2,2) 那个新鲜橘子是第几分钟被感染的？先碰到它的是哪一个腐烂橘子？",
+  "为什么必须先存 int layerSize = queue.size() 再 for，而不能直接写 i < queue.size()？",
+  "整张图全是 0 时返回什么？是哪一行代码保证了这个结果？",
+  "删掉 grid[nextRow][nextCol] = 2 这行、改成出队时才标记，会在什么形状的输入上算错？",
+  "为什么不能用「每个新鲜橘子各自去找最近的 2」的暴力？它的复杂度多少，10^5 格时为什么不行？"
+ ],
+ "signals": [
+  "题目出现「多个起点同时向外扩散」「每分钟/每轮感染一层」，就是多源 BFS。",
+  "问「最少需要多少时间/多少轮」让所有目标被覆盖，且扩散速度均匀，也是分层 BFS。",
+  "最后可能剩下永远碰不到的目标（被障碍隔开），要用「是否还残留新鲜橘子」判 -1，而不是看队列空不空。"
+ ],
+ "spaceComplexity": "O(m*n)",
+ "timeComplexity": "O(m*n)",
+ "trace": [
+  "先扫一遍网格：遇到 2 就塞进队列（所有腐烂橘子作为同一批起点），遇到 1 就把新鲜计数加一。",
+  "如果新鲜计数是 0，直接返回 0，BFS 都不用跑。",
+  "进入循环：分钟数先加一，因为接下来这一层扩散就等于「过了一分钟」。",
+  "记下当前队列长度 layerSize，只处理这么多，刚感染的留给下一分钟。",
+  "弹出当前橘子，上下左右各试一步。",
+  "越界、是 0、已经是 2，全跳过；只有值为 1 的才被感染。",
+  "把被感染的格子就地改成 2（防止下轮重复入队），新鲜计数减一，再放进队列。",
+  "循环结束看新鲜计数：还剩就返回 -1，否则返回分钟数。"
+ ],
+ "variants": "三类常见换皮：①「墙壁与门」——腐烂橘子换成门、新鲜橘子换成空房间，按层填距离，做法一模一样；②「01 矩阵 / 距最近 0 的距离」——同样多源 BFS，只是输出整张距离矩阵而非一个总时长；③「火灾/病毒蔓延」——加了只能朝某些方向扩散的限制，仍是分层 BFS，只是方向数组不再对称。识别信号都是「多个源、同时、均匀向外、问最少轮数」。"
+}

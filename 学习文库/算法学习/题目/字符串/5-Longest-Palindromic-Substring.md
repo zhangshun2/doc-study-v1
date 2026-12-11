@@ -7,15 +7,16 @@ titleCn: "最长回文子串"
 titleEn: "Longest Palindromic Substring"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/longest-palindromic-substring/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "dcffc09a04bc07adff364b533f1634862f4da7802ed1a826765e010171a29a0e"
-sourceFactsSha256: "ed0fb1c22be6f57fa565940a9aa6deb3c5228e7bc635249aab898ec9654a6898"
+sourceFactsSha256: "6bcb6c1e6d00c003592b7d576f460ed0c5b35e435125acae6f05a7d3e2194b48"
 sourceSectionHashes:
-  description: "ec12a70be42a9af83e0d48822b1fcc61b6676bec94eb53e01263fb035f888329"
-  examples: "4f20b95964dbc1b645341fbd7baa77af536b0fddc59caf78d9cf980f15b39b14"
-  constraints: "363ada21cd7cd764720ea4489ddb447a84f6571e694b80e07eac7cf873397688"
+  description: "5c6a66b3d0880d22dcae1b931870458b9dfa6e23930c87e6e9302af0daa8a190"
+  examples: "b51abb0c9e4a133eef29592954139335999f89d241e905095cb10159f912ec79"
+  constraints: "9cb32a06ee6dabce38ac353a2a487e4d79a1f549c72464359265cac4740849a1"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "7e9dd858c5e0debcb8abaea667a42993c41246edaeedf493fd42262623ef93cc"
-  tags: "2ef9ada1b340b43d9bea9eb74837c58ec3b2b08e7ef09346cb47aae9aa0f5635"
+  tags: "e4bbfd57f78f91d6cbd0b93884c2a191b5a5fe056a5dbbf40a604db546db655e"
   signature: "226822d213adc04ae3c03878ec3ce5c96e4a84fd29c6c82a2f761be9e7d7dd97"
   javaTemplate: "47f186eaaee71a667d78cb1a148c1ced0f54d58e90c95cd4cd8bf71f71c1e64b"
 primaryPattern: "字符串"
@@ -23,7 +24,7 @@ topics: ["字符串","双指针","动态规划","Manacher 算法"]
 priority: "P1"
 checklistPriorities: ["P1"]
 checklistTags: ["String 字符串"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,13 +50,11 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个字符串 `s`，找到 `s` 中最长的 回文 子串。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -74,13 +73,11 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= s.length <= 1000`
 
 - `s` 仅由数字和英文字母组成
 
 ## 官方额外提示
-
 
 > 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 

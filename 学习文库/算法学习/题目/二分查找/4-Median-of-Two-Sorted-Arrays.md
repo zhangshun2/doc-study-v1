@@ -7,15 +7,16 @@ titleCn: "寻找两个正序数组的中位数"
 titleEn: "Median of Two Sorted Arrays"
 difficulty: "Hard"
 sourceUrl: "https://leetcode.cn/problems/median-of-two-sorted-arrays/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "56dbe1fb5b5e47613582b96ead4938bd0b7bb0cf886518dab0661ec5e45963f6"
-sourceFactsSha256: "5c409108fd36de4c1b9288f353aecfa88209022dc5225b90cec7270145e575eb"
+sourceFactsSha256: "1fff6c64ec982d79ed8c93b2628fb68e1561250700ccc51252a793929f860165"
 sourceSectionHashes:
-  description: "889f6339882a23f52a3067e79792caba0adf42452d25101d68e03844803bc377"
-  examples: "03a9484a239dd3490d38037ad92401623b1fefca79e5a6ee4e660d67f8d8b1e1"
-  constraints: "3b34b40b9de43cf4c181208cdecba0df258c3d88384da4988fe1d70c32da2176"
+  description: "880f1824e56dc47e975d0dc035ace7ae63ac02fd96096a96d7a224e1a541575a"
+  examples: "8f8799b0a164a37500116a959373fbeb0dd2e2760148f8d2eeae1d1803e85d72"
+  constraints: "1025ad7b10f2a4a23804db3be40647da315a7c9b9ec7b525702772d6258d12e1"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "ff1ff0b6a2ad205092d83b6f79aaef1fadce7ab5d4d04d29aa970ae75dae7a85"
+  tags: "edda641718df842bea1dde5d0be17b7a992dd32ce0a178545d16e730a60e8daf"
   signature: "577859706b5a653c5d1ee31d0893ea63a96139bc25b3ade763b846e60e2c1360"
   javaTemplate: "6ec88bf14f20fce8b9f2fe3b400a9162c783ce74638c800d813925029015a499"
 primaryPattern: "二分查找"
@@ -23,7 +24,7 @@ topics: ["二分查找","数组","分治"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Binary Search 二分查找","Divide and Conquer 分治"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给定两个大小分别为 `m` 和 `n` 的正序（从小到大）数组 `nums1` 和 `nums2`。请你找出并返回这两个正序数组的 **中位数** 。
@@ -57,7 +57,6 @@ independentAttempts: 0
 算法的时间复杂度应该为 `O(log (m+n))` 。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -77,7 +76,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `nums1.length == m`
 
 - `nums2.length == n`
@@ -91,7 +89,6 @@ independentAttempts: 0
 - `-10^6 <= nums1[i], nums2[i] <= 10^6`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

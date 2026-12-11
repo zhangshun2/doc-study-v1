@@ -1,0 +1,19 @@
+{
+ "file": "递增字符串",
+ "title": "递增字符串",
+ "slug": "递增字符串",
+ "md_name": "递增字符串.md",
+ "lang_tag": null,
+ "date": "2023-08-09",
+ "sections": {
+  "题目描述": "定义字符串Q完全由‘A”和‘B”组成，当然也可以全是”A或全是B。如果字符串从前往后都是以字典序排列的，那么我们称之为严格递增\n字符串。\n给出一个字符串Qs，允许修改字符串中的任意字符，即可以将任何的'A修改成“B'，也可以将任何的B修改成'A，\n求可以使s满足严格递增的最小修改次数。\nO<S的长度＜100000。",
+  "输入描述": "输入一个字符串：“AABBA”",
+  "输出描述": "输出：1",
+  "用例": "AABBA\n输入\n1\n输出",
+  "说明": "修改最后一位得到AABBB。\nJava\n1\nimport Java.util.Scanner；\n2\n3"
+ },
+ "code": "public class Main {\npublic static void main(String[] args){\nScanner sC= new Scanner(System.in);\nString str= sc.next();\nSystem.out.printIn(getResult(str));\npublic static int getResult(String str) {\nint total = str.1ength();\nint A= str.replaceA11(\"B\",“').length();// 字符串str中共有多少个A\n// 如果全B或全A,则直接返回0\n1f(A== 0 || A== total) return o;\n// 修改为全A或者全B所次数取最小值\nint ans= Math.min(A, total - A);\nint leftA= 0;\nLO\nLTA=OA== LOLaL) TeLurn Os\n// 修改为全A或者全B的次数取最小值\nint ans = Math.min(A, total - A);\nint leftA = 0;\nfor (int i=O; i《 total; it+){\nif (str.charAt(i)=='A') leftA++;\nans = Math.min(i +1 - leftA + A - leftA,ans);\nreturn ans;\n影 文章知识点与官方知识档案匹配,可进一步学习相关知识\n算法技能树>首页〉概览 50921 人正在系统学习中\n法水口日\n二-丁啊\n口兴汁\n老栏日三",
+ "code_lang": "java",
+ "raw": "华为OD机试-递增字符串 （Java）\n原创】清水乐园●于2023-08-09 19:51:54发布 •4禽收藏\n华为OD机考 专栏收录该内容\nOD\n题目描述\n定义字符串Q完全由‘A”和‘B”组成，当然也可以全是”A或全是B。如果字符串从前往后都是以字典序排列的，那么我们称之为严格递增\n字符串。\n给出一个字符串Qs，允许修改字符串中的任意字符，即可以将任何的'A修改成“B'，也可以将任何的B修改成'A，\n求可以使s满足严格递增的最小修改次数。\nO<S的长度＜100000。\n输入描述\n输入一个字符串：“AABBA”\n输出描述\n输出：1\n用例\nAABBA\n输入\n1\n输出\n说明\n修改最后一位得到AABBB。\nJava\n1\nimport Java.util.Scanner；\n2\n3\npublic class Main ｛\npublic static void main（String［］ args）｛\nScanner sC= new Scanner（System.in）；\n5\nString str= sc.next（）；\nSystem.out.printIn（getResult（str））；\n9\n10\n11\npublic static int getResult（String str） ｛\nint total = str.1ength（）；\n12\n13\nint A= str.replaceA11（\"B\"，“'）.length（）；// 字符串str中共有多少个A\n14\n15\n// 如果全B或全A，则直接返回0\n16\n1f（A== 0 || A== total） return o；\n17\n18\n// 修改为全A或者全B所次数取最小值\n19\nint ans= Math.min（A, total - A）；\n20\nint leftA= 0；\n21\nLO\nLTA=OA== LOLaL） TeLurn Os\n17\n// 修改为全A或者全B的次数取最小值\n18\n19\nint ans = Math.min（A, total - A）；\n20\n21\nint leftA = 0；\n22\nfor （int i=O; i《 total; it+）｛\nif （str.charAt（i）=='A'） leftA++；\n23\n24\nans = Math.min（i +1 - leftA + A - leftA,ans）；\n25\n26\n27\nreturn ans；\n28\n29\n影 文章知识点与官方知识档案匹配，可进一步学习相关知识\n算法技能树＞首页〉概览 50921 人正在系统学习中\n法水口日\n二-丁啊\n口兴汁\n老栏日三",
+ "origin_title": "递增字符串"
+}

@@ -1,0 +1,95 @@
+{
+ "complexity": [
+  [
+   "暴力向右扫",
+   "O(n^2)",
+   "O(1)",
+   "n=10^5 最坏约 5×10^9 次比较，超时"
+  ],
+  [
+   "从右往左 + 值域桶（次优）",
+   "O(71n)",
+   "O(100)",
+   "只因子值域 30~100 才成立，能过但不通用，仅作了解"
+  ],
+  [
+   "单调栈（主解法）",
+   "O(n)",
+   "O(n)",
+   "外层 for 共 n 次 push，内层 while 共 ≤ n 次 pop，均摊 O(1)"
+  ]
+ ],
+ "decisions": [
+  [
+   "栈里存下标，不存温度",
+   "答案要的是 today - pastDay 的天数差；只有存下标才算得出差，温度用 temperatures[下标] 现取即可。"
+  ],
+  [
+   "用 Deque + ArrayDeque，不用 Stack",
+   "Stack 是带同步锁的老类，ArrayDeque 更快；peek/pop/push 语义一样，JDK 8 直接可用。"
+  ],
+  [
+   "结算条件写严格小于 <，不写 <=",
+   "题目要的是「更高」温度，相等不算升高；写 <= 会把同温的日子提前结算成错误答案。"
+  ],
+  [
+   "先 while 结算旧人，再 push 今天",
+   "顺序反了会拿今天和自己比；今天的下标必须在所有结算完成后才进栈，否则它会被自己弹出。"
+  ],
+  [
+   "循环结束后不清理栈",
+   "剩下的人右边没有更高温，answer 初始就是 0，正好符合题目要求，不用补 -1，也不用再遍历一次栈。"
+  ]
+ ],
+ "evolution": "① 暴力：对每一天 i 向右扫，扫到第一个更高温为止。温度单调不增时（如 100,99,98,…），第 0 天扫 n-1 次、第 1 天扫 n-2 次……总比较次数约 n²/2，n=10^5 时约 5×10^9 次，必然超时。\n② 找重复：第 0 天向右扫过的 71、69，第 1 天还要再扫一遍。「等待中的日子」被左边的每一个人反复扫描，而它们真正需要的只是「谁先等到更高温」。\n③ 换方向：不让每天去找，而是让新来的高温回头认领。维护一个栈，从栈底到栈顶温度递减，装的全是「还没等到更高温」的下标；今天一来，比栈顶热就连着弹、连着结算，直到栈顶比今天热为止。\n④ 结果：每个下标入栈一次、出栈一次，push 和 pop 总数 ≤ 2n，暴力里那份重复扫描被彻底删掉，O(n²) 降到 O(n)。",
+ "hook": "递减栈存等待日，遇高就结算",
+ "idea": "每个位置要找的是「右边第一个比自己大的数」，答案就是两个下标的差。与其让每一天向右去找，不如让新来的高温回头认领还在等待的日子——用单调栈把「还没结算的人」按温度从高到低存起来。",
+ "java": "import java.util.ArrayDeque;\nimport java.util.Deque;\n\nclass Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int dayCount = temperatures.length;\n        int[] answer = new int[dayCount];\n        // 栈里存\"还没等到更高温\"的日子下标，从栈底到栈顶温度单调不增\n        Deque<Integer> waitingDays = new ArrayDeque<>();\n\n        for (int today = 0; today < dayCount; today++) {\n            int todayTemp = temperatures[today];\n            // 今天比栈顶那些等待中的日子更热，它们的答案就是今天\n            while (!waitingDays.isEmpty() && temperatures[waitingDays.peek()] < todayTemp) {\n                int pastDay = waitingDays.pop();\n                answer[pastDay] = today - pastDay;\n            }\n            // 今天自己也开始等待，压入栈顶\n            waitingDays.push(today);\n        }\n        return answer;\n    }\n}",
+ "mainSolution": "单调栈存未结算下标",
+ "pitfalls": [
+  [
+   "while 里写 temperatures[waitingDays.peek()] <= todayTemp",
+   "while 里写 temperatures[waitingDays.peek()] < todayTemp",
+   "[73,73,75] 中第 0 天会在第 1 天就被结算成 1，实际要等第 2 天，正确答案是 2；同温不算升高。"
+  ],
+  [
+   "栈里存温度值：Deque<Integer> 装 temperatures[i]",
+   "栈里存下标：Deque<Integer> 装 today",
+   "弹出时只剩温度，算不出「几天后」，只能判断有没有更高温，题目要的天数差拿不到。"
+  ],
+  [
+   "先 waitingDays.push(today)，再写 while 结算",
+   "先 while 结算，最后再 push 今天",
+   "自己已经在栈顶，while 首先拿今天和自己比；若条件又写成 <=，会把自己弹出并记 0 天，逻辑彻底乱。"
+  ],
+  [
+   "while (temperatures[waitingDays.peek()] < todayTemp) 不判空",
+   "while (!waitingDays.isEmpty() && temperatures[waitingDays.peek()] < todayTemp)",
+   "ArrayDeque 空栈时 peek 返回 null，赋给 int 会自动拆箱，直接 NullPointerException。"
+  ]
+ ],
+ "range": "n ≤ 10^5：O(n^2) 最坏要比较 1+2+…+(n-1) ≈ n²/2，n=10^5 时约 5×10^9 次，Java 一秒内做不完，直接超时；O(n log n) 安全；本题主解法 O(n) 更稳。\ntemperatures[i] ∈ [30,100]，只有 71 种取值：这提示还可以从右往左维护「每个温度最近出现的下标」，每个位置扫 71 个温度，O(71n) ≈ 7×10^6，也能过，但写法更繁琐、也不通用。\n主解法时间 O(n)：外层 for 走 n 天、每天 push 一次；内层 while 的 pop 总数不超过 n（每个下标一生只入栈一次、出栈一次），均摊到每天是 O(1)。空间 O(n)：answer 数组 O(n)，栈最坏 O(n)（温度严格递减时全在栈里，比如 [90,80,70,…]）。",
+ "selfTest": [
+  "输入 [75,74,73,76]，处理到 76 的那一刻，栈里从栈底到栈顶是哪些下标？它们分别被写成几？",
+  "把结算条件从 < 改成 <=，[73,73,75] 的输出会变成什么？哪一天算错了、错成多少？",
+  "内层 while 为什么总共最多执行 n 次？请用「每个下标入栈几次、出栈几次」回答。",
+  "栈里的温度从栈底到栈顶应该是什么顺序？如果发现「栈顶比它下面的人还热」，说明哪一步漏了？",
+  "如果题目改成「下一个更冷的日子」，代码要改哪一行？栈从栈底到栈顶会变成什么顺序？"
+ ],
+ "signals": [
+  "题目要「向右找第一个更大/更小的元素」，而且问的是位置或距离，不是元素值 → 单调栈",
+  "结算顺序是后进先出：越靠后的日子越先被今天的高温认领 → 用栈，不用队列",
+  "答案先默认 0、条件满足才回填 → 需要「延迟结算」，栈里只放还没等到更高温的下标"
+ ],
+ "spaceComplexity": "O(n)",
+ "timeComplexity": "O(n)",
+ "trace": [
+  "第 0 天 73℃：栈空，直接入栈，栈 = [0]。",
+  "第 1 天 74℃：比栈顶 73℃ 高，弹出 0，answer[0] = 1 - 0 = 1；栈空后压入 1。",
+  "第 2 天 75℃：弹出 1，answer[1] = 1，压入 2。第 3 天 71℃、第 4 天 69℃ 都比栈顶冷，直接入栈，此时栈 = [2,3,4]，对应温度 75、71、69。",
+  "第 5 天 72℃：弹 4（69），answer[4] = 1；再弹 3（71），answer[3] = 2；栈顶 75 比 72 热，停手，压入 5。",
+  "第 6 天 76℃：弹 5，answer[5] = 1；弹 2，answer[2] = 4；栈空，压入 6。",
+  "第 7 天 73℃ 比 76℃ 冷，入栈。循环结束，栈里的 6 和 7 没等到更高温，answer 保持 0。"
+ ],
+ "variants": "① 下一个更大元素 I/II（496/503）：把温度换成数组，503 是循环数组，做法是遍历两遍、下标取模 i % n，栈里仍存下标。识别信号：还是「右边第一个更大」。② 接雨水（42）/ 柱状图中最大矩形（84）：同样用单调栈，但弹栈瞬间要拿左右边界算宽度或水量。识别信号：题目出现「以某根柱子为最低点向两边扩」。③ 股票价格跨度（901）：求左边连续多少天价格 ≤ 今天，栈里存 (价格, 跨度) 二元组，本质还是「遇高结算」。"
+}

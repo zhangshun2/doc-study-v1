@@ -14,7 +14,7 @@ topics: ["单调栈", "栈", "数组", "区间最值查询"]
 priority: "P0"
 problemPath: "题目/单调栈/84-Largest-Rectangle-in-Histogram.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

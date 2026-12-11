@@ -21,7 +21,7 @@ primaryPattern: "堆与选择"
 topics: ["堆与选择","数组","分治","快速选择","排序","堆（优先队列）"]
 priority: "P0"
 sourceProblem: "题目/堆与选择/215-Kth-Largest-Element-in-an-Array.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

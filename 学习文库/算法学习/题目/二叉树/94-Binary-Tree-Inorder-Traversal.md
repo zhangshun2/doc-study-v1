@@ -7,23 +7,24 @@ titleCn: "二叉树的中序遍历"
 titleEn: "Binary Tree Inorder Traversal"
 difficulty: "Easy"
 sourceUrl: "https://leetcode.cn/problems/binary-tree-inorder-traversal/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "b00930afa0a92f0c5b617da175a8d2b1a051dc27726204e13ea910f0b9e6ef5f"
-sourceFactsSha256: "41a18eedbae0891524b44702a8d101a30a0bcd0f53cc484289edffcd3871d05d"
+sourceFactsSha256: "cbbf91dcc218934d162adaf6f329b72360b6ce3ebf7712a89a11887b9f7cb7bc"
 sourceSectionHashes:
-  description: "c73496126f52c61e6b9300cbf867ec0a1a50ed6b0a7dde0563cac85b73bd475b"
-  examples: "f8fccd90f2f8449075870e714be962a897e8183dec8ddfe128ca7ec08aa38eed"
-  constraints: "25d53eec791e367a54e50ee98f3965c61a43e8d498a9109946cccff3559f6bed"
+  description: "050054fd96b108ccb1f08e3c6dc25319149d3b27b564609a5feaac66a1e5f4f5"
+  examples: "1ce75005f322ea820742b338fb722a61aa85e0d9ac6597667b7b2c80d71a9b70"
+  constraints: "c428675e42cc1cfd511fcca36c9d4a6b77cef59e50ed555d5dc0649561eafdae"
+  advanced: "235915dc09fd535c8b15cecb6f82b79c25642c3f71376f524eb60f00067d46f5"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "1fa95e635390a878766b484df90f910e5de54ee4c4080973b854ddf804cba8c1"
-  signature: "efcc505b794944f52118de788d7bd48bb9db10e8e836f4c8ce85efbf69d208bd"
+  tags: "843d7ca84fd6f1c61fc42a2775da2eb27e5a9911e9061f375f3a905fbbc547e8"
+  signature: "e0fe1641b49851e3ffb845923fe2c422dd4fe01f23d59bc23f135cf6786cef0f"
   javaTemplate: "0896bcbe2d6a4ae530ea81113298ff5ea74ec1200baef8574bbcb28316944a05"
 primaryPattern: "二叉树"
 topics: ["二叉树","栈","树","深度优先搜索"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Tree 树"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,13 +50,11 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给定一个二叉树的根节点 `root` ，返回 *它的 **中序** 遍历* 。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -82,7 +81,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - 树中节点数目在范围 `[0, 100]` 内
 
 - `-100 <= Node.val <= 100`
@@ -90,7 +88,6 @@ independentAttempts: 0
 **进阶:** 递归算法很简单，你可以通过迭代算法完成吗？
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

@@ -1,0 +1,98 @@
+{
+ "complexity": [
+  [
+   "暴力：每块都重搜、不做标记",
+   "O((mn)^2) ≈ 8.1×10^9",
+   "O(mn)",
+   "9 万格全陆地必超时"
+  ],
+  [
+   "次优：额外 visited 数组，每格填充一次",
+   "O(mn) = 9 万",
+   "O(mn) 额外数组",
+   "已能过，但多一份状态容易写漏"
+  ],
+  [
+   "主解法：原地淹 + BFS",
+   "O(mn) ≈ 5mn 次基本操作",
+   "O(mn) 最坏队列，无递归栈",
+   "每个陆地格入队一次、查 4 邻居"
+  ]
+ ],
+ "decisions": [
+  [
+   "把 '1' 就地改成 '0' 当访问标记，不额外开 boolean[][]",
+   "省一份 O(mn) 内存，也省掉 grid 与 visited 两处状态不同步的 bug；题目不要求保留输入，破坏它是允许的"
+  ],
+  [
+   "主解法用 BFS 显式队列，不用递归 DFS",
+   "两者同为 O(mn)，但递归深度最坏 9 万层（300×300 全陆地），实测默认栈直接 StackOverflowError；BFS 的深度与规模无关"
+  ],
+  [
+   "发现新岛时先淹起点，入队邻居前也先淹再 offer",
+   "保证每个格子最多进队一次；若先 offer 再标记，上下两个邻居都会把它再压一次，队列膨胀数倍"
+  ],
+  [
+   "四个方向写成四条并列的 if，不写方向数组 + 内层 for",
+   "少一层嵌套，考场默写不会把方向下标写错；代价只是多三行字"
+  ],
+  [
+   "外层循环不做任何提前退出",
+   "岛屿可能出现在任意位置，必须扫完 m×n 格；每格至少要看一眼，所以 O(mn) 已是下界，没有可优化空间"
+  ]
+ ],
+ "evolution": "① 最笨：每个 '1' 都重新全图搜一遍连通性、不做标记 → 9 万格全陆地要 9×10^4 × 9×10^4 ≈ 8.1×10^9 次访问，必超时。\n② 加 visited 数组，每格只在被认领时搜一次 → 时间降到 O(mn) = 9 万，但每格要维护两份状态，多写一堆同步判断就容易漏标。\n③ 把「访问过」写进网格本身：'1' 淹成 '0'，判断条件只剩 `== '1'` → 消掉 visited 这份重复存储，也消掉「标记和判断不一致」这类 bug。\n④ 把递归 DFS 换成显式队列 BFS：复杂度不变，但消除的是另一份重复工作——递归栈。300×300 全陆地实测递归深度 9 万层、默认 JVM 直接 StackOverflowError；队列把栈搬到堆上，深度无关。\n⑤ 这就是最优：每格入队一次、出队一次、查 4 个邻居，约 5mn 次操作。",
+ "hook": "踩到陆地就加一，顺手淹完整座岛",
+ "idea": "外层扫描只负责「发现新岛」；一发现就把计数加一，并立刻用洪水填充把整座岛改成 '0'。改网格本身就是访问标记，所以每个格子全流程只被处理一次。",
+ "java": "import java.util.ArrayDeque;\nimport java.util.Queue;\n\nclass Solution {\n    public int numIslands(char[][] grid) {\n        // 行列数先存下来：后面判越界、入队要反复用，避免到处写 grid[0].length\n        int rowCount = grid.length;\n        int colCount = grid[0].length;\n\n        int islandCount = 0;\n\n        // 逐格扫描整张图：岛屿可能出现在任何位置，所以每一格都必须亲眼看一次\n        for (int row = 0; row < rowCount; row++) {\n            for (int col = 0; col < colCount; col++) {\n                // 是水就跳过；是陆地才可能是一座还没数过的岛\n                if (grid[row][col] != '1') {\n                    continue;\n                }\n\n                // 走到这里说明这格陆地没被之前的岛认领过，新岛数量加一\n                islandCount++;\n\n                // 立刻改成水：既是\"已访问\"的记号，也是防止重复计数的关键\n                grid[row][col] = '0';\n\n                // 用队列做宽度优先搜索，把和它连通的陆地一格一格淹掉\n                Queue<int[]> queue = new ArrayDeque<int[]>();\n                queue.offer(new int[]{row, col});\n\n                // 队列不空，说明这座岛还有陆地没处理完\n                while (!queue.isEmpty()) {\n                    // 取出一格陆地，准备检查它的上下左右\n                    int[] current = queue.poll();\n                    int currentRow = current[0];\n                    int currentCol = current[1];\n\n                    // 上方邻居：先判越界，再取数组，顺序不能反\n                    if (currentRow - 1 >= 0 && grid[currentRow - 1][currentCol] == '1') {\n                        // 先淹再入队，保证同一个格子最多进队一次\n                        grid[currentRow - 1][currentCol] = '0';\n                        queue.offer(new int[]{currentRow - 1, currentCol});\n                    }\n\n                    // 下方邻居\n                    if (currentRow + 1 < rowCount && grid[currentRow + 1][currentCol] == '1') {\n                        grid[currentRow + 1][currentCol] = '0';\n                        queue.offer(new int[]{currentRow + 1, currentCol});\n                    }\n\n                    // 左方邻居\n                    if (currentCol - 1 >= 0 && grid[currentRow][currentCol - 1] == '1') {\n                        grid[currentRow][currentCol - 1] = '0';\n                        queue.offer(new int[]{currentRow, currentCol - 1});\n                    }\n\n                    // 右方邻居\n                    if (currentCol + 1 < colCount && grid[currentRow][currentCol + 1] == '1') {\n                        grid[currentRow][currentCol + 1] = '0';\n                        queue.offer(new int[]{currentRow, currentCol + 1});\n                    }\n                }\n                // 队列空了：这座岛所有连通陆地都变成了水，回到外层继续找下一座\n            }\n        }\n\n        return islandCount;\n    }\n}",
+ "mainSolution": "逐格扫描 + BFS 淹岛",
+ "pitfalls": [
+  [
+   "只在出队时才把格子改成 '0'，入队时不判重",
+   "入队的那一刻就置 '0'：发现新岛时先淹起点，压邻居前先淹邻居",
+   "判断和标记必须是一个动作。若先 offer 再标记，上和下两个邻居都会看到它还是 '1'，各自再压一次，队列膨胀数倍"
+  ],
+  [
+   "写 `grid[row - 1][col] == '1' && row - 1 >= 0`",
+   "写 `row - 1 >= 0 && grid[row - 1][col] == '1'`",
+   "row = 0 时先取了 grid[-1] 才判边界，直接 ArrayIndexOutOfBoundsException；必须靠 && 短路先挡越界"
+  ],
+  [
+   "写 `grid[row][col] == 1`（char 和 int 比）",
+   "写 `grid[row][col] == '1'`",
+   "char 会提升成 int，'1' 的值是 49，跟 1 永远不等，代码不报错但答案恒为 0"
+  ],
+  [
+   "用参考实现那种递归 DFS 直接交，列数还写成 grid.length",
+   "主解法用 BFS 队列；列数存 `int colCount = grid[0].length`",
+   "300×300 全 '1' 时递归深度可达 9 万层，实测 StackOverflowError（是崩不是超时）；grid.length 是行数，m≠n 的用例（如示例 2 的 4 行 5 列）会越界或漏格"
+  ]
+ ],
+ "range": "m、n ≤ 300 → 最多 9×10^4 格：O(mn) = 9 万次量级，毫秒级稳过；O((mn)^2) ≈ 8.1×10^9 必超时；O(mn log(mn)) 也没必要，因为每格只需看常数次。\n空间：队列最多装 O(mn) 个坐标（最坏 9 万个 int[2]，约 2MB）；原地改网格省掉 O(mn) 的 visited 数组。\n必须覆盖的边界形状：m=1 或 n=1 的单行单列（靠 row-1>=0、row+1<rowCount 兜住），以及 300×300 全 '1'（递归深度 9 万层，正是不能写递归 DFS 的原因）。",
+ "selfTest": [
+  "把「发现新岛时置 '0'」删掉，只保留入队邻居时置 '0'，答案还对吗？会不会出问题？（提示：起点自己会被重复压入）",
+  "如果题目要求不得修改输入 grid，你要改动几处？新增什么结构？判断条件变成什么？",
+  "换成「求最大岛屿面积」，这套代码要加哪三行？（提示：岛开头 area=0，淹一格加一，队列空时更新 maxArea）",
+  "为什么外层循环看到 '1' 就能直接 islandCount++，不需要先确认它是不是被淹过？",
+  "300×300 全 '1' 的图，内层 BFS 总共入队多少次？为什么不是 9 万 × 4 次？"
+ ],
+ "signals": [
+  "题目只问「有几块四方向连通的同类格子」，不问路径长短、不问步数 → 连通块计数，扫描 + 洪水填充。",
+  "没要求保留原网格（题面没写「不得修改输入」）→ 直接把访问过的 '1' 改成 '0' 当 visited，省掉 visited 数组。",
+  "m、n 都到 300、总共 9×10^4 格，但每格只属于一个连通块 → 每格看常数次就够，O(mn) 是下界，不要上 DP/回溯。",
+  "题目若换成「最大岛屿面积 / 岛屿周长 / 封闭岛屿数」，说明还是这套淹岛模板，只换块内的统计量。"
+ ],
+ "spaceComplexity": "O(m × n) 最坏队列（存已淹待扩的格子坐标，实测量级远小于此）；原地改网格不额外开 visited 数组，递归栈为 0。",
+ "timeComplexity": "O(m × n)：外层 m×n 次扫描每次 O(1)；内层每个陆地格最多入队一次，出队时固定查 4 个邻居，合计约 4mn。",
+ "trace": [
+  "进场先记下 rowCount、colCount，岛数 islandCount 归零。",
+  "从左上角开始，一行一行、一格一格地看一眼。",
+  "看到 '0' 就跳过，什么都不做，继续下一格。",
+  "一旦看到 '1'：岛数加一，并立刻把这格从 '1' 改成 '0'，再压进队列，开始淹这座岛。",
+  "循环从队列里取出一格，依次看它的上、下、左、右四个邻居。",
+  "邻居越界、或是 '0' 就放过；邻居是 '1'，就先改成 '0' 再压进队列（先淹后入队）。",
+  "队列空了，说明这座岛连通的陆地全变成水了，回到第 2 步继续扫剩下的格子。",
+  "整张图扫完，islandCount 就是答案。"
+ ],
+ "variants": "同模板换统计量：最大岛屿面积（695，块内计数取 max）、岛屿周长（463，每格 4 邻居里水的个数累加）、被围绕的区域（130，反过来从边界灌水，没淹到的才改成水）、封闭岛屿数量（1254，先把贴边的岛淹掉再数剩下的）、不同岛屿数量（694，淹的同时记录方向序列做形状签名）。识别信号始终是「给网格 + 只问连通块的个数/大小/形状/边界归属」。若问「从某点到某点的最短步数」，那是同套 BFS 但队列要带层数（994 腐烂的橘子、1091 最短路径），别混用。"
+}

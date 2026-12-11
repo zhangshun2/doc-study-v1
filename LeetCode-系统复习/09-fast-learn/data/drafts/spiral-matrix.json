@@ -1,0 +1,99 @@
+{
+ "complexity": [
+  [
+   "暴力 visited + 方向数组",
+   "O(m·n)",
+   "O(m·n)",
+   "每格 4 次方向判断，外加一份和矩阵同大的标记数组"
+  ],
+  [
+   "按层数硬算边界",
+   "O(m·n)",
+   "O(1)",
+   "visited 省了，但每圈重算四个边界，矩形矩阵的层数容易算错"
+  ],
+  [
+   "主解法 四边界逐层收缩",
+   "O(m·n)",
+   "O(1)",
+   "不计返回列表；耗时全在四条 for 上，每个格子只进去一次"
+  ]
+ ],
+ "decisions": [
+  [
+   "用四条边界当状态，不用 visited + 方向数组",
+   "方向数组版要多开 m×n 空间，循环里还得判断「下一步越界或走过」，光转向分支就四个，默写最易把「右下左上」写成「右下右上」"
+  ],
+  [
+   "先缩边界、再判断",
+   "top 加一之后才写 if (top <= bottom)。若把判断写到 top 加一之前，条件永远成立，这个 if 等于没写，单行输入立刻重复"
+  ],
+  [
+   "下边和左边用 if 包住整条 for，而不是在 for 里逐格判断",
+   "单行/单列时整条 for 直接不执行，代码是平的，不会漏加也不会重加"
+  ],
+  [
+   "while 条件两个都写：top <= bottom && left <= right",
+   "剥到最内层可能只剩一行或只剩一列，两个条件会先后失效一个，漏写就多转一圈，把已加过的元素再补一遍"
+  ],
+  [
+   "结果用 ArrayList 不用 LinkedList",
+   "只在尾部 add，ArrayList 均摊 O(1) 且常数更小；本题不需要中间插入"
+  ],
+  [
+   "严格保留参考实现的顺序（bottom 减一写在 if 内部）",
+   "语义等价，但少一次「这行为什么还要减」的疑问，默写时更不容易乱"
+  ]
+ ],
+ "evolution": "① 最笨：开一个 m×n 的 visited 数组，配方向数组「右、下、左、上」，每走一步先试下一步，越界或已访问就右转。m=n=1000（10^6 格）时，每格要做 4 次邻格判断再写 1 次 visited，外加 10^6 个 boolean 的空间；还要额外处理「原地转四圈」的死循环，默写时最容易把方向顺序写反。\n② 次优：按层数 for (layer = 0; ...)，每圈现算 top=layer、bottom=m-1-layer、left=layer、right=n-1-layer。visited 省掉了，但矩形矩阵的层数要写成 ⌈min(m,n)/2⌉，且每圈重算四个边界，多了一份「层数到底算对没」的心算负担。\n③ 主解法：不要 layer，直接让 top/bottom/left/right 当状态，走一条边就把它自己缩一格。这一步消掉的正是 ① 里「每格都判断下一步能不能走」的重复工作——边界变量已经保证 for 的范围全是没走过的格子，循环体里只剩一句 add。10^6 格就是 10^6 次 add，没有一次多余判断；额外空间从 10^6 个 boolean 降到 4 个 int。",
+ "hook": "四条边界，走完就缩",
+ "idea": "这题就是一圈一圈把矩阵剥开：每圈按「上→右→下→左」走四条边，每走完一条就把那条边界往内收一格。关键在下边和左边动手之前先看一眼边界还成不成立——单行、单列时那条边已经是刚走过的那条，再走就重复。",
+ "java": "import java.util.ArrayList;\nimport java.util.List;\n\nclass Solution {\n    public List<Integer> spiralOrder(int[][] matrix) {\n        List<Integer> result = new ArrayList<>();\n        int rowCount = matrix.length;\n        int colCount = matrix[0].length;\n\n        // 四条边界框住\"还没走过\"的区域，初始就是整个矩阵\n        int top = 0;\n        int bottom = rowCount - 1;\n        int left = 0;\n        int right = colCount - 1;\n\n        // 只要上下、左右还没交叉，就说明还有一圈可以剥\n        while (top <= bottom && left <= right) {\n            // 第 1 条边：沿上边界从左到右，整行走完\n            for (int col = left; col <= right; col++) {\n                result.add(matrix[top][col]);\n            }\n            // 这一行已经进结果了，永久移出未访问区域\n            top++;\n\n            // 第 2 条边：沿右边界从上到下，整列走完\n            for (int row = top; row <= bottom; row++) {\n                result.add(matrix[row][right]);\n            }\n            // 这一列也收掉\n            right--;\n\n            // 上边界可能已经越过下边界（矩阵只剩一行），此时下边界不能再走\n            if (top <= bottom) {\n                // 第 3 条边：沿下边界从右到左\n                for (int col = right; col >= left; col--) {\n                    result.add(matrix[bottom][col]);\n                }\n                bottom--;\n            }\n\n            // 左边界可能已经越过右边界（矩阵只剩一列），此时左边界不能再走\n            if (left <= right) {\n                // 第 4 条边：沿左边界从下到上\n                for (int row = bottom; row >= top; row--) {\n                    result.add(matrix[row][left]);\n                }\n                left++;\n            }\n        }\n        return result;\n    }\n}",
+ "mainSolution": "四边界逐层收缩",
+ "pitfalls": [
+  [
+   "错误：top 加一后不判断，直接 `for (col = right; col >= left; col--) result.add(matrix[bottom][col]);`",
+   "正确：外面先包 `if (top <= bottom)` 再走下边",
+   "走完上边界后 top 已等于 bottom 加一，下边界和上边界是同一行；输入 [[1,2,3]] 会输出 [1,2,3,3,2,1]"
+  ],
+  [
+   "错误：走完右边界后不判断 left <= right 就直接走左边界",
+   "正确：`if (left <= right)` 包住第 4 条 for",
+   "右边界收完后 right 等于 left 减一，左边界和右边界是同一列；输入 [[1],[2],[3]] 会输出 [1,2,3,3,2,1]"
+  ],
+  [
+   "错误：`matrix[col][top]` 或 `matrix[right][row]`，行列混用",
+   "正确：行下标只用 top/bottom/row，列下标只用 left/right/col，统一成 `matrix[row][col]` 的形状",
+   "四条 for 的循环变量一个是行一个是列，改写时最易顺手抄错；m≠n 时会直接数组越界"
+  ],
+  [
+   "错误：`while (top <= bottom)` 或 `while (left <= right)` 只写一个条件",
+   "正确：两个都要 `&&` 起来：`while (top <= bottom && left <= right)`",
+   "剥到内层可能只剩一行（left > right 但 top <= bottom）或只剩一列，单条件会让循环多转一圈，把已加过的元素再补一遍"
+  ]
+ ],
+ "range": "官方约束只有 1 ≤ m, n ≤ 10，总共最多 100 个格子，所以这题不考「能不能过」——就算写成 O((m·n)²) 也照样通过；它考的是四条边界收得干不干净。\n换成矩阵题的通用尺度看：若 m、n 都到 10^3（10^6 个格子），O(m·n) 仍是理论下界（每个元素至少得读一次），主解法正好卡在这个下界；而每圈重新扫全矩阵那类 O((m·n)²) 到 10^12，必然超时。\n主解法时间 O(m·n)：外层 while 最多跑 ⌈min(m,n)/2⌉ 圈，内层四条 for 合起来每圈恰好走该圈周长，所有圈加起来每个格子只被 add 一次，总操作数就是 m·n（本题 ≤ 100）。\n空间 O(1) 额外空间：只有 top/bottom/left/right 四个 int；返回的 result 必须装 m·n 个数，是题目要求，不算额外开销。",
+ "selfTest": [
+  "输入 [[1,2,3]]，把 `if (top <= bottom)` 整块删掉，输出会变成什么？是哪条 for 多加了、多加了几个数？",
+  "输入 [[1],[2],[3]]，四条 for 里有哪一条一次都没执行？为什么「没执行」反而是正确的？",
+  "m=4、n=7 时 while 最多转几圈？最后一圈实际走了哪几条边、几个格子？（提示：最后一圈不满四条边）",
+  "把 while 条件改成 `top < bottom && left < right`，哪个最小输入会开始出错？会漏掉哪些元素？",
+  "不看代码说清「每个格子恰好被 add 一次」的理由；如果某一圈转完后 result 长度一点没变，说明哪里写错了？"
+ ],
+ "signals": [
+  "题目要求按「顺时针/螺旋」把矩阵摊成一条序列、不能回头，返回长度固定是 m×n",
+  "矩阵是 m×n 矩形而非方阵，m 或 n 可能等于 1，所以下边、左边各要有一次边界判断",
+  "只读不改、不需要标记访问过的格子，方向永远按「上→右→下→左」固定右转，不由格子内容决定"
+ ],
+ "spaceComplexity": "O(1)",
+ "timeComplexity": "O(m·n)",
+ "trace": [
+  "先把四条边界设成最外圈：top=0、bottom=行数-1、left=0、right=列数-1，result 先空着。",
+  "沿 top 这一行从左到右把整行加进 result，然后 top 加一，最上面一行以后再也不碰。",
+  "沿 right 这一列从上到下把整列加进 result，然后 right 减一，最右一列也封掉。",
+  "先看 top 是否还小于等于 bottom：不成立说明刚走的就是最后一行，整条下边跳过（否则会倒着再加一遍）；成立才沿 bottom 行从右往左走，再 bottom 减一。",
+  "再看 left 是否还小于等于 right：不成立说明刚走的就是最后一列，整条左边跳过；成立才沿 left 列从下往上走，再 left 加一。",
+  "回到 while 判断，四条边界还围得出区域就继续剥下一圈，围不出就返回 result。"
+ ],
+ "variants": "· LC 59 螺旋矩阵 II：反着来，按螺旋顺序往 n×n 空矩阵里填 1..n²。识别信号是「输出是矩阵、数字连续递增」。骨架完全一样，把 `result.add(matrix[top][col])` 换成 `matrix[top][col] = current; current++;`（其余三条边同理）。\n· LC 885 螺旋矩阵 III：从 (rStart, cStart) 出发向外螺旋，不是从外圈剥。识别信号是「起点在中间 + 步长 1,1,2,2,3,3…」，边界收缩法失效，要按方向循环走。\n· LC 498 对角线遍历：识别信号是「沿对角线来回走」，用行下标加列下标分组，和四条边无关。\n· LC 48 旋转图像：识别信号是「原地改矩阵、90 度」，用转置加左右翻转，跟读顺序没关系。\n· 逆时针螺旋：把四条边顺序改成 上→左→下→右，对应的 top/left/bottom/right 缩进也跟着换位，其余不动。\n· 还有「螺旋填数后取指定位置」「螺旋打印非方阵外圈」等换皮，识别信号都是「顺序由外向内、只读不改、方向固定右转」。"
+}

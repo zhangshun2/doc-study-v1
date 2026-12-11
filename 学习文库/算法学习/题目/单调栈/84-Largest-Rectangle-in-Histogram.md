@@ -7,15 +7,16 @@ titleCn: "柱状图中最大的矩形"
 titleEn: "Largest Rectangle in Histogram"
 difficulty: "Hard"
 sourceUrl: "https://leetcode.cn/problems/largest-rectangle-in-histogram/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "07507caef42068adb86a95e1034afdc2ea46c821cd93627181d1ac56b6a8f5d1"
-sourceFactsSha256: "753498798efd0ec98ef4d7e7574de7d027d2ed446ceed78f0d3b76503072c4b4"
+sourceFactsSha256: "9584df2e5d63026d259081a93713a69268cd732216c46958cdb699df3f597b90"
 sourceSectionHashes:
-  description: "ba8ec9d343f2e76d149b4fadcd7e5748c85b8e46b59390c9007d57eb9949f42b"
-  examples: "9fad1924d0f7fe006fed2c4c9c1ddcf93bac75ae7c884ea27b9086fbf30ebb7a"
-  constraints: "31c8fd032832a79ed4409fbaa256437334bc9f216ed58e2872bf1eaa95f9f37e"
+  description: "861c31502aad49fca020fa1f7d60a586307990ba5390cab8d94a0c9527edb9e8"
+  examples: "05c03f8932352554c682f72aab42fbec05b7a3c32d0fe3613c3b79a4f3f130e7"
+  constraints: "efd456e2f5136f2c30a6a0797a1e5bcbfdfea0b6c8afffd01c28174b6582f279"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "08f686d285d93c6cf77c6f462fe9d0be07f9e10a331267e5f374dae5ad733a09"
+  tags: "20eb601d4b1230efdaa8757b34842f805628e254af8b232f6a82cd71600324b4"
   signature: "d83744c1add04581c03d744428feb9298f2e4550aaedbcc7f6b53fe4264d6e13"
   javaTemplate: "213df7119b646620ac73e735d2416b17e10ca342832bdb28b60d9de4c1bbeb91"
 primaryPattern: "单调栈"
@@ -23,7 +24,7 @@ topics: ["单调栈","栈","数组","区间最值查询"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Monotonic Stack 单调栈"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给定 *n* 个非负整数，用来表示柱状图中各个柱子的高度。每个柱子彼此相邻，且宽度为 1 。
@@ -57,7 +57,6 @@ independentAttempts: 0
 求在该柱状图中，能够勾勒出来的矩形的最大面积。
 
 ## 官方示例
-
 
 **示例 1:**
 
@@ -80,13 +79,11 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= heights.length <=10^5`
 
 - `0 <= heights[i] <= 10^4`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

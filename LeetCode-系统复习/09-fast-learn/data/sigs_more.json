@@ -1,0 +1,142 @@
+{
+ "generate-parentheses": {
+  "fid": "22",
+  "cn": "括号生成",
+  "slug": "generate-parentheses",
+  "diff": "Medium",
+  "java": "class Solution {\n    public List<String> generateParenthesis(int n) {\n        \n    }\n}"
+ },
+ "longest-common-subsequence": {
+  "fid": "1143",
+  "cn": "最长公共子序列",
+  "slug": "longest-common-subsequence",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int longestCommonSubsequence(String text1, String text2) {\n        \n    }\n}"
+ },
+ "jump-game": {
+  "fid": "55",
+  "cn": "跳跃游戏",
+  "slug": "jump-game",
+  "diff": "Medium",
+  "java": "class Solution {\n    public boolean canJump(int[] nums) {\n        \n    }\n}"
+ },
+ "minimum-path-sum": {
+  "fid": "64",
+  "cn": "最小路径和",
+  "slug": "minimum-path-sum",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int minPathSum(int[][] grid) {\n        \n    }\n}"
+ },
+ "merge-two-sorted-lists": {
+  "fid": "21",
+  "cn": "合并两个有序链表",
+  "slug": "merge-two-sorted-lists",
+  "diff": "Easy",
+  "java": "/**\n * Definition for singly-linked list.\n * public class ListNode {\n *     int val;\n *     ListNode next;\n *     ListNode() {}\n *     ListNode(int val) { this.val = val; }\n *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }\n * }\n */\nclass Solution {\n    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {\n        \n    }\n}"
+ },
+ "sort-an-array": {
+  "fid": "912",
+  "cn": "排序数组",
+  "slug": "sort-an-array",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int[] sortArray(int[] nums) {\n        \n    }\n}"
+ },
+ "remove-nth-node-from-end-of-list": {
+  "fid": "19",
+  "cn": "删除链表的倒数第 N 个结点",
+  "slug": "remove-nth-node-from-end-of-list",
+  "diff": "Medium",
+  "java": "/**\n * Definition for singly-linked list.\n * public class ListNode {\n *     int val;\n *     ListNode next;\n *     ListNode() {}\n *     ListNode(int val) { this.val = val; }\n *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }\n * }\n */\nclass Solution {\n    public ListNode removeNthFromEnd(ListNode head, int n) {\n        \n    }\n}"
+ },
+ "find-first-and-last-position-of-element-in-sorted-array": {
+  "fid": "34",
+  "cn": "在排序数组中查找元素的第一个和最后一个位置",
+  "slug": "find-first-and-last-position-of-element-in-sorted-array",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int[] searchRange(int[] nums, int target) {\n        \n    }\n}"
+ },
+ "trapping-rain-water": {
+  "fid": "42",
+  "cn": "接雨水",
+  "slug": "trapping-rain-water",
+  "diff": "Hard",
+  "java": "class Solution {\n    public int trap(int[] height) {\n        \n    }\n}"
+ },
+ "binary-search": {
+  "fid": "704",
+  "cn": "二分查找",
+  "slug": "binary-search",
+  "diff": "Easy",
+  "java": "class Solution {\n    public int search(int[] nums, int target) {\n        \n    }\n}"
+ },
+ "max-area-of-island": {
+  "fid": "695",
+  "cn": "岛屿的最大面积",
+  "slug": "max-area-of-island",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int maxAreaOfIsland(int[][] grid) {\n        \n    }\n}"
+ },
+ "single-number-iii": {
+  "fid": "260",
+  "cn": "只出现一次的数字 III",
+  "slug": "single-number-iii",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int[] singleNumber(int[] nums) {\n        \n    }\n}"
+ },
+ "minimum-size-subarray-sum": {
+  "fid": "209",
+  "cn": "长度最小的子数组",
+  "slug": "minimum-size-subarray-sum",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int minSubArrayLen(int target, int[] nums) {\n        \n    }\n}"
+ },
+ "3sum-closest": {
+  "fid": "16",
+  "cn": "最接近的三数之和",
+  "slug": "3sum-closest",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int threeSumClosest(int[] nums, int target) {\n        \n    }\n}"
+ },
+ "diagonal-traverse": {
+  "fid": "498",
+  "cn": "对角线遍历",
+  "slug": "diagonal-traverse",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int[] findDiagonalOrder(int[][] mat) {\n        \n    }\n}"
+ },
+ "corporate-flight-bookings": {
+  "fid": "1109",
+  "cn": "航班预订统计",
+  "slug": "corporate-flight-bookings",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int[] corpFlightBookings(int[][] bookings, int n) {\n        \n    }\n}"
+ },
+ "maximum-profit-in-job-scheduling": {
+  "fid": "1235",
+  "cn": "规划兼职工作",
+  "slug": "maximum-profit-in-job-scheduling",
+  "diff": "Hard",
+  "java": "class Solution {\n    public int jobScheduling(int[] startTime, int[] endTime, int[] profit) {\n        \n    }\n}"
+ },
+ "find-words-that-can-be-formed-by-characters": {
+  "fid": "1160",
+  "cn": "拼写单词",
+  "slug": "find-words-that-can-be-formed-by-characters",
+  "diff": "Easy",
+  "java": "class Solution {\n    public int countCharacters(String[] words, String chars) {\n        \n    }\n}"
+ },
+ "heaters": {
+  "fid": "475",
+  "cn": "供暖器",
+  "slug": "heaters",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int findRadius(int[] houses, int[] heaters) {\n        \n    }\n}"
+ },
+ "count-of-smaller-numbers-after-self": {
+  "fid": "315",
+  "cn": "计算右侧小于当前元素的个数",
+  "slug": "count-of-smaller-numbers-after-self",
+  "diff": "Hard",
+  "java": "class Solution {\n    public List<Integer> countSmaller(int[] nums) {\n        \n    }\n}"
+ }
+}

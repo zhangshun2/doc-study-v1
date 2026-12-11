@@ -7,15 +7,16 @@ titleCn: "只出现一次的数字"
 titleEn: "Single Number"
 difficulty: "Easy"
 sourceUrl: "https://leetcode.cn/problems/single-number/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "f9a952a56c214d39369940bf77ddeb461e04331e73b210e4e62977132dee2e6b"
-sourceFactsSha256: "7c0ce70d1411921347d6a44307a2bc172fbd08c84858b0780bf7b2ab3f640b41"
+sourceFactsSha256: "21261e06dd8bddc081d62a9d0d9a71bd53d676ec1a7efb125af69d062f76c74c"
 sourceSectionHashes:
-  description: "d84c9b2b3ae281a3db426382ab04f9212da56c95a734db26bd1b158c916588f1"
-  examples: "d18e8b24aebcc62fe3532f5458fabbcf163154126569675b550ad817e79aef85"
-  constraints: "0b863f17079a348cb3240d0247180b15d065cbeb99ccdd0fac7f664874ec688c"
+  description: "63aa4304e569967cd01da3e627b8ba52ad862981a47c8eaaab4bdceafed54e8a"
+  examples: "1396ca81238b0763897f5b68d419eebfb38fd85033af22ce4d4afdae281d899d"
+  constraints: "93f1b592660deb34244c4ccff977b95790a5f9246e74f3f51a89276addcbefb8"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "331b388b44cdabadb7f98b03284317ca50b4eb7f2b601618942b21313344acf1"
-  tags: "1514ed2991512f27ae51d8c4e87837c6786c3b4e9d902768a10a4b7a6c72aad9"
+  tags: "6ce711eb46ddd2e4edeb7d92f781d6fc376d8e2fc7a2a91332290ed33841a282"
   signature: "ba9d33c5dc5aa664524bcb523f26f364ea062492e03d59dc37f2aa954d5b1688"
   javaTemplate: "a7a4b88db6877c5fbb05991b91ff57e6260cf47960e709f4c13c3044913c6c3a"
 primaryPattern: "位运算"
@@ -23,7 +24,7 @@ topics: ["位运算","数组"]
 priority: "P1"
 checklistPriorities: ["P1"]
 checklistTags: ["Bit Manipulation 位运算"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -48,7 +49,6 @@ independentAttempts: 0
 - 主模型：异或消去成对元素
 
 ## 官方题意（LeetCode 中文题面）
-
 
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
@@ -76,11 +76,9 @@ independentAttempts: 0
 
 ## 官方示例
 
-
 官方题面未单独列出示例。
 
 ## 官方约束
-
 
 - `1 <= nums.length <= 3 * 10^4`
 
@@ -89,7 +87,6 @@ independentAttempts: 0
 - 除了某个元素只出现一次以外，其余每个元素均出现两次。
 
 ## 官方额外提示
-
 
 > 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 

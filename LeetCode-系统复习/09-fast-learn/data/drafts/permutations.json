@@ -1,0 +1,91 @@
+{
+ "complexity": [
+  [
+   "暴力：枚举 n^n 个序列 + 逐个判重",
+   "n = 6 时 6^6 = 46656 个候选，每个判重 O(n)，约 2.8×10^5 次操作；能过，但 98.5% 的候选是无效的。"
+  ],
+  [
+   "回溯（主解法）",
+   "时间 O(n·n!)：n! 个叶子各复制一次 path 花 O(n)，递归内部 for 循环总节点数约 e·n!，同阶；空间 O(n)。"
+  ],
+  [
+   "结果集本身",
+   "O(n·n!)，这是题目要求必须付的输出代价，任何做法都省不掉。"
+  ]
+ ],
+ "decisions": [
+  [
+   "用回溯三段式（做选择 → 递归 → 撤销选择），不用 next_permutation 迭代",
+   "next_permutation 要先排序、还要处理「下一个」的边界，逻辑绕且难默写；回溯的骨架固定，任何「枚举所有方案」的题都能套。"
+  ],
+  [
+   "用 boolean[] used 按「下标」标记，不在 path 里做 contains 判断",
+   "used[i] 是 O(1) 且语义就是「这个位置的数还没被选过」；path.contains 是 O(n) 线性扫描，写起来也更容易把值相等和下标混为一谈。"
+  ],
+  [
+   "终止条件用 path.size() == nums.length，不用「for 循环自然结束」",
+   "这样每个叶子恰好被收一次，不多不少；靠循环结束去判断会漏掉最后一层的收集时机。"
+  ],
+  [
+   "收结果必须 new ArrayList<>(path)，不能直接 add(path)",
+   "path 是全程复用的同一个对象，直接 add 会让所有答案指向它，回溯结束时它已被清空，最终只剩一堆空列表。"
+  ],
+  [
+   "撤销时 path.remove 和 used[i] = false 严格成对，且写在递归调用返回后的第一行",
+   "回溯的正确性完全依赖「进去什么样、出来什么样」；两步少一步或顺序错位，后面所有分支都带着脏状态跑。"
+  ]
+ ],
+ "evolution": "最笨：把「长度为 n 的序列」全部枚举出来，一共 n^n 个，再逐个检查「每个数是否恰好出现一次」。n = 6 时是 46656 个候选，而有效排列只有 720 个，即 98.5% 的工作是白做的，判重本身还要再花 O(n)。\n第一步改进：与其「先造出来再淘汰」，不如在填每一位时就只从没用过的数里挑 —— 引入 used 数组，候选从 n^n 直接压到 n!，那 98.5% 的无效分支在产生之前就被掐掉了，这是本题唯一一次、也是决定性的去重。\n第二步看清结构：第 k 层可选的数只剩 n − k 个，于是每层分支数依次是 n、n−1、…、1，乘起来正好 n!，树形结构天生不重不漏，连「判重」这个动作都不需要存在。\n主解法就是这棵树的一次 DFS：n = 6 时节点总数 1 + 6 + 30 + 120 + 360 + 720 + 720 = 1957，叶子 720 个，每个叶子复制一次长度为 6 的 path，总操作量在万级以内，瞬间完成。",
+ "hook": "填满就收，用过就标，回头就撤",
+ "idea": "全排列就是在 n 个格子里依次挑一个还没用过的数，每条从根到叶的路径就是一种答案；回溯就是把整棵决策树走一遍，回头时把现场恢复原样。",
+ "java": "import java.util.ArrayList;\nimport java.util.List;\n\nclass Solution {\n    public List<List<Integer>> permute(int[] nums) {\n        List<List<Integer>> result = new ArrayList<>();\n        List<Integer> path = new ArrayList<>();\n        boolean[] used = new boolean[nums.length];\n\n        // 从空排列出发，一层一层往后填数\n        backtrack(nums, used, path, result);\n        return result;\n    }\n\n    private void backtrack(int[] nums, boolean[] used, List<Integer> path, List<List<Integer>> result) {\n        // 已经填满 n 位，说明凑出一个完整排列，复制一份收进结果\n        if (path.size() == nums.length) {\n            result.add(new ArrayList<>(path));\n            return;\n        }\n\n        // 这一位依次尝试每个还没用过的数\n        for (int i = 0; i < nums.length; i++) {\n            if (used[i]) {\n                continue;\n            }\n\n            // 做出选择：把这个数标记为已用，并放进当前路径\n            used[i] = true;\n            path.add(nums[i]);\n\n            // 带着这个选择去填下一位\n            backtrack(nums, used, path, result);\n\n            // 撤销选择：把这一位腾出来，换下一个数再试\n            path.remove(path.size() - 1);\n            used[i] = false;\n        }\n    }\n}",
+ "mainSolution": "回溯 + used 数组",
+ "pitfalls": [
+  [
+   "result.add(path)",
+   "result.add(new ArrayList<>(path))",
+   "path 是同一个对象反复增删，直接 add 存的是引用；回溯跑完 path 已被清空，结果里全是空列表（或全是同一份）。"
+  ],
+  [
+   "path.remove(nums[i])",
+   "path.remove(path.size() - 1)",
+   "List<Integer> 有两个 remove 重载，传 int 走的是「删下标」而不是「删值」：nums = [1,2,3] 时 remove(1) 会删掉下标 1 的 2，甚至 remove(3) 直接下标越界。"
+  ],
+  [
+   "漏写 if (used[i]) continue;",
+   "循环开头先判 used，已用就跳过",
+   "不判已用，每个位置都放 n 种可能，输出会从 n! 条膨胀成 n^n 条，出现 [1,1,1] 这种非法排列。"
+  ],
+  [
+   "撤销只做一半：只 path.remove 忘了 used[i] = false（或反过来）",
+   "两步成对写，且紧跟在递归调用返回之后",
+   "只 remove 不撤 used：从第二层起所有数都被当成用过，n = 3 时只能输出 [1,2,3] 一条；只撤 used 不 remove：path 越积越长，长度判断立刻失真。"
+  ]
+ ],
+ "range": "n ≤ 6 ⇒ n! ≤ 720，答案总共就 720 条、每条 6 个数，输出规模约 4×10^3 个整数。\n这句话的意思是：数据范围小到「可以放心枚举整棵决策树」，这题不考优化，只考回溯写得对不对。\n复杂度对照：就算写最笨的 O(n^n) = 6^6 = 46656 个候选也能过；主解法 O(n·n!) = 720×6 ≈ 4.3×10^3，更轻松。即使 n 放大到 10（10! = 3.6×10^6），回溯也只是刚好吃紧，所以 n! 级算法在本题绝对安全。\n主解法时间 O(n·n!)：n! 来自叶子数（每个叶子收一次结果），乘 n 来自每个叶子 new ArrayList<>(path) 的复制；递归里那个 for 循环的总节点数约 e·n!（n = 6 时 1957 个），与 n! 同阶，不额外多一维。\n主解法空间 O(n)：递归深度最多 n、path 最多 n 个数、used 长度 n；返回的结果集 O(n·n!) 是题目要求必须付的输出代价，不计入算法空间。\n另外 -10 ≤ nums[i] ≤ 10 与正负无关：本题不靠数值大小做任何下标映射或排序技巧。",
+ "selfTest": [
+  "把 result.add(new ArrayList<>(path)) 改成 result.add(path)，nums = [1,2] 时最后打印出什么？为什么？",
+  "把 path.remove(path.size() - 1) 换成 path.remove(nums[i])，nums = [1,2,3] 时第一次会删掉谁、或者直接抛什么异常？",
+  "这棵决策树一共有多少个节点（含根）？n = 4 时数出来是几个，和 4! = 24 是什么关系？",
+  "如果漏写 if (used[i]) continue;，返回的列表条数会从 n! 变成多少？举 n = 3 说明多出来的是哪些。",
+  "若 nums 允许重复（如 [1,1,2]），现在这份代码会输出几条、正确答案应是几条？需要补上哪一行判断？"
+ ],
+ "signals": [
+  "题目要「返回所有具体方案」而不是问方案个数、也不是求最优值 —— 必须枚举，直接想回溯。",
+  "n ≤ 6 这种小到反常的范围（答案最多 6! = 720 个）—— 出题人就是在允许你把整棵决策树走完。",
+  "元素互不相同、每个数恰好用一次 —— 一个 boolean[] used 就够，不需要排序去重的逻辑。"
+ ],
+ "spaceComplexity": "O(n)：递归栈深度 n + path 长度 n + used 长度 n（返回的结果集 O(n·n!) 不计入）。",
+ "timeComplexity": "O(n · n!)：n! 个叶子各复制一次 path，每次复制花 O(n)；树的总节点数约 e·n!，与 n! 同阶。",
+ "trace": [
+  "path 为空、used 全 false，第一层从 i = 0 开始扫三个候选。",
+  "i = 0 没用过 → used[0] = true、path = [1]，递归去填第二位。",
+  "第二位 i = 0 已用过跳过，i = 1 可用 → used[1] = true、path = [1,2]，再递归。",
+  "第三位只剩 i = 2 → path = [1,2,3]，size 等于 3，复制 [1,2,3] 进答案后立刻 return。",
+  "回到第二层撤销：path 收回 [1,2]，used[2] = false，循环已走完，再返回上一层。",
+  "回到第一层 path = [1] 那层撤销 2，i 继续走到 2 → path = [1,3]，同样走完拿到 [1,3,2]。",
+  "第一层 i = 0 的全部分支结束后撤销 1，换 i = 1 起头，依次产出 [2,1,3]、[2,3,1]。",
+  "最后 i = 2 起头，产出 [3,1,2]、[3,2,1]，合计 3! = 6 个，正好一一对应。"
+ ],
+ "variants": "① 全排列 II（含重复数字）：信号是「nums 可能重复」，先排序，再在循环里加 if (i > 0 && nums[i] == nums[i-1] && !used[i-1]) continue; ② 子集 / 组合总和：信号是「不要求用满所有元素」，改成每个节点都收结果、下一层从 start 开始而不是从 0 开始；③ 下一个排列：信号是「只要字典序的下一个」，不用回溯，找右边第一个升序对再反转后缀；④ 电话号码的字母组合 / 字母大小写全排列：信号是「每一位各有若干种独立选择」，同样是决策树 DFS，只是候选集换成每位的字符表而不是 used。"
+}

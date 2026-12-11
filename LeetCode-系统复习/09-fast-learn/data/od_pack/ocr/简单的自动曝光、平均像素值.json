@@ -1,0 +1,21 @@
+{
+ "file": "简单的自动曝光、平均像素值",
+ "title": "简单的自动曝光、平均像素值",
+ "slug": "简单的自动曝光、平均像素值",
+ "md_name": "简单的自动曝光、平均像素值.md",
+ "lang_tag": null,
+ "date": "2023-08-01",
+ "sections": {
+  "题目描述": "一个图像有n个像素点Q，存储在一个长度为n的数组img里，每个像素点的取值范围［0,255］的正整数。\n请你给图像每个像素点值加上一个整数k（可以是负数），得到新图newlmg，使得新图newimg的所有像素平均值最接近中位值128。\n请输出这个整数k。",
+  "输入描述": "n个整数，中间用至格分开",
+  "输出描述": "一个整数K",
+  "备注": "••1<=n <= 100\n•如有多个整数K都满足，输出小的那个k；\n•新图的像素值会自动截取到［0,255］范围。当新像素值<O，其值会更改为0；当新像素值>255，其值会更改为255；\n例女newImg=\"-1-2 256”，会自动更改为”00255”",
+  "用例": "0000\n输入\n128\n输出",
+  "说明": "四个像素值都为0\n129 130 129 130\n输入\n-2\n输出",
+  "题目解析": "本题如果用 暴力法Q 求解的话思路如下：\n首先输入的老图片的像素值，应该是符合要求的，即像素点应都在［0,255］范围内，因此像素点最小值为O，最大值为255。\n那么如果我们想让Q接近中位值128，则需要加上128。\n如果我们想让255接近中位值128，则需要减去127。\n因此，k的取值范围应该在-127到128之间，这样的话，就可以保证每一个点都能接近到中位值。\n那么我们就从-127遍历到128，然后将遍历值加到老图片的每一个像素值上，然后求平均值Q。\n如果我们想让255接近中位值128，则需要减去127。\n因此，k的取值范围应该在-127到128之间，这样的话，就可以保证每一个点都能接近到中位值。\n那么我们就从-127遍历到128，然后将遍历值加到老图片的每一个像素值上，然后 求平均值Q。\n需要注意的是，如果新图片的像素点值低于0，则取0，高于255，则取255\nJava"
+ },
+ "code": "import java.util.Arrays;\nimport java.util.Scanner;\npublic Class Main {\npublic static void main(String[] args){\nScanner sc = new Scanner(System.in);\nString str = sc.nextLine();\nInteger[] arr = Arrays.stream(str.split(\" \")).map(Integer::parseInt).toArray(Integer[]::new);\nSystem.out.printIn(getResult(arr));\npublic static int getResult(Integer[] arr){\nint len = arr.length;\ndouble minDiff= Integer.MAX_VALUES\nInteger ans = null;\nfor (int k=-127;K<= 128;k++){\ndouble sum = O;\nfor (Integer val:arr){\nint newval = val + k;\n// 新图的像素值会自动截软到T0,255]范固。当新像素值<O,其值会更改为0;当新像素值>255,其值会更改为255;\nnewval = Math.max(Q, Math.min(newval, 255));\nsum += newVal;\ndouble diff= Math.abs(sum / 1en - 128);\nif (diff《minDiff){\nminDiff= diff;\nans=k;\n} else if (diff == minDiff && ans [= null){\n//如有多个整数k部满足,辦出小的那个k\nans = Math.min(ans,K);\nreturn ans;\n影 文章知识点与官方知识档案匹配,可进一步学习相关知识\n算法技能树〉首页>概览50921 人正在系统学习中\n3 文章知识点与官方知识档案匹配,可进一步学习相关知识\n算法技能树〉首页>概览 50921 人正在系统学习中",
+ "code_lang": "java",
+ "raw": "华为校招机试-简单的自动曝光、平均像素值 （Java）\n原创】清水乐园\n● 于2023-08-01 00:04:29发布●15食收藏\n华为 开发语言\n华为od数据结构\n尊法\nOD\n华为OD机考 专栏收录该内容\n题目描述\n一个图像有n个像素点Q，存储在一个长度为n的数组img里，每个像素点的取值范围［0,255］的正整数。\n请你给图像每个像素点值加上一个整数k（可以是负数），得到新图newlmg，使得新图newimg的所有像素平均值最接近中位值128。\n请输出这个整数k。\n输入描述\nn个整数，中间用至格分开\n输出描述\n一个整数K\n备注\n••1<=n <= 100\n•如有多个整数K都满足，输出小的那个k；\n•新图的像素值会自动截取到［0,255］范围。当新像素值<O，其值会更改为0；当新像素值>255，其值会更改为255；\n例女newImg=\"-1-2 256”，会自动更改为”00255”\n用例\n0000\n输入\n128\n输出\n说明\n四个像素值都为0\n129 130 129 130\n输入\n-2\n输出\n说明\n-1的均值128.5，-2的均值为127.5，输出较小的数-2\n题目解析：\n本题如果用 暴力法Q 求解的话思路如下：\n首先输入的老图片的像素值，应该是符合要求的，即像素点应都在［0,255］范围内，因此像素点最小值为O，最大值为255。\n那么如果我们想让Q接近中位值128，则需要加上128。\n如果我们想让255接近中位值128，则需要减去127。\n因此，k的取值范围应该在-127到128之间，这样的话，就可以保证每一个点都能接近到中位值。\n那么我们就从-127遍历到128，然后将遍历值加到老图片的每一个像素值上，然后求平均值Q。\n如果我们想让255接近中位值128，则需要减去127。\n因此，k的取值范围应该在-127到128之间，这样的话，就可以保证每一个点都能接近到中位值。\n那么我们就从-127遍历到128，然后将遍历值加到老图片的每一个像素值上，然后 求平均值Q。\n需要注意的是，如果新图片的像素点值低于0，则取0，高于255，则取255\nJava\nimport java.util.Arrays；\nimport java.util.Scanner；\npublic Class Main ｛\npublic static void main（String［］ args）｛\nScanner sc = new Scanner（System.in）；\nString str = sc.nextLine（）；\n8\n9\nInteger［］ arr = Arrays.stream（str.split（\" \"））.map（Integer：：parseInt）.toArray（Integer［］：：new）；\n10\n11\nSystem.out.printIn（getResult（arr））；\n12\n13\n14\npublic static int getResult（Integer［］ arr）｛\n15\nint len = arr.length；\ndouble minDiff= Integer.MAX_VALUES\n16\nInteger ans = null；\n17\n18\n19\nfor （int k=-127;K<= 128；k++）｛\n20\ndouble sum = O；\n21\nfor （Integer val：arr）｛\nint newval = val + k；\n22\n23\n// 新图的像素值会自动截软到T0，255］范固。当新像素值<O，其值会更改为0；当新像素值>255，其值会更改为255；\n24\nnewval = Math.max（Q, Math.min（newval, 255））；\n25\nsum += newVal；\n26\n27\ndouble diff= Math.abs（sum ／ 1en - 128）；\n28\n29\n30\nif （diff《minDiff）｛\nminDiff= diff；\n31\nans=k；\n32\n｝ else if （diff == minDiff && ans 【= null）｛\n33\n34\n//如有多个整数k部满足，辦出小的那个k\n35\nans = Math.min（ans,K）；\n36\n37\n38\n39\nreturn ans；\n40\n41\n影 文章知识点与官方知识档案匹配，可进一步学习相关知识\n算法技能树〉首页＞概览50921 人正在系统学习中\n3 文章知识点与官方知识档案匹配，可进一步学习相关知识\n算法技能树〉首页＞概览 50921 人正在系统学习中",
+ "origin_title": "简单的自动曝光、平均像素值"
+}

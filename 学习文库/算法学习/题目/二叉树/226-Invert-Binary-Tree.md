@@ -7,15 +7,16 @@ titleCn: "翻转二叉树"
 titleEn: "Invert Binary Tree"
 difficulty: "Easy"
 sourceUrl: "https://leetcode.cn/problems/invert-binary-tree/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "3a2c823984b415501aff1ac4f2257b2dfedeab4d8af89187b689844378e4f5fb"
-sourceFactsSha256: "2edcd345fa15cf33650c40afed066b6e441dfd3720035e042799d8ef43c3fbcc"
+sourceFactsSha256: "76fc4d0f6f31804ec4bd930e305be38f094f2be154a129c7fdd3fa37dde9cf51"
 sourceSectionHashes:
-  description: "6eedd0f2a56f28a26d3e64447f0d1f1211722d3b95679f664e8cbdd94093cb81"
-  examples: "76fa6008340be3c19f4fb501469eae377776148eff2689f1988c26d37d36c31d"
-  constraints: "9e0a17d2b1cc64300af8cce9016263f1069d95a0b4647cc7e513ab9572ca9ea5"
+  description: "04d093b3c6720c7b534833dc3f8e6bccbbc56624555cb9f2ed6754171f29c88d"
+  examples: "bfab81968099e4e4b0028357274de54352c6b6fc7df7a7480b8eb6238ebe6754"
+  constraints: "e06a9d71b75d5811dcd96754d129e21ef32dbfc7868184722c0660137933552f"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "e32e72f81f8e5091ad0d0f02edb155a7a1704c2e9d85d0326ce177f50341d0ad"
+  tags: "476d574ca36beba88755bad315fc87934d7b0a6c68dba11798edf70eb247c61e"
   signature: "05e44277236dd78b27a1d5f4bc2f543f8027be2e27c8a77bbfba3b194ba84014"
   javaTemplate: "b3312a3a4e0af7ca19e9523697f20c7c7cbefa51c45a10a41e169bd0d736d3ad"
 primaryPattern: "二叉树"
@@ -23,7 +24,7 @@ topics: ["二叉树","树","深度优先搜索","广度优先搜索"]
 priority: "P2"
 checklistPriorities: ["P2"]
 checklistTags: ["Binary Tree 二叉树"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,13 +50,11 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一棵二叉树的根节点 `root` ，翻转这棵二叉树，并返回其根节点。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -84,13 +83,11 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - 树中节点数目范围在 `[0, 100]` 内
 
 - `-100 <= Node.val <= 100`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

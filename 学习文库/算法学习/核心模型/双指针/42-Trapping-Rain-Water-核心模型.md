@@ -14,7 +14,7 @@ topics: ["双指针", "栈", "数组", "动态规划", "单调栈"]
 priority: "P0"
 problemPath: "题目/双指针/42-Trapping-Rain-Water.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

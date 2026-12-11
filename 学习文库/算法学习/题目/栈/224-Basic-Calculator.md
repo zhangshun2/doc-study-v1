@@ -7,15 +7,16 @@ titleCn: "基本计算器"
 titleEn: "Basic Calculator"
 difficulty: "Hard"
 sourceUrl: "https://leetcode.cn/problems/basic-calculator/"
-sourceCheckedAt: "2026-10-04"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "88d18712de398667bba05b634f5c6260c1ef8bff7d9261965a4abba28ef26a88"
-sourceFactsSha256: "bb971ce00e613461c2178ef08685b34a86a6ae0421814dbaac8e78682c480977"
+sourceFactsSha256: "d1c4abbdb63f0975b95373a902d0ba329c5ee2bc9b505901dd4049557a513f41"
 sourceSectionHashes:
-  description: "34ac5e8803fcdbde93116b377978ea3c299bfe556a0f6c8996ebe0f059cb0e56"
-  examples: "1b3b5428ffd8a3e925bef8ed2dfb2f360d8224ee739ca15681de9ffdea7743b1"
-  constraints: "c805707b5f169e22a1f145f49cb58937a62380b8fdf8104c9e8c80d9409ac757"
+  description: "0bce5f6b1a102579a87e1f6c29dce273c9a87ab43687a41b3d3222bd4e1c101a"
+  examples: "89c90362298d9efe9a141195dd7052f8608840454d39be7d00e4470cd4ab930d"
+  constraints: "10cd9385f06f8d66aa50fc625f8df268fc34c760ac65d10c45e6714da5cbf163"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "0554f00f243191e00ffde9a011083758c2e07c70825949e3e677a259ac2a63e5"
+  tags: "d01e3d81a3af8f4322d3675a225f58b209c1a84ef57ca20c5f1206448a95c3f3"
   signature: "7b149bf160fe5cdc12c54a97965d0927b738828ebc68704abedbdc4264171d06"
   javaTemplate: "f198a2af5509329f52318a6f88d3cdfcfc8f1465e510f11df2478442144c3c5d"
 primaryPattern: "栈"
@@ -23,7 +24,7 @@ topics: ["栈","递归","数学","字符串"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Stack 栈","Recursion 递归","Math 数学"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -96,8 +97,6 @@ independentAttempts: 0
 - 每个数字和运行的计算将适合于一个有符号的 32位 整数
 
 ## 官方额外提示
-
-> 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 
 - 当前官方接口未提供额外算法提示。
 

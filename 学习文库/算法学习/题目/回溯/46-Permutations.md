@@ -7,23 +7,24 @@ titleCn: "全排列"
 titleEn: "Permutations"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/permutations/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "1446d1a6fbb15c0f4ffc7be08db4462d908128364fc89ac607214e0aad251677"
-sourceFactsSha256: "1a732a1314291077f8f881e3a49e852e03053b522636021581238190ab8e0921"
+sourceFactsSha256: "9a81e8418b4619e0cc9a16b1475497112fb16205f9f8f4910fcf1109d21e2375"
 sourceSectionHashes:
-  description: "9da45516cd6e08b0798cf33099a0d2ed165dce66374ef546d7b1df2e9f1489f2"
-  examples: "66fd32649e628c4b319cf3597e28d6d54174323f56385b7f956da989754c87a9"
-  constraints: "37e68cf0e2ca790a620a31fdd1420531afd865f7b48dec06b61a78b6d537bb82"
+  description: "be23a5e34a671e2519fab04cb341bdb9d2f60b1d2fe00642d689919f1c6b5b65"
+  examples: "f9ce9bd712128b3249be13adec221a61ab641bfcd6e40be21e55b0841c0ad370"
+  constraints: "59cd67b713458cbca10a9b2606eaa9a44fa0027378b1feb25616d0587f8fd0d5"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "a0247f5a796812355ac9dc9aa24024a2183d647092657060444cd66ecf2652fd"
-  signature: "ff98f3831d48f446514dbc62326546d83ff6a50a53b50dee9410ce647e2215b1"
+  tags: "ae5aefd1295654820cecedf0bae9ad1869c3f5decf80feab5168cdcac193b0e1"
+  signature: "9620586c933b2954acbde3b3641b2072bccde2cf1e7727f89cbdfd6265d3163e"
   javaTemplate: "9b58032c48f56b91c1c4b6c8da4beadefc36477d1c360f16110950e1f23bb4e6"
 primaryPattern: "回溯"
 topics: ["回溯","数组"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Backtracking 回溯"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,13 +51,11 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给定一个不含重复数字的数组 `nums` ，返回其 *所有可能的全排列* 。你可以 **按任意顺序** 返回答案。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -81,7 +80,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= nums.length <= 6`
 
 - `-10 <= nums[i] <= 10`
@@ -89,7 +87,6 @@ independentAttempts: 0
 - `nums` 中的所有整数 **互不相同**
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

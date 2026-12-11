@@ -1,0 +1,94 @@
+{
+ "complexity": [
+  [
+   "暴力",
+   "逐个起点取长度 m 的子串，重新统计 26 个字母再比较：时间 O(n·m)，n=m=3×10^4 时约 9×10^8 次操作，超时；空间 O(1)"
+  ],
+  [
+   "次优",
+   "窗口增量更新，但每步仍比较两个 26 桶数组：时间 O(26n) ≈ 7.8×10^5，能过，代码更长；空间 O(1)"
+  ],
+  [
+   "主解法",
+   "定长滑窗 + 超量左缩：时间 O(n+m)，空间 O(1)，只维护两个长度 26 的数组"
+  ]
+ ],
+ "decisions": [
+  [
+   "用 int[26] 而不是 HashMap",
+   "字符集固定为 26 个小写字母，c-'a' 直接当下标，没有哈希和装箱开销，needCount 还能全程只读复用"
+  ],
+  [
+   "用「超量就左缩」而不是「固定长度窗口每步显式移除 left 再比 26 个桶」",
+   "前者只需盯住刚进来的那一个字母，判断退化成一次整数比较；后者每步都要遍历两个数组"
+  ],
+  [
+   "缩窗口用 while 而不是 if",
+   "一次右移可能挤掉多个左侧字母：p=\"abc\" 遇到 'e' 时要一路吐到空窗口，if 只吐一个必然留下超量"
+  ],
+  [
+   "长度判断放在缩窗口之后",
+   "缩完的窗口才是合法窗口，顺序颠倒会把超长或含超量字母的窗口误记成答案"
+  ],
+  [
+   "保留 s 比 p 短的提前返回",
+   "不写答案也对，但少跑一遍毫无意义的循环，也让「窗口长度永远够不到 p 长度」在代码里显式说清"
+  ]
+ ],
+ "evolution": "最笨的写法：枚举每个起点 i，取长度 m 的子串，重新数 26 个字母再和 p 的统计比。当 n=3×10^4、p 也接近 3×10^4 时，约 9×10^8 次字符访问，再加每轮 26 次比较，必超时。次优写法：保留 26 桶比较，只把「重新统计」换成「进一个、出一个」的增量更新，时间降到 26n ≈ 7.8×10^5，其实已经能过，但每步白做 26 次比较，代码也更长。最优写法再砍一刀：干脆不比 26 个桶，而是立一条不变量——窗口里任何字母都不得超过 needCount，一旦超量就从左边吐。于是判断变成「只看刚进来的那个字母」，一次整数比较搞定。两次重复工作被依次消除：先是重新统计（O(m) → O(1)），再是 26 桶对比（O(26) → O(1)），整体从 O(n·m) 降到 O(n)。",
+ "hook": "右进左吐，长度一到就记账",
+ "idea": "p 的长度就是窗口的固定长度：窗口右移时守住「任何字母的个数都不许超过 p 里的个数」这条不变量；长度一旦凑够 p 的长度、超量又不存在，就只能处处恰好相等，于是记下左端点。",
+ "java": "import java.util.ArrayList;\nimport java.util.List;\n\nclass Solution {\n    public List<Integer> findAnagrams(String s, String p) {\n        List<Integer> answer = new ArrayList<Integer>();\n        int sLength = s.length();\n        int pLength = p.length();\n\n        // 第一步：p 比 s 还长，不可能存在等长的异位词子串，直接返回空表\n        if (sLength < pLength) {\n            return answer;\n        }\n\n        // needCount：p 里每个字母需要几个；windowCount：当前窗口里每个字母已经放了几个\n        int[] needCount = new int[26];\n        int[] windowCount = new int[26];\n\n        // 第二步：把 p 的字母需求统计出来，作为整道题的判断标准\n        for (int index = 0; index < pLength; index++) {\n            int charIndex = p.charAt(index) - 'a';\n            needCount[charIndex]++;\n        }\n\n        int left = 0;\n        for (int right = 0; right < sLength; right++) {\n            int rightChar = s.charAt(right) - 'a';\n\n            // 第三步：右端吞进一个新字母\n            windowCount[rightChar]++;\n\n            // 第四步：新进来的字母可能超量（p 里没有的字母需求量是 0，一进来就超量），\n            // 所以从左边不停吐字母，直到这个字母不再超量为止。\n            // 吐完以后，窗口里任何字母都不会比 p 里更多。\n            while (windowCount[rightChar] > needCount[rightChar]) {\n                int leftChar = s.charAt(left) - 'a';\n                windowCount[leftChar]--;\n                left++;\n            }\n\n            // 第五步：窗口长度正好等于 p 的长度，而此时又没有字母超量，\n            // 说明 26 个字母的个数全部恰好相等，这就是一个异位词子串\n            if (right - left + 1 == pLength) {\n                answer.add(left);\n            }\n        }\n\n        return answer;\n    }\n}",
+ "mainSolution": "定长滑窗 + 超量左缩",
+ "pitfalls": [
+  [
+   "缩窗口写成 if",
+   "if (windowCount[rightChar] > needCount[rightChar]) { windowCount[leftChar]--; left++; }",
+   "while (windowCount[rightChar] > needCount[rightChar]) { ... }",
+   "一次右移可能挤掉多个左侧字母。s=\"baa\"、p=\"ab\" 时 right 到第二个 'a'，吐掉 'b' 后 a 仍多一个，长度凑够就误报"
+  ],
+  [
+   "先判长度再缩窗口",
+   "if (right - left + 1 == pLength) answer.add(left); 然后才 while 缩左",
+   "先 while 缩到不超量，再判断 right - left + 1 == pLength",
+   "判断时窗口里可能还留着超量字母，答案会多；合法长度必须建立在合法计数之上"
+  ],
+  [
+   "缩左时减错数组",
+   "needCount[leftChar]--",
+   "windowCount[leftChar]--",
+   "needCount 是判断标准，全程只读；一旦被减，整道题的标准就永久坏了，后面全错"
+  ],
+  [
+   "用 HashSet 给答案去重",
+   "Set<Integer> answer = new HashSet<Integer>();",
+   "List<Integer> answer = new ArrayList<Integer>();",
+   "示例 2 的 s=\"abab\"、p=\"ab\" 期望 [0,1,2]，合法起点本来就允许连续出现，去重直接丢答案"
+  ]
+ ],
+ "range": "① 数据量：s、p 长度都 ≤ 3×10^4，字符集只有 26 个小写字母。② 复杂度预算：n·m 最坏约 9×10^8，暴力逐窗口重统计在 Java 里必超时；O(n log n) 或 O(n) 都安全，O(26n) 也可接受（26 视作常数）。③ 主解法：时间 O(n + m)——外层 for 让 right 走 n 步，内层 while 让 left 单调右移、总共最多 n 步，两层合起来仍是 O(n)，不是 O(n²)；空间 O(1)，只有两个长度 26 的 int 数组（答案列表不计入辅助空间）。④ 无递归，无栈深风险。",
+ "selfTest": [
+  "内层 while 明明嵌在 for 里，为什么总复杂度仍是 O(n)？请指出是哪个量的单调性保证了内层总次数不超过 n。",
+  "为什么「窗口内每个字母都不超过 needCount」加上「窗口长度等于 p 的长度」就能推出「每个字母恰好相等」？如果 p 里有重复字母（如 p=\"aab\"），这个论证还成立吗？",
+  "当 s[right] 是 p 里根本没出现的字母（如 p=\"abc\"，s[right]='e'）时，while 会把窗口吐成什么样？吐完后 left 和 right 是什么关系？长度判断为什么一定不成立？",
+  "对 s=\"abab\"、p=\"ab\" 手动走一遍，写出每一步的 right、windowCount（a 和 b 各几个）、left，以及哪几步记了答案。",
+  "如果改成「每步先加 right，窗口长度超过 p 长度就减 left，再比较两个 26 桶数组」，代码要多写什么？为什么现在这版能把整个数组比较省掉？"
+ ],
+ "signals": [
+  "要求找出所有满足字符统计条件的连续子串，且子串长度固定（等于另一个串的长度）",
+  "字符集只有小写字母（26 个），可以用 int[26] 计数代替哈希表",
+  "需要枚举 n 个等长子串，每个子串重新统计会到 O(n·m)，必须让相邻窗口之间只做增量更新"
+ ],
+ "spaceComplexity": "O(1)（两个长度 26 的 int 数组 + 常数个指针变量，与 n、m 无关；答案 List 属于输出，不计入辅助空间）",
+ "timeComplexity": "O(n + m)：right 指针单调扫过 s 共 n 步；left 指针单调右移、总共最多 n 步；内层 while 的总执行次数被 left 的总位移量卡住，所以虽然嵌套但仍是线性",
+ "trace": [
+  "先把 p 扫一遍，数出 needCount：每个字母需要在窗口里出现几次。",
+  "如果 s 比 p 短，直接返回空表，连循环都不进。",
+  "right 从 0 走到 sLength-1，每步先把 s[right] 这个字母计入 windowCount。",
+  "立刻检查这个新字母有没有超过 needCount；超了就从 left 处吐掉一个字母、left 右移，一直吐到它不超量为止。",
+  "因为只有刚进来的字母可能超量，这一步不会破坏其它字母的合法性，窗口内永远不会出现「比 p 还多」的字母。",
+  "吐完后看窗口长度 right - left + 1，正好等于 p 的长度就说明 26 个桶全部相等，把 left 记进答案。",
+  "接着 right 右移一格，重复吞—吐—记账，直到扫完 s。"
+ ],
+ "variants": "① 字符串的排列（LC 567）：只问「是否存在」，把 answer.add(left) 换成 return true，扫完返回 false。② 最小覆盖子串（LC 76）：长度不再固定，不变量从「不超量」改成「覆盖全部 need」，再加一个 matchCount 记已满足的字母种数。③ 无重复字符的最长子串（LC 3）：need 全是 1，超量条件退化成「窗口内出现重复」，长度判断换成取最大值。④ 至多含 K 个不同字符的最长子串：need 换成「种类数 ≤ K」这一条全局约束。识别信号：题干出现「异位词 / 排列 / 包含全部字符 / 连续子串 + 字符计数」，就是定长或变长滑窗。"
+}

@@ -7,15 +7,16 @@ titleCn: "回文数"
 titleEn: "Palindrome Number"
 difficulty: "Easy"
 sourceUrl: "https://leetcode.cn/problems/palindrome-number/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "668e9d558247c7833fbdf04798e1d091b20ac0ddc0f4050a0b7e56b40d80453b"
-sourceFactsSha256: "ca1cfae1e1839f6fcfa4d7d1b8a4bca65aa1cf737b673d0c623385a8ba57ec47"
+sourceFactsSha256: "85f9cf47b9853e404d05cc0fb9a6eeeb8a3c7fbe3ff5c07ab8744a5e9660ff42"
 sourceSectionHashes:
-  description: "5d694343fdd17677e123f7e4008a96d62d7197114095b6cca83ed4265ec7db98"
-  examples: "fe681893e6dee03b82b6290ba562d04b6c011342d596be83b48f492bf3977bd8"
-  constraints: "e8c94647d605c9d0ccd5148d1ea2df6ff629f793c121ba39bb8da7e3bee4c73e"
+  description: "6d0117932e2427a8528b61a5f12199b7f79588059573613081a22f24205587a6"
+  examples: "2f9678d541a4a785b71ab0e24ae996b98645696ca15d11c577802faa372f59b9"
+  constraints: "e97b53aaec9fcaae26cf29fd78fe536f44dc71136a84e1589a4c68bbdef4468c"
+  advanced: "a4dab8c86dc57e8ccd18b6f5259654ef7189270929e5232e6cb578bc00e9ae51"
   hints: "376694147b15f6753aeb2477a6964d3619c430bea1e6561ed9ebd7379d1b05aa"
-  tags: "06edb80c76ca31f042e090652428b3b46f710393d25f9c95e7e75d8d60e4fd1e"
+  tags: "9fe4b2fe50c2497584bdce5df746c5b3cd1c84bb42c64e0805da5f55e85b3d07"
   signature: "2a8a5124ab4aa7625762eb7956aec498379ea30ba200129e01b04a100ddfb78e"
   javaTemplate: "5d7cae0a49ec3de58d56de6af4d1a3c1b97769fd55e315e914886f3361ff2cd7"
 primaryPattern: "数学"
@@ -23,7 +24,7 @@ topics: ["数学"]
 priority: "P1"
 checklistPriorities: ["P1"]
 checklistTags: ["Math 数学"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个整数 `x` ，如果 `x` 是一个回文整数，返回 `true` ；否则，返回 `false` 。
@@ -59,7 +59,6 @@ independentAttempts: 0
 - 例如，`121` 是回文，而 `123` 不是。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -85,7 +84,6 @@ independentAttempts: 0
 ```
 
 ## 官方约束
-
 
 - `-2^31 <= x <= 2^31 - 1`
 
@@ -305,7 +303,6 @@ x / -1;      // 数学结果为 2^31，超出 int
 **进阶：**你能不将整数转为字符串来解决这个问题吗？
 
 ## 官方额外提示
-
 
 > 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 

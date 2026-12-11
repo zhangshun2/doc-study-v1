@@ -14,7 +14,7 @@ topics: ["回溯", "数组"]
 priority: "P0"
 problemPath: "题目/回溯/46-Permutations.md"
 deepDivePath: "建模专题/T0/46-Permutations-直观建模.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

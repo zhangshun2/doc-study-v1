@@ -14,7 +14,7 @@ topics: ["数组与哈希", "数组", "哈希表", "字符串", "排序"]
 priority: "P0"
 problemPath: "题目/数组与哈希/49-Group-Anagrams.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

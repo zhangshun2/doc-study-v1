@@ -1,0 +1,20 @@
+{
+ "file": "静态扫描",
+ "title": "静态扫描",
+ "slug": "静态扫描",
+ "md_name": "静态扫描.md",
+ "lang_tag": null,
+ "date": "2023-08-08",
+ "sections": {
+  "题目描述": "静态扫描可以快速识别源代码的缺陷，静态扫描的结果以扫描报告作为输出：\n1、文件扫描的成本和文件大小相关，如果文件大小为N，则扫描成本为N个金币Q\n2、扫描报告的缓存成本和文件大小无关，每缓存一个报告需要M个金币\n3、扫描报告缓存后，后继再碰到该文件则不需要扫描成本，直接获取缓存结果\n给出源代码文件标识序列和文件大小序列，求解采用合理的缓存策略Q，最少需要的金币数。",
+  "输入描述": "第一行为缓存一个报告金币数M,L≤=M ＜=100\n第二行为文件标识席列：F1,F2,F3..，Fn。\n第三行为文件大小序列：S1,S2,S3...Sn。",
+  "备注": "• 1<=N <= 10000\n•1<=Fi ＜=1000\n• 1<= Si<=10",
+  "输出描述": "采用合理的缓存策略，需要的最少金币数",
+  "用例": "5\n1221234\n输入\n1111111\n7\n输出",
+  "说明": "文件大小相同，扫描成本均为1个金币。缓存任意文件均不合算，因而最少成本为7金币。\n5\n输入\n222225222\n333331333\n9\n输出"
+ },
+ "code": "import java.util.Arrays;\n2 import java.util.HashMap;\nimport java.util.Scanner;\n●\n搜索\n评论\npublic Class Main {\npublic static void main(String[] args){\nScanner sC= new Scanner(System.in);\nint m = Integer.parseInt(sc.nextLine());\nInteger[]f=\nArrays.stream(sc.nextLine().split(\" \")).map(Integer::parseInt).toArray(Integer[]::new);\nIntegerl]S=\nArrays.stream(sc.nextLine().split(\"\"')).map(Integer::parseInt).toArray(Integer[]::new);\nSystem.out.printIn(getResult(m, f, s));\npublic static int getResult(int m, Integer[] f,Integer[]s){\n// count用于保存每个文件出现所次数\nHashMap<Integer, Integer> count= new HashMap<>();\n// size用于保存文件的大小,即扫描成本\nHashMap<Integer, Integer> size = new HashMap<>();\nfor (int i= 0; 1< f.length; 1++){\n/YR是文件标朗\nInteger k= f[i];\ncount.put(K, count.getorDefault(k,②)+1);\nsize.putIfAbsent(k, s[i]);\n}\nint ans= 0;\nfor(Integer k: count.keySet()){\n//选择每次都重新扫描昀成本和\n扫描一次+缓存所成本 中最小肠\nans += Math.min(count.get(k)* size,get(k),size.get(k)+ m);\nreturn ans;\n影 文章知识点与官方知识档案匹配,可进一步学习相关知识\n50921 人正在系统学习中\n筆法技能树〉首页》概览",
+ "code_lang": "java",
+ "raw": "为OD机试 -静态扫描 （Java）\n原创｜清水乐园●于2023-08-08 19:28:03发布●7收藏\nOD\n华为OD机考 专栏收录该内容\n题目描述\n静态扫描可以快速识别源代码的缺陷，静态扫描的结果以扫描报告作为输出：\n1、文件扫描的成本和文件大小相关，如果文件大小为N，则扫描成本为N个金币Q\n2、扫描报告的缓存成本和文件大小无关，每缓存一个报告需要M个金币\n3、扫描报告缓存后，后继再碰到该文件则不需要扫描成本，直接获取缓存结果\n给出源代码文件标识序列和文件大小序列，求解采用合理的缓存策略Q，最少需要的金币数。\n输入描述\n第一行为缓存一个报告金币数M,L≤=M ＜=100\n第二行为文件标识席列：F1,F2,F3..，Fn。\n第三行为文件大小序列：S1,S2,S3...Sn。\n备注：\n• 1<=N <= 10000\n•1<=Fi ＜=1000\n• 1<= Si<=10\n输出描述\n采用合理的缓存策略，需要的最少金币数\n用例\n5\n1221234\n输入\n1111111\n7\n输出\n说明\n文件大小相同，扫描成本均为1个金币。缓存任意文件均不合算，因而最少成本为7金币。\n5\n输入\n222225222\n333331333\n9\n输出\n说明\n9\n无\n说明\nJava\n1\nimport java.util.Arrays；\n2 import java.util.HashMap；\n3\nimport java.util.Scanner；\n4\n●\n搜索\n评论\n5\npublic Class Main ｛\n6\npublic static void main（String［］ args）｛\nScanner sC= new Scanner（System.in）；\n7\n8\n9\nint m = Integer.parseInt（sc.nextLine（））；\nInteger［］f=\n10\nArrays.stream（sc.nextLine（）.split（\" \"））.map（Integer：：parseInt）.toArray（Integer［］：：new）；\n11\n12\nIntegerl］S=\nArrays.stream（sc.nextLine（）.split（\"\"'））.map（Integer：：parseInt）.toArray（Integer［］：：new）；\n13\n14\n15\nSystem.out.printIn（getResult（m, f, s））；\n16\n17\n18\npublic static int getResult（int m, Integer［］ f,Integer［］s）｛\n// count用于保存每个文件出现所次数\n19\n20\nHashMap<Integer, Integer> count= new HashMap<>（）；\n// size用于保存文件的大小，即扫描成本\n21\n22\nHashMap<Integer, Integer> size = new HashMap<>（）；\n23\n24\nfor （int i= 0; 1< f.length; 1++）｛\n/YR是文件标朗\n25\n26\nInteger k= f［i］；\n27\ncount.put（K, count.getorDefault（k，②）+1）；\n28\nsize.putIfAbsent（k, s［i］）；\n｝\n29\n30\nint ans= 0；\n31\nfor（Integer k： count.keySet（））｛\n32\n33\n//选择每次都重新扫描昀成本和\n扫描一次+缓存所成本 中最小肠\nans += Math.min（count.get（k）* size,get（k），size.get（k）+ m）；\n34\n35\n36\nreturn ans；\n37\n38\n39\n影 文章知识点与官方知识档案匹配，可进一步学习相关知识\n50921 人正在系统学习中\n筆法技能树〉首页》概览",
+ "origin_title": "静态扫描"
+}

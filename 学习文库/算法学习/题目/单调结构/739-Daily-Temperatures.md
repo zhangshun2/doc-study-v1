@@ -7,15 +7,16 @@ titleCn: "每日温度"
 titleEn: "Daily Temperatures"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/daily-temperatures/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "8a04234d29feab196d50679d4076098255a591c57c43b30d58729c45f0222688"
-sourceFactsSha256: "0dbf4b73da59bf04fc87e0ae11a059ea2eab20aacf5b17b769c1a4a3172120de"
+sourceFactsSha256: "218452f392bd9df45d1ab11908c7619df34201dfd8265e8205ef8a92c9a6f16f"
 sourceSectionHashes:
-  description: "2fe03ac7ca619b32516e1fad2adde1c8df80efc0c095e4caac1cd6d8302e4cf6"
-  examples: "fc28ac81799e7a91862991de9a1011cbb2639476a3af223cc19722ee6288ea57"
-  constraints: "4c9bf6537fd9ef6fc78508a205657dfd58cbba70cce99b822498ffca08dce5b1"
+  description: "5a41841b110e235277be40fee0a3d96006af6392420d115492d10f6983441f62"
+  examples: "8dd4083815907e50eed3b3ad56383e633ded7db442cd2cae0da1a5bc95d0be7a"
+  constraints: "2daa799cc9b8fab4ce9623ecf964c474194bfafd8fb62664df9b4fb41a6cf5d7"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4ee69477854979a131fbdb1f5eb9c53fc4778751f2c585f94b86da5b343ce84d"
-  tags: "5db4e198a1a71cd76db7d102595f888734a20f9a3dac114362e3fe78d25d3390"
+  tags: "27f8fba10b0e1bc57e5517669b862511b5b29bdb7b5a838e4f7e0ae45a0888eb"
   signature: "46d7dad33f36a039a4b172278748fe00d0d197e1a484cffc940b788a7545a06c"
   javaTemplate: "db83ee8814be495e38335fe0b87b4f863bc5817ec873b3aae09451070b1ba0bd"
 primaryPattern: "单调结构"
@@ -23,7 +24,7 @@ topics: ["单调结构","栈","数组","单调栈"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Monotonic Stack 单调栈"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

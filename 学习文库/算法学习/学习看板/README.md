@@ -5,7 +5,7 @@ titleCn: "算法学习看板"
 topics: ["学习看板","复习","导航"]
 sourceUrl: null
 sourceCheckedAt: "2026-09-12"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

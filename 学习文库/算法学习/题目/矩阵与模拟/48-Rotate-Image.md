@@ -7,23 +7,24 @@ titleCn: "旋转图像"
 titleEn: "Rotate Image"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/rotate-image/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "ef47e808bc66c76fc756e0ef1108d71f626b2b4d21fc268f6ebd049d9a28ea0a"
-sourceFactsSha256: "c5e4567f556095615a3fc8b13a32ee1cba11ec37e17098e687c754d8f85ebd98"
+sourceFactsSha256: "c504d68c38a7623dab1cafb4a9bd4048da1df1cdea571e3b7bbaf62c4a3b2ec7"
 sourceSectionHashes:
-  description: "ecba824537ca67455ae16d70d8a5cc717ad4cde422fcbcba53bd4a3e11cd0094"
-  examples: "954b5051be874ec978f32ee50608ae7b327d176b1f6eb07517f1b5aa9b43251e"
-  constraints: "3e278577d6bcc006d4e7c8d65ac448f7a6b9e0214ae5458b1cf45c06723321fa"
+  description: "6f12fb5ba8fe16f3e913dcff489dc41566170854c7b26731c1610ee2605be96b"
+  examples: "cb012efc49ad35b8ea6bee29b7ebc7876b66afc107d0bb09e16181431f14730b"
+  constraints: "a634a7f66f4aaf2c19bd5f91210c9f17f7381052f770a79f388d251978210db9"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "0320862d6392266bdb12df5cbbd8b4c455d33ddb879a051e0bd2b54a74e32a61"
-  signature: "73c74a8a7a0a494f9e53d8b5950f2f915d027d0df844c5c97c8014ac2fca53b7"
+  tags: "56b3d511d7c026f2011c1739ef09f7215b14c1af1826abdc212919149383ebc4"
+  signature: "81bbb4937b87ad6e95fe77d77c3e6d193f1593551006d8db1404005e2908b6fa"
   javaTemplate: "e8d1ce79d44aa1cbd36ae5997ce530bc75b533ea924f342cca2d1c26fa4506bb"
 primaryPattern: "矩阵与模拟"
 topics: ["矩阵与模拟","数组","数学","矩阵"]
 priority: "P1"
 checklistPriorities: ["P1"]
 checklistTags: ["Matrix 矩阵"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,15 +50,13 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
-给定一个 *n *× *n* 的二维矩阵 `matrix` 表示一个图像。请你将图像顺时针旋转 90 度。
+给定一个 *n*× *n* 的二维矩阵 `matrix` 表示一个图像。请你将图像顺时针旋转 90 度。
 
 你必须在**[原地](https://baike.baidu.com/item/%E5%8E%9F%E5%9C%B0%E7%AE%97%E6%B3%95)** 旋转图像，这意味着你需要直接修改输入的二维矩阵。**请不要**使用另一个矩阵来旋转图像。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -79,7 +78,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `n == matrix.length == matrix[i].length`
 
 - `1 <= n <= 20`
@@ -87,7 +85,6 @@ independentAttempts: 0
 - `-1000 <= matrix[i][j] <= 1000`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

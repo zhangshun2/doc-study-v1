@@ -7,23 +7,24 @@ titleCn: "反转链表"
 titleEn: "Reverse Linked List"
 difficulty: "Easy"
 sourceUrl: "https://leetcode.cn/problems/reverse-linked-list/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "29204268c2d7cc385a2ff0ecd449e039e49bc75396bec596b46015573ba63ac7"
-sourceFactsSha256: "96c7cc26276c01c0fc9536730deae9e0ca098b00ffa35ab4f16c9117519e26d3"
+sourceFactsSha256: "61162a6a699025b62cc2755b457bc67157671e59973f2bfcc87d9f1d5d8880fa"
 sourceSectionHashes:
-  description: "7dcc5a70b72d7798e2289a12301ab2f074f28d6845a92fa0f4d8a8bb9a0e8221"
-  examples: "c1434896e1a77b075420e6c8c2cc9101be329618395e48a69c7347242642992d"
-  constraints: "c8edba821d6484d6561f1481d4213b9419de78b84af78bf49d3bbc8b43e90a18"
+  description: "4a55fd3f56073887ff4bfe21e9d62b7697ba30bd2ddc19db029a86af3005d76e"
+  examples: "663ecad4086140a977ff09a4f4ec72e64ba838e16af59f4806dce389e5965660"
+  constraints: "a3fc8a0bb5fae57d7af87dcde05d12ddeab7234dbc7f536f2f887f6bdbe81c4f"
+  advanced: "cda13123c8e3673b0595b0603f7e63932353acadf863205daa5ec5f25fdcac68"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "fbc2945614367e85ec03aacadb3529f7bdb94367d1550bad26a6b750388944c9"
-  signature: "1303ad6c9f6fd61e36e10cf54f71b0b1f18194c2baef88dae137d292c1764c5c"
+  tags: "5f04cc9e0736bfd4cbcd2316f8b65d72482695687a79532f016f8d557647e9ff"
+  signature: "ba2983d4df3c0dd16abbf89d1187d6bc6e642a0489d66a8237563160cf87ebf1"
   javaTemplate: "a3a325d2b2e01fe12730ac8157ff0300604d13654c56106179616929bb7ce702"
 primaryPattern: "链表"
 topics: ["链表","递归"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Linked List 链表","Recursion 递归"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,13 +51,11 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你单链表的头节点 `head` ，请你反转链表，并返回反转后的链表。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -85,7 +84,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - 链表中节点的数目范围是 `[0, 5000]`
 
 - `-5000 <= Node.val <= 5000`
@@ -93,7 +91,6 @@ independentAttempts: 0
 **进阶：**链表可以选用迭代或递归方式完成反转。你能否用两种方法解决这道题？
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

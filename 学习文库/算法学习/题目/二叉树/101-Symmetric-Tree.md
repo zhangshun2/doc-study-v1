@@ -7,15 +7,16 @@ titleCn: "对称二叉树"
 titleEn: "Symmetric Tree"
 difficulty: "Easy"
 sourceUrl: "https://leetcode.cn/problems/symmetric-tree/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "a9c3ba8a4aa8ab816c59a9d14760294c21fceba4d09efce43fe088a72e0780b6"
-sourceFactsSha256: "6df8091f2cca178a8377d3007f3c0f014d9020ed94b3d730894e70feec44e5fa"
+sourceFactsSha256: "7d703f13e79efc77a06255e9a6bb7e07bad8a6c735b7c219287e3b654a3108cf"
 sourceSectionHashes:
-  description: "30c36d5e1bb8109c3748f51db6c08ad1baf9e828c51a7defab5f361d8bbec6a0"
-  examples: "b7f0bf414bd4a0f194ae47d735680e8e65b36ff6bc9e23f040003b416ffc4b5c"
-  constraints: "f5574292d683aabec5ed5dfb196c2c5a8484895ea2e63edbe85ee029c5485921"
+  description: "2cf765089b66851af510c73d44ba259cf050a89d3fec33198f6ee8b7f31eea7e"
+  examples: "92a15bd30f16aeb5d7fd9d211e5eb844bf9825a2839e97fa389402d5228938fe"
+  constraints: "6a8a59655eefcf5cf320615218ba23c5db4919374c680e208b042a50ffebd71d"
+  advanced: "7fbb4699ffa05d925d69a96666f393d37e24912685313b06da98fdbb2f3254d8"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "e32e72f81f8e5091ad0d0f02edb155a7a1704c2e9d85d0326ce177f50341d0ad"
+  tags: "476d574ca36beba88755bad315fc87934d7b0a6c68dba11798edf70eb247c61e"
   signature: "d58c4e649a6897deb5a2beb898d4c440829e9bafb3504d201be53fd4717ede5c"
   javaTemplate: "80c5739526f45009debee9d5123ef99d1a3769b9229647b406b54fd0bf3ff018"
 primaryPattern: "二叉树"
@@ -23,7 +24,7 @@ topics: ["二叉树","树","深度优先搜索","广度优先搜索"]
 priority: "P2"
 checklistPriorities: ["P2"]
 checklistTags: ["Binary Tree 二叉树"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,13 +50,11 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个二叉树的根节点 `root` ， 检查它是否轴对称。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -77,7 +76,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - 树中节点数目在范围 `[1, 1000]` 内
 
 - `-100 <= Node.val <= 100`
@@ -85,7 +83,6 @@ independentAttempts: 0
 **进阶：**你可以运用递归和迭代两种方法解决这个问题吗？
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

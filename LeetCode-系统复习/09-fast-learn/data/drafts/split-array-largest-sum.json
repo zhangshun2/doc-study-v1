@@ -1,0 +1,88 @@
+{
+ "complexity": [
+  [
+   "暴力枚举切法",
+   "O(C(n-1, k-1) × n)",
+   "n=1000 时完全不可行"
+  ],
+  [
+   "区间 DP（次优）",
+   "时间 O(n²k)，空间 O(nk)",
+   "n=1000、k=50 约 5×10^7 次，能过但代码长"
+  ],
+  [
+   "二分答案 + 贪心（主解）",
+   "时间 O(n log(totalSum))，空间 O(1)",
+   "约 30×1000 = 3×10^4 次"
+  ]
+ ],
+ "decisions": [
+  [
+   "选「二分答案 + 贪心判定」，不选 DP",
+   "DP 是 O(n²k) 且要前缀和加两重循环；二分写法只有二十来行，复杂度还低两个数量级"
+  ],
+  [
+   "下界取 max(nums)，不取 0 或 1",
+   "canSplit 默认每个数都能单独成段，limit 小于某元素时不会报错，会把不可行误判成可行"
+  ],
+  [
+   "判定用 partCount <= k，不用 == k",
+   "上界很大时一段就装完全部，段数不足 k 依然合法：继续切开某段，最大值只会更小"
+  ],
+  [
+   "可行写 high = limit，不可行写 low = limit + 1",
+   "找的是第一个可行值；写成 low = limit 会在 high = low + 1 时原地打转，死循环"
+  ]
+ ],
+ "evolution": "最笨：枚举所有切法（在 n-1 个空隙里选 k-1 个），C(999, 49) 量级，n=1000 时完全不可能。\n次优：区间 DP，dp[i][j] 表示前 i 个数分 j 段的最小最大段和，转移要枚举最后一段的起点 t，dp[i][j] = min(max(dp[t][j-1], sum(t+1..i)))。复杂度 O(n²k)：n=1000、k=50 时是 1000×1000×50 = 5×10^7 次，能过但代码长、边界多。\n关键跳跃：DP 在「对每个 (i, j) 都重算一遍最优切分」，可题目只问最终那个数。反过来固定一个段和上界 limit，从左往右「能塞就塞」一次 O(n) 就能得到最少段数——这一步把 DP 的两维枚举压成了一次线性扫描。\n最后补上单调性：limit 越大，最少段数只会越少，所以「段数 ≤ k」关于 limit 单调。在 [max, sum] 上二分，约 30 轮 × O(n) = 3×10^4 次，比 DP 的 5×10^7 快了约一千倍，代码还只有二十来行。",
+ "hook": "二分猜段和，贪心数段数",
+ "idea": "不枚举怎么切，而是先猜一个「每段和的上界」，用一次贪心扫出最少要几段：段数 ≤ k 就说明这个上界可行。上界越大越容易可行，于是在 [max(nums), sum(nums)] 上二分出最小的可行上界。",
+ "java": "class Solution {\n    public int splitArray(int[] nums, int k) {\n        // 先扫一遍：答案不会小于最大单元素，也不会大于整个数组的和\n        int maxElement = 0;\n        int totalSum = 0;\n        for (int value : nums) {\n            maxElement = Math.max(maxElement, value);\n            totalSum += value;\n        }\n\n        // 在 [maxElement, totalSum] 里二分最小的「可行段和上界」\n        int low = maxElement;\n        int high = totalSum;\n        while (low < high) {\n            int limit = low + (high - low) / 2;\n            // 这个上界能切成不超过 k 段，说明答案不会比 limit 更大\n            if (canSplit(nums, limit, k)) {\n                high = limit;\n            } else {\n                // 切不出来，说明上界必须再放大\n                low = limit + 1;\n            }\n        }\n        // 此时 low == high，就是最小的可行上界\n        return low;\n    }\n\n    // 判定：段和上界为 limit 时，从左往右贪心，最少需要几段\n    private boolean canSplit(int[] nums, int limit, int k) {\n        int partCount = 1;\n        int currentSum = 0;\n        for (int value : nums) {\n            if (currentSum + value > limit) {\n                // 当前段塞不下这个数，只能在这里切一刀，让它自己开一段\n                partCount++;\n                currentSum = value;\n            } else {\n                // 还塞得下就继续累加：段数越少，越容易满足「不超过 k 段」\n                currentSum += value;\n            }\n        }\n        return partCount <= k;\n    }\n}",
+ "mainSolution": "二分答案 + 贪心判定",
+ "pitfalls": [
+  [
+   "`int low = 0;`",
+   "`int low = maxElement;`",
+   "canSplit 允许每个数自己成段，limit 小于某元素时它照样把该元素当一段且不报错。nums=[1,4,4], k=3 时 limit=1 得到 partCount=3 ≤ 3，判为可行，答案错成 1"
+  ],
+  [
+   "`return partCount == k;`",
+   "`return partCount <= k;`",
+   "limit 足够大时一段就能装完全部，partCount=1，但 k=2 依然合法（从中间切开即可）；用 == 会把大量可行解判成不可行，答案偏大"
+  ],
+  [
+   "可行时 `low = limit;`",
+   "可行时 `high = limit;`，不可行时 `low = limit + 1;`",
+   "当 high = low + 1 时 limit 恒等于 low，区间永远不缩小，死循环"
+  ],
+  [
+   "新开段写 `currentSum = 0;`",
+   "新开段写 `currentSum = value;`",
+   "当前这个数被丢掉了，段和偏小、段数偏少，判定过于宽松，答案偏小"
+  ]
+ ],
+ "range": "n ≤ 1000：O(n²) = 10^6 随便过，O(n²k) = 5×10^7 在 Java 里也能过；但枚举所有切法 C(n-1, k-1) 是天文数字，直接排除。\nnums[i] ≤ 10^6 且 n ≤ 1000 → 总和 ≤ 10^9，正好小于 int 上限 2.1×10^9，所以累加和、二分边界都能用 int；如果 nums[i] 再大或 n 再大就要换 long。\nk ≤ min(50, n)：这个上限只用来约束 DP 的段数维度，对二分法没有影响。\n主解时间 O(n log(totalSum))：瓶颈是 while (low < high) 的约 30 轮二分（log2(10^9) ≈ 30），每轮进 canSplit 走一趟单层 for 循环 O(n) = 1000，合计约 3×10^4 次操作；空间 O(1)，只用 partCount、currentSum、low、high 几个变量。",
+ "selfTest": [
+  "1. 为什么下界必须是 max(nums)？用 nums=[1,4,4], k=3 走一遍 low=1 的二分，指出 canSplit 在哪一步骗了你。",
+  "2. canSplit 为什么判 partCount <= k 而不是 == k？构造一个 partCount < k 但确实合法的例子，并说明多出来的段是怎么切出来的。",
+  "3. 为什么可行时写 high = limit，而不可行时写 low = limit + 1？这题二分找的是第一个可行值还是最后一个不可行值？",
+  "4. 把「能塞就塞」换成「尽量均分」再判定，答案还对吗？为什么从左往右贪心得到的就是最少段数？",
+  "5. 如果 nums 里允许负数，这套二分还成立吗？单调性和贪心分别在哪一步崩掉？"
+ ],
+ "signals": [
+  "题干出现「最大值最小 / 最小值最大」，要的答案是一个数值，而不是具体方案。",
+  "数组元素非负、要求分成「连续的 k 段」：一旦段和上界固定，从左往右「能塞就塞」就是段数最少的切法，可以 O(n) 判定。",
+  "答案区间能直接写出来且有单调性：上界 ≥ max(nums) 才有意义，≤ sum(nums) 一定够，越大越松。"
+ ],
+ "spaceComplexity": "O(1)",
+ "timeComplexity": "O(n log(totalSum))，约 30 轮 × 1000 = 3×10^4 次",
+ "trace": [
+  "1. 第一遍扫数组，顺手记下最大值 maxElement 和总和 totalSum，答案一定落在 [maxElement, totalSum] 里。",
+  "2. 取区间中点 limit = low + (high - low) / 2，把它当成假设的「每段和的允许上限」。",
+  "3. 进入 canSplit：段数 partCount 从 1 开始，当前段和 currentSum 从 0 开始，从左往右走。",
+  "4. 对每个数：currentSum + value > limit 就说明这段装不下，切一刀，partCount 加一，currentSum 改成 value；装得下就直接加进 currentSum。",
+  "5. 扫完返回 partCount <= k。成立说明 limit 够大方，把 high 收到 limit（保留它，因为可能就是答案）；不成立说明 limit 太小，把 low 抬到 limit + 1。",
+  "6. 区间每次砍一半，约 30 轮后 low == high，这个值就是最小可行的段和上界，返回它。"
+ ],
+ "variants": "同一套「二分答案 + 贪心判定」的换皮：LC 1011 在 D 天内送达包裹的能力（重量数组当 nums，天数当 k，判定同样是贪心数段）；LC 875 爱吃香蕉的珂珂（二分速度，判定改成累加每小时吃的堆数）；LC 1231 分享巧克力（反向：最大化最小甜度，二分下界 + 贪心切块）。识别信号：题干出现「最大/最小」的极值 + 「连续分段 / 按顺序处理」+ 给定阈值能 O(n) 贪心验证，就直接上二分答案。"
+}

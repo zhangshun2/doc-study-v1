@@ -7,15 +7,16 @@ titleCn: "前 K 个高频元素"
 titleEn: "Top K Frequent Elements"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/top-k-frequent-elements/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "ee3eaf4f4ac0a56d6496868addc2ea11bfedf662b61e9538e3dd16db8fe02d98"
-sourceFactsSha256: "57d470c4c316a3ece730dc46b6a103937d1456043a2353eafdecbf42b9d51277"
+sourceFactsSha256: "469c0cf0a33befbbd5bfc892128fc521c7eb73cf6384da6a096e9dfad8bc6300"
 sourceSectionHashes:
-  description: "4cce0cc64fc6087009362f4a48d021f1dc69641da9fdc1cae6c386040cc5a416"
-  examples: "78a0320f651fc107d794be70dd7c8d5cb01282b1bd8a531eb04723a3a406202c"
-  constraints: "08618092da00d1ad5dd16576a40d62129546fb0131579af7173faa083110b1de"
+  description: "46f1d2bec4ef0f813873f64e9fde66d3c24bac5212a2dc2533a67b00d4a29d22"
+  examples: "48f13a24e091273aa95d2981d6d51bb53d8b879b0952c7ddef1792fa2ccb6811"
+  constraints: "25ee4f3ef109a7e10aaee015e9bcc8fe700f22b05a1095e2df2ed3ad19fe037e"
+  advanced: "bced921a48d1f5ec50d65aa381a499b3a04573df58afdf613a6fee413cfee31d"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "ded0430d66f4f679d1cbdd5ec4d58f5bbf4e4545565f76e47a57263f35a7e233"
+  tags: "fe2981cbf1165059c0d39fc09c81b55f1df75a07fd666cd1f582f62adadb6a28"
   signature: "97ddc8ac86a99bae63b409f18bf3ae2a9e5996d9332591672ff730f10858a1db"
   javaTemplate: "c530dda464d57b260bccd96499c9e0c9a59d96322c7c2e3641af1fa54afb6300"
 primaryPattern: "堆与选择"
@@ -23,7 +24,7 @@ topics: ["堆与选择","数组","哈希表","分治","桶排序","计数","快�
 priority: "P0"
 checklistPriorities: ["P0","P2"]
 checklistTags: ["Heap (Priority Queue) 堆","Counting 计数","Bucket Sort 桶排序","Quickselect 快速选择"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,13 +50,11 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个整数数组 `nums` 和一个整数 `k` ，请你返回其中出现频率前 `k` 高的元素。你可以按 **任意顺序** 返回答案。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -77,7 +76,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= nums.length <= 10^5`
 
 - `-10^4 <= nums[i] <= 10^4`
@@ -86,10 +84,9 @@ independentAttempts: 0
 
 - 题目数据保证答案唯一，换句话说，数组中前 `k` 个高频元素的集合是唯一的
 
-**进阶：**你所设计算法的时间复杂度 **必须** 优于 `O(n log n)` ，其中 `n`* *是数组大小。
+**进阶：**你所设计算法的时间复杂度 **必须** 优于 `O(n log n)` ，其中 `n`**是数组大小。
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

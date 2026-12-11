@@ -7,15 +7,16 @@ titleCn: "逆波兰表达式求值"
 titleEn: "Evaluate Reverse Polish Notation"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/evaluate-reverse-polish-notation/"
-sourceCheckedAt: "2026-10-04"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "9be4fbdd8577e17f2eb9bb8f65c80f0bec0fb9ad01aa3bf025453b13393dc498"
-sourceFactsSha256: "6debbec6bbb1423b395a4327b01cbf1625a9615a74eddb96de1d5895a89b037a"
+sourceFactsSha256: "ad932a61e26fcceac7098bb7cd72547dbb6e83c9aaa33382b5d0375df13e4826"
 sourceSectionHashes:
-  description: "2394f64efe224fbe0c511d1b2b8d7e5453710bf0f0dbbb92aa170010cb7996b6"
-  examples: "74b0e9f998a91b211576f2e9b7d78dd4bec4df961cdafc72ffacd1f27d2e4fe3"
-  constraints: "778b8f44f864f4fc336f7c9c145c7548c3302f6a2055a3a80c69d51b18d57378"
+  description: "a79ce34d9fcf67dfaf305abb4ded289c7144ec7466b6da8a8ad93aa4d347ea38"
+  examples: "14d14a2f0dbb6eda14d71ec20a7073d752038ef5e734de99e599dbca6a85dbe7"
+  constraints: "671a86e70e83dd2a33e57b48e908bb2c07e839b56159313e184cf01ad5dbd70a"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "0745550be22d6e07e2c62dddf5b57ae36a80b12fe8112f90bf231b91d711d687"
+  tags: "d2ff0d3252013ffde9daae2e0e331973244fd82931bbcac63eef1f5c815e135f"
   signature: "7f3d09a95e19b693211c2c0c53d7ffe2b600a83fd3b47b1c57b1372fee776ac2"
   javaTemplate: "cbd9446686ea1d667c0d86f704813ff2edf801232cd2bba02f4cc0ee7449d34d"
 primaryPattern: "栈"
@@ -23,7 +24,7 @@ topics: ["栈","数组","数学"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Stack 栈","Array 数组","Math 数学"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -123,8 +124,6 @@ independentAttempts: 0
 - 适合用栈操作运算：遇到数字则入栈；遇到算符则取出栈顶两个数字进行计算，并将结果压入栈中
 
 ## 官方额外提示
-
-> 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 
 - 当前官方接口未提供额外算法提示。
 

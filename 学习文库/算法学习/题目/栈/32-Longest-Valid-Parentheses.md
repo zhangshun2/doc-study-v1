@@ -7,15 +7,16 @@ titleCn: "最长有效括号"
 titleEn: "Longest Valid Parentheses"
 difficulty: "Hard"
 sourceUrl: "https://leetcode.cn/problems/longest-valid-parentheses/"
-sourceCheckedAt: "2026-10-04"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "7a4ad0fb4128f43f0a2847aad4c47a96346b3f12dcc0e7bdef6efed5d8dda3a2"
-sourceFactsSha256: "eac3e76563b2fcb07a1d8de3ba76cad6a9f7595df8f681f939bef76ca16903fd"
+sourceFactsSha256: "0aa6858f14ebc19149b528e26c29d70571b6a77eef5bbf3e808153a7a161a0ca"
 sourceSectionHashes:
-  description: "20839bc21a07a22334ffc6ccec8e80bcd71992eb4c0d68ab75df76f1664c2517"
-  examples: "74a04c238eefdf29ae336b9a7242700195c51b294d7483bb65bb61c62c3a6f20"
-  constraints: "e43d11fe27b11663997c3f2e13182c661256adca807f4a6d58cfd1461415aa57"
+  description: "e12ac30497262153268f9f55e501ed5c8894260cc1665ae6ba93499b446bd6c8"
+  examples: "9130cb219c5f96d6cdfbe220efe646716e856855271c7a2e7c3e12aafb66d986"
+  constraints: "04ed0b90660da3041150b33c6acd8a51124ddbcfbd25e8ea3f2a72b40f4ca0cf"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "084fc4ccd34a331ffd0c719aca27e058929ff5c1b5865778ec59d2d17b7b6daf"
+  tags: "0ca7f2736205fc8dfb7c42a6c35ef360fa03d6643b3af4ad764168d704519ac8"
   signature: "61ef827a9ae24fd7e4d53321b750eb57bb0578bdc9521cccb88d31b182b8cc22"
   javaTemplate: "7d76c1e7dd456e89c0de5e9fdaf2b6e9182136bcef3af3e13e1775f0db7e139e"
 primaryPattern: "栈"
@@ -23,7 +24,7 @@ topics: ["栈","字符串","动态规划","括号序列"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Stack 栈","Dynamic Programming 动态规划"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -88,8 +89,6 @@ independentAttempts: 0
 - `s[i]` 为 `'('` 或 `')'`
 
 ## 官方额外提示
-
-> 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 
 - 当前官方接口未提供额外算法提示。
 

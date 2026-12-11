@@ -1,0 +1,19 @@
+{
+ "file": "任务总执行时长",
+ "title": "任务总执行时长",
+ "slug": "任务总执行时长",
+ "md_name": "任务总执行时长.md",
+ "lang_tag": null,
+ "date": "2023-08-01",
+ "sections": {
+  "题目描述": "任务编排服务负责对任务进行组合调度。\n参与编排的任务有两种类型，其中一种执行时长为taskA，另一种执行时长为taskB。\n任务一旦开始执行不能被打断，且任务可连续执行。\n服务每次可以编排num个任务。\n请编写一个方法，生成每次编排后的任务所有可能的总执行时长。",
+  "输入描述": "第1行输入分别为第1种任务执行时长taskA，\n第2种任务执行时长taskB，\n这次要编排的任务个数num，以逗号分隔。\n注：每种任务的数量都大于本次可以编排的任务数量\n•0<taskA\n• O< taskB\n• 0<=num ＜= 100000",
+  "输出描述": "数组形式返回所有总执行时时长，需要按从小到大排列。",
+  "用例": "输入\n1,2,3\n输出\n［3,4,5,6］",
+  "说明": "无\nJava"
+ },
+ "code": "import java.util.Arrays;\nimport java.util.Scanner;\nimport java.util.Treeset;\npublic class Main {\npublic static void main(String[] args){\nScanner sc = new Scanner(System.in);\nimport java.util.Treeset;\npublic class Main {\npublic static void main(Stringl] args){\nScanner SC= new Scanner(System.in);\nString str= sc.next();\nInteger[] arr = Arrays.stream(str.split(\",\")).map(Integer::parseInt).toArray(Integer[]:;new);\nSystem.out.println(getResult(arr[o],arr[1],arr[2]));\n子\npublic static String getResult(int taskA, int taskB, int num){\nif (num == 0) return “[]\";\nif (taskA == taskB){\nreturn Arrays.tostring(new int[] {taskA * num});\nTreeSet<Integer》 ans = new Treeset<>();\nfor(inti= O;i<= num; i++){\nans.add(taskA *i + taskB *(num - i));\nreturn ans.tostring();\n影文章知识点与官方知识档案匹配,可进一步学习相关知识\n算法技能树〉首页>概览50921 人正在系统学习中",
+ "code_lang": "java",
+ "raw": "华为OD机试 -任务总执行时长 （Java）\n● 于2023-08-01 22:16:44发布 ◎12 食收藏\n原创】清水乐园\n开发语言 算法\nJava\n￥59.90\n•\n华为OD机考 专栏收录该内容\n题目描述\n任务编排服务负责对任务进行组合调度。\n参与编排的任务有两种类型，其中一种执行时长为taskA，另一种执行时长为taskB。\n任务一旦开始执行不能被打断，且任务可连续执行。\n服务每次可以编排num个任务。\n请编写一个方法，生成每次编排后的任务所有可能的总执行时长。\n输入描述\n第1行输入分别为第1种任务执行时长taskA，\n第2种任务执行时长taskB，\n这次要编排的任务个数num，以逗号分隔。\n注：每种任务的数量都大于本次可以编排的任务数量\n•0<taskA\n• O< taskB\n• 0<=num ＜= 100000\n输出描述\n数组形式返回所有总执行时时长，需要按从小到大排列。\n用例\n输入\n1,2,3\n输出\n［3,4,5,6］\n说明\n无\nJava\nimport java.util.Arrays；\n2\nimport java.util.Scanner；\n3\nimport java.util.Treeset；\n4\n5\npublic class Main ｛\n6\npublic static void main（String［］ args）｛\nScanner sc = new Scanner（System.in）；\n7\n8\n3\nimport java.util.Treeset；\n4\n5\npublic class Main ｛\n6\npublic static void main（Stringl］ args）｛\nScanner SC= new Scanner（System.in）；\n7\n8\nString str= sc.next（）；\n9\n10\nInteger［］ arr = Arrays.stream（str.split（\"，\"））.map（Integer：：parseInt）.toArray（Integer［］：；new）；\n11\nSystem.out.println（getResult（arr［o］，arr［1］，arr［2］））；\n12\n子\n13\n14\n15\npublic static String getResult（int taskA, int taskB, int num）｛\nif （num == 0） return “［］\"；\n16\n17\n18\nif （taskA == taskB）｛\nreturn Arrays.tostring（new int［］ ｛taskA * num｝）；\n19\n20\n21\n22\nTreeSet<Integer》 ans = new Treeset<>（）；\n23\nfor（inti= O;i<= num; i++）｛\n24\nans.add（taskA *i + taskB *（num - i））；\n25\n26\nreturn ans.tostring（）；\n27\n28\n29\n影文章知识点与官方知识档案匹配，可进一步学习相关知识\n算法技能树〉首页＞概览50921 人正在系统学习中",
+ "origin_title": "任务总执行时长"
+}

@@ -21,7 +21,7 @@ primaryPattern: "动态规划"
 topics: ["动态规划","记忆化","数学"]
 priority: "P0"
 sourceProblem: "题目/动态规划/70-Climbing-Stairs.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

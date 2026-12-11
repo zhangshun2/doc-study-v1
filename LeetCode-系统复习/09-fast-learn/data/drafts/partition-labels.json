@@ -1,0 +1,47 @@
+{
+ "hook": "先记每个字母的最后位置，再扫一遍切段",
+ "idea": "同一字母必须落在同一段里，所以每段至少要覆盖到「段内所有字母的最后一次出现」。从头扫，边走边把段的右边界推到当前字母的最后位置；当走到右边界时，这一段就闭合了。",
+ "signals": [
+  "题目要求把序列切成尽可能多的段，且同一元素不能跨段",
+  "每个元素的约束只和「它最后一次出现的位置」有关",
+  "典型的「边扫边扩张右边界，走到边界就切」结构"
+ ],
+ "mainSolution": "记录最后位置 + 贪心切段",
+ "timeComplexity": "O(n)",
+ "spaceComplexity": "O(1)（字母表定长 26）",
+ "java": "import java.util.ArrayList;\nimport java.util.List;\n\nclass Solution {\n    public List<Integer> partitionLabels(String s) {\n        // 第一步：记录每个字母最后一次出现的下标\n        int[] lastIndex = new int[26];\n        for (int i = 0; i < s.length(); i++) {\n            char c = s.charAt(i);\n            lastIndex[c - 'a'] = i;\n        }\n\n        List<Integer> result = new ArrayList<>();\n\n        int segmentStart = 0;   // 当前段的起始下标\n        int segmentEnd = 0;     // 当前段必须延伸到的位置\n\n        for (int i = 0; i < s.length(); i++) {\n            char c = s.charAt(i);\n            int currentLast = lastIndex[c - 'a'];\n\n            // 当前字母的最后位置更靠后，段就必须延长\n            if (currentLast > segmentEnd) {\n                segmentEnd = currentLast;\n            }\n\n            // 已经走到段的右边界，说明这一段内所有字母都不会再出现，可以切了\n            if (i == segmentEnd) {\n                result.add(segmentEnd - segmentStart + 1);\n                segmentStart = i + 1;\n            }\n        }\n\n        return result;\n    }\n}",
+ "trace": [
+  "先扫一遍字符串，把每个字母最后一次出现的下标记进 lastIndex 数组。",
+  "segmentStart 记录当前段的开始位置，segmentEnd 记录当前段至少要延伸到哪。",
+  "从头开始遍历：取出当前字母的最后位置 currentLast。",
+  "如果 currentLast 比 segmentEnd 更靠后，说明这个字母在段尾之后还出现过，段必须延长到那里。",
+  "当遍历下标 i 正好等于 segmentEnd，说明段内所有字母的最后一次出现都已经走过，这一段可以闭合。",
+  "记下长度 segmentEnd - segmentStart + 1，把 segmentStart 移到下一格，继续。"
+ ],
+ "range": "1 ≤ s.length ≤ 500，全为小写字母。\n\n- n 只有 500，`O(n^2)` 甚至 `O(n^3)` 都能过，但这题的正解是 O(n)，值得按最优写。\n- 字母只有 26 种，lastIndex 是定长数组，空间 O(1)。\n- 主解法：一次统计最后位置 O(n)，一次扫描切段 O(n)，总共 O(n)。",
+ "evolution": "**最笨：暴力尝试每一刀。** 从位置 0 开始，尝试把第一段切在 1、2、3…，每切一刀就检查「第一段里的字母有没有在后面再出现」，没有才继续切下一段。每次检查要扫剩余字符串，最坏 O(n^3)。n = 500 时 1.25 × 10^8，能过但毫无必要。\n\n**第一步优化：把「有没有在后面再出现」变成查表。** 先花 O(n) 统计每个字母的最后位置。之后判断某段是否合法，只要看段内所有字母的最后位置是否都 ≤ 段尾，O(1) 就能查。\n\n**第二步优化：段尾可以边扫边推。** 不必先定好一段再验证，而是从段首开始扫，每遇到一个字母就把段尾推到 max(段尾, 该字母最后位置)。这个段尾只增不减，且一旦 i 追上它，就说明段内所有字母都不会越界了。\n\n**为什么这样切出来的段数最多：** 每次都是「能切的最早位置」就切。切得越早，剩余部分越长，能切出的段数不会更少——这是贪心的标准论证。而段的合法性由「段尾覆盖了所有字母的最后位置」保证，所以不会错。",
+ "decisions": [
+  ["用什么记最后位置", "int[26] 定长数组", "只有小写字母，数组下标即字母，比 HashMap 快且省"],
+  ["怎么确定段尾", "边扫边取 max(lastIndex[c])", "段内所有字母都要覆盖，取最大值才能保证不漏"],
+  ["什么时候切", "i == segmentEnd 时立刻切", "此刻段内字母全部走完，再往后延只会减少段数"],
+  ["段的长度怎么算", "segmentEnd - segmentStart + 1", "闭区间，别忘了 +1"]
+ ],
+ "complexity": [
+  ["暴力尝试每一刀", "O(n^3)", "O(1)", "n 小的时候能过，纯暴力"],
+  ["先算最后位置再验证每段", "O(n^2)", "O(1)", "思路清晰但多了一层循环"],
+  ["一次扫描贪心切段（主解法）", "O(n)", "O(1)", "最优，且代码最短"]
+ ],
+ "pitfalls": [
+  ["段尾更新写成 segmentEnd = currentLast", "用 if 比较后取较大值", "后面的字母最后位置可能更靠前，直接赋值会把段缩短，切出错"],
+  ["切段条件写成 i >= segmentEnd", "用 i == segmentEnd", "i 不会超过 segmentEnd（一旦超过说明前面就该切了），用 >= 逻辑上掩盖了 bug"],
+  ["长度算成 segmentEnd - segmentStart", "要 +1", "闭区间长度是右减左加一，少算一位"],
+  ["切完忘记更新 segmentStart", "segmentStart = i + 1", "下一段会从旧起点算长度，结果全错"]
+ ],
+ "selfTest": [
+  "为什么每次都在 i == segmentEnd 时立刻切？晚一点切会怎样？",
+  "用 \"ababcbacadefegdehijhklij\" 手走一遍，前三段分别是多长？",
+  "如果字符串里有大写字母，lastIndex 数组要开多大？",
+  "这题的贪心为什么能得到「最多的段数」？试着用交换论证说一下。"
+ ],
+ "variants": "| 变形 | 区别 | 做法 |\n|---|---|---|\n| 56 合并区间 | 区间是给定的，求合并结果 | 按左端点排序后合并 |\n| 435 无重叠区间 | 求最少删除多少个区间 | 按右端点排序贪心 |\n| 763 本题 | 区间由字母位置隐式给出 | 先算最后位置，再边扫边合并 |\n\n识别信号：题目出现「同一元素不能跨段」「切出最多段」→ 先求每个元素的影响范围，再贪心合并。"
+}

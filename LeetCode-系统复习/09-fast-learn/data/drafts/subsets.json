@@ -1,0 +1,94 @@
+{
+ "complexity": [
+  [
+   "暴力位枚举",
+   "时间 O(n·2^n)，空间 O(n·2^n)；每轮都要移位加掩码，可读性最差"
+  ],
+  [
+   "递归回溯",
+   "时间 O(n·2^n)，空间 O(n) 递归栈 + O(n·2^n) 输出；需要成对的 add / remove"
+  ],
+  [
+   "主解法 迭代倍增",
+   "时间 O(n·2^n)（外层 n 轮 × 内层累计 2^n 次复制），空间 O(n·2^n) 输出 + 额外 O(n)"
+  ]
+ ],
+ "decisions": [
+  [
+   "选迭代倍增，不选递归回溯",
+   "两者同为 O(n·2^n)，但迭代没有递归栈、没有 add/remove 的对称回退，闭卷默写最不容易漏行"
+  ],
+  [
+   "选「原地追加」，不选「每轮新建 next 列表」",
+   "省掉一份 O(2^n) 的临时空间，也少一层嵌套"
+  ],
+  [
+   "内层用 oldCount 快照，不直接写 result.size()",
+   "把「只处理老子集」这条语义显式写进代码，而不是靠循环求值时机碰巧成立"
+  ],
+  [
+   "用 for-each 取元素值，不用下标 for",
+   "本题只需要把「值」追加进子集，元素下标毫无用处"
+  ],
+  [
+   "复制时显式写 new ArrayList<Integer>(...)，不用 Arrays.asList 或直接引用",
+   "前者长度固定不能 add，后者会污染老子集"
+  ]
+ ],
+ "evolution": "① 最笨：枚举 mask 从 0 到 2^n - 1，逐位用 (mask >> j) & 1 判断选不选 nums[j]。n = 10 时是 1024 × 10 ≈ 10^4 次判断，能过，但位运算写法难默写、难调试，一改就错。\n② 次笨：递归回溯，每个下标分「选 / 不选」两支，走到叶子把 path 抄一份进结果。复杂度同样是 O(n·2^n)，但要成对维护 path.add 和 path.remove，少写回退那行就全错。\n③ 过渡写法：每轮新建一个 next 列表，先把老 result 全搬进 next，再把「老子集各加新元素」塞进 next，最后 result = next。正确，但白搭一份 2^n 的临时空间，还多一层嵌套循环。\n④ 关键一步：看清「加完 x 后的全部子集 = 老子集（原封不动） ∪ 老子集各加 x」。老子集本来就已经躺在 result 里，根本不用搬；只需把老的那一段逐个复制、末尾补 x、直接追加到同一个 result 尾部。这样消除了第③步「整份搬运老结果」这份纯重复工作，只剩「复制」这一件不可避免的事（每个输出必须是独立对象）。必须先用 oldCount 拍下老长度，否则新追加的会被当成老的一起再复制一遍，2^n 立刻变成爆炸。",
+ "hook": "空集打底，老集加新数翻倍",
+ "idea": "每个元素只有选或不选两种命运，所以答案必然是 2^n 个；而「选了 x 的全部子集」就是把「没选 x 的全部子集」各抄一份、末尾补 x。于是不必搜索，直接在结果表尾部复制老的一半。",
+ "java": "import java.util.ArrayList;\nimport java.util.List;\n\nclass Solution {\n    public List<List<Integer>> subsets(int[] nums) {\n        // 结果集先放入空子集：它代表「一个都不选」，是所有子集的种子\n        List<List<Integer>> result = new ArrayList<List<Integer>>();\n        List<Integer> emptySubset = new ArrayList<Integer>();\n        result.add(emptySubset);\n\n        // 每处理一个元素，已有子集数量就翻一倍，最终正好 2^n 个\n        for (int value : nums) {\n            // 先固定「老子集」的个数：本轮只复制这一批，新追加的不能被再复制\n            int oldCount = result.size();\n\n            for (int index = 0; index < oldCount; index++) {\n                // 复制一份老自己，这样才不会改动 result 里已有的那个子集\n                List<Integer> newSubset = new ArrayList<Integer>(result.get(index));\n                // 把当前元素接到副本末尾，就得到一个「选了 value」的新子集\n                newSubset.add(value);\n                // 老子集不动，新子集直接追加到 result 尾部\n                result.add(newSubset);\n            }\n        }\n\n        return result;\n    }\n}",
+ "mainSolution": "迭代倍增，原地复制追加",
+ "pitfalls": [
+  [
+   "内层循环条件写成动态长度",
+   "❌ for (int index = 0; index < result.size(); index++) { ... result.add(newSubset); }",
+   "✅ 先 int oldCount = result.size(); 再 for (int index = 0; index < oldCount; index++)",
+   "为什么错：result 在循环体内一直在变长，条件永远追不上，直接死循环；即使碰巧停下，也会把本轮新造的子集再复制一遍，得到 3^n 级别的错误结果"
+  ],
+  [
+   "复制写成直接引用",
+   "❌ List<Integer> newSubset = result.get(index); newSubset.add(value);",
+   "✅ List<Integer> newSubset = new ArrayList<Integer>(result.get(index));",
+   "为什么错：拿到的是同一个对象的引用，add 会改到 result 里那个老子集本身，结果出现大量重复且被污染的子集（比如空集也被塞进元素）"
+  ],
+  [
+   "忘记放空集这个种子",
+   "❌ List<List<Integer>> result = new ArrayList<List<Integer>>(); 然后直接进 for 循环",
+   "✅ 进循环前先 result.add(new ArrayList<Integer>());",
+   "为什么错：翻倍法的起点必须是「1 个空子集」，没有种子就永远是空结果；n = 1 时本该返回 [[], [0]]，却返回 []"
+  ],
+  [
+   "以为需要去重",
+   "❌ 用 Set<List<Integer>> 收集结果，或最后再 distinct 一遍",
+   "✅ 直接用 List，元素互不相同 + 每个元素只用一次，天然就是 2^n 个互不相同的子集",
+   "为什么错：题目保证元素互不相同，本来不会重复；用 Set 只是白付哈希开销，还会掩盖真正的 bug（一旦出现重复，说明 oldCount 或复制那一行写错了）"
+  ]
+ ],
+ "range": "n ≤ 10 ⇒ 子集总数 2^10 = 1024 个，输出里整数总个数 = n·2^(n-1) = 5120（每个元素恰好出现在一半子集里），总共约 1 万个整数。所以 O(n·2^n) 的迭代倍增非常安全，连 O(n^2·2^n) 都不会超时。\n但要看懂真正的下界：答案本身就有 2^n 个对象，任何解法都必须花 Ω(2^n) 时间和 Ω(n·2^n) 输出空间，不可能更快，能优化的只是常数和写法，所以别去找「更聪明的算法」。\n主解法：外层 for 走 n 个元素；内层第 k 轮做 2^(k-1) 次复制、每次复制长度 ≤ k，合计 Σ k·2^(k-1) ≈ n·2^n ⇒ 时间 O(n·2^n)，由内层那两层「n 轮 × 累计 2^n 次复制」贡献；空间 O(n·2^n) 全在结果集里（2^n 个子集、元素总数 ≤ n·2^n），除输出外每轮只多一个 newSubset 临时对象，额外 O(n)。",
+ "selfTest": [
+  "nums = [1,2] 时，第二轮的 oldCount 是多少？每轮结束后 result 的 size 依次是多少，为什么必然是 2^k？",
+  "如果把内层的 oldCount 换成 result.size()，程序会怎么表现？把执行过程推一遍，说清是死循环还是结果翻倍。",
+  "复制那一行如果去掉 new ArrayList<>，只写 result.get(index)，跑 [1,2] 会输出什么？具体哪个列表被改了？",
+  "第 3 轮（value = 3）内层一共执行几次循环、发生几次元素复制？和 n·2^n 里的哪一项对得上？",
+  "这个算法产出的顺序是 [[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]，它和「mask 从 0 数到 2^n-1、第 j 位代表 nums[j]」的顺序为什么完全一致？"
+ ],
+ "signals": [
+  "题目要「所有子集 / 幂集 / 所有组合」，答案规模是 2^n，n 通常 ≤ 20",
+  "元素互不相同、每个元素最多用一次，结果不要求去重也不要求固定顺序",
+  "新答案 = 老答案末尾追加一个元素，能「一层翻一倍」地长出来（组合类题都长这样）"
+ ],
+ "spaceComplexity": "O(n * 2^n)（输出本身），除输出外额外 O(n)",
+ "timeComplexity": "O(n * 2^n)",
+ "trace": [
+  "建 result，先塞进一个空列表，代表「一个元素都不选」的子集，此时 size = 1。",
+  "取到 nums[0] = 1，先记下 oldCount = 1，本轮只处理这 1 个老子集。",
+  "把空集复制一份拿到 [ ]，末尾接上 1 变成 [1]，追加进 result；result 变成 [[], [1]]，size = 2。",
+  "取到 2，oldCount = 2；复制 [ ] 加 2 得 [2]，复制 [1] 加 2 得 [1,2]，依次追加。",
+  "result 变成 [[], [1], [2], [1,2]]，size = 4，说明每轮结束长度都翻倍。",
+  "取到 3，oldCount = 4；老 4 个各复制加 3，得到 [3]、[1,3]、[2,3]、[1,2,3] 追加到尾部。",
+  "result 共 8 = 2^3 个，老子集全部原样保留，返回 result。"
+ ],
+ "variants": "① 子集 II（nums 含重复、要求结果不重复）：识别信号是「元素可重复 + 答案不许重复」，做法是先排序，回溯时同层跳过相同元素；② 组合 / 组合总和：只保留长度为 k 的子集，在「翻倍」或回溯上加长度剪枝；③ 电话号码的字母组合：每层把候选字母逐个追加，本质是同一棵「老答案各加一个新字符」的倍增树；④ 若 n 放大到 20 且只要求计数而非枚举，就不要真生成 2^n 个，直接回答 2^n。"
+}

@@ -14,7 +14,7 @@ topics: ["双指针", "贪心", "数组"]
 priority: "P0"
 problemPath: "题目/双指针/11-Container-With-Most-Water.md"
 deepDivePath: "建模专题/T0/11-Container-With-Most-Water-直观建模.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

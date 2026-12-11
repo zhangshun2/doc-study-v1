@@ -7,15 +7,16 @@ titleCn: "最长连续序列"
 titleEn: "Longest Consecutive Sequence"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/longest-consecutive-sequence/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "21879121556e53f9ba37c04b78fad577a8aaf21ebd29ea5609dd412717beee36"
-sourceFactsSha256: "b10af2b6ea0da0170a4ae07ebdfc62cd499aa272462e4772facf0ee4e8617d73"
+sourceFactsSha256: "469a9afc78ef6797e417d1d5f62158835db2f1b4ee5005b02ba4dbe4789560b6"
 sourceSectionHashes:
-  description: "0cb896dd7deb363d7909a54b6657bfd89a8481049918a4f96056af28b4baa444"
-  examples: "654f7ba04fe671e0ff9e63e26316c8082f784b503502bace380207418db6843e"
-  constraints: "f2f7d218aa4892680131b49c68fc3076a1d29750828dd72736ad516774113ded"
+  description: "f14ec2c74494e39646a982c23eb7d2c4d1267a8b1c7c60c641dd71d8be45ac09"
+  examples: "c8ccff3b36d4034a872186360861e5684b69b220c56b951d8b35b73f7e940c2e"
+  constraints: "ee98b621f9f4f2bdc33859db2afd9cd362a41d3230e12aa5d2b5933b8794a41c"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "d21a0c8396a34b86906032d585690737802ece00ef3ea9c734dff0a33cfc185b"
+  tags: "93e452522070b1ab8ea66e196c170656f06ac12ef817ab74ee432a44b1f49458"
   signature: "cc41af5a0612a1156562006ce7fff5527134da8a06a702673d61fcc2bcd3923a"
   javaTemplate: "aab939bbaa3b19ed494a0de24b651df1a0a7fdc727bc41730e938a26262f3319"
 primaryPattern: "哈希表"
@@ -23,7 +24,7 @@ topics: ["哈希表","并查集","数组"]
 priority: "P1"
 checklistPriorities: ["P1"]
 checklistTags: ["Union Find 并查集"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给定一个未排序的整数数组 `nums` ，找出数字连续的最长序列（不要求序列元素在原数组中连续）的长度。
@@ -57,7 +57,6 @@ independentAttempts: 0
 请你设计并实现时间复杂度为 `O(n)`**的算法解决此问题。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -83,13 +82,11 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `0 <= nums.length <= 10^5`
 
 - `-10^9 <= nums[i] <= 10^9`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

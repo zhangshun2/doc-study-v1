@@ -14,7 +14,7 @@ topics: ["字符串", "双指针", "动态规划", "Manacher 算法"]
 priority: "P1"
 problemPath: "题目/字符串/5-Longest-Palindromic-Substring.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

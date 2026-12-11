@@ -21,7 +21,7 @@ primaryPattern: "栈"
 topics: ["栈","递归","数学","字符串"]
 priority: "P0"
 sourceProblem: "题目/栈/224-Basic-Calculator.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

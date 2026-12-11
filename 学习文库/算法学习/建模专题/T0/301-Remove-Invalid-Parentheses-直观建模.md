@@ -21,7 +21,7 @@ primaryPattern: "回溯"
 topics: ["广度优先搜索","字符串","回溯"]
 priority: "P0"
 sourceProblem: "题目/回溯/301-Remove-Invalid-Parentheses.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

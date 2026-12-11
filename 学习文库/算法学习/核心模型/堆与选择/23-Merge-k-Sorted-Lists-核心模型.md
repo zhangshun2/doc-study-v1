@@ -14,7 +14,7 @@ topics: ["堆与选择", "链表", "分治", "堆（优先队列）", "归并排
 priority: "P0"
 problemPath: "题目/堆与选择/23-Merge-k-Sorted-Lists.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

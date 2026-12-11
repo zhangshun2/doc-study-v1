@@ -21,7 +21,7 @@ primaryPattern: "二叉树"
 topics: ["二叉树","树","广度优先搜索"]
 priority: "P0"
 sourceProblem: "题目/二叉树/102-Binary-Tree-Level-Order-Traversal.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

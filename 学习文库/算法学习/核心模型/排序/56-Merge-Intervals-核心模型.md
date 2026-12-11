@@ -14,7 +14,7 @@ topics: ["排序", "数组", "快速排序"]
 priority: "P0"
 problemPath: "题目/排序/56-Merge-Intervals.md"
 deepDivePath: "建模专题/T0/56-Merge-Intervals-直观建模.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

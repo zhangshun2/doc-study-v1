@@ -7,15 +7,16 @@ titleCn: "最长公共前缀"
 titleEn: "Longest Common Prefix"
 difficulty: "Easy"
 sourceUrl: "https://leetcode.cn/problems/longest-common-prefix/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "ea1517bd84fbf7824a27c4bf2f1a48166bc89d084c0554ce86eb0de07b54a241"
-sourceFactsSha256: "5784a90eda5f1a7fd946f5860a1813f52202dcfca84dd0e52115cb9b7bf8acfd"
+sourceFactsSha256: "f59b72cb0fec8cdba0e70c0d24e9ddbed1470dea90596225f8e615613a5d1081"
 sourceSectionHashes:
-  description: "9a3f06e3615cef86c787d9ff471f8ee2e716babffde356aa632c317b117e5bc5"
-  examples: "6ec5da332e5d1b1945a1fbdeb442297cffcf7b5d335d0836bad3286bc812d14e"
-  constraints: "241d330b71224cf45664949f85bb8e2ab72063808a0a428302cb8f073b5848d0"
+  description: "340bb2a8a3b16b01f839bdaad5b07ec0abb3fd8920fa6f52825f0095b916a1bd"
+  examples: "c518fcb7bdc69e7d4d535496f544516862f79645daecfa2e260b58bf2fc50bec"
+  constraints: "714c375a6921f8acb1cdaca42dfb7eb39be2120eb514112b0af0c9fbb68554b8"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "12085fa63a089642051e8e89f13b46606b959e8fe66d1bea1b940dcfaf1b9d3f"
+  tags: "ac4781217f831af9f165f076e586e0e325b99855b3a5bb2297f80fc8296d8115"
   signature: "62c3e5661c546f0f4b206e5d404d8d593b304158d27ea9175561948c53ccbcde"
   javaTemplate: "726695d5f5b4f2f72d486fa35ba7ad5e31e48f646bcf77762e51d2fae8f9f077"
 primaryPattern: "字符串"
@@ -23,7 +24,7 @@ topics: ["字符串","字典树","数组"]
 priority: "P1"
 checklistPriorities: ["P1"]
 checklistTags: ["Trie 字典树"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 编写一个函数来查找字符串数组中的最长公共前缀。
@@ -57,7 +57,6 @@ independentAttempts: 0
 如果不存在公共前缀，返回空字符串 `""`。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -76,7 +75,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= strs.length <= 200`
 
 - `0 <= strs[i].length <= 200`
@@ -84,7 +82,6 @@ independentAttempts: 0
 - `strs[i]` 如果非空，则仅由小写英文字母组成
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

@@ -1,0 +1,19 @@
+{
+ "file": "查找重复代码",
+ "title": "查找重复代码",
+ "slug": "查找重复代码",
+ "md_name": "查找重复代码.md",
+ "lang_tag": null,
+ "date": "2023-08-01",
+ "sections": {
+  "题目描述": "小明负责维护项目下的代码，需要查找出重复代码，用以支撑后续的代码优化Q，请你帮助小明找出重复的代码。\n重复代码查找方法Q：以字符串形式给定两行代码（字符串长度1<length 《=100，由英文字母、数字和空格组成），找出两行代码中\n的最长公共子串。\n注：如果不存在公共子串，返回空字符串",
+  "输入描述": "输入的参数text1,text2分别表示两行代码",
+  "输出描述": "输出任一最长公共子串",
+  "用例": "hello123world\n输入\nhello123abc4\nhello123\n输出\n无",
+  "说明": "private_void_method\n输入\npublic_void_method\n-void_method\n输出"
+ },
+ "code": "import java.util.Scanner;\npublic Class Main l\npublic static void main(String[] args){\nScanner sc = new Scanner(System.in);\nString str1= sc.nextLine();\n3 public class Main\npublic static void main(String[] args){\nScanner sc = new Scanner(System.in);\nString str1= sc.nextLine();\nString str2 = sc.nextLine();\nSystem.out.printIn(getResult(str1, str2));\n口\n日\nQ\npublic static String getResult(String str1, String st\n搜索 评论 笔记\nint n = str1.length();\nint m= str2.1ength();\nint[][] dp= new int[n+ 1][m+ 1];\nint max=0;\nString ans =\"\";\nfor (inti= 1;i<=n; it+){\nfor (intj= 1;j《=m; jt+){\nif (str1.charAt(i- 1)== str2.charAt(j- 1)){\ndp[i][j]=dp[i- 1][j- 1]+1;\nif(dp[i][j] >max){\nmax= dp[i][j];\nans = strl.substring(i - max, i);\n}else{\ndp[i][j]= 0;\nreturn ans;\n影文章知识点与官方知识档案匹配,可进一步学习相关知识\n算法技能树>首页〉概览 50921 人正在系统学习中",
+ "code_lang": "java",
+ "raw": "华为OD机试-查找重复代码 （Java）\n清水乐园\n1•于2023-08-01 22:07:17发布 •9食收藏\n华为OD机考 文章标签：华为od\n华为\n尊法机考\nJava\nOD\n华为OD机考 专栏收录该内容\n题目描述\n小明负责维护项目下的代码，需要查找出重复代码，用以支撑后续的代码优化Q，请你帮助小明找出重复的代码。\n重复代码查找方法Q：以字符串形式给定两行代码（字符串长度1<length 《=100，由英文字母、数字和空格组成），找出两行代码中\n的最长公共子串。\n注：如果不存在公共子串，返回空字符串\n输入描述\n输入的参数text1,text2分别表示两行代码\n输出描述\n输出任一最长公共子串\n用例\nhello123world\n输入\nhello123abc4\nhello123\n输出\n无\n说明\nprivate_void_method\n输入\npublic_void_method\n-void_method\n输出\n说明\n无\nhiworld\n输入\nhiweb\n输出\nhiw\n无\n说明\nJava\n1\nimport java.util.Scanner；\n2\n3\npublic Class Main l\npublic static void main（String［］ args）｛\n5\nScanner sc = new Scanner（System.in）；\n6\nString str1= sc.nextLine（）；\n3 public class Main\npublic static void main（String［］ args）｛\n4\nScanner sc = new Scanner（System.in）；\n5\n6\n7\nString str1= sc.nextLine（）；\n8\nString str2 = sc.nextLine（）；\n9\n10\nSystem.out.printIn（getResult（str1, str2））；\n11\n12\n口\n日\nQ\n13\npublic static String getResult（String str1, String st\n搜索 评论 笔记\n14\nint n = str1.length（）；\nint m= str2.1ength（）；\n15\n16\n17\nint［］［］ dp= new int［n+ 1］［m+ 1］；\n18\nint max=0；\n19\nString ans =\"\"；\n20\n21\nfor （inti= 1;i<=n; it+）｛\n22\n23\nfor （intj= 1;j《=m; jt+）｛\nif （str1.charAt（i- 1）== str2.charAt（j- 1））｛\n24\n25\ndp［i］［j］=dp［i- 1］［j- 1］+1；\n26\n27\nif（dp［i］［j］ >max）｛\nmax= dp［i］［j］；\n28\n29\nans = strl.substring（i - max, i）；\n30\n31\n｝else｛\n32\ndp［i］［j］= 0；\n33\n34\n35\n36\n37\nreturn ans；\n38\n39\n影文章知识点与官方知识档案匹配，可进一步学习相关知识\n算法技能树＞首页〉概览 50921 人正在系统学习中",
+ "origin_title": "查找重复代码"
+}

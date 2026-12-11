@@ -1,0 +1,19 @@
+{
+ "file": "分奖金（Java)",
+ "title": "分奖金",
+ "slug": "分奖金",
+ "md_name": "分奖金.md",
+ "lang_tag": "Java",
+ "date": "2023-08-14",
+ "sections": {
+  "题目描述": "公司老板做了一笔大生意，想要给每位员工分配一些奖金，想通过游戏的方式来决定每个人分多少钱。\n按照员工的工号顺序，每个人随机抽取Q—个数字。\n按照工号的顺序往后排列，遇到第一个数字比自己数字大的，那么，前面的员工就可以获得“距离*数字差值”的奖金。\n如果遇不到比自己数字大的，就给自己分配随机数Q数量的奖金。\n例如，按照工号顺序的随机数字是：2,10,3.\n那么第2个员工的数字10比第1个员工的数字2大，\n所以，第1个员工可以获得1*（10-2）=8。第2个员工后面没有比他数字更大的员工，\n所以，他获得他分配的随机数数量的奖金，就是10。\n第3个员工是最后—个员工，后面也没有比他更大数字的员工，所以他得到的奖金是3。\n请帮老板计算一下每位员工最终分到的奖金都是多少钱。",
+  "输入描述": "第一行n表示员工数量（包含最后一个老板）\n第二是每位员工分配的随机数字",
+  "输出描述": "最终每位员工分到的奖金数量\n注：随机数字不重复，员工数量（包含老板）范围1～10000，随机数范围1～100000",
+  "用例": "3\n输入\n2103\n输出\n8103\n无",
+  "说明": "Java"
+ },
+ "code": "import java.uti1.*;\npublic class Main {\npublic static void main(String[] args){\nScanner SC= new Scanner(System.in);\nint m = sC.nextInt();\nint[] arr= new int[m];\nfor (inti=0;i<m; itt){\narr[i]= sc.nextInt();\nint m = sC.nextInt();\nint[] arr= new int[m];\nfor(inti=O;i<m; itt){\narr[i]= sc.nextInt();\nSystem.out.printin(getResult(arr, m));\npublic static String getResult(int[] arr, int m){\nLinkedList<Integer[]> stack = new LinkedList<>();\nInteger[i nextBigger = new Integer[m];\nArrays.fi11(nextBigger,-1);\nfor (int i=Q; i< arr.length; i++){\nwhile(stack.size()>@){\nInteger[] top = stack.peek();\nint idx = top[o];\nint val = top[1];\nif (arr[i]>val){\nstack.pop();\nnextBigger[idx]= i;\n} else {\nbreak;\nInteger[] ele= {i, arr[i]};\nstack.push(ele);\nArrayList<Integer> ans= new ArrayList<>();\nfor (int i=O;i< arr.length; i++){\nInteger idx= nextBigger[i];\nif (idx == -1){\nans.add(arrL1j);\n} else{\nans.add((idx- i)*(arr[idx]- arr[i]));// 距窩*数字差值\nstringJoiner sj= new StringJoiner(\"\",“\",“\").\nor(Integer an:ans) sj.add(an + \"\")\nreturn sj.tostring();\n品 艾草知识点与官方知识档案匹配,可进一步学习相关知识\nJava技能树〉首页〉概览 127286 人正在系统学习中\n逃 文章知识点与官方知识档案匹配,可进一步学习相关知识\nJava技能树〉首页>概览 127286 人正在系统学习中",
+ "code_lang": "java",
+ "raw": "华为OD机试 - 分奖金 （Java）\n● 于2023-08-14 23:28:22 发布 •6禽收藏\n清水乐园\n华为OD机考 文章标签：华为od\nJava\npython\nOD\n华为OD机考 专栏收录该内容\n题目描述\n公司老板做了一笔大生意，想要给每位员工分配一些奖金，想通过游戏的方式来决定每个人分多少钱。\n按照员工的工号顺序，每个人随机抽取Q—个数字。\n按照工号的顺序往后排列，遇到第一个数字比自己数字大的，那么，前面的员工就可以获得“距离*数字差值”的奖金。\n如果遇不到比自己数字大的，就给自己分配随机数Q数量的奖金。\n例如，按照工号顺序的随机数字是：2,10,3.\n那么第2个员工的数字10比第1个员工的数字2大，\n所以，第1个员工可以获得1*（10-2）=8。第2个员工后面没有比他数字更大的员工，\n所以，他获得他分配的随机数数量的奖金，就是10。\n第3个员工是最后—个员工，后面也没有比他更大数字的员工，所以他得到的奖金是3。\n请帮老板计算一下每位员工最终分到的奖金都是多少钱。\n输入描述\n第一行n表示员工数量（包含最后一个老板）\n第二是每位员工分配的随机数字\n输出描述\n最终每位员工分到的奖金数量\n注：随机数字不重复，员工数量（包含老板）范围1～10000，随机数范围1～100000\n用例\n3\n输入\n2103\n输出\n8103\n无\n说明\nJava\nimport java.uti1.*；\n2\npublic class Main ｛\npublic static void main（String［］ args）｛\n4\n5\nScanner SC= new Scanner（System.in）；\n6\nint m = sC.nextInt（）；\n8\nint［］ arr= new int［m］；\n10\nfor （inti=0;i<m; itt）｛\n11\narr［i］= sc.nextInt（）；\n12\n7\nint m = sC.nextInt（）；\n8\nint［］ arr= new int［m］；\n9\n10\nfor（inti=O;i<m; itt）｛\n11\narr［i］= sc.nextInt（）；\n12\n13\n14\nSystem.out.printin（getResult（arr, m））；\n15\n16\n17\npublic static String getResult（int［］ arr, int m）｛\nLinkedList<Integer［］> stack = new LinkedList<>（）；\n18\nInteger［i nextBigger = new Integer［m］；\n19\n20\nArrays.fi11（nextBigger，-1）；\n21\nfor （int i=Q; i< arr.length; i++）｛\n22\n23\nwhile（stack.size（）＞@）｛\n24\nInteger［］ top = stack.peek（）；\nint idx = top［o］；\n25\nint val = top［1］；\n26\n27\n28\nif （arr［i］>val）｛\n29\nstack.pop（）；\n30\nnextBigger［idx］= i；\n31\n｝ else ｛\n32\nbreak；\n33\n34\n35\nInteger［］ ele= ｛i, arr［i］｝；\n36\n37\nstack.push（ele）；\n38\n39\n40\nArrayList<Integer> ans= new ArrayList<>（）；\n41\n42\nfor （int i=O;i< arr.length; i++）｛\n43\nInteger idx= nextBigger［i］；\n44\n45\nif （idx == -1）｛\n46\nans.add（arrL1j）；\n47\n｝ else｛\n48\nans.add（（idx- i）*（arr［idx］- arr［i］））；// 距窩*数字差值\n49\n50\n51\nstringJoiner sj= new StringJoiner（\"\"，“\"，“\"）.\nor（Integer an：ans） sj.add（an + \"\"）\n53\nreturn sj.tostring（）；\n56\n品 艾草知识点与官方知识档案匹配，可进一步学习相关知识\nJava技能树〉首页〉概览 127286 人正在系统学习中\n逃 文章知识点与官方知识档案匹配，可进一步学习相关知识\nJava技能树〉首页＞概览 127286 人正在系统学习中",
+ "origin_title": "分奖金"
+}

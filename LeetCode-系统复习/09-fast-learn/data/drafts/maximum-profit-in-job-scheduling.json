@@ -1,0 +1,94 @@
+{
+ "complexity": [
+  [
+   "暴力",
+   "枚举工作子集 O(2^n)；或按时间轴 DP，空间和时间都到 10^9。均不可行。"
+  ],
+  [
+   "次优",
+   "按结束时间排序后线性扫描找前驱，O(n^2)；n=5×10^4 时约 2.5×10^9 次比较，超时。"
+  ],
+  [
+   "主解法",
+   "排序 + 二分 + 一维 DP，时间 O(n log n)，空间 O(n)。"
+  ]
+ ],
+ "decisions": [
+  [
+   "按结束时间排序",
+   "按开始时间排序会让前缀里混进结束更晚的工作，二分区间不再代表「可接的前驱」，转移就不成立。"
+  ],
+  [
+   "dp[i] 定义成「前 i 份工作的最大报酬」",
+   "若定义成「以第 i 份结尾」，转移还得再枚举前驱；前缀定义把选项压成「不接 / 接」两个分支。"
+  ],
+  [
+   "二分写成 upperBound（第一个结束时间 > 当前开始时间）",
+   "返回值恰好等于可接工作数量，可直接当 dp 下标；用 lowerBound 或 binarySearch 都要额外修正 ±1 和负返回值。"
+  ],
+  [
+   "用 int[n][3] 把三元组绑在一起排序",
+   "三个平行数组同步交换容易错位，建对象又带来装箱和比较器样板；二维数组最平铺。"
+  ],
+  [
+   "二分范围只取前 i-1 个",
+   "语义上只允许接入已经处理过的工作，不依赖「当前工作结束时间必大于自己开始时间」这种隐含事实。"
+  ]
+ ],
+ "evolution": "第一步：枚举所有工作子集再检查冲突，2^n 种，n 只要到 30 就上十亿，完全不可行。\n第二步：发现「时间不重叠」跟顺序强相关，先按结束时间排序，问题变成「从左往右，每份工作接或不接」，状态只需 dp[i] = 前 i 份的最大报酬。这一步把「子集组合」压成了「前缀最优」，消掉的是重复枚举同一批前缀工作。\n第三步：朴素转移仍要往前线性扫，找最后一个结束时间 ≤ 当前开始时间的工作，单次 O(n)，总体 O(n^2)。n=5 万时约 2.5×10^9 次比较，实测必 TLE——重复工作在于「同一段有序的结束时间被反复从头扫」。\n第四步：既然结束时间已经有序，就二分直接定位，单次 O(log n)，总复杂度降到 O(n log n)，约 8×10^5 次操作。再往下只能优化常数。",
+ "hook": "按结尾排队，二分找前驱",
+ "idea": "本质是加权区间调度：把工作按结束时间排队后做「这份接不接」的线性 DP，接的时候用二分一步跳到最后一个能接上的工作，省掉枚举所有前驱。",
+ "java": "import java.util.Arrays;\nimport java.util.Comparator;\n\nclass Solution {\n    public int jobScheduling(int[] startTime, int[] endTime, int[] profit) {\n        int jobCount = startTime.length;\n\n        // 把三份信息合成一个二维数组，方便按结束时间整体排序\n        int[][] jobs = new int[jobCount][3];\n        for (int index = 0; index < jobCount; index++) {\n            jobs[index][0] = startTime[index];\n            jobs[index][1] = endTime[index];\n            jobs[index][2] = profit[index];\n        }\n\n        // 按结束时间升序排：dp 从左往右推时，前面的工作一定更早结束\n        Arrays.sort(jobs, new Comparator<int[]>() {\n            public int compare(int[] first, int[] second) {\n                return Integer.compare(first[1], second[1]);\n            }\n        });\n\n        // 单独抽出结束时间数组，供二分查找复用\n        int[] sortedEnd = new int[jobCount];\n        for (int index = 0; index < jobCount; index++) {\n            sortedEnd[index] = jobs[index][1];\n        }\n\n        // dp[i] 表示只看前 i 份工作（下标 0..i-1）能拿到的最多报酬\n        int[] dp = new int[jobCount + 1];\n        dp[0] = 0; // 一份都不做，报酬为 0\n\n        for (int i = 1; i <= jobCount; i++) {\n            int currentStart = jobs[i - 1][0];\n            int currentProfit = jobs[i - 1][2];\n\n            // 在前 i-1 份工作里二分，找出最后一个结束时间 <= 当前开始时间的位置\n            int compatibleCount = countEndAtMost(sortedEnd, currentStart, i - 1);\n\n            // 方案一：不做第 i 份，沿用前 i-1 份的最优值\n            int skipProfit = dp[i - 1];\n            // 方案二：做第 i 份，再接上所有能在它开始前结束的工作\n            int takeProfit = dp[compatibleCount] + currentProfit;\n\n            // 两种方案取大，写入前 i 份工作的答案\n            dp[i] = Math.max(skipProfit, takeProfit);\n        }\n\n        return dp[jobCount];\n    }\n\n    // 只在 sortedEnd 的前 limit 个元素里找：最多能接上几份工作\n    private int countEndAtMost(int[] sortedEnd, int targetStart, int limit) {\n        int left = 0;\n        int right = limit; // 左闭右开区间 [left, right)\n        while (left < right) {\n            int middle = left + (right - left) / 2;\n            if (sortedEnd[middle] <= targetStart) {\n                left = middle + 1; // 这一份能接上，继续往右找\n            } else {\n                right = middle; // 这一份结束太晚，往左收缩\n            }\n        }\n        return left; // left 恰好是能接上的工作数量\n    }\n}",
+ "mainSolution": "排序 + 二分 + 线性 DP",
+ "pitfalls": [
+  [
+   "按 startTime 排序",
+   "按 endTime 排序（Comparator 里取 first[1]）",
+   "按开始时间排，前缀里可能藏着结束更晚的工作，二分得到的位置不再等于「能接上的数量」，转移直接用错前缀。"
+  ],
+  [
+   "endTime < startTime 判兼容",
+   "endTime <= startTime",
+   "题目允许上一份在 X 结束、下一份在 X 开始。写成严格小于会排掉首尾相接的组合；示例1 的 120 正是 [1,3]+[3,6]，改符号只剩 70。"
+  ],
+  [
+   "dp 开 n 位，或写成 jobs[i]",
+   "dp 开 n+1 位，第 i 份工作取 jobs[i-1]",
+   "compatibleCount 最大可以等于 i-1（最坏到 n），dp 只有 n 位时越界；jobs[i] 在 i=n 时也越界。"
+  ],
+  [
+   "拿 Arrays.binarySearch 的返回值当答案",
+   "自己写 upperBound，返回 left（第一个结束时间 > start 的下标）",
+   "找不到时 binarySearch 返回负的插入点，重复结束时间时返回任意一个命中位置，「可接数量」就错了。"
+  ],
+  [
+   "被 10^9 的时间戳带偏，想按时间轴建数组",
+   "只对 n 份工作排序做 DP",
+   "时间轴开数组是 10^9 空间，而且绝大多数时刻没有工作，纯浪费；状态应该是「工作」而不是「时刻」。"
+  ]
+ ],
+ "range": "n ≤ 5×10^4、时间戳 ≤ 10^9，这组数直接排除两类做法：按时间轴开数组（10^9 空间）和 O(n^2) 枚举前驱（5×10^4 的平方是 2.5×10^9 次比较，必超时）。O(n log n) 很宽松：排序约 5×10^4 × 16 ≈ 8×10^5 次比较，n 次二分再约 8×10^5 次，总共百万级。\n主解法时间 O(n log n)：一份来自 Arrays.sort，一份来自 n 次 O(log n) 的二分；中间的 dp 主循环只是 O(n) 的常数次加法比较。\n空间 O(n)：jobs 二维数组 n×3、sortedEnd n、dp n+1，没有递归栈。\nprofit 总和上界 5×10^4 × 10^4 = 5×10^8，int 装得下，不必用 long。",
+ "selfTest": [
+  "dp 为什么要多开一位？dp[i] 和 jobs[i-1] 的对应关系是什么？把 dp 长度改成 n 会在哪种输入上炸？",
+  "二分找的是「最后一个结束 ≤ start」还是「第一个结束 ≥ start」？换成后者，dp[compatibleCount] 会取到什么样的工作？",
+  "示例1 的 120 由哪两份工作构成？它们首尾正好相接，这验证了代码里哪个符号？",
+  "如果所有 profit 都改成 1，这题退化成什么问题？还需要 DP 吗，贪心规则是什么？",
+  "为什么不能用「按时间轴开数组 + 前缀最大值」的 DP？如果时间戳缩小到 1000 以内，这个思路的复杂度是多少？"
+ ],
+ "signals": [
+  "每份任务都是「开始、结束、收益」三元组，任务之间不能重叠 → 加权区间调度模型",
+  "n ≤ 5×10^4 但时间戳到 10^9 → 按时间轴开数组必爆，只能对任务本身排序做",
+  "转移反复问「最后一个结束时间 ≤ 当前开始时间的工作在哪」 → 有序数组上二分，返回值正好当 dp 下标"
+ ],
+ "spaceComplexity": "O(n)。jobs 占 n×3 个 int，sortedEnd 与 dp 各 n 级别；排序本身 O(log n) 栈，无递归 DP。",
+ "timeComplexity": "O(n log n)。瓶颈是 Arrays.sort 的 n log n 与主循环里 n 次二分（每次 log n）；dp 主循环本身只是 O(n)。",
+ "trace": [
+  "把 start/end/profit 按列拼成 jobs，再按结束时间升序排，保证排在前面的一定不晚于后面结束。",
+  "抽出 sortedEnd，dp 开 n+1 位并令 dp[0]=0，表示一份都不接。",
+  "i 从 1 走到 n，取出第 i 份工作的开始时间和报酬（对应 jobs[i-1]）。",
+  "在 sortedEnd 的前 i-1 个元素里二分，找到第一个结束时间大于当前开始时间的下标，它就是能接上的工作数量 compatibleCount。",
+  "不接这一份得 dp[i-1]；接这一份得 dp[compatibleCount] 加上它的报酬。",
+  "两者取大写入 dp[i]；循环结束返回 dp[n]，即全部工作的最优值。"
+ ],
+ "variants": "换皮常见三种：①「无重叠区间最多能选几个」——profit 全为 1，退化成按结束时间贪心（LeetCode 435/646），识别信号是只求个数不求收益；②「会议安排最大收益 / 课程带学分」——仍是三元组 + 不重叠 + 求和最大，模板完全一致；③「要求输出具体选了哪些工作」——在 dp 上多存选择来源或从后往前回溯。识别信号固定为：每个任务有开始、结束、权重，任务不可重叠，求权重和最大 → 排序 + 二分 + 一维 DP。若变成「必须选恰好 k 个」或「任务有冷却期」，就不是这套模型了。"
+}

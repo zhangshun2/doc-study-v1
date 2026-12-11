@@ -7,23 +7,24 @@ titleCn: "最小栈"
 titleEn: "Min Stack"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/min-stack/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "4e78464937a222853112ce95b59e23df64401e0cc84efc83da86b13894543a94"
-sourceFactsSha256: "77ddb740d257d6d8ced461d34848f581945a2d805ea84e15f78f58f6fa1a9c68"
+sourceFactsSha256: "ace4f1acdcfa3979e4c1edf0ee7cb1c533ea174fab7d5b1b83de26226d419273"
 sourceSectionHashes:
-  description: "4231866f58ff251709a9b6cc9e089ad24d662f17d8ae64ccd7a9b0a84d6bf192"
-  examples: "3337fe1a27a16c93498b8546c84ea79a1dbe3360ba509772916154456e1897a9"
-  constraints: "6194a1ec4a07fb7788189a2ffc643fc9b8f171b8f24dfe5707e8ce492a85fd37"
+  description: "689452c7cb8e3590905f4ccb75d856fb5f855e1ee4c491a2cb2f2eb1293bf4a8"
+  examples: "fa48bf18b00b9474cb64d53767c5e1b53687066b038538cab8a9b38e0936baec"
+  constraints: "2fddcf1b43255ba3454f92d05cf61231908615c5e326b9bd651a0bdd04b9a41a"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "04ce67319c1305f1fc2e536b53f1c43e34d133510acecdba339b95078fdf442b"
-  tags: "ebc33298de8a00abb0eced0f8aae7b1e4d352703615e73a3fbc457a0de2b41fc"
-  signature: "a9c3adf895223f0c4802c94adc4b0db59e894ed9897b3c81a01fdf652db887a4"
+  tags: "3c87501c9f289e8c812fdf8b31811da99dba7e6019b77c95915849f8b63c9455"
+  signature: "f42d87e4659f39f04bade42e007a5c2c7d76409028740e9a0f12e1405f9648e0"
   javaTemplate: "61305362ec407927415e813ba47118042414ce791041d31894fefbabf9f54aa8"
 primaryPattern: "栈"
 topics: ["栈","设计"]
 priority: "P0"
 checklistPriorities: ["P0","P1"]
 checklistTags: ["Stack 栈","Design 设计题"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 设计一个支持 `push` ，`pop` ，`top` 操作，并能在常数时间内检索到最小元素的栈。
@@ -67,7 +67,6 @@ independentAttempts: 0
 - `int getMin()` 获取堆栈中的最小元素。
 
 ## 官方示例
-
 
 **示例 1:**
 
@@ -92,7 +91,6 @@ minStack.getMin();   --> 返回 -2.
 
 ## 官方约束
 
-
 - `-2^31 <= val <= 2^31 - 1`
 
 - `pop`、`top` 和 `getMin` 操作总是在 **非空栈** 上调用
@@ -100,7 +98,6 @@ minStack.getMin();   --> 返回 -2.
 - `push`, `pop`, `top`, and `getMin`最多被调用 `3 * 10^4` 次
 
 ## 官方额外提示
-
 
 > 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 

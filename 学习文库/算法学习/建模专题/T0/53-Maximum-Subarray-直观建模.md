@@ -21,7 +21,7 @@ primaryPattern: "动态规划"
 topics: ["动态规划","数组","分治"]
 priority: "P0"
 sourceProblem: "题目/动态规划/53-Maximum-Subarray.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

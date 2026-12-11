@@ -2,13 +2,17 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { submissionCode } from "./upgrade-docs.mjs";
+import { flattenProblemBank } from "./problem-schema.mjs";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const libraryRoot = path.resolve(scriptDirectory, "..");
-const manifest = JSON.parse(await readFile(path.join(libraryRoot, "problems.json"), "utf8"));
+const manifest = flattenProblemBank(
+  JSON.parse(await readFile(path.join(libraryRoot, "problems.json"), "utf8")),
+);
 const updates = [];
 
 for (const problem of manifest.problems) {
+  if (!problem.relativePath) continue;
   const filePath = path.join(libraryRoot, ...problem.relativePath.split("/"));
   const markdown = await readFile(filePath, "utf8");
   const demoMatch = /### 本地可运行示例[\s\S]*?```java\s*\n([\s\S]*?)\n```/.exec(markdown);

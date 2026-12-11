@@ -21,7 +21,7 @@ primaryPattern: "图与搜索"
 topics: ["图与搜索","深度优先搜索","广度优先搜索","图","拓扑排序","有向无环图"]
 priority: "P1"
 sourceProblem: "题目/图与搜索/207-Course-Schedule.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

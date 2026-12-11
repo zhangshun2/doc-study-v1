@@ -14,7 +14,7 @@ topics: ["双指针", "数组", "排序"]
 priority: "P0"
 problemPath: "题目/双指针/15-Three-Sum.md"
 deepDivePath: "建模专题/T0/15-Three-Sum-直观建模.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

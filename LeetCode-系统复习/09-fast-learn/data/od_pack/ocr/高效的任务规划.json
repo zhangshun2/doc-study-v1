@@ -1,0 +1,19 @@
+{
+ "file": "高效的任务规划",
+ "title": "高效的任务规划",
+ "slug": "高效的任务规划",
+ "md_name": "高效的任务规划.md",
+ "lang_tag": null,
+ "date": "2023-08-25",
+ "sections": {
+  "题目描述": "你有n台机器，编号为 1-n，每台都需要完成一项工作，机晶经过配置后都能独立完成一项工作。\n假设第i台机鹘你需要花 Bi分钟进行设置，然后开始运行，Ji分钟后完成任务。\n现在，你需要选择布置工作的顺序，使得用最短的时间完成所有工作。\n注意，不能同时对两台进行配置，但配置完成的机暑们可以同时执行他们各自的工作",
+  "输入描述": "第一行输入代表总共有 M 组任务数据（1<M<=10）。\n每组数第一行为一个整数指定机器的数量 N （0<N<=1000）。随后的 N行每行两个整数，第一个表示B（0<=B<=10000），第二个表示\nJ（0<=J＜=10000）。\n每组数据连续输入，不会用空行分隔。各组任务单独计时。",
+  "输出描述": "对于每组任务，输出最短完成时间Q，且每组的结果独占一行。例如，两组任务就应该有两行输出。",
+  "用例": "输入\n22\n输出\n4\n输入共3行数据，\n第一行代表只有1组任务；\n第二行代表本组任务只有1台机器；",
+  "说明": "第三行代表本机器：配置需要2分钟，执行任务需要2分钟，\n输出共一行数据，代表执行结果为4分钟\n2\n11\n22\n输入\n3\n11\n22\n33\n4\n输出\n7\n22\n33\n4\n输出\n7\n第1行2代表有2组任务；\n2~4行代表第1组数据，为2台机器的配置、执行信息\n第1台：配置1分钟，执行1分钟\n第2台：配置2分钟，执行2分钟\n5~8行代表第2组数据，为3台机器的配置、执行信息"
+ },
+ "code": "import java.util.Arrays;\nimport java.util.Scaner;\npublic class Main {\n//输入获取\npublic static void main(String[] args){\nScanner sc = new Scanner(system.in);\nint m = sc.nextInt();\nintLICIC] tasks = new int[m]DDl;\nfor (inti=B;i<m; itt){\nintn= sc.nextint();\nint[il] task = new int[n][2];\nfor (intj=0;jくn; J++){\ntask[j][o]= sc.nextInt();\ntask[j][1] = sc.nextInt();\ntasks[1] = task;\n}\ngetResuIt(tasks);\n/1拿法入口\npublic static void getResult(int[in]D] tasks) {\nfor (int[][] task: tasks){\n// 将每个任务中时机露工作顺序,按照运行时间降序排序\nArrays.sort(task,(a,b)-> b[1] - a[1]);\nint config_endTime = e;\nint ans = 0;\nfor (int[] info: task){\nint config_cost= info[o];\nArrays.sort(task,(a,D)-》DL1\"-a[1\");\nint config_endTime = O;\nint ans =0;\nfor (int[] info:task) {\nint config_cost = info[o];\nint run_cost = info[1];\nconfig_endTime += config_cost;\nans= Math.max(ans, config_endTime + run_cost);\nSystem.out.printin(ans);\n影文章知识点与官方知识档案匹配,可进一步学习相关知识\n算法技能树〉首页>概览50919 人正在系统学习中",
+ "code_lang": "java",
+ "raw": "华为OD机试-高效的任务规划 （Java）\n清水乐园\n版杈\n● 于2023-08-2521:14:53发布 •7食收藏\n法华为开发语言\nOD\n华为OD机考 专栏收录该内容\n题目描述\n你有n台机器，编号为 1-n，每台都需要完成一项工作，机晶经过配置后都能独立完成一项工作。\n假设第i台机鹘你需要花 Bi分钟进行设置，然后开始运行，Ji分钟后完成任务。\n现在，你需要选择布置工作的顺序，使得用最短的时间完成所有工作。\n注意，不能同时对两台进行配置，但配置完成的机暑们可以同时执行他们各自的工作\n输入描述\n第一行输入代表总共有 M 组任务数据（1<M<=10）。\n每组数第一行为一个整数指定机器的数量 N （0<N<=1000）。随后的 N行每行两个整数，第一个表示B（0<=B<=10000），第二个表示\nJ（0<=J＜=10000）。\n每组数据连续输入，不会用空行分隔。各组任务单独计时。\n输出描述\n对于每组任务，输出最短完成时间Q，且每组的结果独占一行。例如，两组任务就应该有两行输出。\n用例\n输入\n22\n输出\n4\n输入共3行数据，\n第一行代表只有1组任务；\n第二行代表本组任务只有1台机器；\n说明\n第三行代表本机器：配置需要2分钟，执行任务需要2分钟，\n输出共一行数据，代表执行结果为4分钟\n2\n11\n22\n输入\n3\n11\n22\n33\n4\n输出\n7\n22\n33\n4\n输出\n7\n第1行2代表有2组任务；\n2~4行代表第1组数据，为2台机器的配置、执行信息\n第1台：配置1分钟，执行1分钟\n第2台：配置2分钟，执行2分钟\n5~8行代表第2组数据，为3台机器的配置、执行信息\n说明\n第1台：配置1分钟，执行1分钟\n第2台：配置2分钟，执行2分钟\n第3台：配置3分钟，执行3分钟\n输出共2行，分别代表第1组任务共需要4分钟和第2组任务共需要7分钟\n先配置3，再配置2，再配置1，执行1分钟，共7分钟\nJava\nimport java.util.Arrays；\n2\nimport java.util.Scaner；\n3\n4\npublic class Main ｛\n//输入获取\n6\npublic static void main（String［］ args）｛\n7\nScanner sc = new Scanner（system.in）；\n8\nint m = sc.nextInt（）；\n10\n11\nintLICIC］ tasks = new int［m］DDl；\n12\n13\nfor （inti=B;i<m; itt）｛\n14\nintn= sc.nextint（）；\n15\nint［il］ task = new int［n］［2］；\n16\nfor （intj=0;jくn; J++）｛\n17\ntask［j］［o］= sc.nextInt（）；\n18\ntask［j］［1］ = sc.nextInt（）；\n19\n20\ntasks［1］ = task；\n｝\n21\n22\n23\ngetResuIt（tasks）；\n24\n25\n/1拿法入口\n26\n27\npublic static void getResult（int［in］D］ tasks） ｛\nfor （int［］［］ task： tasks）｛\n28\n29\n// 将每个任务中时机露工作顺序，按照运行时间降序排序\n30\nArrays.sort（task，（a,b）-> b［1］ - a［1］）；\n31\n32\nint config_endTime = e；\n33\nint ans = 0；\n34\nfor （int［］ info： task）｛\n35\nint config_cost= info［o］；\n30\nArrays.sort（task，（a,D）-》DL1」-a［1」）；\n31\n32\nint config_endTime = O；\nint ans =0；\n33\nfor （int［］ info:task） ｛\n34\n35\nint config_cost = info［o］；\n36\nint run_cost = info［1］；\n37\n38\nconfig_endTime += config_cost；\nans= Math.max（ans, config_endTime + run_cost）；\n39\n40\n41\n42\nSystem.out.printin（ans）；\n43\n44\n45\n影文章知识点与官方知识档案匹配，可进一步学习相关知识\n算法技能树〉首页＞概览50919 人正在系统学习中",
+ "origin_title": "高效的任务规划"
+}

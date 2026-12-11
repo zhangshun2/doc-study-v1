@@ -1,0 +1,191 @@
+{
+ "20": {
+  "fid": "20",
+  "cn": "有效的括号",
+  "slug": "valid-parentheses",
+  "diff": "Easy",
+  "java": "class Solution {\n    public boolean isValid(String s) {\n        \n    }\n}"
+ },
+ "15": {
+  "fid": "15",
+  "cn": "三数之和",
+  "slug": "3sum",
+  "diff": "Medium",
+  "java": "class Solution {\n    public List<List<Integer>> threeSum(int[] nums) {\n        \n    }\n}"
+ },
+ "5": {
+  "fid": "5",
+  "cn": "最长回文子串",
+  "slug": "longest-palindromic-substring",
+  "diff": "Medium",
+  "java": "class Solution {\n    public String longestPalindrome(String s) {\n        \n    }\n}"
+ },
+ "53": {
+  "fid": "53",
+  "cn": "最大子数组和",
+  "slug": "maximum-subarray",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int maxSubArray(int[] nums) {\n        \n    }\n}"
+ },
+ "322": {
+  "fid": "322",
+  "cn": "零钱兑换",
+  "slug": "coin-change",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int coinChange(int[] coins, int amount) {\n        \n    }\n}"
+ },
+ "45": {
+  "fid": "45",
+  "cn": "跳跃游戏 II",
+  "slug": "jump-game-ii",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int jump(int[] nums) {\n        \n    }\n}"
+ },
+ "300": {
+  "fid": "300",
+  "cn": "最长递增子序列",
+  "slug": "longest-increasing-subsequence",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int lengthOfLIS(int[] nums) {\n        \n    }\n}"
+ },
+ "54": {
+  "fid": "54",
+  "cn": "螺旋矩阵",
+  "slug": "spiral-matrix",
+  "diff": "Medium",
+  "java": "class Solution {\n    public List<Integer> spiralOrder(int[][] matrix) {\n        \n    }\n}"
+ },
+ "70": {
+  "fid": "70",
+  "cn": "爬楼梯",
+  "slug": "climbing-stairs",
+  "diff": "Easy",
+  "java": "class Solution {\n    public int climbStairs(int n) {\n        \n    }\n}"
+ },
+ "94": {
+  "fid": "94",
+  "cn": "二叉树的中序遍历",
+  "slug": "binary-tree-inorder-traversal",
+  "diff": "Easy",
+  "java": "/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\nclass Solution {\n    public List<Integer> inorderTraversal(TreeNode root) {\n        \n    }\n}"
+ },
+ "75": {
+  "fid": "75",
+  "cn": "颜色分类",
+  "slug": "sort-colors",
+  "diff": "Medium",
+  "java": "class Solution {\n    public void sortColors(int[] nums) {\n        \n    }\n}"
+ },
+ "105": {
+  "fid": "105",
+  "cn": "从前序与中序遍历序列构造二叉树",
+  "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+  "diff": "Medium",
+  "java": "/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\nclass Solution {\n    public TreeNode buildTree(int[] preorder, int[] inorder) {\n        \n    }\n}"
+ },
+ "128": {
+  "fid": "128",
+  "cn": "最长连续序列",
+  "slug": "longest-consecutive-sequence",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int longestConsecutive(int[] nums) {\n        \n    }\n}"
+ },
+ "76": {
+  "fid": "76",
+  "cn": "最小覆盖子串",
+  "slug": "minimum-window-substring",
+  "diff": "Hard",
+  "java": "class Solution {\n    public String minWindow(String s, String t) {\n        \n    }\n}"
+ },
+ "124": {
+  "fid": "124",
+  "cn": "二叉树中的最大路径和",
+  "slug": "binary-tree-maximum-path-sum",
+  "diff": "Hard",
+  "java": "/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\nclass Solution {\n    public int maxPathSum(TreeNode root) {\n        \n    }\n}"
+ },
+ "51": {
+  "fid": "51",
+  "cn": "N 皇后",
+  "slug": "n-queens",
+  "diff": "Hard",
+  "java": "class Solution {\n    public List<List<String>> solveNQueens(int n) {\n        \n    }\n}"
+ },
+ "101": {
+  "fid": "101",
+  "cn": "对称二叉树",
+  "slug": "symmetric-tree",
+  "diff": "Easy",
+  "java": "/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\nclass Solution {\n    public boolean isSymmetric(TreeNode root) {\n        \n    }\n}"
+ },
+ "104": {
+  "fid": "104",
+  "cn": "二叉树的最大深度",
+  "slug": "maximum-depth-of-binary-tree",
+  "diff": "Easy",
+  "java": "/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\nclass Solution {\n    public int maxDepth(TreeNode root) {\n        \n    }\n}"
+ },
+ "79": {
+  "fid": "79",
+  "cn": "单词搜索",
+  "slug": "word-search",
+  "diff": "Medium",
+  "java": "class Solution {\n    public boolean exist(char[][] board, String word) {\n        \n    }\n}"
+ },
+ "62": {
+  "fid": "62",
+  "cn": "不同路径",
+  "slug": "unique-paths",
+  "diff": "Medium",
+  "java": "class Solution {\n    public int uniquePaths(int m, int n) {\n        \n    }\n}"
+ },
+ "236": {
+  "fid": "236",
+  "cn": "二叉树的最近公共祖先",
+  "slug": "lowest-common-ancestor-of-a-binary-tree",
+  "diff": "Medium",
+  "java": "/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode(int x) { val = x; }\n * }\n */\nclass Solution {\n    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n        \n    }\n}"
+ },
+ "148": {
+  "fid": "148",
+  "cn": "排序链表",
+  "slug": "sort-list",
+  "diff": "Medium",
+  "java": "/**\n * Definition for singly-linked list.\n * public class ListNode {\n *     int val;\n *     ListNode next;\n *     ListNode() {}\n *     ListNode(int val) { this.val = val; }\n *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }\n * }\n */\nclass Solution {\n    public ListNode sortList(ListNode head) {\n        \n    }\n}"
+ },
+ "189": {
+  "fid": "189",
+  "cn": "轮转数组",
+  "slug": "rotate-array",
+  "diff": "Medium",
+  "java": "class Solution {\n    public void rotate(int[] nums, int k) {\n        \n    }\n}"
+ },
+ "142": {
+  "fid": "142",
+  "cn": "环形链表 II",
+  "slug": "linked-list-cycle-ii",
+  "diff": "Medium",
+  "java": "/**\n * Definition for singly-linked list.\n * class ListNode {\n *     int val;\n *     ListNode next;\n *     ListNode(int x) {\n *         val = x;\n *         next = null;\n *     }\n * }\n */\npublic class Solution {\n    public ListNode detectCycle(ListNode head) {\n        \n    }\n}"
+ },
+ "41": {
+  "fid": "41",
+  "cn": "缺失的第一个正数",
+  "slug": "first-missing-positive",
+  "diff": "Hard",
+  "java": "class Solution {\n    public int firstMissingPositive(int[] nums) {\n        \n    }\n}"
+ },
+ "543": {
+  "fid": "543",
+  "cn": "二叉树的直径",
+  "slug": "diameter-of-binary-tree",
+  "diff": "Easy",
+  "java": "/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\nclass Solution {\n    public int diameterOfBinaryTree(TreeNode root) {\n        \n    }\n}"
+ },
+ "295": {
+  "fid": "295",
+  "cn": "数据流的中位数",
+  "slug": "find-median-from-data-stream",
+  "diff": "Hard",
+  "java": "class MedianFinder {\n\n    public MedianFinder() {\n        \n    }\n    \n    public void addNum(int num) {\n        \n    }\n    \n    public double findMedian() {\n        \n    }\n}\n\n/**\n * Your MedianFinder object will be instantiated and called as such:\n * MedianFinder obj = new MedianFinder();\n * obj.addNum(num);\n * double param_2 = obj.findMedian();\n */"
+ }
+}

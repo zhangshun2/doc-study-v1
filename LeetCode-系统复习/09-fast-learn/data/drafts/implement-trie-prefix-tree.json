@@ -1,0 +1,47 @@
+{
+ "hook": "26 个子槽，走到底就是词尾",
+ "idea": "把每个节点设计成「26 个孩子 + 是否成词」的结构。插入就是沿字符一路建节点；查找时只要某一步的孩子是空的，就说明前缀不存在，不必再看后面。",
+ "signals": [
+  "题目要求实现一个「按前缀查找」的数据结构",
+  "需要 O(L) 完成插入和查询，L 是单词长度",
+  "典型的多叉树：每个节点按字符分叉，而不是二叉树"
+ ],
+ "mainSolution": "26 叉前缀树",
+ "timeComplexity": "插入/查询均 O(L)",
+ "spaceComplexity": "O(总字符数 × 26)",
+ "java": "class Trie {\n\n    /** 每个节点：26 个孩子槽位 + 一个「是否成词」的标记 */\n    private static class TrieNode {\n        TrieNode[] children = new TrieNode[26];\n        boolean isWordEnd = false;\n    }\n\n    private final TrieNode root;\n\n    public Trie() {\n        root = new TrieNode();\n    }\n\n    public void insert(String word) {\n        TrieNode current = root;\n\n        for (int i = 0; i < word.length(); i++) {\n            int index = word.charAt(i) - 'a';\n\n            // 这条边还不存在，就建一个新节点挂上去\n            if (current.children[index] == null) {\n                current.children[index] = new TrieNode();\n            }\n            current = current.children[index];\n        }\n\n        // 走完最后一个字符，标记这里是一个完整单词的结尾\n        current.isWordEnd = true;\n    }\n\n    public boolean search(String word) {\n        TrieNode node = walkDown(word);\n        // 必须走到节点，并且该节点标记为词尾，才算存在\n        return node != null && node.isWordEnd;\n    }\n\n    public boolean startsWith(String prefix) {\n        // 只要能走完前缀的每个字符，就说明存在这个前缀\n        return walkDown(prefix) != null;\n    }\n\n    /** 沿字符串往下走，任何一步走不通就返回 null */\n    private TrieNode walkDown(String text) {\n        TrieNode current = root;\n\n        for (int i = 0; i < text.length(); i++) {\n            int index = text.charAt(i) - 'a';\n            if (current.children[index] == null) {\n                return null;\n            }\n            current = current.children[index];\n        }\n\n        return current;\n    }\n}",
+ "trace": [
+  "构造时只建一个根节点，它的 26 个孩子都为空。",
+  "插入单词：从根出发，对每个字符算出下标 c - 'a'；孩子为空就新建一个，然后走到这个孩子。",
+  "单词所有字符走完后，把当前节点的 isWordEnd 置为 true，表示这里是一个词的结尾。",
+  "查询完整单词：先沿字符走到底，如果中途某个孩子为空，直接返回 false。",
+  "走到底后还要检查 isWordEnd：只有为 true 才说明这是完整单词，而不只是别的词的前缀。",
+  "查询前缀：只要沿字符走完没断，就返回 true，不需要看 isWordEnd。"
+ ],
+ "range": "1 ≤ 单词长度 ≤ 2000，调用次数 ≤ 3 × 10^4，全为小写字母。\n\n- 每次操作只与字符串长度 L 有关，O(L)，与已存单词总数无关——这正是前缀树比线性扫描强的地方。\n- 空间：每个字符最多引入一个节点，每个节点带 26 个引用槽。总字符数最多 3 × 10^4 × 2000，实际测试远小于此；按 26 × 节点数估算空间。\n- 若想省空间，可以把 children 换成 HashMap，代价是常数变大。",
+ "evolution": "**最笨：用 ArrayList 存所有单词。** insert 直接追加；search 遍历列表逐个比较；startsWith 也逐个比较前缀。每次操作 O(总单词数 × L)，调用 3 万次时会明显变慢。\n\n**第一步优化：用 HashSet 存单词。** search 变成 O(L) 的哈希查找，但 startsWith 仍然要遍历所有单词逐个判断前缀，无法优化。\n\n**第二步：发现「前缀」是一种共享结构。** 所有以 \"app\" 开头的词，前三个字符完全相同，没必要各存一遍。把它们的前三个字符合并成一条公共路径，就得到了一棵树——这就是前缀树。\n\n**第三步：节点怎么设计。** 每个节点代表「已经读到的前缀」，它的孩子按「下一个字符」分叉。因为只有 26 个小写字母，用长度 26 的数组当孩子表，下标就是字符，查孩子是 O(1)。\n\n再加一个 isWordEnd 标记，用来区分「app 是 apple 的前缀」和「app 本身也是一个词」——这是 search 与 startsWith 的唯一区别。\n\n**为什么快：** 每次操作只沿着字符串走 L 步，与树里存了多少词无关。这就是「用空间换时间」的典型。",
+ "decisions": [
+  ["孩子表用什么", "长度 26 的数组", "小写字母固定 26 个，数组下标即字符，O(1) 且实现最简单"],
+  ["怎么区分前缀和完整单词", "节点上加 isWordEnd 标记", "否则 search(\"app\") 会把 apple 的前缀误判成单词"],
+  ["search 和 startsWith 能否共用代码", "共用 walkDown，结果判断不同", "走的过程完全一样，只是最后是否检查 isWordEnd 不同"],
+  ["根节点存不存字符", "不存", "根代表空前缀，是整棵树的入口，存字符反而没有意义"]
+ ],
+ "complexity": [
+  ["ArrayList 线性扫描", "O(总词数 × L)", "O(总字符数)", "词少时能用，词多就慢"],
+  ["HashSet 存单词", "O(L) 查询，前缀查询仍 O(总词数 × L)", "O(总字符数)", "只能解决 search"],
+  ["前缀树（主解法）", "O(L)", "O(总字符数 × 26)", "插入/查询/前缀都是 O(L)，标准答案"]
+ ],
+ "pitfalls": [
+  ["search 只判断走到底不为空", "还要检查 isWordEnd", "否则「app」在插入过「apple」后会被误判为存在"],
+  ["把 root 初始化成 null", "在构造函数里 new TrieNode()", "根为 null 时第一次 insert 就空指针"],
+  ["下标直接用字符本身", "用 c - 'a'", "字符 'a' 是 97，直接当下标会数组越界"],
+  ["插入时忘记标记最后一个节点", "循环结束后置 isWordEnd = true", "单词插进去了但 search 永远返回 false"]
+ ],
+ "selfTest": [
+  "为什么 search 走到底后还要检查 isWordEnd，而 startsWith 不用？",
+  "如果字符集扩大到包含大写字母和数字，children 数组要开多大？还有更好的选择吗？",
+  "插入 \"apple\" 后，树里一共有几个节点？",
+  "这题的时间复杂度为什么和「已经存了多少个单词」无关？"
+ ],
+ "variants": "| 变形 | 区别 | 做法 |\n|---|---|---|\n| 211 添加与搜索单词 | 支持 '.' 通配 | 遇到 '.' 时对 26 个孩子做 DFS |\n| 212 单词搜索 II | 在网格里找所有词 | Trie + 网格 DFS 剪枝 |\n| 648 单词替换 | 用最短前缀替换 | 边查边记录第一个 isWordEnd |\n| 14 最长公共前缀 | 求多个串的公共前缀 | 不一定用 Trie，逐列比较更简单 |\n\n识别信号：题目出现「前缀」「自动补全」「按字符逐层匹配」→ 前缀树。"
+}

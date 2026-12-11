@@ -1,0 +1,19 @@
+{
+ "file": "最差产品奖",
+ "title": "最差产品奖",
+ "slug": "最差产品奖",
+ "md_name": "最差产品奖.md",
+ "lang_tag": null,
+ "date": "2023-08-13",
+ "sections": {
+  "题目描述": "A公司准备对他下面的N个产品评选最差奖，\n评选的方式是首先对每个产品进行评分，然后根据评分区间计算相邻几个产品中最差的产品。\n评选的标准是依次找到从当前产品开始前M个产品中最差的产品，请给出最差产品的评分序列。",
+  "输入描述": "第一行，数字M，表示评分区间的长度，取值范围是O<M<10000\n第二行，产品的评分序列，比如［12,3,8,6,51，产品数量N范围是-10000 <N <10000",
+  "输出描述": "评分区间内最差产品的评分序列",
+  "用例": "3\n输入\n12,3,8,6,5\n输出\n3,3,5\n12,3,8最差的是3",
+  "说明": "3,8,6 最差的是3\n8,6,5最差的是5\nJava"
+ },
+ "code": "1 import java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Scanner;\nimport Java.util.StringJoiner;\npublic class Main {\npublic static void main(String[] args){\nScanner sc = new Scanner(System.in);\nint m= sc.nextInt();\nInteger[i arr =\nArrays.stream(sC.next().split(\",\")).map(Integer::parseInt).toArray(Integer[]::new);\nSystem.out.printin(getResult(arr, m));\npublic static String getResult(Integer[] arr, int m){\nArrayList<Integer> ans= new ArrayList<>();\nfor(int 1=0:i<= arr.lengtn-m:1++)、\npublic static String getResult(Integer[] arr,int m) {\nArrayList<Integer> ans= new ArrayList<>();\nfor(inti=O;i<= arr,length-m;i++){\nint min= Integer.MAX_VALUE;\nfor (intj=i;j<i+m;j++)min= Math.min(min, arr[j]);\nans.add(min);\nStringJoiner sj= new StringJoiner(\",\");\nfor (Integer an :ans){\nsj.add(an + “\"');\nreturn sj.tostring();\n子\n能 文章知识点与官方知识档案匹配,可进一步学习相关知识\n算法技能树>首页>概览 50921 人正在系统学习中",
+ "code_lang": "java",
+ "raw": "华为OD机试 - 最差产品奖 （Java）\n原创清水乐园●于2023-08-13 13:19:17发布 ●10食收藏\n箟法\n华为OD机考 专栏收录该内容\nOD\n题目描述\nA公司准备对他下面的N个产品评选最差奖，\n评选的方式是首先对每个产品进行评分，然后根据评分区间计算相邻几个产品中最差的产品。\n评选的标准是依次找到从当前产品开始前M个产品中最差的产品，请给出最差产品的评分序列。\n输入描述\n第一行，数字M，表示评分区间的长度，取值范围是O<M<10000\n第二行，产品的评分序列，比如［12,3,8,6,51，产品数量N范围是-10000 <N <10000\n输出描述\n评分区间内最差产品的评分序列\n用例\n3\n输入\n12,3,8,6,5\n输出\n3,3,5\n12,3,8最差的是3\n说明\n3,8,6 最差的是3\n8,6,5最差的是5\nJava\n1 import java.util.ArrayList；\nimport java.util.Arrays；\n2\n3\nimport java.util.Scanner；\nimport Java.util.StringJoiner；\n5\n6\npublic class Main ｛\n7\npublic static void main（String［］ args）｛\nScanner sc = new Scanner（System.in）；\n8\n9\n10\nint m= sc.nextInt（）；\n11\nInteger［i arr =\nArrays.stream（sC.next（）.split（\"，\"））.map（Integer：：parseInt）.toArray（Integer［］：：new）；\n12\n13\n14\nSystem.out.printin（getResult（arr, m））；\n15\n16\n17\npublic static String getResult（Integer［］ arr, int m）｛\n18\nArrayList<Integer＞ ans= new ArrayList<>（）；\n19\nfor（int 1=0:i<= arr.lengtn-m:1++）、\n20\n15\n16\n17\npublic static String getResult（Integer［］ arr,int m） ｛\n18\nArrayList<Integer＞ ans= new ArrayList<>（）；\n19\n20\nfor（inti=O;i<= arr,length-m;i++）｛\n21\nint min= Integer.MAX_VALUE；\n22\nfor （intj=i;j<i+m;j++）min= Math.min（min, arr［j］）；\n23\nans.add（min）；\n24\n25\n26\nStringJoiner sj= new StringJoiner（\"，\"）；\n27\nfor （Integer an ：ans）｛\nsj.add（an + “\"'）；\n28\n29\n30\nreturn sj.tostring（）；\n子\n31\n32\n能 文章知识点与官方知识档案匹配，可进一步学习相关知识\n算法技能树＞首页＞概览 50921 人正在系统学习中",
+ "origin_title": "最差产品奖"
+}

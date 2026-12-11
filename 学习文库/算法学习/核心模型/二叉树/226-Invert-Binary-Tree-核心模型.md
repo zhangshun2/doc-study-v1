@@ -14,7 +14,7 @@ topics: ["二叉树", "树", "深度优先搜索", "广度优先搜索"]
 priority: "P2"
 problemPath: "题目/二叉树/226-Invert-Binary-Tree.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

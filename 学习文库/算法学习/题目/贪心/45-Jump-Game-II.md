@@ -7,15 +7,16 @@ titleCn: "跳跃游戏 II"
 titleEn: "Jump Game II"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/jump-game-ii/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "5d857b231862f115642b0a55475c3e8209342d5de4d0fee78e5ad7fce2122f2e"
-sourceFactsSha256: "05ff6df1d34837bb162f4025b561e99e82bbe643bfb8e27f9179d5b18df19ab6"
+sourceFactsSha256: "7bec6e665a87b2f279d3c506ef62df39166bc65061ca777dc7e08d66182443b5"
 sourceSectionHashes:
-  description: "f8f7422a061d3f259cf240493f8b69065a242061cfef31ce623c297a0eeba6ea"
-  examples: "78f3ca1536122e0d09d43c0f4b96345abc217d33c0724640cb8752d5cd4bc9cd"
-  constraints: "8fe1da0656b484bbffb04a07df0dbce561c1ecc2d1700582a32d6b55ea6bd344"
+  description: "abe651da77419eaefe8776fa0e393bd3f8aa3a4cd11cb16fa31d95e3c93b5d59"
+  examples: "d8217e35a0123d43b50510e0e1f88a526866612200e81c825c54d6abb0c1eb38"
+  constraints: "6184c579c88c5b8635bf54a797f1c3ef41dbbe326846b486d27cb10546233bba"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "50138f4725e2b1ef5a622c840c91295240fe97e4f26b5e926075b4b0abbb6902"
+  tags: "ab60396bd98c687d34b3a872e640a4a543f7472de4caa10f77c9e3a58caf7dd2"
   signature: "fd158ec90cb4daaace134a11f09708ee5715dc77782e82dedb0e75ff4022d9b8"
   javaTemplate: "82a39556a6c5cfc3221184ddc0dbc4da270daa64bf3b0e2afcf928187cfc744a"
 primaryPattern: "贪心"
@@ -23,7 +24,7 @@ topics: ["贪心","数组","动态规划"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Greedy 贪心"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给定一个长度为 `n` 的 **0 索引**整数数组 `nums`。初始位置在下标 0。
@@ -63,7 +63,6 @@ independentAttempts: 0
 返回到达 `n - 1` 的最小跳跃次数。测试用例保证可以到达 `n - 1`。
 
 ## 官方示例
-
 
 **示例 1:**
 
@@ -83,7 +82,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= nums.length <= 10^4`
 
 - `0 <= nums[i] <= 1000`
@@ -91,7 +89,6 @@ independentAttempts: 0
 - 题目保证可以到达 `n - 1`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

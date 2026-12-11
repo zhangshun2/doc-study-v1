@@ -7,15 +7,16 @@ titleCn: "接雨水"
 titleEn: "Trapping Rain Water"
 difficulty: "Hard"
 sourceUrl: "https://leetcode.cn/problems/trapping-rain-water/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "93009ac3e27997b87a5d4445ef802b27d224ddf13285070cd41aaa958c40b133"
-sourceFactsSha256: "f80b40d341f0c9f5042ef29773ff6d8420701db424a38e83bf30d55430c32866"
+sourceFactsSha256: "cdbbc15a1e531a398641ce37241efefde88e00b3d3340e4337eaa5abb7210de2"
 sourceSectionHashes:
-  description: "f6df04da86c8fc0a2ee9a5ac399800c2f01da181e4f4a8184de40a6f0bf6afb7"
-  examples: "29ff5b4f0cc32c658ecaee6844fcaf1ec4350d5d224da4426b6c243754dda2e0"
-  constraints: "4e9aa739c8492fcc44e2a63a3ef8dd7cc94bfb4ac64e20cd1b8bdba71f0cbfa1"
+  description: "61ae840babea08fbc163b5e8634a8a4981bb69e5384cb4557ffa321c94ffd062"
+  examples: "66912b0cee4555e2545955564558bd9709015427804805daee92361890ed6b08"
+  constraints: "e3e636ecba06404ed382ce06b383beca28c89cb94e12e77dcb61564a1479041e"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "ffe107a1e75cbd256097b15a20607f411d88b00d82dfec3c4c57837cc5461117"
+  tags: "9824191f394721501589c1a3fc3bbd77c1ea0ba70294c0aa8ee5fd8134ad80ff"
   signature: "f163dd2b412fe77b15aa9c83e44dc403d0f71ddf3bfbc6da5b41b0bca54dc7c6"
   javaTemplate: "b6cf58481c3ee8343558243959c214d8dfe8cf307d641e13ca74b9cc07adc395"
 primaryPattern: "双指针"
@@ -23,7 +24,7 @@ topics: ["双指针","栈","数组","动态规划","单调栈"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Array 数组","Two Pointers 双指针","Monotonic Stack 单调栈"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,13 +50,11 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给定 `n` 个非负整数表示每个宽度为 `1` 的柱子的高度图，计算按此排列的柱子，下雨之后能接多少雨水。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -76,7 +75,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `n == height.length`
 
 - `1 <= n <= 2 * 10^4`
@@ -84,7 +82,6 @@ independentAttempts: 0
 - `0 <= height[i] <= 10^5`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

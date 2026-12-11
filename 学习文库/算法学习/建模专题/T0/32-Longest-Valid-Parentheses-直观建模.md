@@ -21,7 +21,7 @@ primaryPattern: "栈"
 topics: ["栈","字符串","动态规划","括号序列"]
 priority: "P0"
 sourceProblem: "题目/栈/32-Longest-Valid-Parentheses.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

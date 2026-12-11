@@ -14,7 +14,7 @@ topics: ["动态规划", "广度优先搜索", "数组", "背包问题", "完全
 priority: "P0"
 problemPath: "题目/动态规划/322-Coin-Change.md"
 deepDivePath: "建模专题/T0/322-Coin-Change-直观建模.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

@@ -12,6 +12,8 @@ import tempfile
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from problem_schema import flatten_problem_bank
+
 
 LIBRARY_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = LIBRARY_ROOT / "problems.json"
@@ -757,8 +759,17 @@ def main() -> int:
         print(f"Official manifest not found: {MANIFEST_PATH}", file=sys.stderr)
         return 1
 
-    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    problems = manifest["problems"]
+    manifest = flatten_problem_bank(
+        json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    )
+    all_problems = manifest["problems"]
+    problems = [
+        problem
+        for problem in all_problems
+        if isinstance(problem.get("relativePath"), str)
+        and problem["relativePath"]
+    ]
+    skipped = len(all_problems) - len(problems)
     failures: List[str] = []
     verified_examples = 0
 
@@ -772,6 +783,7 @@ def main() -> int:
 
     total_examples = sum(len(problem.get("officialExamples") or []) for problem in problems)
     print(f"Problems tested: {len(problems) - len(failures)}/{len(problems)}")
+    print(f"Problems without a local solution: {skipped}")
     print(f"Submission blocks compiled: {len(problems) - len(failures)}/{len(problems)}")
     print(f"Local examples compiled and run: {len(problems) - len(failures)}/{len(problems)}")
     print(f"Official examples verified: {verified_examples}/{total_examples}")

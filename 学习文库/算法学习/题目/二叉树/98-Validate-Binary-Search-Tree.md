@@ -7,15 +7,16 @@ titleCn: "验证二叉搜索树"
 titleEn: "Validate Binary Search Tree"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/validate-binary-search-tree/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "6eb3cc799cf28249ccb3750b0712a2b0be7e6bbb17208d3e8dcad204cff01d33"
-sourceFactsSha256: "d8e6532f1a37916ef3c9e048a1ca162a4a9c7905bfb5b379774a7baa592e5c78"
+sourceFactsSha256: "12b6e818c797108d4092cf23e8363577d54cb292b827d68bd01431959cb5ab20"
 sourceSectionHashes:
-  description: "7bb36698f02a718b073881d5d7f599a0aa35bb8083f3ee7dc8bfb031f6567055"
-  examples: "d944a5350834de5404e79422b61f6c182171a1eb960b3e013c65775fbe75923b"
-  constraints: "f7ed82c2df8cbd47b2764a4f15528bcdc536f08e29711b1d9d9c178f7dd11022"
+  description: "7f61572cd8b0a4b7cdfaca81c42e5d9ce8c068a3755554615c1452c2441745cd"
+  examples: "dae78213ea09c8f34e9153cebcbc9086d775ebb1edbce28b5196ea3c52dc4564"
+  constraints: "4cda27c201b09617104a29f69e4022d411dfa0baaf3e56a7cb688888835be24c"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "447c9e49655e500e25a79886de08bcc6d9f11bb2da27ccf466fc57a14f4c7e6f"
+  tags: "0ef938ade825b15a979f27573313455c432207e8b3ef01adfb6da937b74d1b50"
   signature: "71cbe5d83f2aa7ac2a44784b6e02a2016d296d8cea3006215feabbf25cdde4b5"
   javaTemplate: "58ba6d5360194bd25349c0336a85a5ad6c622d2e99c7a46cb798508813b6ca02"
 primaryPattern: "二叉树"
@@ -23,7 +24,7 @@ topics: ["二叉树","树","深度优先搜索","二叉搜索树"]
 priority: "P2"
 checklistPriorities: ["P2"]
 checklistTags: ["Binary Search Tree 二叉搜索树","Binary Tree 二叉树"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,21 +50,19 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个二叉树的根节点 `root` ，判断其是否是一个有效的二叉搜索树。
 
 **有效** 二叉搜索树定义如下：
 
-- 节点的左子树只包含** 严格小于**当前节点的数。
+- 节点的左子树只包含**严格小于**当前节点的数。
 
 - 节点的右子树只包含 **严格大于** 当前节点的数。
 
 - 所有左子树和右子树自身必须也是二叉搜索树。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -86,13 +85,11 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - 树中节点数目范围在`[1, 10^4]` 内
 
 - `-2^31 <= Node.val <= 2^31 - 1`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

@@ -14,7 +14,7 @@ topics: ["回溯", "位运算", "数组"]
 priority: "P0"
 problemPath: "题目/回溯/78-Subsets.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

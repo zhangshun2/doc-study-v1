@@ -7,15 +7,16 @@ titleCn: "最小覆盖子串"
 titleEn: "Minimum Window Substring"
 difficulty: "Hard"
 sourceUrl: "https://leetcode.cn/problems/minimum-window-substring/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "cc6bb2b9ecea550af7adf67ff70e55730702331171353f0bb0e49b2da973e8de"
-sourceFactsSha256: "d6923b53db5be884732c19a7c0c7621a8bad8cd6c59ba7186a29362b7ad51927"
+sourceFactsSha256: "20615dd9bdfa1942e7f5a7cabfce66ddd2199d67cf854f21b0b7f63973271891"
 sourceSectionHashes:
-  description: "8f7e7e51ec16d32e6f6aabcd0e722b4a1b1a92462ffc0dadf866248a6906a88e"
-  examples: "b2d005d90bd3214e6f3120315deb2ede96a3208a0fe52ccecba656e4c4d44ec3"
-  constraints: "8a348daaa5711446a49d8da4e464dc6539c0ff8211e064e29f8403cbd830da1c"
+  description: "c63ff9e3a0041327f9848dcbe50c5761176b44495debcab675437dce676b3f4b"
+  examples: "7613e73f01fd2909a7ab5cd0f53a69cd13bc5576f1c1ef275a06e2d42d0d9aba"
+  constraints: "a6ab47ca56059ea8675363591d33eccefbf8a477a82ae1329befa52f5d59072d"
+  advanced: "396b7d830df304f66e8303ed2da5d0fc2892408b17ba2c54e33ab4bd22bae414"
   hints: "f21dfc052b6c64e50922a8e88134614c8edc4faacf7753025dbea73423989133"
-  tags: "946cd5f352db51a9aaf1f2294bee7f74a175039977f4f6cef0e37fbffacfd20f"
+  tags: "a26cdcab4f284c2fc9f35881f6ac0b26666cbd2711cd4bab80fff8cb866f3a80"
   signature: "3ea47544f30c43b2f9482755a19ff040d997098cee0fdf5fc69b12d731662cd1"
   javaTemplate: "d98c1fa5c990db2d06c9e2ae6f6b7f0cdf4349dfba1437f25bd251d12b89e0ca"
 primaryPattern: "滑动窗口"
@@ -23,7 +24,7 @@ topics: ["滑动窗口","哈希表","字符串"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Sliding Window 滑动窗口"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,15 +50,13 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
-给定两个字符串 `s` 和 `t`，长度分别是 `m` 和 `n`，返回 s 中的 **最短窗口 子串**，使得该子串包含 `t` 中的每一个字符（**包括重复字符**）。如果没有这样的子串，返回空字符串* *`""`。
+给定两个字符串 `s` 和 `t`，长度分别是 `m` 和 `n`，返回 s 中的 **最短窗口 子串**，使得该子串包含 `t` 中的每一个字符（**包括重复字符**）。如果没有这样的子串，返回空字符串**`""`。
 
 测试用例保证答案唯一。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -86,7 +85,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `m == s.length`
 
 - `n == t.length`
@@ -98,7 +96,6 @@ independentAttempts: 0
 **进阶：**你能设计一个在 `O(m + n)` 时间内解决此问题的算法吗？
 
 ## 官方额外提示
-
 
 > 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 

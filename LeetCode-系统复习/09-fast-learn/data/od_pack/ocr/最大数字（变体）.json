@@ -1,0 +1,18 @@
+{
+ "file": "最大数字1",
+ "title": "最大数字（变体）",
+ "slug": "最大数字（变体）",
+ "md_name": "最大数字（变体）.md",
+ "lang_tag": null,
+ "date": "2023-05-31",
+ "sections": {
+  "题目描述": "给定一个由纯数字组成以字符串表示的数值，现要求字符串中的每个数字最多只能出现2次，超过的需要进行删除；\n删除某个重复的数字后，其它数字相对位置保持不变。\n如“34533”，数字3重复超过2次，需要删除其中一个3，删除第一个3后获得最大数值“4533”\n请返回经过删除操作后旳最大的数值，以字符串表示。",
+  "输入描述": "第一行为一个纯数字组成的字符串，长度范围：［1,100000］\n输出描还\n输出经过删除操作后的最大数值",
+  "用例": "34533\n输入\n输出\n4533",
+  "说明": "5445795045\n输入\n5479504\n输出\n无"
+ },
+ "code": "import java.util.HashMap;\nimport Java.util.LinkedList;\nimport java.util.Scanner;\npublic class MaxNumber {\npublic static void main(String[] args){\n//5445795045\nScanner sc = new Scanner(System.in);\nchar[] ch = sc.nextLine().tocharArray();\nSystem.out.print1n(getResult(ch));\nScanner Sc = new Scanner(System.in);\nchar[] ch = sc.nextLine().tocharArray();\nSystem.out.println(getResult(ch));\nprivate static String getResult(char[] ch){\nHashMap<Character, Integer> used= new HashMap<>();\nHashMap<Character, Integer> unUsed= new HashMap<>();\nfor (charc:ch){\nused.put(C,@);\nunUsed.put(C, unUsed.getorDefault(C,e)+ 1);\nLinkedList<Character> stack= new LinkedList<>();\nfor(inti= O;i《 ch.length; i++){\nchar c=ch[i];\nif (used.get(C)==2){\nunUsed.put(C, unUsed.getorDefault(C,e)- 1);\ncontinue;\nwhile (Istack.isEmpty()){\nChar top = stack.getLast();\nif (top <C && unUsed.get(top)+ used.get(top)>2){\nstack.removeLast();\nused.put(top, used.get(top)- 1);\n} elset\nbreak;\n//保留\nstack.addLast(C);\n//未使用\nunused.put(C, unused.getorDefault(C,Q)- 1);\n//已使用\nused.put(C, used.getorDefault(C,0)+ 1);\nStringBuffer sb= new StringBuffer();\nfor(Character c: stack){\nsb.append(c);\nreturn sb.tostring();\n学文章知识点与官方知识档案匹配,可进一步学习相关知识\nJava技能树〉首页》概监 127291 人正在系统学习中",
+ "code_lang": "java",
+ "raw": "华为OD机试 - 最大数字\n图已于2023-05-31 07:49:11修改 •127食收藏\n原创清水乐园\n文章标签：java\n华为\n华为OD机考 专栏收录该内容\nOD\n题目描述\n给定一个由纯数字组成以字符串表示的数值，现要求字符串中的每个数字最多只能出现2次，超过的需要进行删除；\n删除某个重复的数字后，其它数字相对位置保持不变。\n如“34533”，数字3重复超过2次，需要删除其中一个3，删除第一个3后获得最大数值“4533”\n请返回经过删除操作后旳最大的数值，以字符串表示。\n输入描述\n第一行为一个纯数字组成的字符串，长度范围：［1,100000］\n输出描还\n输出经过删除操作后的最大数值\n用例\n34533\n输入\n输出\n4533\n说明\n5445795045\n输入\n5479504\n输出\n无\n说明\nJava\n1\npackage com.oa；\n2\nimport java.util.HashMap；\n4\nimport Java.util.LinkedList；\n5\nimport java.util.Scanner；\npublic class MaxNumber ｛\npublic static void main（String［］ args）｛\n//5445795045\n10\nScanner sc = new Scanner（System.in）；\nchar［］ ch = sc.nextLine（）.tocharArray（）；\n11\n12\nSystem.out.print1n（getResult（ch））；\n13\n14\nScanner Sc = new Scanner（System.in）；\n10\n11\nchar［］ ch = sc.nextLine（）.tocharArray（）；\n12\nSystem.out.println（getResult（ch））；\n13\n14\n15\nprivate static String getResult（char［］ ch）｛\n16\nHashMap<Character, Integer> used= new HashMap<>（）；\n17\nHashMap<Character, Integer> unUsed= new HashMap<>（）；\nfor （charc：ch）｛\n18\n19\nused.put（C，@）；\n20\nunUsed.put（C, unUsed.getorDefault（C,e）+ 1）；\n21\nLinkedList<Character> stack= new LinkedList<>（）；\n22\nfor（inti= O;i《 ch.length; i++）｛\n23\n24\nchar c=ch［i］；\n25\nif （used.get（C）==2）｛\n26\nunUsed.put（C, unUsed.getorDefault（C,e）- 1）；\ncontinue；\n27\n28\n29\n30\nwhile （Istack.isEmpty（））｛\n31\nChar top = stack.getLast（）；\n32\nif （top <C && unUsed.get（top）+ used.get（top）>2）｛\n33\nstack.removeLast（）；\n34\nused.put（top, used.get（top）- 1）；\n35\n｝ elset\nbreak；\n36\n37\n38\n39\n//保留\nstack.addLast（C）；\n40\n／/未使用\n41\n42\nunused.put（C, unused.getorDefault（C,Q）- 1）；\n43\n／/已使用\n44\nused.put（C, used.getorDefault（C,0）+ 1）；\n45\n46\nStringBuffer sb= new StringBuffer（）；\n47\nfor（Character c： stack）｛\nsb.append（c）；\n48\n49\n50\nreturn sb.tostring（）；\n51\n52\n学文章知识点与官方知识档案匹配，可进一步学习相关知识\nJava技能树〉首页》概监 127291 人正在系统学习中",
+ "origin_title": "最大数字"
+}

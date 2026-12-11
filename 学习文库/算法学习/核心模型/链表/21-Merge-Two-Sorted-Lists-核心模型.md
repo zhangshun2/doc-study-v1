@@ -14,7 +14,7 @@ topics: ["链表", "递归"]
 priority: "P0"
 problemPath: "题目/链表/21-Merge-Two-Sorted-Lists.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

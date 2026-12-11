@@ -7,15 +7,16 @@ titleCn: "在排序数组中查找元素的第一个和最后一个位置"
 titleEn: "Find First and Last Position of Element in Sorted Array"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "4e76abd4f2e10e15c370d721a31b81e09f8c0d61e2c34e7ba1a4191c274f9d33"
-sourceFactsSha256: "4fae36e4ca276a41b42c38895c4c0d38872ddc4b78563dffc610a85203707502"
+sourceFactsSha256: "bbc584ea880564efd953afe4bd9f00fcf350702420160ce25070b4c8cdc84cb0"
 sourceSectionHashes:
-  description: "11a8bb9f0704a89941d0060ab7366ef66c8ce1e75ed7cc85277465f5b0277a73"
-  examples: "81ec0b24b6ef04675cf88c0668bf28d0f38aecc171c59c30a276d90abfdee3fb"
-  constraints: "41ee6c9de206629b20a5fbe5ee807ce93afaca43ad719eaee421051d4425e359"
+  description: "edfe6be03519895b39d9e6bcd94a8e8bd9288f6192d46d4658279bb35ef350a7"
+  examples: "5996f06a90536a6252e518f59de8bd221520e4de2f7c7e3713b47f197b6cb5ef"
+  constraints: "f99e746b1eb608674ee3b05e38e7c476db3e26ffc8d105fca68ec733f3a823a8"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "627d17842be8001c5ad93db5fb84aa0fb45086f17bd41b33b5240354bef91285"
+  tags: "14cce1fe65211760a6d50ced077f74647fdc911d66771ff6bd004eced9f60328"
   signature: "b8bb27cbbcdb21afc9f93dc738696d35c9fcde987a7df6638e49fb23965e5b5f"
   javaTemplate: "1af8068ec7565261d318a5fddc1cf268de4d5c7d757fc1e1d48c090cb492c11c"
 primaryPattern: "二分查找"
@@ -23,7 +24,7 @@ topics: ["二分查找","数组"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Binary Search 二分查找"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个按照非递减顺序排列的整数数组 `nums`，和一个目标值 `target`。请你找出给定目标值在数组中的开始位置和结束位置。
@@ -59,7 +59,6 @@ independentAttempts: 0
 你必须设计并实现时间复杂度为 `O(log n)` 的算法解决此问题。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -84,7 +83,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `0 <= nums.length <= 10^5`
 
 - `-10^9 <= nums[i] <= 10^9`
@@ -94,7 +92,6 @@ independentAttempts: 0
 - `-10^9 <= target <= 10^9`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

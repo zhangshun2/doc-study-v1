@@ -7,15 +7,16 @@ titleCn: "删除无效的括号"
 titleEn: "Remove Invalid Parentheses"
 difficulty: "Hard"
 sourceUrl: "https://leetcode.cn/problems/remove-invalid-parentheses/"
-sourceCheckedAt: "2026-10-04"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "b3983b7afb06595a98636fd5eec13afdbcf377baedd70fbd7537478ee94b0cb2"
-sourceFactsSha256: "e0f38664dac0301af3ef63935562e088a2bbe22ab1020c49e053fd40bd3e9679"
+sourceFactsSha256: "62144462bddbddc4279749518c319a8c91a30fcf98924ce3c3cb3419035ec8a8"
 sourceSectionHashes:
-  description: "83bb93e1d47c46e20e535cdcfe68756619cd1a0ce0f8b4abee766fe478fc1842"
-  examples: "56f316a7829de22f9a5d8a884ca66b0dd7162b70b66536d7dc18072c1ba6262c"
-  constraints: "2243431bdab2549ca2cea5fb5dc22083a7ef9109385fffb9c73730e72ae99016"
-  hints: "9e5ec2c6716dbd836a6fe095c045165413c8053092dcf6315ec53df57e310fdc"
-  tags: "614fd6894ea86dfbc53d763bd18be7806af8448950ccdad7d81be84fbd41aff3"
+  description: "8b8b884d7cb27e5dad3aa96f2e0a53198de8cc0376276509348a28043f055696"
+  examples: "3d9aa73f0dfd8e84a19235d2575041c03fc3d67fcb8823f9add66ab10e3f3df6"
+  constraints: "be158a948718d6bf337b36102ea6f008b41dfaed1c440dafb3566523ad6de678"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  hints: "aa90b6dfe25cce7405fe85129e8f68d7f289ae6e01ad31fed92c6b7641b0cfb8"
+  tags: "d00d2c18fab41647a6747325a7513a64f7391ba70aa0798738391774bb423480"
   signature: "5305e43d9e3e01edecb9cbd8e51f19f4bf5e481e8109eb6401e50d04004f8805"
   javaTemplate: "595424a53123dde641eaf383c58669b331ef4c9d2195ec6ff448e2386277c16b"
 primaryPattern: "回溯"
@@ -23,7 +24,7 @@ topics: ["回溯","广度优先搜索","字符串"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Breadth-First Search 广度优先搜索","String 字符串","Backtracking 回溯"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -94,7 +95,7 @@ independentAttempts: 0
 1. Since we do not know which brackets can be removed, we try all the options! We can use recursion.
 2. In the recursion, for each bracket, we can either use it or remove it.
 3. Recursion will generate all the valid parentheses strings but we want the ones with the least number of parentheses deleted.
-4. We can count the number of invalid brackets to be deleted and only generate the valid strings in the recusrion.
+4. We can count the number of invalid brackets to be deleted and only generate the valid strings in the recursion.
 
 ## 学习提示（非官方）
 

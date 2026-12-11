@@ -14,7 +14,7 @@ topics: ["贪心", "数组", "动态规划"]
 priority: "P0"
 problemPath: "题目/贪心/55-Jump-Game.md"
 deepDivePath: "建模专题/T0/55-Jump-Game-直观建模.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

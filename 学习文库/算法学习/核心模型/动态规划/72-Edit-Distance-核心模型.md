@@ -14,7 +14,7 @@ topics: ["动态规划", "字符串"]
 priority: "P1"
 problemPath: "题目/动态规划/72-Edit-Distance.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

@@ -1,0 +1,48 @@
+{
+ "hook": "选或不选，选完回退现场",
+ "idea": "每个位置只有两种选择：要它或者跳过它。用递归枚举所有组合，关键在于「可以重复选同一个数」——所以选完自己后，下一层仍然从自己开始；而跳过时要从下一个开始，避免重复组合。",
+ "signals": [
+  "题目要求列出所有满足条件的组合，不是求个数或最值",
+  "元素可以无限次重复使用",
+  "需要去重（同一组合不能以不同顺序出现多次）"
+ ],
+ "mainSolution": "回溯（选/不选 + 起点递增）",
+ "timeComplexity": "O(S)（S 为所有解的规模）",
+ "spaceComplexity": "O(target)",
+ "java": "import java.util.ArrayList;\nimport java.util.List;\n\nclass Solution {\n    public List<List<Integer>> combinationSum(int[] candidates, int target) {\n        List<List<Integer>> result = new ArrayList<>();\n        List<Integer> path = new ArrayList<>();\n\n        backtrack(candidates, target, 0, path, result);\n        return result;\n    }\n\n    /**\n     * @param startIndex 本层允许使用的最小下标，保证组合按非递减顺序生成，天然去重\n     * @param remaining  还差多少才能凑到 target\n     */\n    private void backtrack(int[] candidates, int remaining, int startIndex,\n                           List<Integer> path, List<List<Integer>> result) {\n        // 刚好凑够，当前路径就是一个合法组合\n        if (remaining == 0) {\n            result.add(new ArrayList<>(path));\n            return;\n        }\n\n        for (int i = startIndex; i < candidates.length; i++) {\n            // 当前数已经比剩余的还大，加上它必然超过 target，直接跳过\n            if (candidates[i] > remaining) {\n                continue;\n            }\n\n            // 选择当前数\n            path.add(candidates[i]);\n\n            // 注意下一层仍然从 i 开始，因为同一个数可以重复使用\n            backtrack(candidates, remaining - candidates[i], i, path, result);\n\n            // 回退现场，换下一个候选\n            path.remove(path.size() - 1);\n        }\n    }\n}",
+ "trace": [
+  "准备结果列表 result 和当前路径 path。",
+  "从下标 0、剩余目标 target 开始递归。",
+  "每层先判断 remaining == 0：是的话把当前 path 复制一份放进结果，然后返回。",
+  "否则从 startIndex 开始遍历候选数：如果当前数比 remaining 还大，加上去必然超，跳过。",
+  "选择当前数：放进 path，然后用 remaining - 当前数、起点仍然是 i 再递归一层（可重复选）。",
+  "递归返回后把 path 末尾元素移除，恢复现场，再试下一个候选。",
+  "所有分支走完，result 就是全部组合。"
+ ],
+ "range": "1 ≤ candidates.length ≤ 30，1 ≤ candidates[i] ≤ 200，1 ≤ target ≤ 500，候选数互不相同。\n\n- target ≤ 500 是关键：递归深度最多 500（全选 1），不会栈溢出。\n- 解的数量本身可能很大（target 较小时组合很多），输出规模决定下限，无法更快。\n- 空间：path 最多装 target 个数（全是 1 时），递归栈深度同阶，所以 O(target)。\n- 剪枝的关键是 candidates[i] > remaining 时跳过；若先排序，可以用 break 更彻底。",
+ "evolution": "**最笨：枚举所有子集再筛选。** 每个数有「选 0 次、1 次、2 次…」多种可能，直接枚举会爆炸，而且大量分支在加上某个数后就已经超过 target，纯属白跑。\n\n**第一步优化：一旦超了就停。** 递归时把「还差多少」传下去，当前数比它还大时直接跳过这个分支。这一步砍掉了绝大多数无效路径。\n\n**第二步优化：用 startIndex 去重。** 如果每层都从下标 0 开始选，[2,3] 和 [3,2] 会被当成两个解。规定「下一层的起点不小于当前下标」，就让组合按非递减顺序生成，同一个组合只会出现一次。\n\n**第三步：可重复选怎么表达。** 如果下一层从 i + 1 开始，每个数最多用一次（那是 40 题组合总和 II 的形态）；从 i 开始，就允许同一个数反复使用。这一个下标的差别，就是两道题的分水岭。\n\n**为什么不会漏：** 任意一个合法组合，按非递减顺序排列后，都能被唯一的一条递归路径生成——路径上第 j 个数就是组合里的第 j 个数，每层起点依次不减，完全对应。",
+ "decisions": [
+  ["用回溯还是动态规划", "回溯", "题目要列出所有具体组合，DP 只能算个数，拿不到解集"],
+  ["下一层起点用 i 还是 i + 1", "用 i", "可重复选同一个数，起点不能前进"],
+  ["怎么避免重复组合", "startIndex 只增不减", "强制组合内部非递减，天然去重，不必用 Set"],
+  ["什么时候复制 path", "remaining == 0 时 new ArrayList<>(path)", "直接放 path 会被后续回退改掉，最后全是空列表"]
+ ],
+ "complexity": [
+  ["枚举所有子集再筛选", "指数级", "O(target)", "分支爆炸，不可用"],
+  ["回溯 + 超限剪枝", "O(S × 平均长度)", "O(target)", "能过，但仍有重复组合"],
+  ["回溯 + startIndex 去重（主解法）", "O(S × 平均长度)", "O(target)", "标准答案，S 是解的个数"]
+ ],
+ "pitfalls": [
+  ["下一层写成 i + 1", "可重复选时要用 i", "写成 i+1 就变成每个数只能用一次，会漏掉 [2,2,2] 这类解"],
+  ["结果里直接 add(path)", "add(new ArrayList<>(path))", "path 是同一份引用，回退后会被清空，最后结果全是空列表"],
+  ["忘记 path.remove 回退", "递归后删除末尾元素", "路径会越积越长，后续分支全部出错"],
+  ["每层都从 0 开始", "从 startIndex 开始", "会产生 [2,3] 和 [3,2] 这种重复解"]
+ ],
+ "selfTest": [
+  "为什么下一层起点用 i 而不是 i + 1？这两者分别对应哪道题？",
+  "如果 candidates 里有重复数字（如 [2,2,3]），要怎么改才能去重？",
+  "为什么 remaining == 0 时必须复制 path，而不能直接放进去？",
+  "如果先对 candidates 排序，代码里哪一句可以从 continue 改成 break？"
+ ],
+ "variants": "| 变形 | 区别 | 做法 |\n|---|---|---|\n| 40 组合总和 II | 每个数只能用一次，且有重复数字 | 下一层用 i+1，同层跳过重复值 |\n| 39 本题 | 可重复使用 | 下一层用 i |\n| 216 组合总和 III | 固定选 k 个数、范围为 1~9 | 加一个「已选个数」参数 |\n| 77 组合 | 不要求和，只要选 k 个 | 去掉 remaining，改判断 path.size() |\n\n识别信号：题目出现「所有组合」「可以重复使用」→ 回溯 + 起点递增，是通用骨架。"
+}

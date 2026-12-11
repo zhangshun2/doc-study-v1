@@ -7,15 +7,16 @@ titleCn: "爬楼梯"
 titleEn: "Climbing Stairs"
 difficulty: "Easy"
 sourceUrl: "https://leetcode.cn/problems/climbing-stairs/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "7cf0dbf0d6aafda3fb8f6d321076005ab2d5ac74d890553a1fc9508704c8261a"
-sourceFactsSha256: "23fe127b18e7e7ebbd254ed9056a000962c3db6e595737b8afbce9cce4f642a7"
+sourceFactsSha256: "7d734f21c3ca7fcbaef5ae0f3576231da37f2767e925f08cd48573496e8e76a1"
 sourceSectionHashes:
-  description: "824fa062b934b0c201b25de8cbc3f3e93853905e360d04d9ce9010d16ecb1b17"
-  examples: "ddaed3b01e159ad2f30d9c50735092f4248cb557c831406ad873a5555213ccde"
-  constraints: "af64926997b6422b3712635bfcef196a0c275276e09354fc031af0fd30e7e1ec"
+  description: "cf1ed3121e057ea6bc5fc845776096397b9b68fcda2f72262c1082a5173116c8"
+  examples: "50c86026ac3c5308339a3a3f99609fa031522ede1b3d7638edf830b69cc2f0c6"
+  constraints: "9e47eae1c7d346540ceeadc971eed03457978a1c71fa1230066b8d3d2c5c99d0"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "d65ff077a78e8c8b13e9381b7856bf2ffccc8724780bdf6fe5c0573eba58e86f"
-  tags: "8dc4a86324ac61fe3f6f939d7b430f6110fa7c37a128f98966537274fe6b8073"
+  tags: "02a3d722c7380c24f26b6b9317e43e2e9b93c28cbb8282cbddf63a8b91d6cda7"
   signature: "a45089634013363b8b9c40cb406b0ad48135580169bcdbfda104f503b641fb6b"
   javaTemplate: "109314900fff0e790d84a16b55b8c8804dda586d771c5061e7a37ed36a302604"
 primaryPattern: "动态规划"
@@ -23,7 +24,7 @@ topics: ["动态规划","记忆化","数学"]
 priority: "P0"
 checklistPriorities: ["P0","P1"]
 checklistTags: ["Dynamic Programming 动态规划","Memoization 记忆化"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,7 +51,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 假设你正在爬楼梯。需要 `n` 阶你才能到达楼顶。
@@ -58,7 +58,6 @@ independentAttempts: 0
 每次你可以爬 `1` 或 `2` 个台阶。你有多少种不同的方法可以爬到楼顶呢？
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -83,11 +82,9 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= n <= 45`
 
 ## 官方额外提示
-
 
 > 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 

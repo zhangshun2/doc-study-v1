@@ -7,15 +7,16 @@ titleCn: "单词搜索"
 titleEn: "Word Search"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/word-search/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "7c250d8c690824a65f06f731436a8595f21192f125f21140f0bbad6988044023"
-sourceFactsSha256: "cf2c7e400728cce91f9090535b127bcd04d8824d746d91ccda17956c26a63ed9"
+sourceFactsSha256: "6020fed9bc2180e1185e9104961c86d8b7080c3755a27f366385a64f4126e874"
 sourceSectionHashes:
-  description: "a236d740eb864dffc3d7692be6edf58dba91db5a14a87b4ba1644a3c1674ba1a"
-  examples: "203f6c62eee330700fc3a2d7d2f1f70f3c567dc418c834432d8f39798092e62c"
-  constraints: "6c2fb436f34895d4fe746067711b86b0622f709497858e1be08efdcf5454e56d"
+  description: "fc6300635ef0a1e8dccc92b8911325d867871c589dbae9bacb37a42115c613d1"
+  examples: "9b43c664915965a3d20da9e8af6a5af68879229d56f36787f752119f9a11f133"
+  constraints: "d5aac5151be5374631c9d4cff7fd408972098d4e28e6f149110db35a74e07ade"
+  advanced: "9c89ed3c5e97fcd09f0c134dce1ff84e38f8b77ae725f153520fef204e02e92b"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "72c06f8a4c3b18c24d7bdf87648b596f35b2f2d2b4304c71a01b88766622ccfb"
+  tags: "38534e8665efe37b582ef7b61fa86ade9311a23043992f658032d6b724288909"
   signature: "869ea6420bb3c6eeb72c5bf30b8ecce02ef663634d58768752841f40bf9ac4fc"
   javaTemplate: "4c7ac717ac349dfe521df619d8032ed3c53cbce5043ccad7c21f71994766f6a2"
 primaryPattern: "回溯"
@@ -23,7 +24,7 @@ topics: ["回溯","深度优先搜索","数组","字符串","矩阵"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Backtracking 回溯"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给定一个 `m x n` 二维字符网格 `board` 和一个字符串单词 `word` 。如果 `word` 存在于网格中，返回 `true` ；否则，返回 `false` 。
@@ -57,7 +57,6 @@ independentAttempts: 0
 单词必须按照字母顺序，通过相邻的单元格内的字母构成，其中“相邻”单元格是那些水平相邻或垂直相邻的单元格。同一个单元格内的字母不允许被重复使用。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -88,7 +87,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `m == board.length`
 
 - `n = board[i].length`
@@ -102,7 +100,6 @@ independentAttempts: 0
 **进阶：**你可以使用搜索剪枝的技术来优化解决方案，使其在 `board` 更大的情况下可以更快解决问题？
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

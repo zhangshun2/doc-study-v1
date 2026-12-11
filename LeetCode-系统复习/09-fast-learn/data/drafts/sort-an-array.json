@@ -1,0 +1,100 @@
+{
+ "complexity": [
+  [
+   "插入/冒泡/选择排序",
+   "O(n^2)",
+   "O(1)",
+   "n=5 万时约 1.25×10^9 次比较，超时"
+  ],
+  [
+   "快排（固定基准）",
+   "平均 O(n log n)，最坏 O(n^2)",
+   "O(log n)",
+   "升序或全相同输入每层只切掉一个元素，被特判用例卡掉"
+  ],
+  [
+   "主解法 归并排序",
+   "O(n log n)",
+   "O(n) + O(log n) 栈",
+   "log n 层递归，每层 merge 合计扫一遍 O(n)"
+  ]
+ ],
+ "decisions": [
+  [
+   "选归并而不是快排",
+   "快排最坏 O(n^2)，本题专放卡固定基准的用例；归并任何输入都稳在 O(n log n)"
+  ],
+  [
+   "选归并而不是堆排",
+   "堆排额外空间 O(1) 更省，但上浮/下沉两个循环易写错、常数也大；归并的三段式最平铺好背"
+  ],
+  [
+   "辅助数组只在入口 new 一次，递归只传引用",
+   "省掉 O(n) 次数组分配，代码里也不用再算「该传多长」"
+  ],
+  [
+   "先整段拷进 buffer，再从 buffer 读、往 nums 写",
+   "writeIndex 可能追上 leftPointer，直接原地写会覆盖还没读的元素"
+  ],
+  [
+   "合并判断用 <= 取左边",
+   "题目不要求稳定，但统一成一种写法记忆负担最小，顺带白送稳定性"
+  ]
+ ],
+ "evolution": "最笨的插入/冒泡排序：每个元素都要和前面一大片比，n=5 万时约 1.25×10^9 次比较，必然超时。换成快排：平均 O(n log n)，但固定选左端为基准时，遇到已升序数组每层只切掉一个元素，退化回 1.25×10^9 次，照样超时——力扣这题就专门放了这种用例。归并消除了这份重复：先花 log n 层把数组劈到单元素，再自底向上合并；关键洞察是「子数组已有序」这条信息被上一层完整复用，合并两个有序段只需各扫一遍，不必再两两重比。总工作量从「每个元素与 O(n) 个对手比」降为「每个元素在每一层只被看一次」，正好 O(n log n)。最后一处小优化：辅助数组只在入口 new 一次，否则递归里会做 O(n) 次分配。",
+ "hook": "先分到单，再并着挑小的",
+ "idea": "把数组不断对半劈到只剩一个元素，再自底向上两两合并；合并时左右两段本身已经有序，所以各扫一遍就能拼出整体有序。",
+ "java": "class Solution {\n    public int[] sortArray(int[] nums) {\n        // 空数组或只有一个元素，本身就有序，直接返回\n        if (nums == null || nums.length < 2) {\n            return nums;\n        }\n        // 辅助数组在入口只开一次，递归过程中全程复用，避免每层都 new\n        int[] buffer = new int[nums.length];\n        mergeSort(nums, buffer, 0, nums.length - 1);\n        return nums;\n    }\n\n    // 把 nums[left..right] 这一段排成升序\n    private void mergeSort(int[] nums, int[] buffer, int left, int right) {\n        // 区间里只剩一个元素，天然有序，递归到底就该返回\n        if (left >= right) {\n            return;\n        }\n        int mid = left + (right - left) / 2;\n        // 先把左半段排好\n        mergeSort(nums, buffer, left, mid);\n        // 再把右半段排好\n        mergeSort(nums, buffer, mid + 1, right);\n        // 两半各自有序了，现在把它们合并成一个有序区间\n        merge(nums, buffer, left, mid, right);\n    }\n\n    // 合并 nums[left..mid] 和 nums[mid+1..right] 两个有序段\n    private void merge(int[] nums, int[] buffer, int left, int mid, int right) {\n        // 先把整段拷进辅助数组：后面从 buffer 读、往 nums 写，才不会覆盖还没读的数据\n        for (int index = left; index <= right; index++) {\n            buffer[index] = nums[index];\n        }\n\n        int leftPointer = left;      // 左半段下一个待取元素的位置\n        int rightPointer = mid + 1;  // 右半段下一个待取元素的位置\n        int writeIndex = left;       // nums 里下一个要填的位置\n\n        // 两个指针各扫一遍，每次挑较小的那个写回去\n        while (leftPointer <= mid && rightPointer <= right) {\n            // 相等时先取左边，排序才是稳定的\n            if (buffer[leftPointer] <= buffer[rightPointer]) {\n                nums[writeIndex] = buffer[leftPointer];\n                leftPointer++;\n            } else {\n                nums[writeIndex] = buffer[rightPointer];\n                rightPointer++;\n            }\n            writeIndex++;\n        }\n\n        // 右半段先取完，左半段剩下的元素直接接上\n        while (leftPointer <= mid) {\n            nums[writeIndex] = buffer[leftPointer];\n            leftPointer++;\n            writeIndex++;\n        }\n\n        // 左半段先取完，右半段剩下的元素直接接上\n        while (rightPointer <= right) {\n            nums[writeIndex] = buffer[rightPointer];\n            rightPointer++;\n            writeIndex++;\n        }\n    }\n}",
+ "mainSolution": "自顶向下归并排序",
+ "pitfalls": [
+  [
+   "漏掉「先拷进 buffer」",
+   "错误：`if (nums[leftPointer] <= nums[rightPointer]) nums[writeIndex] = nums[leftPointer];` 直接在原数组上双指针回填",
+   "正确：先把 [left..right] 整段拷进 buffer，再从 buffer 读、往 nums 写",
+   "writeIndex 从 left 起步、会追上 leftPointer，原地写会把还没读的元素覆盖掉"
+  ],
+  [
+   "右半段起点写错",
+   "错误：`mergeSort(nums, buffer, mid, right);`",
+   "正确：`mergeSort(nums, buffer, mid + 1, right);`",
+   "把 mid 这个元素算进右半段，区间重叠，递归永不收敛，直接栈溢出"
+  ],
+  [
+   "只写一个收尾 while",
+   "错误：以为左半段一定最后取完，只留 `while (leftPointer <= mid)`",
+   "正确：两个收尾 while 都写，虽然每次只有一个真正执行",
+   "右半段完全可能先空（如 [2,5] 与 [1,3]），漏写就丢掉剩下的元素"
+  ],
+  [
+   "buffer 下标从 0 开始",
+   "错误：`buffer[index - left] = nums[index];` 却仍用 leftPointer 从 left 处取值",
+   "正确：buffer 直接用绝对下标 left..right，与 nums 一一对应",
+   "读写两套下标不一致，取到的是别的区间的元素"
+  ]
+ ],
+ "range": "n ≤ 5×10^4：O(n^2) 是 2.5×10^9 次比较，稳妥超时；O(n log n) 约 5×10^4 × 16 ≈ 8×10^5 次比较，余量极大。取值落在 [-5×10^4, 5×10^4]，值域只有 10^5，所以计数排序也能过，但换题即失效。主解法时间 O(n log n)：递归共 log n 层，每个 merge 在本层把各区间合起来正好扫一遍 O(n)，相乘即得。空间 O(n)：入口开的 buffer 数组；另有 O(log n) 的递归栈深度。",
+ "selfTest": [
+  "把 merge 里的 `<=` 改成 `<`，排序结果还对吗？变化的是哪一条性质？（结果仍正确，只是相等元素先取右边，稳定性丢了）",
+  "为什么 buffer 可以直接用 left..right 的绝对下标，而不用 0..right-left？（读和写共用同一套指针，省掉换算，也少一处出错机会）",
+  "输入已是升序 [1,2,3,4,5] 时，归并的比较次数会比逆序输入少吗？为什么？（一样，每层仍要扫满 O(n)，这正是它比快排稳的原因）",
+  "n=5 万时递归树大约几层？每层合并的合计工作量是多少？（约 16 层，每层合计 O(n)）",
+  "合并 [2,5] 和 [1,3] 时，两个收尾 while 哪一个会执行？如果两段换成 [1,3] 和 [2,5] 呢？"
+ ],
+ "signals": [
+  "题目明说「不准调用内置排序、要 O(n log n)」→ 只能在归并、快排、堆排里选一个。",
+  "数据规模 5 万级，且官方专门放「已经有序」「全部相同」的用例 → 固定基准快排会退化成 O(n^2) 被卡，选归并最稳。",
+  "题目还要求稳定，或要顺带统计「逆序对 / 右边比自己小的个数」→ 只有归并能顺手做到。"
+ ],
+ "spaceComplexity": "O(n)（辅助数组）+ O(log n)（递归栈）",
+ "timeComplexity": "O(n log n)",
+ "trace": [
+  "对 0..3 调用 mergeSort，mid=1，先递归排左半 0..1。",
+  "0..1 这一层 mid=0，左右各一个元素 [5] 和 [2]，合并成 [2,5]。",
+  "回到上层接着排右半 2..3，mid=2，合并 [3] 和 [1] 得 [1,3]，此时数组是 [2,5,1,3]。",
+  "最后合并 0..1 与 2..3：先把 [2,5,1,3] 整段拷进 buffer。",
+  "leftPointer 指 2、rightPointer 指 1，1 更小，于是 nums[0]=1，rightPointer 往前走。",
+  "再比 2 与 3，2 更小，nums[1]=2；再比 5 与 3，3 更小，nums[2]=3。",
+  "右半段取空后跳出，收尾 while 把左半剩下的 5 接到 nums[3]，得到 [1,2,3,5]。"
+ ],
+ "variants": "常见换皮：①「合并两个有序数组」——只缺递归分治那一步，双指针回填照抄；②「排序链表」——归并的链表版，省掉 buffer，用快慢指针找中点；③「计算右侧小于当前元素的个数 / 逆序对」——合并时右段元素先出队就累加 `mid - leftPointer + 1`，识别信号是「统计前面比后面大的对数」。另注：本题值域只有 10^5，计数排序 O(n + 10^5) 也能过且更快，但换题即失效，只当保底，别当主解法背。"
+}

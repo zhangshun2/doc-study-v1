@@ -14,7 +14,7 @@ topics: ["动态规划", "数组", "分治"]
 priority: "P0"
 problemPath: "题目/动态规划/53-Maximum-Subarray.md"
 deepDivePath: "建模专题/T0/53-Maximum-Subarray-直观建模.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

@@ -1,0 +1,101 @@
+{
+ "complexity": [
+  [
+   "暴力三层循环",
+   "时间 O(n^3)",
+   "n=3000 约 4.5×10^9 次，必超时",
+   "还要额外 Set 去重"
+  ],
+  [
+   "哈希固定两数",
+   "时间 O(n^2)、空间 O(n)",
+   "能过但常数大、多一份哈希表",
+   "去重仍需 Set，代码易错"
+  ],
+  [
+   "主解法（排序+双指针）",
+   "时间 O(n^2)、额外空间 O(log n)",
+   "排序 O(n log n) + 外层 n × 内层指针总移动 n",
+   "结果集不计入空间"
+  ]
+ ],
+ "decisions": [
+  [
+   "选排序，不选哈希",
+   "多花 O(n log n)，换来双指针可用 + 重复值相邻可 O(1) 跳过。不排序就只能哈希 + Set 去重，代码更长、常数更大、更容易写错。"
+  ],
+  [
+   "去重靠跳过相邻同值，不用 Set",
+   "Set<List<Integer>> 要把每组解装箱成 List 再算哈希，既慢又费内存，而且仍然要处理同一组值的不同下标组合。"
+  ],
+  [
+   "外层边界写 first < n-2",
+   "first 右边必须留两个位置给 left 和 right，否则进循环也是空转。"
+  ],
+  [
+   "命中后先跳重再 left++/right--",
+   "[-1,-1,2] 这种 left 处有连续同值的情况，不跳重会把同一组解再收一次。"
+  ],
+  [
+   "nums[first] > 0 用 break 不用 continue",
+   "排序后 first 只会越走越大，后面全为正数，永远凑不出 0，可以整段砍掉。"
+  ]
+ ],
+ "evolution": "第一步（暴力）：三层循环枚举 i<j<k，判断三数和是否为 0。n=3000 时是 C(3000,3) ≈ 4.5×10^9 次判断，远超 1 秒能承受的 10^8 量级，必超时；而且就算跑完，还得额外用 Set 去重，因为它会把同一组数值的不同下标重复计入。\n\n第二步（哈希固定两数）：固定 i、j，用哈希表查 -(nums[i]+nums[j]) 是否存在。降到 O(n^2)，但每一对 (i,j) 都要查表、要处理\"同一个值有多个下标\"的计数问题，最后还要把每组解装进 List 再塞进 Set 去重——哈希 List 的开销很大，代码也长，容易在去重上写错。它消除的只是第三层循环，没有消除\"重复解\"这份工作。\n\n第三步（排序 + 双指针，主解法）：先花 O(n log n) 排序，之后固定 nums[first]，剩下两数用 left/right 从两端夹。关键洞察是——数组有序后，两数之和随 left 右移单调变大、随 right 左移单调变小，所以左指针永远不需要回头。暴力里\"对每个 (i,j) 都要重新扫一遍 k\"的重复扫描，被压成一条只单向走的路径：内层从 O(n) 次\"重新枚举\"变成 O(n) 次\"单调移动\"，整体 O(n^2) 且没有哈希表。\n\n第四步（就地跳重）：排序还附赠一个红利——相同数值必然相邻。于是去重不再需要 Set：外层\"和前一值相同就 continue\"，命中后\"left/right 各自跳过同值\"，两次 O(1) 的指针动作就把重复解挡掉了。到这一步，暴力里两份重复工作（重复扫 k、重复记录同一组值）被分别用\"有序+双指针\"和\"相邻跳重\"彻底消掉。",
+ "hook": "排序定首，左右夹逼，遇重即跳",
+ "idea": "三数之和 = 枚举第一个数 + 在有序数组里做两数之和：排序后固定 nums[first]，剩下两数用 left/right 夹逼凑出 -nums[first]。重复三元组不靠 Set 去重，而是利用\"排序后同值必相邻\"，在产生解的地方当场跳过。",
+ "java": "import java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.List;\n\nclass Solution {\n    public List<List<Integer>> threeSum(int[] nums) {\n        // 先排序：有序后才能用双指针，也才能靠\"相邻相等就跳过\"去除重复三元组\n        Arrays.sort(nums);\n        List<List<Integer>> result = new ArrayList<>();\n\n        // 第一层循环固定三元组里最小的那个数，要给后面两个位置留够空间\n        for (int first = 0; first < nums.length - 2; first++) {\n            // 排序后连最小的数都大于 0，后面只会更大，再找也不可能凑出 0\n            if (nums[first] > 0) {\n                break;\n            }\n            // 同一个数值只当一次开头，否则会产出完全相同的三元组\n            if (first > 0 && nums[first] == nums[first - 1]) {\n                continue;\n            }\n\n            // 双指针在 first 右边的区间里找两个数，使两数之和等于 target\n            int left = first + 1;\n            int right = nums.length - 1;\n            int target = -nums[first];\n\n            while (left < right) {\n                int pairSum = nums[left] + nums[right];\n                if (pairSum == target) {\n                    // 凑齐一组解，按小到大的顺序放进结果\n                    List<Integer> triple = new ArrayList<>();\n                    triple.add(nums[first]);\n                    triple.add(nums[left]);\n                    triple.add(nums[right]);\n                    result.add(triple);\n\n                    // 左指针跳过值相同的元素，否则同一组解会被再次记录\n                    while (left < right && nums[left] == nums[left + 1]) {\n                        left++;\n                    }\n                    // 右指针同样跳过值相同的元素\n                    while (left < right && nums[right] == nums[right - 1]) {\n                        right--;\n                    }\n                    // 两侧同时内收，进入下一组真正不同的候选\n                    left++;\n                    right--;\n                } else if (pairSum < target) {\n                    // 两数之和偏小，只能把左指针右移把和顶大\n                    left++;\n                } else {\n                    // 两数之和偏大，只能把右指针左移把和压小\n                    right--;\n                }\n            }\n        }\n        return result;\n    }\n}",
+ "mainSolution": "排序 + 定一数 + 双指针夹逼",
+ "pitfalls": [
+  [
+   "把 > 0 写成 >= 0",
+   "if (nums[first] >= 0) break;",
+   "if (nums[first] > 0) break;",
+   "全 0 输入 [0,0,0] 时 first=0 就被砍掉，唯一的解 [0,0,0] 直接丢失，这是最阴的坑。"
+  ],
+  [
+   "跳过 first 重复时漏了 first > 0",
+   "if (nums[first] == nums[first-1]) continue;",
+   "if (first > 0 && nums[first] == nums[first-1]) continue;",
+   "first=0 时 nums[-1] 数组越界，直接抛异常。"
+  ],
+  [
+   "命中后只做 left++/right--",
+   "result.add(...); left++; right--;",
+   "先 while (left < right && nums[left] == nums[left+1]) left++; 再对称跳过 right，最后才 left++/right--。",
+   "[-1,-1,2] 里 left 位置有连续两个 -1，不跳重会把同一组解重复输出。"
+  ],
+  [
+   "跳重 while 漏了 left < right 保护",
+   "while (nums[left] == nums[left+1]) left++;",
+   "while (left < right && nums[left] == nums[left+1]) left++;",
+   "left 与 right 重合时 left+1 越过窗口边界，会读到不属于本窗口的元素甚至越界。"
+  ]
+ ],
+ "range": "n ≤ 3000 是本题最关键的约束：三重循环要枚举 C(3000,3) ≈ 4.5×10^9 组，必然超时；O(n^2) 约 9×10^6 次判断，Java 几十毫秒跑完，所以正解区间锁定在 O(n^2)。\n\n时间预算再往下看常数：主解法 = 排序 O(n log n) + 外层 first 走 n 次、内层双指针合起来最多推进 n 步，合计 O(n^2)。注意内层虽然是个 while，但 left 只增、right 只减，两者总移动次数不超过 n，所以是 O(n) 而不是 O(n^2)——这是能手算复杂度的关键。\n\n空间上：值域 ±10^5，三个数相加最大 3×10^5，int 完全够用、不会溢出。额外空间只有排序递归栈 O(log n) 和几个指针变量（返回的结果集不计入）。这也是它比\"哈希表存两数和\"更划算的地方——那个写法要多一份 O(n) 的表，还得再加 Set 去重。",
+ "selfTest": [
+  "输入 [0,0,0,0]，正确输出是几组？如果把外层边界从 first < n-2 放宽到 first < n，会多返回什么？",
+  "为什么 nums[first] > 0 可以 break，写成 >= 0 就错？请用 [0,0,0] 手走一遍 first=0 那一步。",
+  "输入 [-2,0,0,2,2]，如果命中后不写两个跳重 while、只做 left++/right--，会输出几组？分别是什么？",
+  "内层 while 看起来像嵌套循环，为什么整体还是 O(n)？数一数 left 和 right 在内层一共移动了多少次。",
+  "把\"定一数 + 双指针\"换成\"固定两数 + 哈希查第三数\"，时间复杂度同样是 O(n^2)，为什么实际更慢、也更容易写错？"
+ ],
+ "signals": [
+  "要找出\"所有和为定值的组合\"、且不要求下标连续 → 先想排序 + 双指针，而不是哈希表",
+  "题目要求答案不能重复、数组里又有相同数值 → 排序后\"相邻同值只取一次\"是标准去重手法，比 Set 省时省内存",
+  "n ≤ 3000、值域 ±10^5 → O(n^2)（约 9×10^6）稳过；若 n ≤ 200 才轮得到三重循环或 DFS"
+ ],
+ "spaceComplexity": "O(log n)",
+ "timeComplexity": "O(n^2)",
+ "trace": [
+  "排序后数组变成 [-4,-1,-1,0,1,2]。",
+  "first=0 取 -4，target=4；left 指 -1、right 指 2，和只有 1，一直 left++ 直到和指针相遇，本轮无解。",
+  "first=1 取 -1，target=1；left 指 -1、right 指 2，pairSum=1 命中，收下 [-1,-1,2]。",
+  "左边跳过重复的 -1、右边跳过重复的 2，再各自内收一步：left 指 0、right 指 1，pairSum=1 又命中，收下 [-1,0,1]。",
+  "再次跳重并内收，left 越过 right，first=1 这一轮结束。",
+  "first=2 取到的还是 -1，和 nums[1] 相同，直接 continue，保证上一轮那两组解不会重复产出。",
+  "first=3 取 0（不大于 0 所以不 break），target=0；left 指 1、right 指 2，和是 3 偏大，right 左移后与 left 重合，无解。",
+  "first=4 已不满足 first < n-2，循环结束，返回 [[-1,-1,2],[-1,0,1]]。"
+ ],
+ "variants": "最接近的三数之和 / 三数之和小于目标：同一套\"排序 + 定一 + 双指针\"，只把\"等于就收答案\"换成\"随时更新最优值\"或\"计数\"。两数之和 II（有序数组）：信号是数组已排序且只要一对，直接双指针，不必哈希。四数之和：外面再套一层循环变 O(n^3)，每层重复同一套去重规则。要求返回下标的三数之和：信号是\"不许改变原顺序\"，那就不能排序，只能回到哈希或枚举 + Set 去重。识别口诀：要组合不要下标 → 排序双指针；要下标 → 哈希。"
+}

@@ -14,7 +14,7 @@ topics: ["设计", "哈希表", "链表", "双向链表"]
 priority: "P1"
 problemPath: "题目/设计/146-LRU-Cache.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

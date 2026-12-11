@@ -1,0 +1,48 @@
+{
+ "hook": "快速选择：只递归有答案的那一边",
+ "idea": "第 k 大等价于升序排好后下标 n-k 的那个数。用快速排序的划分把数组分成「小于基准」和「大于基准」两半，然后只看包含目标下标的那一半，另一半直接丢掉——因此平均只要线性时间。",
+ "signals": [
+  "题目要「第 k 大/小」而不是完整排序",
+  "明确要求 O(n) 级别的时间复杂度",
+  "可以接受「元素顺序被打乱」（不要求稳定）"
+ ],
+ "mainSolution": "快速选择（随机基准 + Lomuto 划分）",
+ "timeComplexity": "平均 O(n)，最坏 O(n^2)",
+ "spaceComplexity": "O(1)",
+ "java": "import java.util.Random;\n\nclass Solution {\n    private final Random random = new Random();\n\n    public int findKthLargest(int[] nums, int k) {\n        // 第 k 大 = 升序排列后下标为 n-k 的元素\n        int targetIndex = nums.length - k;\n\n        int left = 0;\n        int right = nums.length - 1;\n\n        while (left < right) {\n            int pivotIndex = partition(nums, left, right);\n\n            if (pivotIndex == targetIndex) {\n                break;\n            } else if (pivotIndex < targetIndex) {\n                // 目标在右半边，左半边可以整块丢掉\n                left = pivotIndex + 1;\n            } else {\n                // 目标在左半边，右半边可以整块丢掉\n                right = pivotIndex - 1;\n            }\n        }\n\n        return nums[targetIndex];\n    }\n\n    /**\n     * 以 nums[right] 为基准做划分：比基准小的放左边，比基准大的放右边。\n     * 返回基准最终落到的下标。\n     */\n    private int partition(int[] nums, int left, int right) {\n        // 随机挑一个位置和 right 交换，避免有序输入退化成 O(n^2)\n        int randomIndex = left + random.nextInt(right - left + 1);\n        swap(nums, randomIndex, right);\n\n        int pivotValue = nums[right];\n        int storeIndex = left;\n\n        for (int i = left; i < right; i++) {\n            if (nums[i] < pivotValue) {\n                swap(nums, storeIndex, i);\n                storeIndex++;\n            }\n        }\n\n        // 基准放到分界处，左边全比它小，右边全不比它小\n        swap(nums, storeIndex, right);\n        return storeIndex;\n    }\n\n    private void swap(int[] nums, int i, int j) {\n        int temp = nums[i];\n        nums[i] = nums[j];\n        nums[j] = temp;\n    }\n}",
+ "trace": [
+  "先算出目标下标 targetIndex = n - k（升序视角下第 k 大的位置）。",
+  "在 [left, right] 区间里做一次划分：随机选基准换到最右，然后扫描把比基准小的都挪到左边。",
+  "划分完成后基准落在 pivotIndex：它左边全比它小，右边全不比它小，说明基准已经是整个数组里第 pivotIndex + 1 小的数。",
+  "如果 pivotIndex 正好等于 targetIndex，答案就是它，直接结束。",
+  "如果 pivotIndex 小于 targetIndex，说明目标在右半边，把 left 移到 pivotIndex + 1，左半边永久丢弃。",
+  "如果 pivotIndex 大于 targetIndex，目标在左半边，把 right 移到 pivotIndex - 1。",
+  "循环收敛后 nums[targetIndex] 就是答案。"
+ ],
+ "range": "1 ≤ n ≤ 10^5，k ≤ n，数值范围 ±10^4。\n\n- n 最大 10^5：全排序 O(n log n) 约 1.7 × 10^6 次比较，其实完全能过；但题目往往要求更好。\n- 快速选择平均 O(n)：每次划分只递归一侧，期望的比较次数是 n + n/2 + n/4 + … ≈ 2n。\n- 最坏 O(n^2)：基准每次都取到极值时发生，随机化把这种概率压到极低。\n- 空间 O(1)：用循环代替递归，不需要额外栈空间。\n- 也可以用容量为 k 的小顶堆，O(n log k)，稳定但更慢。",
+ "evolution": "**最笨：整体排序后取下标。** 直接 Arrays.sort，然后返回 nums[n-k]。时间 O(n log n)，空间 O(log n)（排序栈）。代码最短，n = 10^5 完全够用。\n\n**第一步优化：只要第 k 个，不必全排。** 快速排序每轮划分会把基准放到最终位置，并且保证「左边全小、右边全大」。既然只关心一个下标，划分后就能判断答案在哪半边，另一半根本不用排。\n\n**第二步：把「两边都递归」改成「只走一边」。** 快速排序递归两侧，总代价 O(n log n)；快速选择只走包含目标的一侧，代价是 n + n/2 + n/4 + … ≈ 2n，于是平均 O(n)。\n\n**第三步：随机化基准。** 如果数组本身有序，固定取最右元素当基准会导致每次都划分出 1 和 n-1，退化成 O(n^2)。随机选一个换到末尾，能让「每次都取到极值」的概率降到极低，期望稳定 O(n)。\n\n**正确性：** 划分的性质保证 pivotIndex 左边的元素都比基准小、右边都不比基准小，所以基准的位置就是它排序后的最终位置。根据 targetIndex 与它的关系，可以安全地丢弃一整侧。",
+ "decisions": [
+  ["用排序还是快速选择", "快速选择", "排序 O(n log n)，快速选择平均 O(n)，题目常要求更优"],
+  ["基准怎么选", "随机选一个换到末尾", "避免有序输入退化，期望复杂度稳定"],
+  ["递归还是循环", "循环（迭代）", "只走一侧，用循环最自然，还省掉递归栈"],
+  ["划分用 Lomuto 还是 Hoare", "Lomuto", "代码更直观（storeIndex 一路右移），Hoare 更快但边界难记"]
+ ],
+ "complexity": [
+  ["Arrays.sort 后取下标", "O(n log n)", "O(log n)", "最简单，n ≤ 10^5 实际能过"],
+  ["小顶堆维护 k 个", "O(n log k)", "O(k)", "k 很小的时候也很快，稳定不退化"],
+  ["快速选择（主解法）", "平均 O(n)，最坏 O(n^2)", "O(1)", "最优期望，面试常考"]
+ ],
+ "pitfalls": [
+  ["目标下标算成 k - 1", "用 n - k", "第 k 大是升序的第 n-k 位，写成 k-1 是第 k 小"],
+  ["划分后两边都递归", "只走包含目标的一侧", "两边都走就退化成快速排序，白丢 O(n)"],
+  ["不随机化直接取最右当基准", "先随机交换再取", "有序或逆序输入会退化到 O(n^2)，可能超时"],
+  ["swap 写错导致划分死循环", "标准三步交换", "写成 nums[i] = nums[j]; nums[j] = nums[i] 会丢值"]
+ ],
+ "selfTest": [
+  "为什么快速选择平均是 O(n)，而快速排序是 O(n log n)？",
+  "如果不做随机化，什么样的输入会让它退化成 O(n^2)？",
+  "第 k 大为什么对应下标 n-k，而不是 k-1？",
+  "把划分改成「大于基准的放左边」，代码还要改哪里？"
+ ],
+ "variants": "| 变形 | 区别 | 做法 |\n|---|---|---|\n| 347 前 K 个高频元素 | 要前 k 个而不是第 k 个 | 小顶堆或桶排序 |\n| 973 最接近原点的 K 个点 | 按距离找前 k | 快速选择 + 距离比较 |\n| 4 寻找两个正序数组的中位数 | 两个数组 | 二分切分，不是快速选择 |\n| 912 排序数组 | 要求完整排序 | 直接用归并或堆排序 |\n\n识别信号：「第 k 大/小」且不要求整体有序 → 快速选择；要求稳定或 k 很小 → 堆。"
+}

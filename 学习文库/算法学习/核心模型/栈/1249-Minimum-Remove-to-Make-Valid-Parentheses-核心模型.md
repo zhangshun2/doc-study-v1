@@ -14,7 +14,7 @@ topics: ["栈","字符串"]
 priority: "P0"
 problemPath: "题目/栈/1249-Minimum-Remove-to-Make-Valid-Parentheses.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

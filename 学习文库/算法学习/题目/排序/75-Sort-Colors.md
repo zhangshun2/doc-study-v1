@@ -7,23 +7,24 @@ titleCn: "颜色分类"
 titleEn: "Sort Colors"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/sort-colors/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "827adbc4ec1cd585135dd89db47cf9e71d7b4124254325b79725e08ef58ee19d"
-sourceFactsSha256: "c134a307de94954e82675289d0d8453fc4145e65af8e2badff730bfab89bc81c"
+sourceFactsSha256: "5cb19be815dae6ae11d308287e8f23d85a24982b88ceb2cf1f668218c8b78489"
 sourceSectionHashes:
-  description: "a044064529de5d82b23c8054ec43dd59b79df09fd9065f512b205417a4b5cbb3"
-  examples: "3e5e8890a0a061e816756ba5b56c8885bd213680bc8b8df2a16ace4f41299c44"
-  constraints: "b2675f4a0fddba13e10e9efa819f4578c442a711f7ce58dfe79c03c931bfd0b8"
+  description: "240d74b258d84c188aa33ed1643d4fd87b558e22a4bf5fefe75bda5ddfc343af"
+  examples: "4e6abaf5543e02ea7497a5c5de987fbf4565fd3d331513aa605b514b1a5f825e"
+  constraints: "b4ec00371fede6d2a4bed0809f7c890482f42c45fe67cad375a1c3d0a6885d11"
+  advanced: "40d95e8b73b5420f8bf75a02f13594c4cc280c9472dd823e1af9bb82a14e70e4"
   hints: "ebe310c0f9e0381d54bb3cf34b92cef2f93ac5268668e5c03265b84c1ec08dd1"
-  tags: "fbe58771b443233df811eb4ff27cd087e52fd398584c87c6450cd96523de1248"
-  signature: "28ce317d386e8629e17620f80503afa03b14e455d27b21d9add20f57c819b8f5"
+  tags: "5d4a1d853316fb328389ba35d58a78682e213ec6dfdeadce0e0d912c3d7cbb69"
+  signature: "ea69b446e347cae42d6e5c600e7ee6ba8122b5f2b4bd6b30210e89b1e05eff56"
   javaTemplate: "1bc5eb7d64c083c06f43777549119a5efdb61938aa13527a9708951e52d6819f"
 primaryPattern: "排序"
 topics: ["排序","数组","双指针","冒泡排序","快速排序"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Sorting 排序"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,17 +50,15 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
-给定一个包含红色、白色和蓝色、共 `n`**个元素的数组 `nums` ，**[原地](https://baike.baidu.com/item/%E5%8E%9F%E5%9C%B0%E7%AE%97%E6%B3%95) **对它们进行排序，使得相同颜色的元素相邻，并按照红色、白色、蓝色顺序排列。
+给定一个包含红色、白色和蓝色、共 `n`**个元素的数组 `nums` ，**[原地](https://baike.baidu.com/item/%E5%8E%9F%E5%9C%B0%E7%AE%97%E6%B3%95)**对它们进行排序，使得相同颜色的元素相邻，并按照红色、白色、蓝色顺序排列。
 
 我们使用整数 0、 1 和 2 分别表示红色、白色和蓝色。
 
 必须在不使用库内置的 sort 函数的情况下解决这个问题。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -83,7 +82,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `n == nums.length`
 
 - `1 <= n <= 300`
@@ -95,7 +93,6 @@ independentAttempts: 0
 - 你能想出一个仅使用常数空间的一趟扫描算法吗？
 
 ## 官方额外提示
-
 
 > 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 

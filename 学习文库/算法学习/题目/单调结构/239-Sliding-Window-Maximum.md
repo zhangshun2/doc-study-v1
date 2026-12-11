@@ -7,15 +7,16 @@ titleCn: "滑动窗口最大值"
 titleEn: "Sliding Window Maximum"
 difficulty: "Hard"
 sourceUrl: "https://leetcode.cn/problems/sliding-window-maximum/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "f75f6afb6d338c6eae2d2fed95d418ab96375586f83e9f00f489dc5c38387a94"
-sourceFactsSha256: "01cd2dc35d3e7f15e7c84aee9bfb2eb5648ebe0164ca805dcddafb408f916e6e"
+sourceFactsSha256: "e63587c1f4d2837887c4b548bf0b33a26494c0df9c768c72e2e08b16f283a07e"
 sourceSectionHashes:
-  description: "fdc06e6b193c82a8555e1ae26804242d60745790dd60aaaa94821ccb06ad0744"
-  examples: "c71538b444b803badd8bf61739149530354d66ac048d6ca970c668ee9497403b"
-  constraints: "c473c602a31e6db6c19589ae885c6611a97f0838f20ab38e0d1b7f96b57ef0ca"
+  description: "dec892c93e9066be44e143907224955b7b16de219ffc5c2c0054340ec9d6fbf8"
+  examples: "07ce1cf734a3941e49620b364add2ee32b6df0d521e19a74c38024fe920ea1e8"
+  constraints: "53f938f923640068c3c6e43a93ed2237d3c4f861a241a2a9beb61c297bb49c80"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "95fbf24806cfd0455f9eadc4640b1f03e908dd98263a64870a5e305a17aef513"
-  tags: "69f66951bca912d73d356fe6e1372e00341b44d8633c0ed233d5c41a1728944c"
+  tags: "1353817e96e13bbf11d253f9d56bd2e4cdde73a31bae0c4b2c155b6890ac5c81"
   signature: "2767034d4cfcd9a9ed1bfba2841541ea50fe37e159a82f9a7be0504ab5e9b680"
   javaTemplate: "a94e105bf7bd143e9d3f0c4ff4aa976eddd654dfe1808af67d4dc872a6919e3b"
 primaryPattern: "单调结构"
@@ -23,7 +24,7 @@ topics: ["单调结构","队列","数组","滑动窗口","单调队列","堆（�
 priority: "P0"
 checklistPriorities: ["P0","P1"]
 checklistTags: ["Sliding Window 滑动窗口","Queue 队列","Monotonic Queue 单调队列"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,15 +51,13 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
-给你一个整数数组 `nums`，有一个大小为 `k`* *的滑动窗口从数组的最左侧移动到数组的最右侧。你只可以看到在滑动窗口内的 `k` 个数字。滑动窗口每次只向右移动一位。
+给你一个整数数组 `nums`，有一个大小为 `k`**的滑动窗口从数组的最左侧移动到数组的最右侧。你只可以看到在滑动窗口内的 `k` 个数字。滑动窗口每次只向右移动一位。
 
 返回 *滑动窗口中的最大值*。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -83,8 +82,15 @@ independentAttempts: 0
 输出：[1]
 ```
 
-## 官方约束
+提示：
 
+- `1 <= nums.length <= 10^5`
+
+- `-10^4 <= nums[i] <= 10^4`
+
+- `1 <= k <= nums.length`
+
+## 官方约束
 
 - `1 <= nums.length <= 10^5`
 
@@ -93,7 +99,6 @@ independentAttempts: 0
 - `1 <= k <= nums.length`
 
 ## 官方额外提示
-
 
 > 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 

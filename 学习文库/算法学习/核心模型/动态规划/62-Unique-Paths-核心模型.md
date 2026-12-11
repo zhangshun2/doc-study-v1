@@ -14,7 +14,7 @@ topics: ["动态规划", "数学", "组合数学"]
 priority: "P1"
 problemPath: "题目/动态规划/62-Unique-Paths.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

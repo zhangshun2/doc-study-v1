@@ -7,15 +7,16 @@ titleCn: "零钱兑换"
 titleEn: "Coin Change"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/coin-change/"
-sourceCheckedAt: "2026-08-30"
-sourceContentSha256: "39384d1bcea0942daa5e9f5d30d293f319c19e884c1ff192fbdef6006f63f2a2"
-sourceFactsSha256: "7800922739ae43b447b6e10ed2dd3a2c15f9a2b99943bd74986383254de6ff67"
+sourceCheckedAt: "2026-11-03"
+sourceContentSha256: "aebbdc7a331ad0c2e3c8eb45de9da13098ca7c561d2633e9359b1f1ed22c1735"
+sourceFactsSha256: "abbd93daee1d714f45c7f891095df4c28a9b8c17bbcff40ec9f45adf86e45b2a"
 sourceSectionHashes:
-  description: "295692226466f129fff0f5de8cdcc26e3f66ec67f4b68599e700e71bcbc75d9a"
-  examples: "983ec9c4e25364026fae63dd54232da173b3f2ec9f2ce4ac3109a9d0b5e7d1c1"
-  constraints: "d82c5cef1087e727ddfdd70e9ca6cfe08830822b5ffeafcf49f9ac6c5f0855db"
+  description: "217702fa9425cad644714e48035d21597c0603b11d06a15f1aba21ebcf0fb9ae"
+  examples: "1d2f0ce4fcb782cdff862e48190939641e9a184eafe0b9e72f9a23c1cd7687a7"
+  constraints: "b68f91deb7a0652b69730d9c7c9d09fe925dea39aee4bc0d329100797d809577"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "27c9abf76cc50632417c831e678b0b928f55a3e1a813cae762daa7a53b2fb13a"
+  tags: "aa805918299be5b83bce459e919a31d75d38e0e7ce3ef8b8c71e331f6ddeaff8"
   signature: "c7320ce2efe21654260c3335f9426a2c2a38bbc20c07e29341bcad9560d68131"
   javaTemplate: "9b6c64ce9d37b336ab91710da35923253ab613c32f1473436b5a3a46b562b0b3"
 primaryPattern: "动态规划"
@@ -23,7 +24,7 @@ topics: ["动态规划","广度优先搜索","数组","背包问题","完全背�
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Dynamic Programming 动态规划"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

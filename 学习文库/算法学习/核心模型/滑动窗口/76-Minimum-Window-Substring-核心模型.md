@@ -14,7 +14,7 @@ topics: ["滑动窗口", "哈希表", "字符串"]
 priority: "P0"
 problemPath: "题目/滑动窗口/76-Minimum-Window-Substring.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

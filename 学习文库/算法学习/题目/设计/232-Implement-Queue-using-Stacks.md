@@ -7,23 +7,24 @@ titleCn: "用栈实现队列"
 titleEn: "Implement Queue using Stacks"
 difficulty: "Easy"
 sourceUrl: "https://leetcode.cn/problems/implement-queue-using-stacks/"
-sourceCheckedAt: "2026-10-04"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "843cff336a2f4a45fc239ceaf825dfd71db8ba8f29144abd1109bc27605fc7ca"
-sourceFactsSha256: "806dd77538bf6b24b92df84d5a78797b0f3b41c22e53600e42cf05bf195a440b"
+sourceFactsSha256: "4afe841faf42be988b64071faec7c229de3513c56429ef1a013499534b79e309"
 sourceSectionHashes:
-  description: "4a35deb79cfd3fab9d0177ef4702ffc505d5b81d9fe1aa69afbe4b6d71e1c0ba"
-  examples: "096f7def5f56eb3c3aea9a155836583b7f64c8df9135d5431b52483619e745b6"
-  constraints: "41ec6f2da1e107366a77cbc1f46fadaad5498cd69af665bc9b3fa0374105bd30"
+  description: "f12b978fa38616c34d4db22fdaed2190a8298f7684535bce0b65e8799b4934ea"
+  examples: "719c53bcaa53d62c678be1f5b4932d9a137b9e2e9d02a19bccca2c507a441688"
+  constraints: "34a873ee2a53b420a1cd31820f288bb0788e497c698fdc98ca8adbd7a8503794"
+  advanced: "bfc0b5a68e6b43714dc418ca0f0299afc6acb02f677d8ff0c2fc4fed0f421c62"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "066888ad208ad7ada192d7f0b775abb223584cda01a42f1f051c21a00bafe083"
-  signature: "a2e43ab22eeb442d0dba8242b97837e8df331235b1384bfd4db665df671ee775"
+  tags: "2943b101c1f91ab2f191254dd6b07499bfe5b3387266a573d47b526114759096"
+  signature: "6bdceb89305e44e43ab5a4d127ba54d37da159245bbb6f592bf577a77bbc0380"
   javaTemplate: "3d14852d085f0cf445d9cc36b7ff6adf403f7784f167a9cd2ff8f5524c1c4f98"
 primaryPattern: "设计"
 topics: ["设计","栈","队列"]
 priority: "P1"
 checklistPriorities: ["P1"]
 checklistTags: ["Stack 栈","Design 设计题","Queue 队列"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -102,8 +103,6 @@ myQueue.empty(); // return false
 - 你能否实现每个操作均摊时间复杂度为 `O(1)` 的队列？换句话说，执行 `n` 个操作的总时间复杂度为 `O(n)` ，即使其中一个操作可能花费较长时间。
 
 ## 官方额外提示
-
-> 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 
 - 当前官方接口未提供额外算法提示。
 

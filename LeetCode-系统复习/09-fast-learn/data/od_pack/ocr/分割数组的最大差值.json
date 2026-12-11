@@ -1,0 +1,21 @@
+{
+ "file": "分割数组的最大差值（Java）",
+ "title": "分割数组的最大差值",
+ "slug": "分割数组的最大差值",
+ "md_name": "分割数组的最大差值.md",
+ "lang_tag": "Java",
+ "date": "2023-08-27",
+ "sections": {
+  "题目描述": "给定一个由若干整数组成的数组nums，可以在数组内的任意位置进行分割，将该数组分割Q 成两个非空子数组（即左数组和右数组），\n分别对子数组求和得到两个值，计算这两个值的差值，请输出所有分割方案中，差值最大的值。",
+  "输入描述": "第一行输入数组中元素个数n，1<n ≤ 100000\n第二行输入数字序列，以空格进行分隔，数字取值为4字节整数",
+  "输出描述": "输出差值的最大取值",
+  "用例": "6\n输入\n1-234-97\n10\n输出\n将数组 nums 划分为两个非空数组的可行方案有：\n左数组=［1］且右数组＝1-2,3,4，-9,7］，和的差值=｜1-31=2\n左数组＝［1,2］且右数组＝［3,4，-9,7］，和的差值=1-1-51=6",
+  "说明": "左数组=［1,2,3］且右数组＝［4，-9,7］，和的差值=12-21=0\n左数组=［1，-2,3,4］且右数组=［-9,7］，和的差值＝16-（-2）1=8，\n左数组=［1，-2,3,4，-9］且 右数组=［7］，和的差值=｜-3-7|=10最大的差值为10",
+  "题目解析": "我的",
+  "解题思路": "如下：\n定义一个leftSum，用于统计左数组的和，初始为0\n定义一个rightSum，用于统计有数组的和，初始为sum（nums）\n然后，开始从i=0，开始遍历输入的数组nums的每一个元素nums，\nleftSum += nums0\nrightSum-= nums！］\n然后计算两个和的差值绝对值diff，比较最大的maxDiff，若大于maxDiff，则maxDiff = diff\n之后，在itt，循环上面逻辑，直到i=nums.length-2，因为左右数组不能为空，因此右数组至少有一个nums［nums.length-1］元素\n上面算法是一个O（n）时间复杂度，对于1<n≤100000数量级而言，不会超时。\nJava\n之后，在it+，循环上面逻辑，直到i=nums.length-2，因为左右数组不能为空，因此右数组至少有一个nums［nums.length-1］元素\n上面算法是一个O（n）时间复杂度，对于1<n≤100000数量级而言，不会超时。\nJava"
+ },
+ "code": "1 import java.util.Arrays;\nimport java.util.Scanner;\npublic class Main {\npublic static void main(String[] args) {\nScanner sC = new Scanner(System.in);\nintn= Integer.parseInt(sc.nextLine());\n1ong[] nums= Arrays.stream(sc.nextLine().split(\" \")).mapToLong(Long::parseLong).toArray();\nSystem.out.printIn(getResult(nums,n));\npublic static long getResult(Long[] nums, int n){\n1ong leftsum = 0;\n1ong rightsum= Arrays.stream(nums).sum();\n1ong maxDiff= 0;\nfor (inti=O,i<n- 1;i+t){\nleftsum += nums[2\";\nrigntSum-= nums[i];\n1ong diff= Math.abs(leftsum - rightsum);\nif (diff>maxDiff)maxDiff= diff;\nreturn maxDiff;\n品文章知识点与官方知识档案匹配,可进一步学习相关知识\n算法技能树〉首页〉概览50919 人正在系统学习中",
+ "code_lang": "java",
+ "raw": "华为OD机试 -分割数组的最大差值 （Java）\n原创】清水乐园\n●于2023-08-27 22:53:21发布 ◎ 11 会收藏1\n算法华为\n华为OD机考 文章标签：华为od java\nOD\n华为OD机考 专栏收录该内容\n题目描述\n给定一个由若干整数组成的数组nums，可以在数组内的任意位置进行分割，将该数组分割Q 成两个非空子数组（即左数组和右数组），\n分别对子数组求和得到两个值，计算这两个值的差值，请输出所有分割方案中，差值最大的值。\n输入描述\n第一行输入数组中元素个数n，1<n ≤ 100000\n第二行输入数字序列，以空格进行分隔，数字取值为4字节整数\n输出描述\n输出差值的最大取值\n用例\n6\n输入\n1-234-97\n10\n输出\n将数组 nums 划分为两个非空数组的可行方案有：\n左数组=［1］且右数组＝1-2,3,4，-9,7］，和的差值=｜1-31=2\n左数组＝［1,2］且右数组＝［3,4，-9,7］，和的差值=1-1-51=6\n说明\n左数组=［1,2,3］且右数组＝［4，-9,7］，和的差值=12-21=0\n左数组=［1，-2,3,4］且右数组=［-9,7］，和的差值＝16-（-2）1=8，\n左数组=［1，-2,3,4，-9］且 右数组=［7］，和的差值=｜-3-7|=10最大的差值为10\n题目解析\n我的解题思路如下：\n定义一个leftSum，用于统计左数组的和，初始为0\n定义一个rightSum，用于统计有数组的和，初始为sum（nums）\n然后，开始从i=0，开始遍历输入的数组nums的每一个元素nums，\nleftSum += nums0\nrightSum-= nums！］\n然后计算两个和的差值绝对值diff，比较最大的maxDiff，若大于maxDiff，则maxDiff = diff\n之后，在itt，循环上面逻辑，直到i=nums.length-2，因为左右数组不能为空，因此右数组至少有一个nums［nums.length-1］元素\n上面算法是一个O（n）时间复杂度，对于1<n≤100000数量级而言，不会超时。\nJava\n之后，在it+，循环上面逻辑，直到i=nums.length-2，因为左右数组不能为空，因此右数组至少有一个nums［nums.length-1］元素\n上面算法是一个O（n）时间复杂度，对于1<n≤100000数量级而言，不会超时。\nJava\n1 import java.util.Arrays；\n2\nimport java.util.Scanner；\n3\n4\npublic class Main ｛\npublic static void main（String［］ args） ｛\nScanner sC = new Scanner（System.in）；\n6\n7\nintn= Integer.parseInt（sc.nextLine（））；\n8\n9\n1ong［］ nums= Arrays.stream（sc.nextLine（）.split（\" \"））.mapToLong（Long：：parseLong）.toArray（）；\n10\n11\nSystem.out.printIn（getResult（nums,n））；\n12\n13\n14\npublic static long getResult（Long［］ nums, int n）｛\n1ong leftsum = 0；\n15\n1ong rightsum= Arrays.stream（nums）.sum（）；\n16\n17\n18\n1ong maxDiff= 0；\n19\n20\nfor （inti=O,i<n- 1;i+t）｛\n21\nleftsum += nums［2」；\n22\nrigntSum-= nums［i］；\n23\n1ong diff= Math.abs（leftsum - rightsum）；\n24\n25\nif （diff>maxDiff）maxDiff= diff；\n26\n27\nreturn maxDiff；\n28\n29\n30\n品文章知识点与官方知识档案匹配，可进一步学习相关知识\n算法技能树〉首页〉概览50919 人正在系统学习中",
+ "origin_title": "分割数组的最大差值"
+}

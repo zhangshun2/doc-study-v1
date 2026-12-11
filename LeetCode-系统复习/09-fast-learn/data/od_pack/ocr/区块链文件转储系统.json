@@ -1,0 +1,20 @@
+{
+ "file": "区块链文件转储系统",
+ "title": "区块链文件转储系统",
+ "slug": "区块链文件转储系统",
+ "md_name": "区块链文件转储系统.md",
+ "lang_tag": null,
+ "date": "2023-08-09",
+ "sections": {
+  "题目描述": "区块链Q底层存储是一个链式文件系统，由顺序的N个文件组成，每个文件的大小不一，依次为F1,F2.Fn。随着时间的推移，所占存\n储会越来越大。\n云平台Q考虑将区块链按文件转储到廉价的SATA盘，只有连续的区块链文件才能转储到SATA盘上，且转储的文件之和不能超过SATA盘\n的容量。\n假设每块SATA盘容量为M，求能转储的最大连续文件之和。",
+  "输入描述": "第一行为SATA盘容量M,1000 ≤ M ≤ 1000000\n第二行为区块链文件大小序列F1,F2...，Fn。其中1≤n≤100000,1≤ Fi≤ 500",
+  "输出描述": "求能转储的最大连续文件大小之和",
+  "用例": "1000\n输入\n100 300 500 400 400 150 100\n950\n输出",
+  "说明": "最大序列和为950，序列为［400,400,150］\n1000\n输入\n100 500 400 150 500 100\n输出\n1000",
+  "题目解析": "本题的滑动窗口的左边界！，石边界r的运动逻辑如下：\n如果滑动窗口内部和＜m，则r+\n如果滑动窗口内部和 >m，则l++\n如果滑动窗口内部和=m，则已得到最大值，直接返回m即可。\n在计算滑动窗口内部和的过程中，如果r++，则"
+ },
+ "code": "import java.util.Arrays;\n2 import java.util.Scanner;\npublic class Main {\npublic static void main(String[] args){\nScanner sC= new Scanner(System.in);\nint m= Integer.parseInt(sc.nextLine());\nIntegerl\"f=\nArrays.stream(sc.nextLine().split(\"\")).map(Integer:;parseInt).toArray(Integer[]:;new);\nsystem.out.printIn(getResult(m, f));\n子\npublic static int getResult(int m, Integer[] f){\nint 1=0,r=0;\nint sum = O,max = O;\nint n= f.length;\nwhile(r<n){\n// 尝试石指针石移一下时新和(注意初始时石指针右移后指向0)\nint newSum = sum + f[r];\n// 如果新和超过了m,BSATA盘容量,则右指针不能右移,并且还需要左指针右移来减少旧和\n1f(newSum >m){\nSum-= f[l++];// 左指针右移只会减少旧和,因此不会产生最大值\n//如果新和小于m,则当前尝试的右指针右静可行,因此 Sum += F[r],并且我们下一步还可以经续尝试让右指针有截,即r++\nelse if (newsum <m){\nsum += f[r++\";\nmax= Math.max(sum, max);//右指针右移时会增加旧和,因此可能会产生最大值\n//如果新和等于m,那么说明已经找到了一个容量和SATA盘相同所连续文件大小,即此时已经是最大值了,可以直接返回\nelse {\nreturn m;\nreturn max;\n文章知识点与官方知识档案匹配,可进一步学习相关知识\n50921 人正本玄练水习山\n管法培能树、首而、棋些",
+ "code_lang": "java",
+ "raw": "华为OD机试-区块链文件转储系统 （Java）\n原创】清水乐园 ●于2023-08-09 19:34:01发布 •3名收藏\n题目描述\n区块链Q底层存储是一个链式文件系统，由顺序的N个文件组成，每个文件的大小不一，依次为F1,F2.Fn。随着时间的推移，所占存\n储会越来越大。\n云平台Q考虑将区块链按文件转储到廉价的SATA盘，只有连续的区块链文件才能转储到SATA盘上，且转储的文件之和不能超过SATA盘\n的容量。\n假设每块SATA盘容量为M，求能转储的最大连续文件之和。\n输入描述\n第一行为SATA盘容量M,1000 ≤ M ≤ 1000000\n第二行为区块链文件大小序列F1,F2...，Fn。其中1≤n≤100000,1≤ Fi≤ 500\n输出描述\n求能转储的最大连续文件大小之和\n用例\n1000\n输入\n100 300 500 400 400 150 100\n950\n输出\n说明\n最大序列和为950，序列为［400,400,150］\n1000\n输入\n100 500 400 150 500 100\n输出\n1000\n说明\n最大字列和为1000，序列为［100,500,400］\n题目解析：\n本题的滑动窗口的左边界！，石边界r的运动逻辑如下：\n如果滑动窗口内部和＜m，则r+\n如果滑动窗口内部和 >m，则l++\n如果滑动窗口内部和=m，则已得到最大值，直接返回m即可。\n在计算滑动窗口内部和的过程中，如果r++，则说明内部和可能会增大产生最大值，因此我们需要在r+时，判断并保留最大值。\nJava\n在计算滑动窗口内部和的过程中，如果rt+，则说明内部和可能会增大产生最大值，因此我们需要在r+时，判断并保留最大值。\n1\nimport java.util.Arrays；\n2 import java.util.Scanner；\n3\npublic class Main ｛\n4\n5\npublic static void main（String［］ args）｛\n6\nScanner sC= new Scanner（System.in）；\n7\n8\nint m= Integer.parseInt（sc.nextLine（））；\n9\nIntegerl」f=\nArrays.stream（sc.nextLine（）.split（\"\"））.map（Integer：；parseInt）.toArray（Integer［］：；new）；\n10\n11\n12\nsystem.out.printIn（getResult（m, f））；\n子\n13\n14\n15\npublic static int getResult（int m, Integer［］ f）｛\n16\nint 1=0,r=0；\n17\nint sum = O,max = O；\n18\n19\nint n= f.length；\n20\n21\nwhile（r<n）｛\n// 尝试石指针石移一下时新和（注意初始时石指针右移后指向0）\n22\n23\nint newSum = sum + f［r］；\n24\n// 如果新和超过了m，BSATA盘容量，则右指针不能右移，并且还需要左指针右移来减少旧和\n25\n26\n1f（newSum >m）｛\n27\nSum-= f［l++］；// 左指针右移只会减少旧和，因此不会产生最大值\n28\n29\n//如果新和小于m，则当前尝试的右指针右静可行，因此 Sum += F［r］，并且我们下一步还可以经续尝试让右指针有截，即r++\n30\nelse if （newsum <m）｛\nsum += f［r++」；\n31\nmax= Math.max（sum, max）；//右指针右移时会增加旧和，因此可能会产生最大值\n32\n33\n//如果新和等于m，那么说明已经找到了一个容量和SATA盘相同所连续文件大小，即此时已经是最大值了，可以直接返回\n34\n35\nelse ｛\n36\nreturn m；\n37\n38\n39\nreturn max；\n40\n41\n42\n文章知识点与官方知识档案匹配，可进一步学习相关知识\n50921 人正本玄练水习山\n管法培能树、首而、棋些",
+ "origin_title": "区块链文件转储系统"
+}

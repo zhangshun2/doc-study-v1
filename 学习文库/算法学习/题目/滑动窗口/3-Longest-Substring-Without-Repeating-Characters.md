@@ -7,15 +7,16 @@ titleCn: "无重复字符的最长子串"
 titleEn: "Longest Substring Without Repeating Characters"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/longest-substring-without-repeating-characters/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "495318e9d5d0eb72c4a69d583c0cb410ab6552b072ce2989dbb305a132a53736"
-sourceFactsSha256: "d60376fe12d69873855959ae0cead8bc8409683c2f73d85d07dca295da635ee6"
+sourceFactsSha256: "5f93eaea0aeab158ecbe66e93163a6e7fdb7ede9e95d5959f3737dfdee5aae29"
 sourceSectionHashes:
-  description: "3b80c1577aebf3d4d7fbe4af57b2a3d74788ec2d21008c459fbd024249aa704f"
-  examples: "8fa5053631b7caa48bb0203f8278a8d5a48a002362ec0e2e85e2a7a71940a989"
-  constraints: "7b6c5b8790b39909cc29fd58be397800868f768ab79aaf8164a23507d7a77c5d"
+  description: "70419cf7c53d2dffd04a31f1cdf52eb5820c243241599f083bc73bdd74f3f761"
+  examples: "36cc469131c37d22501551342c28bae5ceb11f9f1e0d2231b55ddcfafde5a8a5"
+  constraints: "bf0bad3284d4d2315d81f2902355d345fbf1a6ba6291df8473a8837c1b9bae88"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "c8d8c6f932d674a5ecf9f34c53465ccd3b96626e7867132831c7c6bc83c5544e"
-  tags: "946cd5f352db51a9aaf1f2294bee7f74a175039977f4f6cef0e37fbffacfd20f"
+  tags: "a26cdcab4f284c2fc9f35881f6ac0b26666cbd2711cd4bab80fff8cb866f3a80"
   signature: "7da0988eaaf2e07df64cb9e8594dd13375360e7afd2df586cb804d08df7f099f"
   javaTemplate: "215e51d6dc8108275689a367d26bd7c3bde0c77df5c1394fd15dc5a238ea78e8"
 primaryPattern: "滑动窗口"
@@ -23,7 +24,7 @@ topics: ["滑动窗口","哈希表","字符串"]
 priority: "P0"
 checklistPriorities: ["P0","P1"]
 checklistTags: ["Sliding Window 滑动窗口","String 字符串"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,13 +51,11 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
-给定一个字符串 `s` ，请你找出其中不含有重复字符的 **最长 子串**** **的长度。
+给定一个字符串 `s` ，请你找出其中不含有重复字符的 **最长 子串******的长度。
 
 ## 官方示例
-
 
 **示例 1:**
 
@@ -85,13 +84,11 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `0 <= s.length <= 10^5`
 
 - `s` 由英文字母、数字、符号和空格组成
 
 ## 官方额外提示
-
 
 > 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 

@@ -1,0 +1,90 @@
+{
+ "complexity": [
+  [
+   "暴力反复全表扫描",
+   "时间 O(n·m)，n=2000、m=5000 时约 10⁷ 次，且大部分是重复检查同一条边；空间 O(n)"
+  ],
+  [
+   "DFS 三色标记",
+   "时间 O(n+m) 同样最优，但要递归（深度可达 2000）加三态数组，代码更长、更容易写错回溯"
+  ],
+  [
+   "主解法 Kahn 拓扑排序",
+   "时间 O(n+m)：建图扫 n+m，队列里每点进出一次、每条边只被看一次；空间 O(n+m)：邻接表 m + 入度数组 n + 队列 n"
+  ]
+ ],
+ "decisions": [
+  [
+   "选 BFS（Kahn）而不是 DFS 三色标记",
+   "DFS 要维护「未访问 / 在栈中 / 已完成」三种状态加递归回溯，Kahn 只有一个入度数组加一个队列，闭卷默写时出错面积小得多。"
+  ],
+  [
+   "选邻接表而不是邻接矩阵",
+   "m ≤ 5000，矩阵要 4×10⁶ 格且几乎全空；邻接表只存 m 条真实边，建表和遍历都更省。"
+  ],
+  [
+   "用 finishedCount 计数而不是最后再扫一遍 inDegree",
+   "两者等价，但一个 int 比一次额外遍历更直白，也顺手复用了出队这个动作。"
+  ],
+  [
+   "队头出队而不是把队列当栈用",
+   "真正需要用栈的是迭代版 DFS；这里用队列才是「剥干净一层再剥下一层」的拓扑语义，口头解释也更顺。"
+  ]
+ ],
+ "evolution": "【第一步：暴力排顺序】想把所有修课顺序试一遍再看有没有合法的，n = 2000 时是 2000! 级别，完全不可行 —— 这条路一开始就堵死。\n\n【第二步：反复全表扫描】用一个 done 数组记已修完的课，每一轮把 m = 5000 条先修对从头扫一遍，看哪条的后学课先修全到齐就标记完成，直到某一轮没有任何课能新增。最坏情况（链式依赖）要转 n = 2000 轮，2000 × 5000 = 10⁷ 次比较，其中绝大多数是重复劳动：第 100 轮扫的那 5000 条边，第 101 轮又原样扫了一遍，只是结论没变。\n\n【第三步：把「重复扫描」换成「事件驱动」】关键观察：一门课的状态只可能因为它某条入边被处理而变化，所以不需要每轮回头检查全部边。把「入度刚降到 0」当成一个事件：谁被减到 0，谁就进队列，以后再也不需要被检查。于是每条边在它起点出队的那一刻被处理一次，处理完就再也不碰 —— 这就是被消除的那份重复工作。\n\n【第四步：用出队计数代替整轮判断】不需要再问「这一轮有没有进展」，出队了多少门课就是答案；最后拿 finishedCount 和 n 比一次即可。总代价从 O(n·m) ≈ 10⁷ 降到 O(n + m) ≈ 7×10³。",
+ "hook": "入度为零入队，修完减度计数",
+ "idea": "把「A 必须先修」看成一条有向边，整题就是在问这张有向图有没有环。不断剥掉入度为 0 的点（没有先修要求的课），剥得完就没有环，剥不完剩下的点就是卡在环里。",
+ "java": "import java.util.ArrayDeque;\nimport java.util.ArrayList;\nimport java.util.Deque;\nimport java.util.List;\n\nclass Solution {\n    public boolean canFinish(int numCourses, int[][] prerequisites) {\n        // 建图：graph.get(先修课) 里存所有「靠它解锁」的后续课\n        List<List<Integer>> graph = new ArrayList<>();\n        for (int course = 0; course < numCourses; course++) {\n            graph.add(new ArrayList<Integer>());\n        }\n\n        // inDegree[course] = 这门课还有几门先修课没修完\n        int[] inDegree = new int[numCourses];\n        for (int index = 0; index < prerequisites.length; index++) {\n            int laterCourse = prerequisites[index][0];   // 想学的那门课\n            int firstCourse = prerequisites[index][1];   // 必须先修完的那门课\n            graph.get(firstCourse).add(laterCourse);      // 边方向：先修 -> 后学\n            inDegree[laterCourse]++;                      // 后学的课多欠一门\n        }\n\n        // 入度为 0 的课没有先修要求，先全部入队作为起点\n        Deque<Integer> queue = new ArrayDeque<>();\n        for (int course = 0; course < numCourses; course++) {\n            if (inDegree[course] == 0) {\n                queue.offerLast(course);\n            }\n        }\n\n        // finishedCount 记录真正修完的课数\n        int finishedCount = 0;\n        while (!queue.isEmpty()) {\n            int currentCourse = queue.pollFirst();\n            finishedCount++;                              // 出队即代表这门课修完\n\n            // 修完当前课，所有后继课的先修欠账减一；欠账清零就能入队\n            List<Integer> nextCourses = graph.get(currentCourse);\n            for (int index = 0; index < nextCourses.size(); index++) {\n                int nextCourse = nextCourses.get(index);\n                inDegree[nextCourse]--;\n                if (inDegree[nextCourse] == 0) {\n                    queue.offerLast(nextCourse);\n                }\n            }\n        }\n\n        // 修完的课数等于总课数说明没有环，否则剩下的课互相卡死\n        return finishedCount == numCourses;\n    }\n}",
+ "mainSolution": "BFS 拓扑排序剥入度",
+ "pitfalls": [
+  [
+   "graph.get(laterCourse).add(firstCourse); inDegree[firstCourse]++;（边方向建反）",
+   "graph.get(firstCourse).add(laterCourse); inDegree[laterCourse]++;",
+   "入度记的是「这门课还欠几门先修」，必须加在后学的课上。方向整体反掉时，本题判环的 true/false 居然还是对的（剥的是汇点而不是源点），但语义全反，一旦题目改成「输出修课顺序」（210 题）就彻底崩，所以一开始就要建对。"
+  ],
+  [
+   "inDegree[firstCourse]++;（入度加错位置）",
+   "inDegree[laterCourse]++;",
+   "先修课是先被修的那门，它不需要等别人；把它也加进度的结果是所有课入度都非 0，队列一开始就是空的，直接返回 false。"
+  ],
+  [
+   "while 结束后直接 return true;",
+   "return finishedCount == numCourses;",
+   "有环时队列同样会变空 —— 环上的点入度永远是 1，永远进不了队，队列自然耗尽。只看到「队列空」就返回 true，示例 2 会错判成 true。"
+  ],
+  [
+   "if (--inDegree[nextCourse] == 0) queue.offerLast(nextCourse);（减度和判零塞成一句）",
+   "inDegree[nextCourse]--; 单独一行，再 if (inDegree[nextCourse] == 0) 单独一行",
+   "语义没错，但一行里同时做「改状态」「判状态」「入队」，闭卷时最容易把 -- 写成 ++ 或漏掉判等，平铺开后错误无处可藏。"
+  ],
+  [
+   "额外写 if (a == b) return false; 给自环开特判",
+   "不加特判，交给入度数组自然处理",
+   "若真出现 [0,0]，课程 0 的入度变成 1，它永远进不了队，finishedCount 永远差一个，返回 false 正好正确。特判是多余分支。"
+  ]
+ ],
+ "range": "n ≤ 2000，m ≤ 5000，n + m ≤ 7000。\n\n【能承受什么】\n· O(n + m) ≈ 7×10³ 次操作，主解法在这个量级，余量巨大。\n· 就算写 O(n²) = 4×10⁶ 也能过；O(n·m) = 10⁷ 勉强能过但没必要。\n· 绝对不能做的是「枚举所有修课顺序」这类阶乘级搜索：n 只要到 11，11! 就 4×10⁷，n = 2000 直接爆炸。判环必须用图算法，不能暴力排。\n\n【为什么可以放心用邻接表】m ≤ 5000 而 n² 可达 4×10⁶，矩阵 99% 的格子是空的；邻接表只存 m 条边，访问时也只走真实存在的边，不会空转。\n\n【主解法的复杂度来自哪】\n· 时间 O(n + m)：建图第一个 for 扫 n 门课、第二个 for 扫 m 条先修对；while 里每个点恰好出队一次（n 次 poll），每条边只在它的起点出队时被看一次（m 次），所以总共 n + m，没有任何重复扫描。\n· 空间 O(n + m)：graph 里 n 个空列表外壳 + m 个 Integer；inDegree 和 queue 各 O(n)。\n· 全程无递归，n = 2000 也不会有栈溢出风险（DFS 递归最坏深度可到 2000）。",
+ "selfTest": [
+  "队列空的时候 finishedCount 却小于 n，那些没出队的课入度是多少？为什么它们的入度永远降不到 0？",
+  "如果把所有边的方向整体反过来建图，本题答案会变吗？在什么改动下这个「反过来」就会变成致命错误？",
+  "inDegree[x] 的精确含义是什么？它是在哪一行被加一、又在哪一行被减一的？",
+  "把 n = 2000、m = 5000 代进去：邻接矩阵要开多少格、邻接表只存多少条边？为什么这个差距让邻接表成为必选？",
+  "一条边在整个算法里会被访问几次？如果答「可能被访问很多次」，说明你还没理解它和「每轮全表扫描」的区别。"
+ ],
+ "signals": [
+  "输入是一堆成对的「谁必须在谁前面」，且要判断整体能否全部完成，而不是求具体顺序 → 建图 + 拓扑排序判环。",
+  "返回类型是 boolean 而不是数组或序列，说明只要「能不能剥完」，不用记录出队顺序。",
+  "n ≤ 2000 而边数 ≤ 5000，边数远小于 n²（最大 4×10⁶），图很稀疏 → 用邻接表，别开 n×n 矩阵。"
+ ],
+ "spaceComplexity": "O(n + m)",
+ "timeComplexity": "O(n + m)",
+ "trace": [
+  "先建 n 个空列表，graph 的每个下标代表一门课，格子里准备放它能解锁的后续课。",
+  "逐条读先修对，把「后学的课」塞进「先修课」的列表里（边方向 先修 → 后学），同时让后学课的入度加一。",
+  "扫一遍所有课，凡入度还是 0 的（没有任何先修要求）统统入队，它们就是第一批能修的课。",
+  "从队头弹出一门课，finishedCount 加一 —— 出队这个动作本身就代表「这门课修完了」。",
+  "遍历它的所有后续课，每门后续课的入度减一；谁的入度被减到 0，谁就入队，代表它的先修全部到齐。",
+  "队列空了就停，最后比一句 finishedCount == numCourses：相等说明每门课都被剥掉了（无环），不等说明剩下那批课入度永远降不到 0（成环）。"
+ ],
+ "variants": "①课程表 II（210）：只要在出队时多写一行 order[finishedCount] = currentCourse（先存下标再自增），别的完全不变，识别信号是「要求返回一种顺序」而不是返回 boolean。②编译依赖 / 任务调度 / 选课能否全部完成：输入只要是成对先后关系加「能否全部做完」，都是判环，直接套。③求最长修课链、最少需要几个学期：变成 DAG 上的 DP，识别信号是问「最多 / 最少多少」，做法是先拓扑排序再按出队顺序递推（学期数等于最长链长度）。"
+}

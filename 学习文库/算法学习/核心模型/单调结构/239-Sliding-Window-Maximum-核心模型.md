@@ -14,7 +14,7 @@ topics: ["单调结构", "队列", "数组", "滑动窗口", "单调队列", "�
 priority: "P0"
 problemPath: "题目/单调结构/239-Sliding-Window-Maximum.md"
 deepDivePath: "建模专题/T0/239-Sliding-Window-Maximum-直观建模.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

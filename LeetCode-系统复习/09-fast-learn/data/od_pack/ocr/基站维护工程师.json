@@ -1,0 +1,19 @@
+{
+ "file": "基站维护工程师",
+ "title": "基站维护工程师",
+ "slug": "基站维护工程师",
+ "md_name": "基站维护工程师.md",
+ "lang_tag": null,
+ "date": "2023-08-13",
+ "sections": {
+  "题目描述": "小王是一名基站维护工程师，负责某区域的基站维护。\n某地方有n 个基站（1<n<10），已知各基站之间的距离s（0<S<500），并且基站x到基站y的距离，与基站y到基站x的距离并不\n定会相同。\n小王从基站1出发，途经每个基站1次，然后返回基站1，需要请你为他选择一条距离最短的路。",
+  "输入描述": "站点数n和各站点之间的距离（均为整数）",
+  "输出描述": "最短路程的数值",
+  "用例": "3\n021\n输入\n102\n210\n3\n输出\n无",
+  "说明": "Java"
+ },
+ "code": "1 import java.uti1.*;\npublic class Main {\npublic static void main(String[] args){\nScanner sc = new Scanner(System.in);\nintn= sc.nextInt();\nint[][] matrix= new int[n][n];\nfor (int i=O;i<n;it+){\nfor (intj=0;jくn;コ++){\nmatrix[i][j] = sc.nextInt();\n口\n日\n花肉\n评论 笔记\nSystem.out.println(getResult(matrix,n));\npublic static int getResult(IntLJL\" matrix,int n){\nboolean\"] used = new boolean[n];\nSystem.out.print1n(getResult(matrix, n));\npublic static int getResult(int[J[] matrix,int n){\nboolean\"1 used= new boolean[n];\nLinkedList<Integer> path = new LinkedList<>();\nArrayList<LinkedList<Integer>> res = new ArrayList<>();\ndfs(n, used, path, res);\nint ans = Integer.MAX_VALUE;\nfor (LinkedList<Integer> pa:res){\nint dis = matrix[o][pa.get(0)];\nfor (int i= O; i< pa.size()- 1; i++){\nint p= pa.get(1);\nint C= pa.get(i +1);\ndis += matrix[p][C];\n子\ndis += matrix[pa.getLast()][o];\nans= Math.min(ans, dis);\nreturn ans;\npublic static void dfs(int n, boolean[] used, LinkedList<Integer> path, ArrayList<LinkedList<Integer>> res){\nif (path.size()==n- 1){\nres.add((LinkedList<Integer>)path.clone());\nreturn;\nfor (int i= 1; i<n; itt){\n1f (lused[2]) {\npath.push(1);\nused[i] = true;\ndfs(n, used, path,res);\nused\"i] = false;\npath.pop();\n文章知识点与官方知识档案匹配,可进一步学习相关知识",
+ "code_lang": "java",
+ "raw": "华为OD机试 - 基站维护工程师 （Java）\n原创】清水乐园 ● 于2023-08-13 13:23:20发布 • 13 鑫收藏\n华为QD机考 文章标签：华为od java开发语言\nOD\n华为OD机考 专栏收录该内容\n题目描述\n小王是一名基站维护工程师，负责某区域的基站维护。\n某地方有n 个基站（1<n<10），已知各基站之间的距离s（0<S<500），并且基站x到基站y的距离，与基站y到基站x的距离并不\n定会相同。\n小王从基站1出发，途经每个基站1次，然后返回基站1，需要请你为他选择一条距离最短的路。\n输入描述\n站点数n和各站点之间的距离（均为整数）\n输出描述\n最短路程的数值\n用例\n3\n021\n输入\n102\n210\n3\n输出\n无\n说明\nJava\n1 import java.uti1.*；\npublic class Main ｛\n4\npublic static void main（String［］ args）｛\nScanner sc = new Scanner（System.in）；\n5\n6\nintn= sc.nextInt（）；\n8\nint［］［］ matrix= new int［n］［n］；\nfor （int i=O;i<n;it+）｛\n10\nfor （intj=0;jくn；コ++）｛\n11\n12\nmatrix［i］［j］ = sc.nextInt（）；\n口\n日\n13\n花肉\n评论 笔记\n14\n15\n16\nSystem.out.println（getResult（matrix,n））；\n17\n18\n19\npublic static int getResult（IntLJL」 matrix,int n）｛\n20\nboolean「］ used = new boolean［n］；\n15\n16\nSystem.out.print1n（getResult（matrix, n））；\n17\n18\n19\npublic static int getResult（int［J［］ matrix,int n）｛\nboolean「1 used= new boolean［n］；\n20\nLinkedList<Integer> path = new LinkedList<>（）；\n21\nArrayList<LinkedList<Integer>> res = new ArrayList<>（）；\n22\n23\n24\ndfs（n, used, path, res）；\n25\n26\nint ans = Integer.MAX_VALUE；\n27\n28\nfor （LinkedList<Integer＞ pa:res）｛\n29\nint dis = matrix［o］［pa.get（0）］；\n30\nfor （int i= O; i< pa.size（）- 1; i++）｛\n31\nint p= pa.get（1）；\nint C= pa.get（i +1）；\n32\ndis += matrix［p］［C］；\n33\n子\n34\n35\ndis += matrix［pa.getLast（）］［o］；\n36\nans= Math.min（ans, dis）；\n37\n38\n39\nreturn ans；\n40\n41\n42\npublic static void dfs（int n, boolean［］ used, LinkedList<Integer> path, ArrayList<LinkedList<Integer>> res）｛\n43\nif （path.size（）==n- 1）｛\n44\nres.add（（LinkedList<Integer>）path.clone（））；\n45\nreturn；\n46\n47\n48\nfor （int i= 1; i<n; itt）｛\n49\n1f （lused［2］） ｛\n50\npath.push（1）；\nused［i］ = true；\n51\n52\ndfs（n, used, path,res）；\nused「i］ = false；\n53\n54\npath.pop（）；\n55\n56\n57\n58\n59\n文章知识点与官方知识档案匹配，可进一步学习相关知识",
+ "origin_title": "基站维护工程师"
+}

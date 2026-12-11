@@ -1,0 +1,82 @@
+{
+ "complexity": [
+  [
+   "暴力",
+   "线性扫两遍，时间 O(n)，空间 O(1)；n=10^5 时 10 万次比较，跑得动但违反题目 O(log n) 的硬要求"
+  ],
+  [
+   "次优",
+   "先二分找到任意 target 再向两边扩散，平均 O(log n)，最坏（全相同）退化 O(n)"
+  ],
+  [
+   "主解法",
+   "两次下界二分，时间 O(log n) ≈ 34 次比较，空间 O(1)"
+  ]
+ ],
+ "decisions": [
+  [
+   "选「一个下界函数调两次」",
+   "不选「两个独立二分」：核心比较只剩 nums[middle] < bound 一个方向，不用维护两套相反的收缩逻辑，写反的机会减半"
+  ],
+  [
+   "用左闭右开区间，right 初值取 nums.length",
+   "省掉 answer 变量；空数组时 left=right=0，循环不进，直接返回 nums.length，天然不用特判 n=0"
+  ],
+  [
+   "先判 start == nums.length || nums[start] != target",
+   "下界只保证「位置」，不保证「值相等」；不判就会在 target 不存在时返回 [n, n-1] 这种非法区间"
+  ],
+  [
+   "右端点用「下界(target+1) - 1」",
+   "不另写「最后一个 ≤ target」的二分：约束里 target ≤ 10^9，target+1 不会溢出 int，复用成本为零"
+  ],
+  [
+   "不采用「二分找到 target 后向两边扩散」",
+   "全相同数组会退化成 O(n)，过不了复杂度要求"
+  ]
+ ],
+ "evolution": "第一步：从左到右扫一遍，记住第一次和最后一次出现的位置。n=10^5 时是 10 万次比较，跑得完，但题目要求 O(log n)，这答案会被判不合格。第二步：先二分随便找到一个 target，再向左右两边扩散。看着是 log n，可一旦 nums 全是 target（例如 10 万个 8），扩散要走 n-1 = 99999 步，总复杂度退化回 O(n)，等于二分白做——这说明「找到」不是目的，「定位边界」才是。第三步：老老实实写两个二分，一个找第一个、一个找最后一个。正确，但两个函数只差比较方向（< 和 >），考场上一紧张很容易把其中一个的收缩写反。第四步（主解法）：发现两个二分其实在求同一件事——第一个 ≥ bound 的下标。于是只留一个 firstAtLeast，用 target 和 target+1 各调一次，右端点再减一。这一步消掉的是「两份几乎相同的代码」，符号只写一次，出错面直接减半；每次仍是 17 轮比较，还顺手覆盖了 target 不存在的情况。",
+ "hook": "查两次下界：左查 t，右查 t+1",
+ "idea": "「第一个 target」和「最后一个 target」其实是同一个问题：找第一个 ≥ 某个值的下标。所以只写一个下界函数，分别代入 target 和 target+1，右边那个再退一格，整段区间就被框出来了。",
+ "java": "class Solution {\n    public int[] searchRange(int[] nums, int target) {\n        int start = firstAtLeast(nums, target);\n        // 下界越界，或下界位置上的值不是 target，说明 target 根本不存在\n        if (start == nums.length || nums[start] != target) {\n            return new int[] {-1, -1};\n        }\n        // 第一个 >= target+1 的位置再往左一格，就是最后一个 target\n        int end = firstAtLeast(nums, target + 1) - 1;\n        return new int[] {start, end};\n    }\n\n    // 返回第一个满足 nums[index] >= bound 的下标；全都不满足就返回 nums.length\n    private int firstAtLeast(int[] nums, int bound) {\n        int left = 0;\n        int right = nums.length;\n        // 答案始终落在左闭右开区间 [left, right) 里\n        while (left < right) {\n            int middle = left + (right - left) / 2;\n            if (nums[middle] < bound) {\n                // 这个位置太小，连它带左边一起排除\n                left = middle + 1;\n            } else {\n                // 这个位置可能是答案，只丢弃它右边，保留它继续往左找\n                right = middle;\n            }\n        }\n        return left;\n    }\n}",
+ "mainSolution": "单个下界函数调两次",
+ "pitfalls": [
+  [
+   "错误",
+   "int right = nums.length 配 while (left <= right)，middle 会取到 nums.length，nums[middle] 直接越界"
+  ],
+  [
+   "正确",
+   "right = nums.length 必须配 while (left < right)；要用闭区间就写 right = nums.length - 1 配 left <= right"
+  ],
+  [
+   "为什么错",
+   "区间定义和循环条件必须自洽，混搭时「开区间」多出来的那一格会被真正访问到"
+  ]
+ ],
+ "range": "n ≤ 10^5，时间预算很宽：O(n) 的线性扫描也就 10 万次比较，机器完全跑得动，但题目把 O(log n) 写成硬性要求，所以必须二分；数组已经有序，也不需要再排序。主解法时间 O(log n)：两个 firstAtLeast 各跑一次 while，每次区间长度减半，单次最多 ⌈log2(10^5)⌉ ≈ 17 轮，两趟共约 34 次比较，贡献复杂度的就是这两个 while 循环。空间 O(1)：只用了 left、right、middle、start、end 五个 int，没有额外数组，也没有递归栈。数值上 nums[i] 与 target 都在 ±10^9 内，所以 target+1 不会溢出 int，这正是能复用同一个下界函数的前提。边界：n=0 时 right=0，while 一次都不进，返回 0 恰好等于 nums.length，被第一道判断拦住，直接给 [-1,-1]。",
+ "selfTest": [
+  "nums=[2,2], target=2 时，两次下界分别返回几？为什么 end 是 1 而不是 2？",
+  "如果把 right = middle 改成 right = middle - 1，示例 1 会输出什么？漏掉的是哪一类位置？",
+  "target 比数组所有元素都大时，start 和 firstAtLeast(target+1) 各是多少？为什么必须先判 start 再算 end？",
+  "举一个输入，让「二分找到 target 后向两边扩散」退化成 O(n)，并说明退化发生在哪一步。",
+  "左闭右开写法里，while 结束时 left 和 right 有什么关系？为什么可以直接把 left 当答案返回？"
+ ],
+ "signals": [
+  "数组已排序（非递减），且题目明文要求 O(log n)，基本只剩二分一条路",
+  "问「第一个位置 / 最后一个位置 / 区间边界 / 出现次数」，而不是「有没有」",
+  "允许 target 不存在并要求返回 [-1, -1]，说明拿到下界后必须再验一次值是否相等"
+ ],
+ "spaceComplexity": "O(1)",
+ "timeComplexity": "O(log n)",
+ "trace": [
+  "示例 nums=[5,7,7,8,8,10], target=8。第一次调用下界函数，bound=8",
+  "left=0, right=6, middle=3，nums[3]=8 不小于 8，于是 right 收到 3（保留 3 号位）",
+  "left=0, right=3, middle=1，nums[1]=7 小于 8，于是 left 跳到 2",
+  "left=2, right=3, middle=2，nums[2]=7 小于 8，left 跳到 3；left==right 结束，返回 3，即 start=3",
+  "nums[3] 正是 8，通过存在性检查，开始第二次调用，bound=9",
+  "left=0,right=6,middle=3，8 小于 9，left=4；middle=5，10 不小于 9，right=5；middle=4，8 小于 9，left=5，返回 5",
+  "end = 5 - 1 = 4，输出 [3,4]，与答案一致"
+ ],
+ "variants": "① 搜索插入位置（35 题）：就是 firstAtLeast 本身，直接返回下界，不用减一。② 统计 target 出现次数：end - start + 1，target 不存在时答案是 0，注意先判存在。③ 第一个小于/大于某值的元素：改一下 bound 的比较方向即可。④ 在旋转排序数组里找目标（33/81）：二分时先判断哪半边有序，再决定往哪边收。识别信号都是「已排序 + 要边界/要计数 + 要求 log n」。"
+}

@@ -6,7 +6,7 @@ topics: ["Java API","栈","队列","双端队列"]
 sourceUrl: "https://docs.oracle.com/javase/8/docs/api/java/util/Deque.html"
 sourceCheckedAt: "2026-09-12"
 priority: "P2"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

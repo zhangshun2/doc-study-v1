@@ -21,7 +21,7 @@ primaryPattern: "回溯"
 topics: ["回溯","数组"]
 priority: "P0"
 sourceProblem: "题目/回溯/46-Permutations.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

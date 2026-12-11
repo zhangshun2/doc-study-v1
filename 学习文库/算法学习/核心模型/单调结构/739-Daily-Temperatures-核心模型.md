@@ -14,7 +14,7 @@ topics: ["单调结构", "栈", "数组", "单调栈"]
 priority: "P0"
 problemPath: "题目/单调结构/739-Daily-Temperatures.md"
 deepDivePath: "建模专题/T0/739-Daily-Temperatures-直观建模.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

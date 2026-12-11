@@ -1,0 +1,98 @@
+{
+ "complexity": [
+  [
+   "暴力枚举区间 + 逐段判重",
+   "O(n^3)",
+   "O(1)",
+   "n = 10^5 时约 10^15 次，完全不可行"
+  ],
+  [
+   "固定左端右扩、遇重复换起点",
+   "O(n^2)",
+   "O(128)",
+   "n = 10^5 时约 5×10^9 次，仍然超时"
+  ],
+  [
+   "滑动窗口 + 上次下标数组（主解法）",
+   "O(n)",
+   "O(1)",
+   "约 2n 次 O(1) 操作，10^5 规模瞬间跑完"
+  ]
+ ],
+ "decisions": [
+  [
+   "存「上次出现下标」而不是 boolean 计数",
+   "boolean 只能回答「重没重复」，回答不了「左边界该跳到哪」，还得再开一层循环去找；存下标让 windowStart 一步跳到 p+1，把内层循环彻底消灭。"
+  ],
+  [
+   "用 int[128] 而不是 HashMap<Character,Integer>",
+   "字符集固定为 128 个 ASCII，数组下标直接就是字符编码，查改都是 O(1)，没有装箱和哈希开销，代码也更短更好背；HashMap 版本质也是 O(1) 但常数大。"
+  ],
+  [
+   "判断条件写 lastIndex[c] >= windowStart",
+   "只关心「上次出现是否还落在当前窗口内」。早被甩到窗口左边的旧下标不能触发左移，写成 != -1 会把窗口无谓地缩小，答案偏小。"
+  ],
+  [
+   "先判断并移动 windowStart，再写 lastIndex[c] = right",
+   "顺序反了会先把「上次位置」覆盖成当前位置，判断恒成立，windowStart 被推成 right+1，窗口长度算成 0。先判断后写入，才能读到真正的上次位置。"
+  ],
+  [
+   "每轮循环末尾都更新 maxLength",
+   "窗口既会扩张也会被冲突打断收缩，最大值可能出现在中途任意一轮，不能只在窗口变大时或循环结束后才记录。"
+  ]
+ ],
+ "evolution": "第 1 版 枚举全部区间再逐段判重：起点 n 种、终点 n 种、每段判重再花 O(n)，总共 O(n^3)。n = 10^5 时约 10^15 次操作，跑一年都跑不完。\n第 2 版 固定左端、右端一路扩，用 boolean[128] 记窗口内有谁，撞到重复就 break，然后换下一个左端从头重扫：时间降到 O(n^2)。看着快多了，但像 \"abcdefghij...\" 这种几乎无重复的长串，每个左端都能一路扫到末尾，n = 10^5 时约 5×10^9 次操作，照样超时。\n重复工作在哪：换左端时把整段窗口丢掉重扫，而实际上「以 i 为起点」和「以 i+1 为起点」的窗口有大量重叠。\n第 3 版 关键一步——左端不回退：冲突字符上次在 p，那么所有起点 ≤ p 的窗口都必然包含两个该字符，全都不合法，可以一次性全部淘汰。所以 windowStart 直接跳到 p+1，用 lastIndex 数组 O(1) 查到 p，省掉了「换起点重扫」这份重复工作。\n结果：right 只前进 n 步，windowStart 也只前进 n 步，总共 2n 次 O(1) 操作，O(n) 收工。从 10^10 降到 2×10^5，快了约五个数量级。",
+ "hook": "右扩左跳，长度随记",
+ "idea": "用滑动窗口守住一段「无重复字符」的连续区间：右指针每步吞进一个字符，若它在窗口内出现过，左指针直接跳到它上次出现的后一位，一步修好窗口。破题点是存「字符→上次下标」，让左边界跳一次到位，不用回退重扫。",
+ "java": "import java.util.Arrays;\n\nclass Solution {\n    public int lengthOfLongestSubstring(String s) {\n        // 记录每个字符上一次出现的下标，-1 表示还没出现过\n        int[] lastIndex = new int[128];\n        Arrays.fill(lastIndex, -1);\n\n        int windowStart = 0;   // 当前窗口的左边界\n        int maxLength = 0;     // 历史最长无重复子串长度\n\n        for (int right = 0; right < s.length(); right++) {\n            char currentChar = s.charAt(right);\n\n            // 这个字符在窗口内出现过，左边界必须跳到它上次出现位置的后一位\n            if (lastIndex[currentChar] >= windowStart) {\n                windowStart = lastIndex[currentChar] + 1;\n            }\n\n            // 记录该字符最新出现的位置\n            lastIndex[currentChar] = right;\n\n            // 用当前窗口长度挑战最大值\n            int currentLength = right - windowStart + 1;\n            if (currentLength > maxLength) {\n                maxLength = currentLength;\n            }\n        }\n\n        return maxLength;\n    }\n}",
+ "mainSolution": "维护窗口 [windowStart, right]，窗口内始终无重复字符。lastIndex[c] 记住字符 c 上一次出现的下标（初始 -1）。每轮 right 右移一位读入 currentChar：若 lastIndex[currentChar] >= windowStart（说明上次出现在当前窗口内，冲突了），就把 windowStart 直接置为 lastIndex[currentChar] + 1，跳过一次冲突；然后更新 lastIndex[currentChar] = right；最后用 right - windowStart + 1 挑战 maxLength。左指针只增不减，所以整个过程线性。",
+ "pitfalls": [
+  [
+   "if (lastIndex[c] != -1) windowStart = lastIndex[c] + 1;",
+   "if (lastIndex[c] >= windowStart) windowStart = lastIndex[c] + 1;",
+   "漏掉「是否还在窗口内」这一层。以 \"abba\" 为例，处理到最后一个 'a' 时它上次在下标 0，早已被甩到窗口外（windowStart=2），用 != -1 会把 windowStart 拉回 1，窗口反而变长，错答 3（正确是 2）。"
+  ],
+  [
+   "windowStart = right;（遇到重复就把窗口清空重来）",
+   "windowStart = lastIndex[c] + 1;",
+   "把「跳过冲突字符」误解成「重开窗口」。\"abca\" 中第二个 'a' 出现时，\"bca\" 这段本身无重复，长度 3 应该保留；写 right 只剩长度 1，答案偏小。"
+  ],
+  [
+   "先写 lastIndex[c] = right，再判断 if (lastIndex[c] >= windowStart)",
+   "先判断并移动 windowStart，再执行 lastIndex[c] = right",
+   "写入后 lastIndex[c] 就等于 right，而 right >= windowStart 恒成立，于是 windowStart 被推成 right+1，currentLength 算出来是 0，答案直接崩成 0 或 1。"
+  ],
+  [
+   "int[] lastIndex = new int[26];（只按小写字母开数组）",
+   "int[] lastIndex = new int[128];（覆盖全部 ASCII）",
+   "本题输入含大写字母、数字、符号和空格。开 26 要么下标越界抛异常，要么把不同字符映射到同一格互相覆盖，窗口判断全乱。"
+  ]
+ ],
+ "range": "约束：0 ≤ n ≤ 10^5，字符集是 128 个 ASCII 字符。\n· O(n^2) 不可行：n = 10^5 时 n^2 = 10^10 次操作，而 1 秒大约只能跑 10^8 次，必然超时；O(n^3) 更是 10^15 级，完全没戏。\n· O(n log n) 能过（10^5 × 17 ≈ 1.7×10^6），但这题可以做到 O(n)，没必要引入排序或二分。\n· 主解法时间 O(n)：贡献者是 for 循环对 right 的这一次遍历；循环体内没有内层循环，windowStart 的移动是一次 O(1) 的直接赋值（这正是用 lastIndex 数组换来的），而且 windowStart 单调不减，总共最多前进 n 次。\n· 主解法空间 O(1)：int[128] 大小固定，与 n 无关，不随输入增长。\n· 注意边界：n = 0 时 for 循环一次都不执行，maxLength 初值 0 直接返回，正好符合要求。",
+ "selfTest": [
+  "闭卷在纸上跑 \"abba\"：答案应为 2。如果你的代码在最后一个 'a' 处把左边界往回拉到 1，说明判断条件少了 >= windowStart，立刻能暴露。",
+  "为什么 windowStart 可以只增不减、永不回退？请说明「起点 ≤ 冲突字符上次位置」的窗口为什么全部不合法——这是 O(n) 的立身之本。",
+  "如果把 lastIndex 换成「每个字符出现次数」的 int[128]，还能不能一步跳出左边界？为什么「位置」比「次数」信息量更适合这题？",
+  "构造一个 lastIndex[c] >= windowStart 为假、但 lastIndex[c] != -1 的输入（如 \"abba\" 的末位 'a'），说明这两种写法的行为差异。",
+  "输入为空串和单字符串时，你的代码分别返回什么？maxLength 初值如果写成 1 会在哪个用例上翻车？"
+ ],
+ "signals": [
+  "题干是「最长/最短」+「子串/子数组」，且强调连续：基本锁定滑动窗口。",
+  "窗口合法性只取决于「窗口内有没有重复」这类可用计数/位置数组 O(1) 判断的约束。",
+  "字符集很小且固定（英文字母、数字、符号、空格，共 128 个 ASCII）：可以直接开 int[128] 当下标表，省掉 HashMap。",
+  "换个说法也成立：把「不能重复」换成「至多 K 种字符」「每个字符不超过 K 次」，窗口框架不变，只改收缩条件。"
+ ],
+ "spaceComplexity": "O(1)：只有一个 int[128]（约 512 字节）和几个 int 变量，与 n 无关。",
+ "timeComplexity": "O(n)：right 从 0 走到 n-1 共 n 次，每次内部只有常数次比较与赋值；windowStart 虽然会跳，但单调不减，总共也只前进不超过 n 次。",
+ "trace": [
+  "先把 lastIndex 数组全部填 -1，windowStart = 0，maxLength = 0，此时窗口是空的。",
+  "right=0 读到 'a'，lastIndex['a'] 是 -1，比 windowStart=0 小，说明窗口里没有它，左边界不动；写入 lastIndex['a']=0，窗口 \"a\" 长度 1，maxLength 变 1。",
+  "right=1 读到 'b'，同样没出现过，窗口扩成 \"ab\"，长度 2，maxLength 变 2。",
+  "right=2 读到 'c'，窗口扩成 \"abc\"，长度 3，maxLength 变 3。",
+  "right=3 读到第二个 'a'，它的上次下标 0 仍在窗口里，于是 windowStart 跳到 0+1=1，窗口变成 \"bca\"，长度还是 3。",
+  "right=4 读到第二个 'b'，上次下标 1 在窗口里，windowStart 跳到 2，窗口 \"cab\"，长度 3。",
+  "right=5 读到第二个 'c'，上次下标 2 在窗口里，windowStart 跳到 3，窗口 \"abc\"，长度 3。",
+  "最后两个 'b' 同样把左边界推到上次 'b' 的后一位，窗口长度再没超过 3，循环结束返回 3。"
+ ],
+ "variants": "同一套框架换约束即可复用：①「至多包含 K 个不同字符的最长子串」(LC 340)——判断条件从「有重复」变成「不同字符数 > K」，用 HashMap 计数并用 while 收缩左边界；②「最小覆盖子串」(LC 76)——把「最长合法」换成「最短合法」，扩张到满足后改用 while 尽量收缩；③「替换后的最长重复字符」(LC 424)——合法性条件是「窗口长度 - 最多字符出现次数 ≤ k」；④「无重复字符的最长子数组」把字符换成整数，把 int[128] 换成 HashSet 或 HashMap 即可。识别信号统一是：连续子串/子数组 + 最长/最短 + 窗口内某种可增量维护的计数约束。"
+}

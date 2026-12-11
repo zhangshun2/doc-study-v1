@@ -21,7 +21,7 @@ primaryPattern: "单调结构"
 topics: ["单调结构","队列","数组","滑动窗口","单调队列","堆（优先队列）","区间最值查询"]
 priority: "P0"
 sourceProblem: "题目/单调结构/239-Sliding-Window-Maximum.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

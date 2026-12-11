@@ -7,15 +7,16 @@ titleCn: "单词接龙"
 titleEn: "Word Ladder"
 difficulty: "Hard"
 sourceUrl: "https://leetcode.cn/problems/word-ladder/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "b0bd9007fa9be614eedd22009feb0cc182dacdecb532a0443849a786c171fe9b"
-sourceFactsSha256: "45b4c269ca419a808671309c167964ce7cc60a8b3e23a4c8c41eebd851d174ac"
+sourceFactsSha256: "37c978f2e38dd82af8156528c2ef76f4dec561abc727e91adce2da4f8df50905"
 sourceSectionHashes:
-  description: "c1e5ac879d8ab10d980a0e0447b8971c649ea7b32360f644382c242e6c83d085"
-  examples: "ed34711c988d6a01c946a562b43aa644156b35b9760ba8883ca9540a8b1e6cb5"
-  constraints: "28840da7aa23b185828a2f747202ddaf03a34a6299b4a739df037b2504233387"
+  description: "e2f812b5b26945e18090bf4bdbdfe577703789d3b9717e8cb2d5c5d4240316c6"
+  examples: "e57a0d2825dd8f1312cffa95ae3254c643c820967dd78ecd0e76976c0689f3f7"
+  constraints: "3bd4bd1d5e766470a20f4ceb4f9f60b6a68d23b346641331838afb7d8a753f5d"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "76d59682eb7a17f5a07d6ecee9da0ff88c0dacb16015caba6a838a4d09c46f35"
+  tags: "180f6858e99c70af96ed8b6dc6aa5caf49d1e3767306018a7d6835fd64e60db0"
   signature: "307eb9fb7f150314ed4c7984057323561a8a7c1f41b133ebd5cf3fe0414e7fa3"
   javaTemplate: "19f301333542ea9fc8a446d2794d12dd95daaca3b185815ede0716ecbfda36fd"
 primaryPattern: "图与广度优先"
@@ -23,7 +24,7 @@ topics: ["图与广度优先","广度优先搜索","哈希表","字符串","双�
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Breadth-First Search 广度优先"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,21 +50,19 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
-字典 `wordList` 中从单词 `beginWord`* *到 `endWord` 的 **转换序列**是一个按下述规格形成的序列 `beginWord -> s_1 -> s_2 -> ... -> s_k`：
+字典 `wordList` 中从单词 `beginWord`**到 `endWord` 的 **转换序列**是一个按下述规格形成的序列 `beginWord -> s_1 -> s_2 -> ... -> s_k`：
 
 - 每一对相邻的单词只差一个字母。
 
--  对于 `1 <= i <= k` 时，每个 `s_i` 都在 `wordList` 中。注意， `beginWord`* *不需要在 `wordList` 中。
+- 对于 `1  `s_i` 都在 `wordList` 中。注意， `beginWord`**不需要在 `wordList` 中。
 
 - `s_k == endWord`
 
-给你两个单词**`beginWord`* *和 `endWord` 和一个字典 `wordList` ，返回 *从 `beginWord` 到 `endWord` 的 **最短转换序列** 中的 **单词数目*** 。如果不存在这样的转换序列，返回 `0` 。
+给你两个单词**`beginWord`**和 `endWord` 和一个字典 `wordList` ，返回 *从 `beginWord` 到 `endWord` 的 **最短转换序列** 中的 **单词数目*** 。如果不存在这样的转换序列，返回 `0` 。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -83,7 +82,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= beginWord.length <= 10`
 
 - `endWord.length == beginWord.length`
@@ -99,7 +97,6 @@ independentAttempts: 0
 - `wordList` 中的所有字符串 **互不相同**
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

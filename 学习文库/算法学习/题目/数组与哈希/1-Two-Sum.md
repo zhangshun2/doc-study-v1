@@ -7,23 +7,24 @@ titleCn: "两数之和"
 titleEn: "Two Sum"
 difficulty: "Easy"
 sourceUrl: "https://leetcode.cn/problems/two-sum/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "4c6ba0618a3b754548bfb16490a192e6982a51f15e135b7b5a8e909941e856c6"
-sourceFactsSha256: "ce3444f65ce7ee4a8b6d6c1639effa34f65e8c96eccb217dbcd6ad3eb8f9a175"
+sourceFactsSha256: "3f565e07b4f2b21c481ca08834c529a1ab5a23da54ede6087b7cb38e2666733e"
 sourceSectionHashes:
-  description: "0fb4bf1258abc0b408ed7c9c9bf86516ed52aee03ddbc1080545f4c09cb835a6"
-  examples: "eb6879470c656f30b0628d9083a3248711bd91f4d35c4f6f6d55d023f68dd431"
-  constraints: "95df0f000a3d009347b2320a673b97ff2231ce7768a1abc139ddf1223e375863"
+  description: "c2b4b9258d2a50f957b68ca86d1ea58a7d4b848d6777a03ecef5f72b0acb0ed2"
+  examples: "af415a7b465030654ace1b835d22b6ad205e95b1801dd7fe1381c36229749d03"
+  constraints: "a90fe587f748de5fdef3dbefc96801a28bd9979574a6b715115b64c42eccb28f"
+  advanced: "8ba01babdd7fc7848047f48c46ba5cd9619d7b2bd9541c79710566ccddae4d51"
   hints: "d011acbb1ced56bc1018511c4ff0338ec737ddf3baf817712648aba35e53f8f9"
-  tags: "9b3250254798d10b9bcfd41f3bcf6e206774feb626a2c04923b2b370d8e880d9"
-  signature: "968c5b091291cbdca780232c1a3979d2260ff932316b092b63541d635c1378df"
+  tags: "1f5ea17ace489d158f560b61f5402093d3e781568a6ac4639217d36fa6394b9c"
+  signature: "271b47602cf3b42be02ed846a7684b6b96a8259ec74887e99d72ba3da0fee331"
   javaTemplate: "c50bec4149f19bf493fb3d5a0ef374dbfae2805f9f4ed64f9d7be96f3ccb9074"
 primaryPattern: "数组与哈希"
 topics: ["数组与哈希","数组","哈希表"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Array 数组","Hash Table 哈希表"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -743,4 +744,4 @@ public class Solution {
 - **闭卷过程链：** 读题确认两个不同下标 -> 扩写逐对比较 -> 分清值和位置 -> 找到合法数对的答案时刻 -> 估算平方级比较 -> 发现补数会被反复查询 -> 确认按值取回历史下标的方向 -> 推出先查后写 -> 写代码。
 - **最早断点：** 当前值应该当作较早位置还是较晚位置；为什么这样不会漏解。
 - **下次第一步：** 关掉本页，用 `[3,2,4]`、`target = 6` 重新写出人工过程，再用 `[3,3]` 检查先查后写。
-- **当前回写：** `mastery: "已理解"`、`reviewStatus: "未安排"`、`nextReview: null`、`lastReviewed: null`、`independentAttempts: 0`。只有真实完成闭卷复写后才更新日期和尝试次数。
+- **当前回写：** `mastery: "未学"`、`reviewStatus: "未安排"`、`nextReview: null`、`lastReviewed: null`、`independentAttempts: 0`。只有真实完成闭卷复写后才更新日期和尝试次数。

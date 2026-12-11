@@ -1,0 +1,90 @@
+{
+ "complexity": [
+  [
+   "暴力重数",
+   "每个字符都重新扫全串：O(n·σ) 甚至 O(n^2)，n=5×10^5 时 2.5×10^11 量级，超时"
+  ],
+  [
+   "排原串全部字符",
+   "计数 O(n) + 排序 O(n log n)，约 10^7 次比较，能过但不是最省"
+  ],
+  [
+   "主解法",
+   "计数 O(n) + 排序 ≤62 个字符 O(σ log σ) + 展开 O(n) = O(n)，额外空间 O(1)"
+  ]
+ ],
+ "decisions": [
+  [
+   "用 int[128] 计数而不是 HashMap",
+   "字符集固定且很小，数组下标寻址 O(1)、无装箱、代码更短；哈希只在字符集未知或极大时才值得"
+  ],
+  [
+   "只对出现过的不同字符排序",
+   "元素 ≤62、代价可忽略；若排原串 n 个字符，要多付一个 log n 因子和一份 O(n) 列表空间"
+  ],
+  [
+   "并列时补一条按字符编码升序",
+   "题目允许多解，但固定规则让本地输出可对拍、可复现，防止每次跑出来不一样"
+  ],
+  [
+   "展开阶段用 StringBuilder",
+   "String 不可变，循环里 += 每次复制整个前缀，最坏 O(n^2) 复制"
+  ],
+  [
+   "不额外写桶排序",
+   "字母表只有 62 个，排序常数代价已可忽略；桶排序要多写一层 List 嵌套，背诵成本更高，放 variants 提一句即可"
+  ]
+ ],
+ "evolution": "① 最笨：对每个位置都重新扫一遍全串数它出现几次，再排序——n=5×10^5 时约 2.5×10^11 次比较，直接超时，而且同一字符的次数被重复数了 n 遍。\n② 第一步消除重复：只扫一遍全串，用 freq 数组把「每个字符几次」一次算清，这一步把 n 次重复统计压成 1 次扫描，代价从 O(n^2) 降到 O(n)。\n③ 第二步消除无用排序：原串有 n 个字符（大量重复），直接排要 O(n log n) ≈ 5×10^5 × 19 ≈ 10^7 次比较；改成只排「出现过的不同字符」，元素个数 ≤62，排序瞬间变成常数级工作。\n④ 最后按次数展开而不是拼接字符串：append 到 StringBuilder 共 n 次，O(n)；若用 String 相加，每次都要复制前缀，退化成 O(n^2)。\n⑤ 如果字符集不再固定（比如任意 Unicode），把第③步的排序换成按频次建桶（桶排序），可把 log 因子也去掉，做到严格 O(n)。",
+ "hook": "先数频率，再按次数倒着写",
+ "idea": "先把每个字符出现几次数清楚，然后把「不同字符」按次数从大到小排好，最后照次数把字符重复展开。破题点：需要排序的只有至多 62 个不同字符，不是原串里的 n 个字符。",
+ "java": "import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.Comparator;\nimport java.util.List;\n\nclass Solution {\n    public String frequencySort(String s) {\n        // 第一步：统计每个字符出现了多少次（ASCII 128 个格子够用：大小写字母 + 数字）\n        final int[] freq = new int[128];\n        for (int idx = 0; idx < s.length(); idx++) {\n            char current = s.charAt(idx);\n            freq[current] = freq[current] + 1;\n        }\n\n        // 第二步：把出现过的字符单独挑出来，没出现过的不用管\n        List<Character> distinctChars = new ArrayList<Character>();\n        for (int code = 0; code < 128; code++) {\n            if (freq[code] > 0) {\n                distinctChars.add((char) code);\n            }\n        }\n\n        // 第三步：按出现次数从大到小排序；次数相同按字符编码升序，只为让输出稳定\n        Collections.sort(distinctChars, new Comparator<Character>() {\n            @Override\n            public int compare(Character first, Character second) {\n                if (freq[first] != freq[second]) {\n                    return freq[second] - freq[first];\n                }\n                return first - second;\n            }\n        });\n\n        // 第四步：按排好的顺序，每个字符重复写它的出现次数\n        StringBuilder result = new StringBuilder();\n        for (int idx = 0; idx < distinctChars.size(); idx++) {\n            char current = distinctChars.get(idx);\n            int times = freq[current];\n            for (int repeat = 0; repeat < times; repeat++) {\n                result.append(current);\n            }\n        }\n        return result.toString();\n    }\n}",
+ "mainSolution": "计数数组 + 按频次排序不同字符",
+ "pitfalls": [
+  [
+   "result = result + current",
+   "result.append(current)",
+   "String 不可变，循环相加每次复制整个已有前缀，n=5×10^5 时退化成 O(n^2)"
+  ],
+  [
+   "只 append 一次字符：result.append(current)",
+   "按 freq[current] 循环 append 那么多次",
+   "题目要的是把字符重复出现次数次，少写一层循环就变成去重输出，长度也不等于 n"
+  ],
+  [
+   "比较器写成 freq[first] - freq[second]",
+   "写 freq[second] - freq[first]",
+   "前者是升序，示例 tree 会把只出现一次的 r、t 排到 e 前面，结果错误"
+  ],
+  [
+   "把原串 n 个字符全塞进 List 再排序，或对 freq 数组排序却丢失字符身份",
+   "只收集出现过的字符，排序时用 freq 反查次数",
+   "前者多付 O(n) 空间和 log n 因子；后者排完不知道每个次数属于哪个字符，无法还原输出"
+  ]
+ ],
+ "range": "n ≤ 5×10^5，且字符只可能是大小写字母或数字（≤62 种）。这决定了三件事：\n(1) O(n^2) 绝对不可行——5×10^5 的平方是 2.5×10^11 次操作，必然超时；\n(2) O(n log n) 完全安全，但本题连 log n 都不用付：真正参与排序的只有 62 个字符；\n(3) 必须用 O(1) 的辅助结构（128 长 int 数组），不能开与 n 同规模的哈希表反复装箱。\n主解法时间 O(n)：统计那一遍 for 循环 O(n)，排序 O(σ log σ)（σ≤62，常数级），展开那一遍双层循环总共 append n 次，也是 O(n)。空间 O(1)：freq 数组 128 个 int、distinctChars 最多 62 个元素，不计返回串。",
+ "selfTest": [
+  "为什么只排「出现过的不同字符」而不排原串的 n 个字符？两种做法在 n=5×10^5 时分别大概是多少次比较？",
+  "把比较器里的 freq[second] - freq[first] 改成 freq[first] - freq[second]，示例 tree 会输出什么？",
+  "若字符集扩展到全部 Unicode（不能再假定 ≤128），这套 128 数组 + 排序还成立吗？你会换成什么结构、复杂度变成多少？",
+  "展开阶段如果写成 result = result + current，最坏情况下总共复制了多少个字符？为什么是平方级？",
+  "示例 2a5544 中 4 和 5 都是两次，你的代码靠什么决定谁在前面？题目要求必须这样吗？"
+ ],
+ "signals": [
+  "题目要求按「出现次数」而不是字符本身排序，且允许并列时任意顺序",
+  "字符集被限定为大小写字母 + 数字（最多 62 种），可以用 128 长的计数数组代替哈希表",
+  "输出长度固定等于输入长度 n，且相同字符必须连续出现——说明是「计数 + 展开」型构造题"
+ ],
+ "spaceComplexity": "O(1)：一个 128 长的 int 计数数组 + 至多 62 个字符的列表，与 n 无关（返回串本身不计）",
+ "timeComplexity": "O(n)：统计扫一遍 O(n) + 排序至多 62 个不同字符 O(σ log σ) + 展开 append n 次 O(n)",
+ "trace": [
+  "扫一遍 s，每读到一个字符就在 freq 对应格子上加一，得到每个字符的总次数。",
+  "再扫 0 到 127，只把 freq 大于 0 的字符放进 distinctChars，最多 62 个。",
+  "用比较器把这个列表排序：先比 freq，大的排前面；freq 相同再比字符编码，小的排前面。",
+  "取排在第一位的字符（示例 tree 里是 e，次数 2），往 StringBuilder 里连写两次。",
+  "接着处理下一位：r 写一次、t 写一次，累计得到 \"eert\"。",
+  "列表走完，把 StringBuilder 转成 String 返回。",
+  "示例 2a5544：数字 4 和 5 各两次，按编码 4 在前，然后 2 和 a 各一次，输出 44552a。"
+ ],
+ "variants": "① 桶排序版：按频次建桶、从 maxFreq 倒着倒出，严格 O(n) 且不需要比较器，代价是多一层 List 嵌套；② 常见换皮：前 K 个高频元素（347）、按词频给单词排序（先 Map 计数再按 value 排序）、「重排后相同字符必须相邻」类构造题——识别信号都是「先计数，再按计数排序或取堆」。"
+}

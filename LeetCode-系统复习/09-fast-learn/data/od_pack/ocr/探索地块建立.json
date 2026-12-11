@@ -1,0 +1,19 @@
+{
+ "file": "探索地块建立",
+ "title": "探索地块建立",
+ "slug": "探索地块建立",
+ "md_name": "探索地块建立.md",
+ "lang_tag": null,
+ "date": "2023-08-12",
+ "sections": {
+  "题目描述": "给一块n*m的地块，相当于n*m的二维数组Q，每个元素的值表示这个小地块的发电量；\n求在这块地上建立正方形的边长为c的发电站，发电量满足目标电量k的地块数量。",
+  "输入描述": "第一行为四个按空格分隔的正整数，分别表示n,m,ck\n后面n行整数，表示每个地块的发电量",
+  "输出描述": "输出满足条件地块数量",
+  "用例": "2526\n输入\n13458\n23671\n4\n输出\n无",
+  "说明": "Java"
+ },
+ "code": "1 import java.util,Scanner;\npublic class Main {\npublic static void main(String[] args){\nScanner sc = new Scanner(System.in);\nintn= sc.nextInt();\nint m= SC.nextInt();\nint C= sC.nextInt();\nintk= sc.nextInt();\nint[][] matrix= new int[n][m];\nfor(inti=O;iくn;i++){\nfor(intj=O;j<m j++){\nmatrix[2][j]= sc.nextInt();\nSystem.out.printIn(getResult(matrix,n, m, C,k));\nmatrix[1][j] = sc.nextInt();\nSystem.out.printIn(getResult(matrix,n, m, C,k));\n子\n/**\n* @param matrix n*m所地英\n* @param n 地势行数\n*@param m 地英列数\n*@param C 正方形发电站边长为c\n*Qparam k 月标电量\n*@return 可以建设几个发电站\n*/\npublic static int getResult(int[][] matrix, int n, int m, int c,int k){\nint[IC] presum = new int[n + 1][m+ 1];\nfor(inti= 1;i<=n; i++){\nfor (int j=1;j<=m; j++) {\npresum[i1[j]=\npresum[i- 1][j] + presum[2][j-1]~ presum[1- 1][j- 1]+ matrix[i-1][j- 1];\nint ans= 0;\nfor(inti=c;i<=n; i++) {\nfor (int j=C;j<=m; J++) {\nint square = presum[i][j]-(presum[i- c][j] + presum[i][j-c])+ presum[i- c][j- c];\nif(square >= k)ans++;\nreturn ans;\n文章知识点与官方知识档案匹配,可进一步学习相关知识\n算法技能树>首页>概览50921人正在系统学习中\n专栏目录\n清水乐园(已关注",
+ "code_lang": "java",
+ "raw": "华为OD机试 -探索地块建立 （Java）\n原创】清水乐园 ●于2023-08-12 10:43:56发布 •9禽收藏\n华为OD机考 文章标签：华为od\n链表\nJava\nOD\n华为OD机考 专栏收录该内容\n题目描述\n给一块n*m的地块，相当于n*m的二维数组Q，每个元素的值表示这个小地块的发电量；\n求在这块地上建立正方形的边长为c的发电站，发电量满足目标电量k的地块数量。\n输入描述\n第一行为四个按空格分隔的正整数，分别表示n,m,ck\n后面n行整数，表示每个地块的发电量\n输出描述\n输出满足条件地块数量\n用例\n2526\n输入\n13458\n23671\n4\n输出\n无\n说明\nJava\n1 import java.util,Scanner；\n2\npublic class Main ｛\npublic static void main（String［］ args）｛\nScanner sc = new Scanner（System.in）；\n6\n7\nintn= sc.nextInt（）；\n8\nint m= SC.nextInt（）；\n9\nint C= sC.nextInt（）；\n10\nintk= sc.nextInt（）；\n11\n12\nint［］［］ matrix= new int［n］［m］；\n13\n14\nfor（inti=O;iくn;i++）｛\n15\nfor（intj=O;j<m j++）｛\n16\nmatrix［2］［j］= sc.nextInt（）；\n17\n18\n19\n20\nSystem.out.printIn（getResult（matrix,n, m, C,k））；\n16\nmatrix［1］［j］ = sc.nextInt（）；\n17\n18\n19\n20\nSystem.out.printIn（getResult（matrix,n, m, C,k））；\n子\n21\n22\n/**\n23\n* @param matrix n*m所地英\n24\n25\n* @param n 地势行数\n26\n*@param m 地英列数\n*@param C 正方形发电站边长为c\n27\n*Qparam k 月标电量\n28\n*@return 可以建设几个发电站\n29\n*/\n30\n31\npublic static int getResult（int［］［］ matrix, int n, int m, int c,int k）｛\n32\nint［IC］ presum = new int［n + 1］［m+ 1］；\n33\nfor（inti= 1;i<=n; i++）｛\n34\n35\nfor （int j=1;j<=m; j++） ｛\n36\npresum［i1［j］=\n37\npresum［i- 1］［j］ + presum［2］［j-1］~ presum［1- 1］［j- 1］+ matrix［i-1］［j- 1］；\n38\n39\n40\nint ans= 0；\n41\n42\nfor（inti=c;i<=n; i++） ｛\n43\n44\nfor （int j=C;j<=m; J++） ｛\n45\nint square = presum［i］［j］-（presum［i- c］［j］ + presum［i］［j-c］）+ presum［i- c］［j- c］；\nif（square >= k）ans++；\n46\n47\n48\n49\n50\nreturn ans；\n51\n52\n文章知识点与官方知识档案匹配，可进一步学习相关知识\n算法技能树>首页＞概览50921人正在系统学习中\n专栏目录\n清水乐园（已关注",
+ "origin_title": "探索地块建立"
+}

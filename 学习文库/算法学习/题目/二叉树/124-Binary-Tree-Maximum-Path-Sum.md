@@ -7,15 +7,16 @@ titleCn: "二叉树中的最大路径和"
 titleEn: "Binary Tree Maximum Path Sum"
 difficulty: "Hard"
 sourceUrl: "https://leetcode.cn/problems/binary-tree-maximum-path-sum/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "072a45a20f48b1817ce058360ba7385c27e2ac03a491fc76f3228270552bde60"
-sourceFactsSha256: "6457b9cf60daf8909e113ca24b0e16a929eaf68fa833b70c68df2e1ab471a63a"
+sourceFactsSha256: "369d5cd9d19438fd352a237faa950e3437362872b03a5fe0fac10bbca6b28501"
 sourceSectionHashes:
-  description: "54cae52e53db8ba1da0704f8e5a52ac194e757d347c4d0f9f53d6f6fbbcb5e6a"
-  examples: "3fc24eb58a9f8076e30742f5b4a4cc047833ecc92dadb4988bf740f4d450a38d"
-  constraints: "6a10a1a61e522319db65749b8aef8f44913ddeef1fc4bcfefee7f9881e059ac0"
+  description: "2b28e2d7e26fc6ffbc6cb65770309d54e7df8c53400fff668582edd1bc4b3dcd"
+  examples: "2096e21f52f109b71de9b2a00ca63ccfc258df33bdd0ed5633f5b83295a848df"
+  constraints: "d3085ef020cfc8ef7ef4250532cff421f755983e1db1afbba31aff42e7a7f6a7"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "6b1f35ad7b37c501816f965c7a45c32224d21219698cce56549500fdca3fab6c"
+  tags: "2cd059e05abb2a113625459843465af71292751e8a7929531a6c9af08520efbf"
   signature: "42732204e8c8aa00f8e9a2cc80aa4f213f2f12edb984af819a832feb59fdcc84"
   javaTemplate: "fad621e676b2aabf50db094afb7f965c71646823c4a1e0886e4cbae20037b6c9"
 primaryPattern: "二叉树"
@@ -23,7 +24,7 @@ topics: ["二叉树","树","深度优先搜索","动态规划","树形 DP"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Depth-First Search 深度优先"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 二叉树中的**路径** 被定义为一条节点序列，序列中每对相邻节点之间都存在一条边。同一个节点在一条路径序列中 **至多出现一次** 。该路径**至少包含一个**节点，且不一定经过根节点。
@@ -59,7 +59,6 @@ independentAttempts: 0
 给你一个二叉树的根节点 `root` ，返回其 **最大路径和** 。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -83,13 +82,11 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - 树中节点数目范围是 `[1, 3 * 10^4]`
 
 - `-1000 <= Node.val <= 1000`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

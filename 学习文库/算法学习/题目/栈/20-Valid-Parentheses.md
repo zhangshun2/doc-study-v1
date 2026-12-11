@@ -7,15 +7,16 @@ titleCn: "有效的括号"
 titleEn: "Valid Parentheses"
 difficulty: "Easy"
 sourceUrl: "https://leetcode.cn/problems/valid-parentheses/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "44f6f258b852802debfb31dade445d1a73400dd3f3b87dbf2f03601872555ae1"
-sourceFactsSha256: "03c24c94303d51b4769bcada015b9342ab32b95ea5e1e6d6ac3c9fa5742629e2"
+sourceFactsSha256: "d7d82602fe5643de2b6749462bcc14edb8f3e0e3311bbc9b743c993c0f48e41b"
 sourceSectionHashes:
-  description: "5038aeba2e559b0b322787a5c641ec6bc4365c5b311784449b6969a982a8b516"
-  examples: "ff0ff4192f2a907b5c14d26deab24ef43e9556b95210161efddbf351f00a1a72"
-  constraints: "3f8416461f91bd6a25e3d3af6d6d8b67c8d9b1bc2037abb182690f83b4c2c3c2"
+  description: "41e6d058cce0dc77b71c1cecd3b37248ae59172bdccd1552573b15c5e2a4f3da"
+  examples: "14220ebe89ea09f47b3a18c40528dc79444875866008a16a5bd4b071a9801333"
+  constraints: "a01ae1313e38e68ae3d757d0ccc952c20c78e47e6a1683d0da0abe074e44058b"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "2212f51b28c61cfa6f3d73fc942f711f1372815e576f4112b7ca4c22f2e8e381"
-  tags: "ea380972fddf126a6a06b6dd023d5ac30749b0739fc4edd06c53959c958a6683"
+  tags: "33a990943c317a3d8b83977a870b7e6c3ed47536e7d81aec3c8bb3699dfb3717"
   signature: "0906d2946d5c91869b6e4a796bb87a5798c4185797aea33880bfd94eafd1e1bf"
   javaTemplate: "acdae391d0962626384a2019d17c44154f8bb37fa8db6320c14806445f819f1a"
 primaryPattern: "栈"
@@ -23,7 +24,7 @@ topics: ["栈","字符串","括号序列"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Stack 栈"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,7 +51,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给定一个只包括 `'('`，`')'`，`'{'`，`'}'`，`'['`，`']'` 的字符串 `s` ，判断字符串是否有效。
@@ -64,7 +64,6 @@ independentAttempts: 0
 - 每个右括号都有一个对应的相同类型的左括号。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -98,13 +97,11 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= s.length <= 10^4`
 
 - `s` 仅由括号 `'()[]{}'` 组成
 
 ## 官方额外提示
-
 
 > 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 

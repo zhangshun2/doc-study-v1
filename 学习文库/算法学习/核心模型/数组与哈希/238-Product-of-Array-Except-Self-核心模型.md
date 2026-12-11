@@ -14,7 +14,7 @@ topics: ["数组与哈希", "数组", "前缀和"]
 priority: "P1"
 problemPath: "题目/数组与哈希/238-Product-of-Array-Except-Self.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

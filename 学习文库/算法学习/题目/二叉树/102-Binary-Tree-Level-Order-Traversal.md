@@ -7,23 +7,24 @@ titleCn: "二叉树的层序遍历"
 titleEn: "Binary Tree Level Order Traversal"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/binary-tree-level-order-traversal/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "226812e968f5f6a0013987b6780b53764f1376e754415ea46f662f038bab88e2"
-sourceFactsSha256: "7140380f10d13897dd22f942555d8dbf40c62c69b889dc26960571656433e154"
+sourceFactsSha256: "7ed378953b236fbf270fafdbdf5c15299163ab10ef57916f7fb49dcb764cb54d"
 sourceSectionHashes:
-  description: "b3d83fff4c6d3de4278b547d7eab74735e61d679dee8636ac1bd4fbe643fd8f9"
-  examples: "febe3bc749fc9a32a0e8fa1643ba8cf53d71b550500153a1952de8bf154b6c5d"
-  constraints: "c4efbbe23019b50dfc8a11e232d27eca467f98c39d2cad66c1184db8ce659051"
+  description: "219f229f08daf9b9bfe1fa49b23a7677652da3b639f8b6ea807d175f6a5c8957"
+  examples: "4c18ed6455e4c2f85a54f86ea8579644b3aa11b44c71e585c5e5fb6b9435a7c4"
+  constraints: "ab5ba9aa75c335a37e820f6fc81a67eae427086d515cf197d4aca544c1e0193b"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "cca9a1df185b4397613803695b21b54004c5cfe4b5e1da91a7268ef27a396ede"
-  tags: "2f1329bf9dfec1c64fd745101008b53e584a2d1b032199579f8d4a3ac73e907c"
-  signature: "479b60a33d4c0bccdf6cd8cda51f23c580e25075dc871e722a9d36698315c5da"
+  tags: "c7daf3081bc866e96f6da30a28d993657e16144f88e6cf4082768f18fb5c5d85"
+  signature: "e682cc8d444317cabba2097caa6dd9c652a5b0ececd145197ad46f2f4755879b"
   javaTemplate: "ce8670db9260c29f49ea87639545328684936433b7f9f7eefad504bacd189d9b"
 primaryPattern: "二叉树"
 topics: ["二叉树","树","广度优先搜索"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Tree 树","Breadth-First Search 广度优先"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,13 +51,11 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你二叉树的根节点 `root` ，返回其节点值的 **层序遍历** 。 （即逐层地，从左到右访问所有节点）。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -83,13 +82,11 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - 树中节点数目在范围 `[0, 2000]` 内
 
 - `-1000 <= Node.val <= 1000`
 
 ## 官方额外提示
-
 
 > 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 

@@ -7,15 +7,16 @@ titleCn: "移除无效的括号"
 titleEn: "Minimum Remove to Make Valid Parentheses"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/minimum-remove-to-make-valid-parentheses/"
-sourceCheckedAt: "2026-10-04"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "a6e3f73b61a0551bef250f09492d87de34c0411915a08a9e768a12fa173beb57"
-sourceFactsSha256: "23deedc21ab67304f7c9b9fe28c6a16d1315a17238bae272f8a4dd9621506b0b"
+sourceFactsSha256: "3361fb67580e24fd857f20a0b9a60a7dfb7d7f66a0e748eb221990f287dc21f7"
 sourceSectionHashes:
-  description: "9168f06d8ad0c074cd47d51f030370513c6fea0f561e39125c1c09243ad105c6"
-  examples: "6bf090f58deb0e28ed636e1390df1316c32fd83422f89c3242ac54d244bc26fd"
-  constraints: "aedf5826d24b4fae731aa68c191f1ad228ee967a1f0ded243e9f51b992b3658c"
+  description: "1dfd98f978ce049090bb278ca1562f892431e1ce016a1470c28986b6fba032de"
+  examples: "3df08eba79db57e835ef0cfe983d4ec96403eb29b836ed25c1ed514d232082d7"
+  constraints: "713865c150bb904db705eccbaddc5ce45537cc314e037a1a995c0aaf9a29829f"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "645ed93a532fc7581cd5fbcadbf0ef8c723752e28ba91fa771c2aa2761ade007"
-  tags: "d1264e00749d6eee994311100a0b3b22ab372468f255e08d443be28855a492f8"
+  tags: "e0a8cde3091e9b87ded5e80ef3ed3c3c949792ea44716efcfb6545bf004537c2"
   signature: "5a3de95b3a9fd97b784cc4dde6f9fe4b7df8f9c500ed88eca49d71a24beb0e03"
   javaTemplate: "9a8e0d4f231e34a1a7cbdcd30525d72c17242a08206b50c495773f317ec6680e"
 primaryPattern: "栈"
@@ -23,7 +24,7 @@ topics: ["栈","字符串"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Stack 栈","String 字符串"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -57,7 +58,7 @@ independentAttempts: 0
 
 请返回任意一个合法字符串。
 
-有效「括号字符串」应当符合以下 **任意一条 **要求：
+有效「括号字符串」应当符合以下 **任意一条**要求：
 
 - 空字符串或只包含小写字母的字符串
 

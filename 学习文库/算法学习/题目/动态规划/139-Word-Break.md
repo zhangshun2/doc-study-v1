@@ -7,15 +7,16 @@ titleCn: "单词拆分"
 titleEn: "Word Break"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/word-break/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "30e951a3ee9b4b15177cb35c83e3ce780089b96f436bc5c42c58b0265e5113ff"
-sourceFactsSha256: "02ee6740f1f4f8d241d5b64f9ad7d36ec6d743e2df55fbcffc4fc286e29983f4"
+sourceFactsSha256: "feb2c4ba400293ccd463791a0669e07e192573c01d6b4e1baa219fe26f7917ce"
 sourceSectionHashes:
-  description: "4dd6fdfb265b7d3358b7068262f624c706e2b0f68d6c0fad931361fd567c1840"
-  examples: "89ba74270f2d2dd7d99aac154411381596711439976257128044de71f23c434a"
-  constraints: "d36461be5ddcd24ee8bc3fb9ca3d49fe879418f8020e975eaff6395450733e89"
+  description: "c92bac115d67e841380bb074f8b5f72611545719dbcf9089c9cf31242fe8869f"
+  examples: "a09f2fdef342ba12d506b98acadf384dbbb4bf8ddeda95000ac1512f6204660d"
+  constraints: "15a1c52cb39a79c4b7304c9c80db6a4d5cedcc8874b7e2d1e3cc232965c4fa8d"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "0d44aa1e371427e7512d2f1107030218c632f7546bb913f35cb96734bc5742cd"
+  tags: "a5015442c9a24d5ebf134ab793d336bea507086cd76d29192bc0605dcd81d674"
   signature: "b878135dc1c8df8ae0bb215f43bf630dfd536136144d2f1ee750d4b2587f1a08"
   javaTemplate: "54c493c1c3131cbd93eb513a4afb7386ade7a290d66bd72149559d55e1aa19b8"
 primaryPattern: "动态规划"
@@ -23,7 +24,7 @@ topics: ["动态规划","字典树","记忆化","数组","哈希表","字符串"
 priority: "P1"
 checklistPriorities: ["P1"]
 checklistTags: ["Trie 字典树","Memoization 记忆化"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个字符串 `s` 和一个字符串列表 `wordDict` 作为字典。如果可以利用字典中出现的一个或多个单词拼接出 `s` 则返回 `true`。
@@ -57,7 +57,6 @@ independentAttempts: 0
 **注意：**不要求字典中出现的单词全部都使用，并且字典中的单词可以重复使用。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -85,7 +84,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= s.length <= 300`
 
 - `1 <= wordDict.length <= 1000`
@@ -97,7 +95,6 @@ independentAttempts: 0
 - `wordDict` 中的所有字符串 **互不相同**
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

@@ -7,23 +7,24 @@ titleCn: "子集"
 titleEn: "Subsets"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/subsets/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "e0dd269dd5682d6fb54e15f3279e0781bf1aae64808895ff8773280565f8b849"
-sourceFactsSha256: "b766d9043316f491a3feb72f98747c37319aa07331c6b02b99eedbcae1a386be"
+sourceFactsSha256: "280d4038334cdfd57e848737f7f8ef943b1c667ccb36ffaa42b6d7f2655277f9"
 sourceSectionHashes:
-  description: "8f6720af4707e311351e82d0feff242f821b0b4b78c6380f93a7335688ca1e01"
-  examples: "9324dfee550d7a2817ea49f20bc33cda12cb79570c7f06b176b6ba948f380293"
-  constraints: "760842e89508d7084765045e10244d5a43ac147a85039d1affab8fcf65747583"
+  description: "c4b39920c757567b080ac2d98826c2ef06a7cf83a1da38158a7a4637adc27aee"
+  examples: "1f7f9e510ed0a661a9fa49218a25505b073f02633184d74f7f30dd2cc905a970"
+  constraints: "d89e4d911fe7fd45f8b400360b33663c1e6016007ac3181171d177bd94dc84ad"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "209350f8d8d456540ec612ff94ed480bce110af80dc5f5684474123e16cac160"
-  signature: "f374bb524a14c0227be27d3d3d64562edc6d5a03c01bf6d1bd209a0dd4d587ab"
+  tags: "4748a22b417cdf799f77802312d285a30f35ed1049cf10ec57698eeefa9e9832"
+  signature: "ed2cd4b759f659b7b7b28fe953aa24659bdd240824f0b21ba1e86043c15bef66"
   javaTemplate: "4676f0cb199693727567d5bef47331c603817b0e3381f927b132171207c9f7f6"
 primaryPattern: "回溯"
 topics: ["回溯","位运算","数组"]
 priority: "P0"
 checklistPriorities: ["P0","P1"]
 checklistTags: ["Backtracking 回溯","Bit Manipulation 位运算"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个整数数组 `nums` ，数组中的元素 **互不相同** 。返回该数组所有可能的子集（幂集）。
@@ -57,7 +57,6 @@ independentAttempts: 0
 解集 **不能** 包含重复的子集。你可以按 **任意顺序** 返回解集。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -75,7 +74,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= nums.length <= 10`
 
 - `-10 <= nums[i] <= 10`
@@ -83,7 +81,6 @@ independentAttempts: 0
 - `nums` 中的所有元素 **互不相同**
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

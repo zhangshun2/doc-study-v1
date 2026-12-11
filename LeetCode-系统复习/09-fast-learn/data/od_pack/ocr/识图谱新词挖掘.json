@@ -1,0 +1,18 @@
+{
+ "file": "识图谱新词挖掘",
+ "title": "识图谱新词挖掘",
+ "slug": "识图谱新词挖掘",
+ "md_name": "识图谱新词挖掘.md",
+ "lang_tag": null,
+ "date": "2023-08-09",
+ "sections": {
+  "题目描述": "小华负责公司知识图谱产品，现在要通过新词挖掘完善知识图谱Q。\n新词挖掘：给出一个待挖掘问题内容字符串QContent和一个词的字符串word，找到content中所有word的新词。\n新词：使用词word的字符排列形成的字符串。\n请帮小华实现新词挖掘，返回发现的新词的数量。",
+  "输入描述": "第一行输入为待挖掘的文本内容Q content；\n第二行输入为词word；",
+  "输出描述": "在content中找到的所有word的新词的数量。\n备注\n• O≤ content的长度≤10000000\n• 1≤ word的长度≤2000",
+  "用例": "qweebaewqd\n输入\nqwe\n2\n输出\n起始索引等于0的子串是“qwe”，它是word的新词。",
+  "说明": "起始索引等于6的子串是“ewq”，它是word的新词。\nabab\n输入\nab\n输出\n3\n起始索引等于0的子串是”ab“，它是word的新词。"
+ },
+ "code": "import java.util.Arrays;\nimnantiava u+i1 Srannpr・\nJava\nimport java.util.Arrays;\nimport java.util.Scanner;\n4 public class Main {\npublic static void main(String[] args){\nScanner sc = new Scanner(System.in);\nString content = sc.next();\nString word = sc.next();\nSystem.out.printIn(getResult(content, word));\nE\n搜索 评论 笔记\npublic static int getResult(String content, string word){\nif (content.length()< word.length()) return 0;\nchar[] tmp = word.tocharArray();\nArrays.sort(tmp);\nString sorted_word= new string(tmp);\nint ans=0;\nint maxI= content.length()- word.length();\nint 1en = word.1ength();\nfor (inti= O; i <= maxI; it+){\nchar[] window = content.substring(i, i + len).tocharArray();\nArrays.sort(window);\nif (sorted_word.equals(new String(window))){\nans++i\nreturn ans;\n品 文章知识点与官方知识档案匹配,可进一步学习相关知识\n算法技能树>首页>概览50921 人正在系统学习中\n清水乐园\n-。\n食口洋半\n已关注\n专栏目录\nヒ订阅",
+ "code_lang": "java",
+ "raw": "华为OD机试 -识图谱新词挖掘 （Java）\n●于2023-08-09 19:37:19发布 •2食收藏\n清水乐园\n开发语言华为算法\nJava\n文章标签：华为od\nOD\n华为OD机考 专栏收录该内容\n题目描述\n小华负责公司知识图谱产品，现在要通过新词挖掘完善知识图谱Q。\n新词挖掘：给出一个待挖掘问题内容字符串QContent和一个词的字符串word，找到content中所有word的新词。\n新词：使用词word的字符排列形成的字符串。\n请帮小华实现新词挖掘，返回发现的新词的数量。\n输入描述\n第一行输入为待挖掘的文本内容Q content；\n第二行输入为词word；\n输出描述\n在content中找到的所有word的新词的数量。\n备注\n• O≤ content的长度≤10000000\n• 1≤ word的长度≤2000\n用例\nqweebaewqd\n输入\nqwe\n2\n输出\n起始索引等于0的子串是“qwe”，它是word的新词。\n说明\n起始索引等于6的子串是“ewq”，它是word的新词。\nabab\n输入\nab\n输出\n3\n起始索引等于0的子串是”ab“，它是word的新词。\n说明\n起始索引等于1的子串是”ba“，它是word的新词。\n起始索引等于2的子串是“ab“，已是word的新词。\nJava\n1\nimport java.util.Arrays；\nimnantiava u+i1 Srannpr・\nJava\n1\nimport java.util.Arrays；\n2\nimport java.util.Scanner；\n3\n4 public class Main ｛\n5\npublic static void main（String［］ args）｛\n6\nScanner sc = new Scanner（System.in）；\n7\n8\nString content = sc.next（）；\n9\nString word = sc.next（）；\n10\n11\nSystem.out.printIn（getResult（content, word））；\n12\nE\n搜索 评论 笔记\n13\npublic static int getResult（String content, string word）｛\n14\n15\nif （content.length（）< word.length（）） return 0；\n16\n17\nchar［］ tmp = word.tocharArray（）；\n18\nArrays.sort（tmp）；\n19\nString sorted_word= new string（tmp）；\n20\nint ans=0；\n21\n22\nint maxI= content.length（）- word.length（）；\n23\nint 1en = word.1ength（）；\n24\nfor （inti= O; i <= maxI; it+）｛\n25\n26\nchar［］ window = content.substring（i, i + len）.tocharArray（）；\nArrays.sort（window）；\n27\n28\n29\nif （sorted_word.equals（new String（window）））｛\n30\nans++i\n31\n32\n33\n34\nreturn ans；\n35\n36\n品 文章知识点与官方知识档案匹配，可进一步学习相关知识\n算法技能树＞首页＞概览50921 人正在系统学习中\n清水乐园\n0\n-。\n食口洋半\n已关注\n专栏目录\nヒ订阅"
+}

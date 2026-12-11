@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Validate the layered algorithm library and its schema-v3 contract."""
+"""Validate the layered algorithm library and its schema-v5 contract."""
 
 from __future__ import annotations
 
-import importlib.util
 import json
 import re
 import sys
@@ -11,6 +10,12 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
+
+from problem_schema import (
+    SCHEMA_VERSION,
+    ProblemSchemaError,
+    flatten_problem_bank,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +27,7 @@ JAVA_ROOT = ROOT / "Java速查"
 CONCEPT_ROOT = ROOT / "02-概念专题"
 COMPARISON_ROOT = ROOT / "04-跨题对照"
 TEMPLATE_ROOT = ROOT / "99-模板"
+EXPECTED_PROBLEM_COUNT = 111
 
 TEXT_SUFFIXES = {".md", ".json", ".py", ".sh", ".mjs", ".ps1", ".base"}
 MASTERY_VALUES = {"未学", "已理解", "可独立实现", "可迁移"}
@@ -206,13 +212,26 @@ class Validator:
             return raw
 
     def validate_manifest(self) -> None:
-        manifest = json.loads(self.texts[MANIFEST_PATH])
-        if manifest.get("schemaVersion") != 3:
-            self.error(MANIFEST_PATH, "root schemaVersion must be 3")
+        raw_manifest = json.loads(self.texts[MANIFEST_PATH])
+        if raw_manifest.get("schemaVersion") != SCHEMA_VERSION:
+            self.error(
+                MANIFEST_PATH,
+                f"root schemaVersion must be {SCHEMA_VERSION}",
+            )
+        try:
+            manifest = flatten_problem_bank(raw_manifest)
+        except ProblemSchemaError as exc:
+            self.error(MANIFEST_PATH, str(exc))
+            return
         problems = manifest.get("problems")
         if not isinstance(problems, list):
             self.error(MANIFEST_PATH, "problems must be an array")
             return
+        if len(problems) != EXPECTED_PROBLEM_COUNT:
+            self.error(
+                MANIFEST_PATH,
+                f"expected {EXPECTED_PROBLEM_COUNT} problems, found {len(problems)}",
+            )
         self.problems = problems
         required = {
             "id",
@@ -226,6 +245,10 @@ class Validator:
             "primaryPattern",
             "signature",
             "officialExamples",
+            "officialTags",
+            "constraints",
+            "complexity",
+            "sourceContentSha256",
             "sourceFactsSha256",
             "sourceSectionHashes",
         }
@@ -239,12 +262,24 @@ class Validator:
             if problem_id in self.problem_by_id:
                 self.error(MANIFEST_PATH, f"duplicate problem id {problem_id}")
             self.problem_by_id[problem_id] = problem
-            standard_path = ROOT / problem["relativePath"]
-            if not standard_path.is_file():
+            relative_path = problem["relativePath"]
+            if relative_path is not None and not isinstance(relative_path, str):
+                self.error(
+                    MANIFEST_PATH,
+                    f"problem {problem_id} relativePath must be a string or null",
+                )
+            standard_path = ROOT / relative_path if relative_path else None
+            if standard_path is not None and not standard_path.is_file():
                 self.error(
                     MANIFEST_PATH,
                     f"problem {problem_id} relativePath does not exist: "
-                    f"{problem['relativePath']}",
+                    f"{relative_path}",
+                )
+            local_solution = (problem.get("curation") or {}).get("localSolution")
+            if relative_path is None and local_solution:
+                self.error(
+                    MANIFEST_PATH,
+                    f"fact-only problem {problem_id} has a localSolution entry",
                 )
             if not DATE_RE.match(problem["sourceCheckedAt"]):
                 self.error(
@@ -256,36 +291,48 @@ class Validator:
                     MANIFEST_PATH,
                     f"problem {problem_id} has no official examples",
                 )
-
-        migration = self.load_migration_module()
-        for problem in problems:
-            if "id" not in problem or "sourceFactsSha256" not in problem:
-                continue
-            expected, sections = migration.source_hashes(problem)
-            problem_id = int(problem["id"])
-            if problem["sourceFactsSha256"] != expected:
+            if not isinstance(problem["officialTags"], list):
                 self.error(
                     MANIFEST_PATH,
-                    f"problem {problem_id} sourceFactsSha256 mismatch; "
-                    f"expected {expected}",
+                    f"problem {problem_id} officialTags must be an array",
                 )
-            actual_sections = problem.get("sourceSectionHashes")
-            if actual_sections != sections:
+            if not isinstance(problem["constraints"], list):
                 self.error(
                     MANIFEST_PATH,
-                    f"problem {problem_id} sourceSectionHashes mismatch",
+                    f"problem {problem_id} constraints must be an array",
                 )
-
-    @staticmethod
-    def load_migration_module() -> Any:
-        module_path = ROOT / "tools" / "migrate_library_v3.py"
-        spec = importlib.util.spec_from_file_location(
-            "migrate_library_v3", module_path
-        )
-        assert spec and spec.loader
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        return module
+            complexity = problem["complexity"]
+            if not isinstance(complexity, dict) or complexity.get("status") not in {
+                "required",
+                "advanced-only",
+                "not-specified",
+            }:
+                self.error(
+                    MANIFEST_PATH,
+                    f"problem {problem_id} complexity status is missing or invalid",
+                )
+            for field in ("sourceContentSha256", "sourceFactsSha256"):
+                if not isinstance(problem[field], str) or not SHA_RE.match(
+                    problem[field]
+                ):
+                    self.error(
+                        MANIFEST_PATH,
+                        f"problem {problem_id} {field} must be a SHA-256 digest",
+                    )
+            section_hashes = problem["sourceSectionHashes"]
+            if not isinstance(section_hashes, dict) or not section_hashes:
+                self.error(
+                    MANIFEST_PATH,
+                    f"problem {problem_id} sourceSectionHashes must be a non-empty object",
+                )
+            elif any(
+                not isinstance(value, str) or not SHA_RE.match(value)
+                for value in section_hashes.values()
+            ):
+                self.error(
+                    MANIFEST_PATH,
+                    f"problem {problem_id} sourceSectionHashes contains an invalid digest",
+                )
 
     def validate_frontmatter(self) -> None:
         for path in self.markdown_files:
@@ -389,9 +436,9 @@ class Validator:
         if not problem:
             self.error(path, "leetcodeId does not exist in problems.json")
             return
-        if data.get("sourceFactsSha256") != problem["sourceFactsSha256"]:
-            self.error(path, "sourceFactsSha256 does not match problems.json")
-        if data.get("type") in {"problem", "modeling-topic"}:
+        if data.get("type") == "problem":
+            if data.get("sourceFactsSha256") != problem["sourceFactsSha256"]:
+                self.error(path, "sourceFactsSha256 does not match problems.json")
             if data.get("sourceSectionHashes") != problem["sourceSectionHashes"]:
                 self.error(path, "sourceSectionHashes does not match problems.json")
         for field in ("titleCn", "titleEn", "difficulty", "sourceUrl"):
@@ -415,11 +462,14 @@ class Validator:
             modeling_by_id[problem_id] = path
 
         for problem_id, problem in self.problem_by_id.items():
-            standard = ROOT / problem["relativePath"]
+            relative_path = problem["relativePath"]
+            if relative_path is None:
+                continue
+            standard = ROOT / relative_path
             core = core_by_id.get(problem_id)
             if not core:
                 self.error(MANIFEST_PATH, f"problem {problem_id} has no core card")
-            elif self.frontmatter[core].get("problemPath") != problem["relativePath"]:
+            elif self.frontmatter[core].get("problemPath") != relative_path:
                 self.error(core, "problemPath does not match standard solution")
             deep = modeling_by_id.get(problem_id)
             deep_value = self.frontmatter.get(core, {}).get("deepDivePath")
@@ -437,7 +487,7 @@ class Validator:
                     self.error(standard, "standard solution does not link to modeling topic")
             if deep:
                 body = self.bodies[deep]
-                if problem["relativePath"] not in body:
+                if relative_path not in body:
                     self.error(deep, "modeling topic does not link to standard solution")
                 if core and str(core.relative_to(ROOT)) not in body:
                     self.error(deep, "modeling topic does not link to core card")

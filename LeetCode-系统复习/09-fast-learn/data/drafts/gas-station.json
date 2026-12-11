@@ -1,0 +1,90 @@
+{
+ "complexity": [
+  [
+   "暴力：枚举起点 + 模拟一圈",
+   "时间 O(n^2)、空间 O(1)；n = 10^5 时 10^10 次操作，超时"
+  ],
+  [
+   "次优：先算净油数组，再找前缀和最低点",
+   "时间 O(n)、空间 O(n)（前缀和数组）；答案是最低前缀的下一个位置，能过但要多绕一道下标推理"
+  ],
+  [
+   "主解法：一次遍历贪心跳起点",
+   "时间 O(n)、空间 O(1)；开销全在末尾那层 for 循环，循环体是常数次加减比较"
+  ]
+ ],
+ "decisions": [
+  [
+   "主解法选「一次遍历 + 亏空就把起点跳到 i+1」",
+   "不选「枚举起点 + 模拟绕圈」：O(n^2)，n = 10^5 时 10^10 次操作必超时"
+  ],
+  [
+   "用 totalDiff 和 currentTank 两个变量分开记账",
+   "不合并成一个变量：currentTank 每次换起点都要清零，清零后它就代表不了全程总账，最后没法判断有没有解"
+  ],
+  [
+   "总账判断放在循环结束后：if (totalDiff < 0) return -1",
+   "不在循环里提前 return -1：提前退出会漏加后面的 stationDiff，totalDiff 不完整，会把有解的输入误判成无解"
+  ],
+  [
+   "累加量统一用 int",
+   "不用 long：最大累加 10^9 < 2^31-1，int 够用，少写类型转换，代码更短更好背"
+  ],
+  [
+   "相信「答案唯一」，找到 startIndex 就直接返回",
+   "不额外再绕一圈做验证：那是白白多一趟 O(n)，题目已保证唯一性，多验只是自我安慰"
+  ]
+ ],
+ "evolution": "1) 最笨：对每个起点 s，真绕 n 站模拟一圈，油箱一负就换下一个 s。时间 O(n^2)，n = 10^5 时最坏 10^10 次操作，超时两个数量级。\n2) 先做减法：sum(gas) < sum(cost) 时直接返回 -1，砍掉一整类无解输入；但有解且答案靠后时，仍是 10^10。\n3) 关键一步（消除重复）：假设从 s 出发、在 i 处第一次亏空，那么 s、s+1、…、i 全都不可能是答案。因为从 s 一路没亏，说明每个前缀点 P(k) ≥ P(s)；而 P(i+1) − P(s) < 0，换从 k 出发到 i+1 的净油量 P(i+1) − P(k) 只会更小，同样亏。一次失败排除一整段而不是一个点，枚举总量从 n^2 降到 n。\n4) 再把两趟合并成一趟：全程总账 totalDiff 和当前起点的账 currentTank 在同一个循环里一起加，最后用 totalDiff 决定返回 startIndex 还是 -1，代码只剩一层循环、几个变量。",
+ "hook": "油箱见底就换起点，总账为负则无解",
+ "idea": "把每站净油 gas[i]-cost[i] 看成一步的收益，题目就是找一个起点，使绕圈过程中每个累加油量都不小于 0。",
+ "java": "class Solution {\n    public int canCompleteCircuit(int[] gas, int[] cost) {\n        int stationCount = gas.length;\n\n        // 全程总账：所有站加的油减去所有段路的耗油，为负就说明怎么走都跑不完一圈\n        int totalDiff = 0;\n\n        // 从当前起点出发、走到当前位置之后，油箱里还剩多少油\n        int currentTank = 0;\n\n        // 当前正在尝试的起点\n        int startIndex = 0;\n\n        for (int i = 0; i < stationCount; i++) {\n            // 这一站的净收益：加的油减去开到下一站的耗油\n            int stationDiff = gas[i] - cost[i];\n\n            // 总账和当前起点的账，各记一笔\n            totalDiff = totalDiff + stationDiff;\n            currentTank = currentTank + stationDiff;\n\n            // 油箱变负，说明从 startIndex 到 i 之间任何一站出发，都过不了 i 到 i+1 这一段\n            // 于是整段作废：起点直接跳到 i + 1，油箱清零，重新开始记账\n            if (currentTank < 0) {\n                startIndex = i + 1;\n                currentTank = 0;\n            }\n        }\n\n        // 总油量不够，说明任何起点都无解\n        if (totalDiff < 0) {\n            return -1;\n        }\n\n        // 题目保证答案唯一，最后剩下的这个起点就是答案\n        return startIndex;\n    }\n}",
+ "mainSolution": "一次遍历贪心跳起点",
+ "pitfalls": [
+  [
+   "忘记最后判总账，直接返回 startIndex",
+   "错误：return startIndex；正确：先 if (totalDiff < 0) return -1，再 return startIndex",
+   "currentTank 每段都清零重来，所以 totalDiff < 0（如 gas=[2,3,4]、cost=[3,4,3]）时 startIndex 仍会停在 2 这个看着合法的值，不判总账就会把无解报成有解"
+  ],
+  [
+   "换起点时忘了把油箱清零",
+   "错误：只写 startIndex = i + 1；正确：startIndex = i + 1 后面紧跟 currentTank = 0",
+   "不清零等于把前面那段的亏空背到新起点身上，新起点的账从负数起步，后面本该成立的判断被污染，答案整体偏后或直接错"
+  ],
+  [
+   "以为总油量够就从 0 号站出发",
+   "错误：if (totalDiff >= 0) return 0；正确：返回循环里维护的 startIndex",
+   "总账够不代表从 0 起步够，示例 1 从 0 出发第一步就 -2 亏空；0 只是「总账看着够」，不是「点的火能烧到终点」"
+  ],
+  [
+   "用双层循环真去绕圈模拟",
+   "错误：外层枚举起点、内层 while 走 n 步；正确：只扫一趟、亏空就跳段",
+   "n = 10^5 时内层最坏走满一圈，总操作 10^10，超时；其实一次失败就已经排除了整段起点，不必重走"
+  ]
+ ],
+ "range": "n ≤ 10^5：枚举起点再模拟一圈是 O(n^2)，最坏 10^5 × 10^5 = 10^10 次操作，而一秒只能跑 10^8 量级，直接超时；所以必须做到 O(n)（或 O(n log n)）。\ngas[i], cost[i] ≤ 10^4：单站差值最多 10^4，n = 10^5 时 totalDiff 最大 10^9 < 2^31-1 ≈ 2.1×10^9，用 int 累加不会溢出，不必换 long。\n主解法时间 O(n)：只由末尾那一层 for 循环贡献，每个下标进出一次，循环体是两次加法和一次比较，都是常数时间；循环外只有 O(1) 的收尾判断。\n主解法空间 O(1)：只用 stationCount、totalDiff、currentTank、startIndex、stationDiff 几个变量，没有开数组或哈希表，也没有递归栈。",
+ "selfTest": [
+  "gas = [0,0,5]、cost = [0,5,0] 返回几？循环里 startIndex 是怎么一步步挪到那个下标的？（答：2，i=0 时 currentTank=0 不触发，i=1 时 -5 触发跳到 2，i=2 时 +5）",
+  "在 i 处亏空后，为什么可以把起点一口气跳到 i+1，而不用再单独检查 startIndex+1、startIndex+2 这些中间点？请用「前缀和 P(k) ≥ P(startIndex)」把理由说完整。",
+  "totalDiff 最大能到多少？为什么这里敢用 int 而不用 long？（10^5 × 10^4 = 10^9，小于 2^31-1）",
+  "循环结束时 startIndex 有没有可能等于 n？如果真的等于 n，totalDiff 一定是正还是负？为什么这时返回 -1 是对的？",
+  "gas = [2,3,4]、cost = [3,4,3] 时 totalDiff 是多少、startIndex 最后停在哪？从「返回 2」变成「返回 -1」是代码里哪一步纠正的？"
+ ],
+ "signals": [
+  "题目出现「环形 / 绕一圈 / 首尾相接」且只问「从哪个下标出发」，答案还保证唯一 —— 想一次遍历换起点。",
+  "每一步都是「收入 gas[i] 减支出 cost[i]」的加减账，只关心累加和会不会中途变负 —— 前缀和 / 贪心跳起点。",
+  "n ≤ 10^5 且要求 O(1) 额外空间 —— 不能枚举起点去模拟，只能扫一趟。"
+ ],
+ "spaceComplexity": "O(1)",
+ "timeComplexity": "O(n)",
+ "trace": [
+  "以 gas = [1,2,3,4,5]、cost = [3,4,5,1,2] 走一遍，净油数组是 [-2,-2,-2,3,3]。",
+  "i = 0：stationDiff = -2，totalDiff = -2，currentTank = -2 < 0，起点挪到 1，油箱清零。",
+  "i = 1：stationDiff = -2，totalDiff = -4，currentTank = -2 < 0，起点挪到 2，油箱清零。",
+  "i = 2：stationDiff = -2，totalDiff = -6，currentTank = -2 < 0，起点挪到 3，油箱清零。",
+  "i = 3：stationDiff = 3，totalDiff = -3，currentTank = 3，这次没亏空，起点保持 3。",
+  "i = 4：stationDiff = 3，totalDiff = 0，currentTank = 6，起点仍是 3。",
+  "循环结束后 totalDiff = 0 ≥ 0 有解，返回 startIndex = 3，与示例答案一致。"
+ ],
+ "variants": "换皮 1：环形数组里找唯一一个「所有前缀和都不为负」的起点（把 gas/cost 换成 +1/−1 的收益数组），做法一字不改。\n换皮 2：一串任务各有净收支 diff[i]，问从哪个任务开始做能全程不透支 —— 识别信号是「累加账 + 中途不能为负 + 首尾可接」。\n换皮 3：若题目改成「返回最小的可行起点」或不保证唯一，就不能一亏就跳到 i+1 后直接返回，必须把前缀和的所有最低点记下来再挑，思路从「跳段」退回「找最低点」。\n除此之外本题暂无常见变形。"
+}

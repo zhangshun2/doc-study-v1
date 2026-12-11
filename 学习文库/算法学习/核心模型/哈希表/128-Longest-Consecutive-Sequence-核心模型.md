@@ -14,7 +14,7 @@ topics: ["哈希表", "并查集", "数组"]
 priority: "P1"
 problemPath: "题目/哈希表/128-Longest-Consecutive-Sequence.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

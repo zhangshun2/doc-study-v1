@@ -1,0 +1,4854 @@
+{
+ "56": {
+  "speed": {
+   "code": "class Solution {\n    public int[][] merge(int[][] intervals) {\n        Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));\n        List<int[]> merged = new ArrayList<>();\n        int[] cur = intervals[0];\n        for (int i = 1; i < intervals.length; i++) {\n            if (intervals[i][0] <= cur[1]) {\n                cur[1] = Math.max(cur[1], intervals[i][1]);\n            } else {\n                merged.add(cur);\n                cur = intervals[i];\n            }\n        }\n        merged.add(cur);\n        return merged.toArray(new int[merged.size()][]);\n    }\n}",
+   "note": "按**左端点**排序，只跟「当前合并块」比：`next.start <= cur.end` 就扩右端，否则封口开新块。",
+   "cx": "时间 `O(n log n)`（排序主导），空间 `O(n)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().merge(new int[][]{{1,3},{2,6},{8,10},{15,18}})",
+    "want": "[[1, 6], [8, 10], [15, 18]]",
+    "show": "[[1,3],[2,6],[8,10],[15,18]]"
+   },
+   {
+    "expr": "new Solution().merge(new int[][]{{1,4},{4,5}})",
+    "want": "[[1, 5]]",
+    "show": "[[1,4],[4,5]]"
+   },
+   {
+    "expr": "new Solution().merge(new int[][]{{4,7},{1,4}})",
+    "want": "[[1, 7]]",
+    "show": "[[4,7],[1,4]]"
+   },
+   {
+    "expr": "new Solution().merge(new int[][]{{1,4},{2,3}})",
+    "want": "[[1, 4]]",
+    "show": "[[1,4],[2,3]] 包含关系"
+   },
+   {
+    "expr": "new Solution().merge(new int[][]{{1,1}})",
+    "want": "[[1, 1]]",
+    "show": "[[1,1]] 单元素"
+   }
+  ],
+  "memo": [
+   "排序键是 `a[0]` 左端点，不是右端点。",
+   "重叠判断用 `<=`：`[1,4],[4,5]` 端点相接也要合并。",
+   "扩右端必须 `Math.max(cur[1], next[1])`，直接赋值会被包含区间把右端缩回去。"
+  ],
+  "boundary": "单元素直接返回；被完全包含的区间靠 `max` 保住右端；相接区间要合并。",
+  "anno": {
+   "walk": [
+    "区间重叠只和**左右端点的相对顺序**有关，先按左端点排序把问题变线性。",
+    "排序后重叠关系具有传递性：当前合并块只需和**下一个区间**比较，不用回头看。",
+    "`next.start <= cur.end` 说明相交或相接，把 cur 的右端扩到两者较大值；否则 cur 封口入答案、next 成为新块。",
+    "循环结束别忘了把最后一个 cur 也入答案。"
+   ],
+   "why": "排序 O(n log n) 主导，已是比较模型下的最优；扫描 O(n)。",
+   "anchors": [
+    [
+     "Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));",
+     "排序键是左端点；Integer.compare 防相减溢出。"
+    ],
+    [
+     "if (intervals[i][0] <= cur[1]) {",
+     "`<=` 让端点相接的 [1,4],[4,5] 也合并。"
+    ],
+    [
+     "cur[1] = Math.max(cur[1], intervals[i][1]);",
+     "max 保证被包含区间（[1,10],[2,3]）不会把右端缩回去。"
+    ],
+    [
+     "merged.add(cur);",
+     "封口时机：只在开新块时入答案；循环结束后同一句再补最后一块。"
+    ]
+   ],
+   "pit": "排序键写成右端点是 435 无重叠区间的做法；56 必须按左端点。"
+  }
+ },
+ "3": {
+  "speed": {
+   "code": "class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        int[] last = new int[128];\n        Arrays.fill(last, -1);\n        int start = 0, best = 0;\n        for (int i = 0; i < s.length(); i++) {\n            char c = s.charAt(i);\n            if (last[c] >= start) start = last[c] + 1;\n            last[c] = i;\n            best = Math.max(best, i - start + 1);\n        }\n        return best;\n    }\n}",
+   "note": "`last[128]` 记每个字符上次位置；重复出现且在上次起点右边时，把起点跳到它后面一位。",
+   "cx": "时间 `O(n)`，空间 `O(1)`（128 定长）"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().lengthOfLongestSubstring(\"abcabcbb\")",
+    "want": "3",
+    "show": "abcabcbb"
+   },
+   {
+    "expr": "new Solution().lengthOfLongestSubstring(\"bbbbb\")",
+    "want": "1",
+    "show": "bbbbb"
+   },
+   {
+    "expr": "new Solution().lengthOfLongestSubstring(\"pwwkew\")",
+    "want": "3",
+    "show": "pwwkew"
+   },
+   {
+    "expr": "new Solution().lengthOfLongestSubstring(\"\")",
+    "want": "0",
+    "show": "空串"
+   },
+   {
+    "expr": "new Solution().lengthOfLongestSubstring(\"dvdf\")",
+    "want": "3",
+    "show": "dvdf 起点只跳不回头"
+   }
+  ],
+  "memo": [
+   "起点 `start` 只前进不回头，所以是 `O(n)`。",
+   "判断重复要加 `last[c] >= start`：窗口外的旧记录不算重复。",
+   "长度在每步用 `i - start + 1` 更新，不是只在重复时更新。"
+  ],
+  "boundary": "空串返回 0；全同字符返回 1；`dvdf` 这类「重复点在起点左边」不能把起点拉回去。",
+  "anno": {
+   "walk": [
+    "子串要连续 + 不能重复 → 滑动窗口：右指针吃字符，重复时左指针吐到不重复为止。",
+    "用 last[128] 记每个字符**上一次出现的下标**：窗口内再见到 c，左指针直接跳到 last[c]+1。",
+    "左指针只跳不回头：`lo = Math.max(lo, last[c] + 1)`，避免回退重复计算。",
+    "每步用 hi-lo+1 更新答案。"
+   ],
+   "why": "左右指针各走一遍，O(n)/O(128)，最优。",
+   "anchors": [
+    [
+     "if (last[c] >= start) start = last[c] + 1;",
+     "重复字符在窗口内才跳：last[c] 在窗口外时不生效，左指针不回退。"
+    ],
+    [
+     "last[c] = i;",
+     "记录本次位置，供下次重复时跳转。"
+    ],
+    [
+     "best = Math.max(best, i - start + 1);",
+     "窗口始终合法，每步都能更新答案。"
+    ]
+   ],
+   "pit": "写成 `lo = last[c] + 1` 不带 max：`abba` 这类回退用例会把 lo 拉回去、答案变大错。"
+  }
+ },
+ "200": {
+  "speed": {
+   "code": "class Solution {\n    public int numIslands(char[][] grid) {\n        int count = 0;\n        for (int i = 0; i < grid.length; i++) {\n            for (int j = 0; j < grid[0].length; j++) {\n                if (grid[i][j] == '1') {\n                    count++;\n                    sink(grid, i, j);\n                }\n            }\n        }\n        return count;\n    }\n\n    private void sink(char[][] g, int i, int j) {\n        if (i < 0 || j < 0 || i >= g.length || j >= g[0].length || g[i][j] != '1') return;\n        g[i][j] = '0';\n        sink(g, i + 1, j);\n        sink(g, i - 1, j);\n        sink(g, i, j + 1);\n        sink(g, i, j - 1);\n    }\n}",
+   "note": "扫到 `1` 就计数加一，然后 DFS 把整座岛沉成 `0`，下次不会再数到。",
+   "cx": "时间 `O(mn)`，空间 `O(mn)`（递归栈最坏）"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().numIslands(new char[][]{{'1','1','1','1','0'},{'1','1','0','1','0'},{'1','1','0','0','0'},{'0','0','0','0','0'}})",
+    "want": "1",
+    "show": "示例1 一整块"
+   },
+   {
+    "expr": "new Solution().numIslands(new char[][]{{'1','1','0','0','0'},{'1','1','0','0','0'},{'0','0','1','0','0'},{'0','0','0','1','1'}})",
+    "want": "3",
+    "show": "示例2 三块"
+   },
+   {
+    "expr": "new Solution().numIslands(new char[][]{{'0'}})",
+    "want": "0",
+    "show": "全水"
+   }
+  ],
+  "memo": [
+   "计数发生在「第一次碰到 1」，沉岛只是标记已访问。",
+   "递归出口四个越界条件 + `!= '1'` 写在一行，别漏。",
+   "原地改 `grid` 省掉 visited 数组；不允许改输入时就另开 boolean 数组。"
+  ],
+  "boundary": "全 0 返回 0；单格岛返回 1；斜角相连不算同一座岛。",
+  "anno": {
+   "walk": [
+    "岛屿 = 字符 '1' 的连通块 → 数连通块个数，DFS/BFS/并查集三选一。",
+    "DFS 版最短：遇到 '1' 就把整片淹成 '0'（原地 visited），计数 +1。",
+    "淹掉的动作同时完成「标记访问」，省一个 visited 数组。"
+   ],
+   "why": "每格访问常数次，O(mn) 最优。",
+   "anchors": [
+    [
+     "if (grid[i][j] == '1') {",
+     "入口判断：只有未淹的陆地才启动一次新 DFS。"
+    ],
+    [
+     "count++;",
+     "先计数再淹：一次启动 = 一个岛。"
+    ],
+    [
+     "g[i][j] = '0';",
+     "进函数先淹自己：防回头、防重复计数。"
+    ],
+    [
+     "sink(g, i + 1, j);",
+     "四向递归；越界与非法判断在函数头一行完成。"
+    ]
+   ],
+   "pit": "grid 是 char 不是 int，比较写 '1'；递归深度最坏 mn，面试可提 BFS 防栈溢出。"
+  }
+ },
+ "46": {
+  "speed": {
+   "code": "class Solution {\n    public List<List<Integer>> permute(int[] nums) {\n        List<List<Integer>> res = new ArrayList<>();\n        boolean[] used = new boolean[nums.length];\n        backtrack(nums, used, new ArrayList<>(), res);\n        return res;\n    }\n\n    private void backtrack(int[] nums, boolean[] used, List<Integer> path, List<List<Integer>> res) {\n        if (path.size() == nums.length) {\n            res.add(new ArrayList<>(path));\n            return;\n        }\n        for (int i = 0; i < nums.length; i++) {\n            if (used[i]) continue;\n            used[i] = true;\n            path.add(nums[i]);\n            backtrack(nums, used, path, res);\n            path.remove(path.size() - 1);\n            used[i] = false;\n        }\n    }\n}",
+   "note": "`used[]` 标记谁已在路径里；每层从头扫，没用过的就放进去、递归、撤回来。",
+   "cx": "时间 `O(n × n!)`，空间 `O(n)` 递归栈"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().permute(new int[]{1,2,3})",
+    "want": "[[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]",
+    "show": "[1,2,3]"
+   },
+   {
+    "expr": "new Solution().permute(new int[]{0,1})",
+    "want": "[[0, 1], [1, 0]]",
+    "show": "[0,1]"
+   },
+   {
+    "expr": "new Solution().permute(new int[]{1})",
+    "want": "[[1]]",
+    "show": "[1]"
+   }
+  ],
+  "memo": [
+   "收集结果必须 `new ArrayList<>(path)`，直接加 path 会被后续回溯改空。",
+   "回溯三件套：标记 → 递归 → 撤销（`remove` 末尾 + `used=false`）。",
+   "无重复元素才敢用 `used[]`；有重复要先排序加 `i>0 && nums[i]==nums[i-1] && !used[i-1]` 剪枝。"
+  ],
+  "boundary": "单元素返回 `[[1]]`；结果顺序取决于选取顺序，判题一般不要求顺序。",
+  "anno": {
+   "walk": [
+    "全排列 = 每个位置轮流放每个没用过的数 → 回溯。",
+    "用 used 布尔数组标记已选；递归深度 = 当前位置。",
+    "深度到 n 时把当前 path 快照一份入答案（必须 new ArrayList，不能存引用）。"
+   ],
+   "why": "输出本身 n! 个，枚举不可避免，O(n·n!) 即最优。",
+   "anchors": [
+    [
+     "if (used[i]) continue;",
+     "跳过已选数字，保证排列无重复元素。"
+    ],
+    [
+     "path.add(nums[i]);",
+     "选择：入路径 + 置标记（下一行 used[i] = true）。"
+    ],
+    [
+     "path.remove(path.size() - 1);",
+     "撤销：回溯还原，顺序与选择相反。"
+    ],
+    [
+     "res.add(new ArrayList<>(path));",
+     "深拷贝快照；直接 add(path) 会被后续回溯清空。"
+    ]
+   ],
+   "pit": "有重复元素的排列（47）要排序 + 同层去重；46 元素互异，不需要。"
+  }
+ },
+ "239": {
+  "speed": {
+   "code": "class Solution {\n    public int[] maxSlidingWindow(int[] nums, int k) {\n        PriorityQueue<int[]> pq = new PriorityQueue<>(\n                (a, b) -> a[0] != b[0] ? b[0] - a[0] : b[1] - a[1]);\n        int[] res = new int[nums.length - k + 1];\n        for (int i = 0; i < nums.length; i++) {\n            pq.offer(new int[]{nums[i], i});\n            if (i >= k - 1) {\n                while (pq.peek()[1] <= i - k) pq.poll();\n                res[i - k + 1] = pq.peek()[0];\n            }\n        }\n        return res;\n    }\n}",
+   "note": "大顶堆存「值+下标」；每次取最大值前，先把下标已滑出窗口的堆顶扔掉。",
+   "cx": "时间 `O(n log n)`，空间 `O(n)`"
+  },
+  "opt": {
+   "code": "class Solution {\n    public int[] maxSlidingWindow(int[] nums, int k) {\n        Deque<Integer> dq = new ArrayDeque<>();\n        int[] res = new int[nums.length - k + 1];\n        for (int i = 0; i < nums.length; i++) {\n            while (!dq.isEmpty() && nums[dq.peekLast()] <= nums[i]) dq.pollLast();\n            dq.offerLast(i);\n            if (dq.peekFirst() <= i - k) dq.pollFirst();\n            if (i >= k - 1) res[i - k + 1] = nums[dq.peekFirst()];\n        }\n        return res;\n    }\n}",
+   "note": "单调递减双端队列存**下标**：新元素把队尾比它小的全挤走，队头永远是窗口最大。",
+   "cx": "时间 `O(n)`（每个下标进出各一次），空间 `O(k)`"
+  },
+  "tests": [
+   {
+    "expr": "new Solution().maxSlidingWindow(new int[]{1,3,-1,-3,5,3,6,7}, 3)",
+    "want": "[3, 3, 5, 5, 6, 7]",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().maxSlidingWindow(new int[]{1}, 1)",
+    "want": "[1]",
+    "show": "k=1"
+   },
+   {
+    "expr": "new Solution().maxSlidingWindow(new int[]{1,3,1,2,0,5}, 3)",
+    "want": "[3, 3, 2, 5]",
+    "show": "最大值滑出窗口"
+   },
+   {
+    "expr": "new Solution().maxSlidingWindow(new int[]{9,8,7,6}, 2)",
+    "want": "[9, 8, 7]",
+    "show": "递减序列"
+   }
+  ],
+  "memo": [
+   "堆版和队列版都存**下标**，不存值：要靠下标判断是否滑出窗口。",
+   "单调队列挤走队尾用 `<=`：相等旧值也该走，它更旧。",
+   "出窗口判断写在入队之后：`peekFirst <= i-k` 才弹队头。"
+  ],
+  "boundary": "`k=1` 结果就是原数组；`k=n` 只有一个最大值；递减序列每步都弹空队尾。",
+  "anno": {
+   "walk": [
+    "窗口最大值如果用堆是 O(n log k)；单调队列能到 O(n)。",
+    "队列存**下标**、值单调递减：新元素入队前把队尾比它小的全弹掉（它们不可能再当最大值）。",
+    "队头就是窗口最大；入队后检查队头下标是否已滑出窗口（<= i-k），滑出就弹队头。",
+    "i >= k-1 时窗口成形，开始记答案。"
+   ],
+   "why": "每个下标进出队各一次，均摊 O(n)，最优。",
+   "anchors": [
+    [
+     "while (!dq.isEmpty() && nums[dq.peekLast()] <= nums[i]) dq.pollLast();",
+     "维护单调递减：`<=` 让相等的旧下标也走（它更旧，先出窗口）。"
+    ],
+    [
+     "if (dq.peekFirst() <= i - k) dq.pollFirst();",
+     "出窗判断写在入队之后：队头下标过期才弹。"
+    ],
+    [
+     "if (i >= k - 1) res[i - k + 1] = nums[dq.peekFirst()];",
+     "窗口成形才记值；队头即窗口最大值。"
+    ]
+   ],
+   "pit": "存值不存下标就没法判断滑窗；这是单调队列题的第一原则。"
+  }
+ },
+ "347": {
+  "speed": {
+   "code": "class Solution {\n    public int[] topKFrequent(int[] nums, int k) {\n        Map<Integer, Integer> cnt = new HashMap<>();\n        for (int x : nums) cnt.merge(x, 1, Integer::sum);\n        List<Map.Entry<Integer, Integer>> es = new ArrayList<>(cnt.entrySet());\n        es.sort((a, b) -> b.getValue() - a.getValue());\n        int[] res = new int[k];\n        for (int i = 0; i < k; i++) res[i] = es.get(i).getKey();\n        return res;\n    }\n}",
+   "note": "哈希计数，把「值-次数」按次数降序排，取前 k 个键。",
+   "cx": "时间 `O(n + u log u)`（u 为不同值个数），空间 `O(u)`"
+  },
+  "opt": {
+   "code": "class Solution {\n    public int[] topKFrequent(int[] nums, int k) {\n        Map<Integer, Integer> cnt = new HashMap<>();\n        for (int x : nums) cnt.merge(x, 1, Integer::sum);\n        List<List<Integer>> bucket = new ArrayList<>(nums.length + 1);\n        for (int i = 0; i <= nums.length; i++) bucket.add(new ArrayList<>());\n        for (Map.Entry<Integer, Integer> e : cnt.entrySet()) bucket.get(e.getValue()).add(e.getKey());\n        int[] res = new int[k];\n        int p = 0;\n        for (int f = nums.length; f >= 1 && p < k; f--) {\n            for (int v : bucket.get(f)) res[p++] = v;\n        }\n        return res;\n    }\n}",
+   "note": "桶下标就是出现次数：第 f 桶装出现 f 次的值，从后往前倒出 k 个。",
+   "cx": "时间 `O(n)`，空间 `O(n)`"
+  },
+  "tests": [
+   {
+    "expr": "new Solution().topKFrequent(new int[]{1,1,1,2,2,3}, 2)",
+    "want": "[1, 2]",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().topKFrequent(new int[]{1}, 1)",
+    "want": "[1]",
+    "show": "单元素"
+   },
+   {
+    "expr": "new Solution().topKFrequent(new int[]{3,0,1,0}, 1)",
+    "want": "[0]",
+    "show": "0 也可以是最频值"
+   },
+   {
+    "expr": "new Solution().topKFrequent(new int[]{5,5,5,5,5}, 1)",
+    "want": "[5]",
+    "show": "全同"
+   }
+  ],
+  "memo": [
+   "桶的长度是 `n+1`：一个值最多出现 n 次，下标 n 要用到。",
+   "倒桶从 `f = nums.length` 往 1 走，凑满 k 就停。",
+   "排序版比较器写 `b - a` 降序；别写成 `a - b` 取到最低频。"
+  ],
+  "boundary": "k 等于不同值个数时全部返回；次数并列时任取合法（题目保证唯一答案时不会并列到影响结果）。",
+  "anno": {
+   "walk": [
+    "Top K 高频：先哈希计数，再在「频次」上做文章。",
+    "桶排序版：buckets[f] 装出现 f 次的数字，频次最大 n，从大到小扫桶取够 k 个即停，O(n)。",
+    "（速记版用排序 O(n log n) 也好背；opt 给桶版。）"
+   ],
+   "why": "桶版 O(n) 时间最优；堆版 O(n log k) 适合流式场景。",
+   "anchors": [
+    [
+     "for (int x : nums) cnt.merge(x, 1, Integer::sum);",
+     "一行计数。"
+    ],
+    [
+     "for (Map.Entry<Integer, Integer> e : cnt.entrySet()) bucket.get(e.getValue()).add(e.getKey());",
+     "按频次入桶：桶下标 = 频次，上界 n。"
+    ],
+    [
+     "for (int f = nums.length; f >= 1 && p < k; f--) {",
+     "从高频往低频扫，取够 k 个立刻停。"
+    ],
+    [
+     "for (int v : bucket.get(f)) res[p++] = v;",
+     "同频次一起入答案（题目保证答案集合唯一）。"
+    ]
+   ],
+   "pit": "桶版返回顺序不保证；题目说「任意顺序」才敢这么写。"
+  }
+ },
+ "78": {
+  "speed": {
+   "code": "class Solution {\n    public List<List<Integer>> subsets(int[] nums) {\n        List<List<Integer>> res = new ArrayList<>();\n        res.add(new ArrayList<>());\n        for (int x : nums) {\n            int n = res.size();\n            for (int i = 0; i < n; i++) {\n                List<Integer> add = new ArrayList<>(res.get(i));\n                add.add(x);\n                res.add(add);\n            }\n        }\n        return res;\n    }\n}",
+   "note": " cascading：已有每个子集都「复制一份加上当前数」，结果翻倍。",
+   "cx": "时间 `O(n × 2^n)`，空间 `O(2^n)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().subsets(new int[]{1,2,3})",
+    "want": "[[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]]",
+    "show": "[1,2,3]"
+   },
+   {
+    "expr": "new Solution().subsets(new int[]{0})",
+    "want": "[[], [0]]",
+    "show": "[0]"
+   }
+  ],
+  "memo": [
+   "内层循环上界必须先存 `n = res.size()`，边加边遍历会死循环。",
+   "复制用 `new ArrayList<>(res.get(i))`，不能改原列表。",
+   "空集一开始就放进结果，最后不要再补。"
+  ],
+  "boundary": "空输入返回 `[[]]`；结果含空集本身，共 `2^n` 个。",
+  "anno": {
+   "walk": [
+    "子集共 2^n 个；**迭代扩展法**最短：结果集从「只含空集」起步。",
+    "每来一个新元素 x：把**当前结果里每个子集**复制一份加上 x，追加进结果。",
+    "先快照本轮规模 `n = res.size()`，保证本轮新加的子集不在本轮内再被扩展。",
+    "循环结束结果天然含全部 2^n 个子集（含空集），无需递归。"
+   ],
+   "why": "输出 2^n 个，枚举即最优。",
+   "anchors": [
+    [
+     "res.add(new ArrayList<>());",
+     "种子：空集本身是一个子集。"
+    ],
+    [
+     "int n = res.size();",
+     "快照本轮规模：新加的子集不在本轮再扩展，避免指数爆炸式重复。"
+    ],
+    [
+     "List<Integer> add = new ArrayList<>(res.get(i));",
+     "深拷贝旧子集再加 x，不能改原对象。"
+    ],
+    [
+     "res.add(add);",
+     "新子集入结果；循环结束时结果恰为 2^n 个。"
+    ]
+   ],
+   "pit": "和 46 全排列区分：78 用 start 控制方向、46 用 used 控制占用。"
+  }
+ },
+ "739": {
+  "speed": {
+   "code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] res = new int[temperatures.length];\n        Deque<Integer> stack = new ArrayDeque<>();\n        for (int i = 0; i < temperatures.length; i++) {\n            while (!stack.isEmpty() && temperatures[stack.peek()] < temperatures[i]) {\n                int j = stack.pop();\n                res[j] = i - j;\n            }\n            stack.push(i);\n        }\n        return res;\n    }\n}",
+   "note": "单调栈存**下标**（栈底到栈顶温度递减）；来了更热的就把栈里比它冷的全结算掉。",
+   "cx": "时间 `O(n)`，空间 `O(n)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().dailyTemperatures(new int[]{73,74,75,71,69,72,76,73})",
+    "want": "[1, 1, 4, 2, 1, 1, 0, 0]",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().dailyTemperatures(new int[]{30,40,50,60})",
+    "want": "[1, 1, 1, 0]",
+    "show": "递增"
+   },
+   {
+    "expr": "new Solution().dailyTemperatures(new int[]{30,60,90})",
+    "want": "[1, 1, 0]",
+    "show": "递增短"
+   },
+   {
+    "expr": "new Solution().dailyTemperatures(new int[]{90,60,30})",
+    "want": "[0, 0, 0]",
+    "show": "递减全 0"
+   }
+  ],
+  "memo": [
+   "栈里存下标不存温度：答案要的是「隔几天」= `i - j`。",
+   "弹出条件用严格 `<`：相等温度不算「更暖」。",
+   "没被弹出的下标答案保持 0，`res` 默认值正好。"
+  ],
+  "boundary": "递减序列全 0；递增序列除末尾外全 1；相等温度不触发结算。",
+  "anno": {
+   "walk": [
+    "「右边第一个更大」是单调栈的标准问法。",
+    "栈存下标、对应温度单调递减：新温度比栈顶高，说明栈顶的答案就是「距离 = i - 栈顶」。",
+    "弹到不更高为止，把 i 入栈；最后栈里剩的下标答案都是 0（初始值）。"
+   ],
+   "why": "每个下标进出栈各一次，O(n) 最优。",
+   "anchors": [
+    [
+     "while (!stack.isEmpty() && temperatures[stack.peek()] < temperatures[i]) {",
+     "严格大于才弹：相等温度不算「更高」。"
+    ],
+    [
+     "int j = stack.pop();",
+     "弹出的 j 的「右边第一个更高」就是 i。"
+    ],
+    [
+     "res[j] = i - j;",
+     "距离 = 下标差；答案数组初值 0 覆盖「之后无更高」。"
+    ],
+    [
+     "stack.push(i);",
+     "i 入栈等待它右边的更高温度。"
+    ]
+   ],
+   "pit": "答案数组初值 0 正好覆盖「之后无更高」的情况，不用额外处理。"
+  }
+ },
+ "1": {
+  "speed": {
+   "code": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        Map<Integer, Integer> seen = new HashMap<>();\n        for (int i = 0; i < nums.length; i++) {\n            Integer j = seen.get(target - nums[i]);\n            if (j != null) return new int[]{j, i};\n            seen.put(nums[i], i);\n        }\n        return new int[0];\n    }\n}",
+   "note": "哈希表存「值→下标」；走到 i 时查 `target - nums[i]` 是否已经见过。",
+   "cx": "时间 `O(n)`，空间 `O(n)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().twoSum(new int[]{2,7,11,15}, 9)",
+    "want": "[0, 1]",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().twoSum(new int[]{3,2,4}, 6)",
+    "want": "[1, 2]",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().twoSum(new int[]{3,3}, 6)",
+    "want": "[0, 1]",
+    "show": "两个相同值"
+   },
+   {
+    "expr": "new Solution().twoSum(new int[]{-1,-2,-3,-4,-5}, -8)",
+    "want": "[2, 4]",
+    "show": "负数"
+   }
+  ],
+  "memo": [
+   "先查后存：`put` 写在判断之后，避免自己匹配自己。",
+   "返回下标不是值；顺序是「旧的在前」。",
+   "用 `Integer j = seen.get(...)` 判空，别用 `containsKey` 两次查表。"
+  ],
+  "boundary": "恰好一组解；相同值出现两次时靠下标区分。",
+  "anno": {
+   "walk": [
+    "两数和为 target → 对每个 x，另一个必是 target-x；边扫边把「已见过的值→下标」存哈希。",
+    "先查后存：查 map 里有没有 target-x，有就返回两个下标；没有再把 x 存进去。",
+    "先查后存保证不会用自己配自己（[3,3] 用例）。"
+   ],
+   "why": "O(n)/O(n)，一次扫描，最优。",
+   "anchors": [
+    [
+     "Integer j = seen.get(target - nums[i]);",
+     "查「另一半」是否已出现过。"
+    ],
+    [
+     "if (j != null) return new int[]{j, i};",
+     "命中即返回：j 是另一半下标、i 是當前下标。"
+    ],
+    [
+     "seen.put(nums[i], i);",
+     "后存：保证配对的另一半下标严格小于 i（[3,3] 用例不会自配）。"
+    ]
+   ],
+   "pit": "返回的是下标不是值；题目保证唯一解，找到即 return。"
+  }
+ },
+ "2": {
+  "speed": {
+   "code": "class Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        ListNode dummy = new ListNode(0), cur = dummy;\n        int carry = 0;\n        while (l1 != null || l2 != null || carry != 0) {\n            int sum = carry;\n            if (l1 != null) { sum += l1.val; l1 = l1.next; }\n            if (l2 != null) { sum += l2.val; l2 = l2.next; }\n            cur.next = new ListNode(sum % 10);\n            cur = cur.next;\n            carry = sum / 10;\n        }\n        return dummy.next;\n    }\n}",
+   "note": "竖式加法：逐位相加，`sum % 10` 写当前位，`sum / 10` 留进位；链表逆序正好从个位开始。",
+   "cx": "时间 `O(max(m,n))`，空间 `O(1)`（不含结果）"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "pre": [
+     "ListNode a = list(2,4,3), b = list(5,6,4);"
+    ],
+    "expr": "new Solution().addTwoNumbers(a, b)",
+    "want": "[7, 0, 8]",
+    "show": "342+465"
+   },
+   {
+    "pre": [
+     "ListNode a = list(0), b = list(0);"
+    ],
+    "expr": "new Solution().addTwoNumbers(a, b)",
+    "want": "[0]",
+    "show": "0+0"
+   },
+   {
+    "pre": [
+     "ListNode a = list(9,9,9,9,9,9,9), b = list(9,9,9,9);"
+    ],
+    "expr": "new Solution().addTwoNumbers(a, b)",
+    "want": "[8, 9, 9, 9, 0, 0, 0, 1]",
+    "show": "连续进位变长"
+   },
+   {
+    "pre": [
+     "ListNode a = list(5), b = list(5);"
+    ],
+    "expr": "new Solution().addTwoNumbers(a, b)",
+    "want": "[0, 1]",
+    "show": "5+5 进位"
+   }
+  ],
+  "memo": [
+   "循环条件带 `carry != 0`：最后一位进位才能多出一节。",
+   "`dummy` 哨兵省掉「第一个节点特殊处理」。",
+   "链表是**逆序**存的，个位在头，所以不用反转。"
+  ],
+  "boundary": "两链等长且末位进位（5+5→[0,1]）；长度不等时短的先走完。",
+  "anno": {
+   "walk": [
+    "链表逆序存数字 = 天然从个位开始加 → 竖式加法。",
+    "双指针同步行进，carry 带进位；任一链表没走完或 carry 非 0 就继续。",
+    "结果尾插到新链表，最后返回 dummy.next。"
+   ],
+   "why": "O(max(m,n)) 最优。",
+   "anchors": [
+    [
+     "while (l1 != null || l2 != null || carry != 0) {",
+     "carry 带出循环：最高位进位不丢（999+1）。"
+    ],
+    [
+     "cur.next = new ListNode(sum % 10);",
+     "当前位入节点（输入输出都逆序，不用反转）。"
+    ],
+    [
+     "carry = sum / 10;",
+     "进位留下轮。"
+    ],
+    [
+     "return dummy.next;",
+     "dummy 头省掉首节点特判。"
+    ]
+   ],
+   "pit": "输入逆序、输出也逆序，不需要反转。"
+  }
+ },
+ "102": {
+  "speed": {
+   "code": "class Solution {\n    public List<List<Integer>> levelOrder(TreeNode root) {\n        List<List<Integer>> res = new ArrayList<>();\n        if (root == null) return res;\n        Deque<TreeNode> q = new ArrayDeque<>();\n        q.offer(root);\n        while (!q.isEmpty()) {\n            int n = q.size();\n            List<Integer> level = new ArrayList<>();\n            for (int i = 0; i < n; i++) {\n                TreeNode t = q.poll();\n                level.add(t.val);\n                if (t.left != null) q.offer(t.left);\n                if (t.right != null) q.offer(t.right);\n            }\n            res.add(level);\n        }\n        return res;\n    }\n}",
+   "note": "BFS 分层：每轮先记下 `q.size()`，只弹这么多，弹出来的就是当前层。",
+   "cx": "时间 `O(n)`，空间 `O(n)`（队列最宽一层）"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().levelOrder(tree(3,9,20,null,null,15,7))",
+    "want": "[[3], [9, 20], [15, 7]]",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().levelOrder(tree())",
+    "want": "[]",
+    "show": "空树"
+   },
+   {
+    "expr": "new Solution().levelOrder(tree(1))",
+    "want": "[[1]]",
+    "show": "单节点"
+   }
+  ],
+  "memo": [
+   "`int n = q.size()` 必须在 for 之前取：循环里会往队列加下一层。",
+   "空树直接返回空列表，别进循环。",
+   "左右孩子判空后再入队，队列里不放 null。"
+  ],
+  "boundary": "空树返回 `[]`；单节点一层；斜树每层一个。",
+  "anno": {
+   "walk": [
+    "层序 = BFS 按层出队：每轮固定本层大小 sz，弹 sz 个、把下一层入队。",
+    "每轮的结果单独成一个 List，收进答案。"
+   ],
+   "why": "O(n) 最优。",
+   "anchors": [
+    [
+     "int n = q.size();",
+     "快照本层节点数；循环内新入队的是下一层。"
+    ],
+    [
+     "level.add(t.val);",
+     "本层值入本层列表。"
+    ],
+    [
+     "res.add(level);",
+     "一层一个子列表。"
+    ]
+   ],
+   "pit": "空树返回空列表不是 [[]]；q 用 LinkedList/ArrayDeque 均可（层序不入 null）。"
+  }
+ },
+ "394": {
+  "speed": {
+   "code": "class Solution {\n    public String decodeString(String s) {\n        Deque<Integer> nums = new ArrayDeque<>();\n        Deque<StringBuilder> strs = new ArrayDeque<>();\n        StringBuilder cur = new StringBuilder();\n        int num = 0;\n        for (char c : s.toCharArray()) {\n            if (Character.isDigit(c)) {\n                num = num * 10 + (c - '0');\n            } else if (c == '[') {\n                nums.push(num);\n                strs.push(cur);\n                cur = new StringBuilder();\n                num = 0;\n            } else if (c == ']') {\n                StringBuilder outer = strs.pop();\n                int k = nums.pop();\n                for (int i = 0; i < k; i++) outer.append(cur);\n                cur = outer;\n            } else {\n                cur.append(c);\n            }\n        }\n        return cur.toString();\n    }\n}",
+   "note": "遇 `[` 把「当前倍数 + 当前字符串」压栈并开新串；遇 `]` 弹栈，把内层串重复 k 遍拼回外层。",
+   "cx": "时间 `O(输出长度)`，空间 `O(嵌套深度)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().decodeString(\"3[a]2[bc]\")",
+    "want": "aaabcbc",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().decodeString(\"3[a2[c]]\")",
+    "want": "accaccacc",
+    "show": "嵌套"
+   },
+   {
+    "expr": "new Solution().decodeString(\"2[abc]3[cd]ef\")",
+    "want": "abcabccdcdcdef",
+    "show": "带裸字符"
+   },
+   {
+    "expr": "new Solution().decodeString(\"abc3[cd]xyz\")",
+    "want": "abccdcdcdxyz",
+    "show": "前后裸字符"
+   },
+   {
+    "expr": "new Solution().decodeString(\"10[a]\")",
+    "want": "aaaaaaaaaa",
+    "show": "两位数倍数"
+   }
+  ],
+  "memo": [
+   "倍数要逐位累加 `num*10 + d`：`10[a]` 不是 1 和 0 两次。",
+   "压栈时压的是**旧 cur 对象**，弹栈后继续往它身上拼。",
+   "`[` 和 `]` 都要重置/切换 cur，字母分支只 append。"
+  ],
+  "boundary": "无括号的纯字母原样返回；倍数可以是多位数；嵌套层数任意。",
+  "anno": {
+   "walk": [
+    "括号嵌套 = 后出现的先展开 → 栈。",
+    "栈里存「进入括号前的上下文」：(重复次数, 已拼好的前缀)。",
+    "遇数字：累积倍数（可能多位）；遇 '['：把 (倍数, 当前串) 压栈并重置；遇 ']'：弹栈，前缀 + 当前串×倍数；普通字符：直接拼。"
+   ],
+   "why": "每个字符处理一次，O(展开后长度)，最优。",
+   "anchors": [
+    [
+     "num = num * 10 + (c - '0');",
+     "多位数字累积：`12[a]` 的 12 要连读。"
+    ],
+    [
+     "strs.push(cur);",
+     "压上下文：进入前的串入栈（数字栈同步压 num）。"
+    ],
+    [
+     "for (int i = 0; i < k; i++) outer.append(cur);",
+     "展开：当前串重复 k 次接在外层串后。"
+    ],
+    [
+     "cur = outer;",
+     "展开结果成为新的当前串，继续外层扫描。"
+    ]
+   ],
+   "pit": "Object[] 存两种类型要强转；也可以用两个平行栈（数字栈+字符串栈）更好读。"
+  }
+ },
+ "438": {
+  "speed": {
+   "code": "class Solution {\n    public List<Integer> findAnagrams(String s, String p) {\n        List<Integer> res = new ArrayList<>();\n        if (s.length() < p.length()) return res;\n        int[] need = new int[26], win = new int[26];\n        for (char c : p.toCharArray()) need[c - 'a']++;\n        int left = 0;\n        for (int right = 0; right < s.length(); right++) {\n            win[s.charAt(right) - 'a']++;\n            while (win[s.charAt(right) - 'a'] > need[s.charAt(right) - 'a']) {\n                win[s.charAt(left) - 'a']--;\n                left++;\n            }\n            if (right - left + 1 == p.length()) res.add(left);\n        }\n        return res;\n    }\n}",
+   "note": "定长窗口：右端进一个字符，若它超量就把左端一直收缩到不超量；窗口长度等于 p 时记左端点。",
+   "cx": "时间 `O(n)`，空间 `O(1)`（26 定长）"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().findAnagrams(\"cbaebabacd\", \"abc\")",
+    "want": "[0, 6]",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().findAnagrams(\"abab\", \"ab\")",
+    "want": "[0, 1, 2]",
+    "show": "重叠窗口"
+   },
+   {
+    "expr": "new Solution().findAnagrams(\"a\", \"aa\")",
+    "want": "[]",
+    "show": "s 比 p 短"
+   },
+   {
+    "expr": "new Solution().findAnagrams(\"aa\", \"aa\")",
+    "want": "[0]",
+    "show": "等长"
+   }
+  ],
+  "memo": [
+   "收缩条件只看「当前右端字符是否超量」，不用全表比较。",
+   "命中判断是长度相等 `right-left+1 == p.length()`，不是计数全等。",
+   "`s.length() < p.length()` 提前返回，避免负窗口。"
+  ],
+  "boundary": "s 短于 p 返回空；窗口可重叠（abab/ab 有 3 个）；全同字符每步都命中。",
+  "anno": {
+   "walk": [
+    "定长窗口（长度 = p.length）+ 判断字符构成一致 → 26 位计数数组。",
+    "need 记 p 的构成；win 记窗口当前构成。",
+    "窗口里某字符计数超过 need 就是「超量」：收缩左边界直到不超。",
+    "窗口长度恰为 p.length 且无超量（超量已被收缩消掉）时，起始下标入答案。"
+   ],
+   "why": "O(|s| + 26)，最优。",
+   "anchors": [
+    [
+     "win[s.charAt(right) - 'a']++;",
+     "进窗计数：win 是窗口当前字符构成。"
+    ],
+    [
+     "while (win[s.charAt(right) - 'a'] > need[s.charAt(right) - 'a']) {",
+     "某字符超量就收缩左边界，直到不超——窗口永远「不欠不超」。"
+    ],
+    [
+     "if (right - left + 1 == p.length()) res.add(left);",
+     "定长 + 无超量 ⇒ 构成与 p 完全一致，记起始下标。"
+    ]
+   ],
+   "pit": "和 567 排列在串中是同一模板；76 是它的可变长加强版。"
+  }
+ },
+ "208": {
+  "speed": {
+   "code": "class Trie {\n    private final Trie[] children = new Trie[26];\n    private boolean end;\n\n    public void insert(String word) {\n        Trie node = this;\n        for (char c : word.toCharArray()) {\n            if (node.children[c - 'a'] == null) node.children[c - 'a'] = new Trie();\n            node = node.children[c - 'a'];\n        }\n        node.end = true;\n    }\n\n    public boolean search(String word) {\n        Trie node = walk(word);\n        return node != null && node.end;\n    }\n\n    public boolean startsWith(String prefix) {\n        return walk(prefix) != null;\n    }\n\n    private Trie walk(String s) {\n        Trie node = this;\n        for (char c : s.toCharArray()) {\n            node = node.children[c - 'a'];\n            if (node == null) return null;\n        }\n        return node;\n    }\n}",
+   "note": "26 叉树：每个节点存 26 个孩子指针 + 一个「是否单词结尾」标记；查和插都沿字符走。",
+   "cx": "插入/查询均 `O(词长)`，空间 `O(总字符数 × 26)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "pre": [
+     "Trie t = new Trie(); t.insert(\"apple\");"
+    ],
+    "expr": "t.search(\"apple\")",
+    "want": "true",
+    "show": "search 完整词"
+   },
+   {
+    "pre": [
+     "Trie t = new Trie(); t.insert(\"apple\");"
+    ],
+    "expr": "t.search(\"app\")",
+    "want": "false",
+    "show": "前缀不算完整词"
+   },
+   {
+    "pre": [
+     "Trie t = new Trie(); t.insert(\"apple\");"
+    ],
+    "expr": "t.startsWith(\"app\")",
+    "want": "true",
+    "show": "startsWith"
+   },
+   {
+    "pre": [
+     "Trie t = new Trie(); t.insert(\"app\"); t.insert(\"apple\");"
+    ],
+    "expr": "t.search(\"app\")",
+    "want": "true",
+    "show": "短词先插再查"
+   },
+   {
+    "pre": [
+     "Trie t = new Trie();"
+    ],
+    "expr": "t.search(\"a\")",
+    "want": "false",
+    "show": "空树查询"
+   }
+  ],
+  "memo": [
+   "`search` 和 `startsWith` 只差一个 `node.end` 判断，走法完全相同。",
+   "插入结束才置 `end = true`，中途节点保持 false。",
+   "类名是 `Trie` 不是 `Solution`，方法不带 static。"
+  ],
+  "boundary": "空前缀 `startsWith(\"\")` 返回 true；重复插入同一词不破坏标记。",
+  "anno": {
+   "walk": [
+    "前缀树 = 26 叉树：每个节点存 children[26] 和「是否某词结尾」end。",
+    "insert：沿字符走，缺节点就建，走完置 end。",
+    "search = walk 到底且 end 为真；startsWith = walk 到底不要求 end。",
+    "walk 中途遇到 null 直接返回 null。"
+   ],
+   "why": "每次操作 O(词长)，最优。",
+   "anchors": [
+    [
+     "if (node.children[c - 'a'] == null) node.children[c - 'a'] = new Trie();",
+     "惰性建节点：只建走过的路径。"
+    ],
+    [
+     "node.end = true;",
+     "结尾标记；短词后插长词时短词的 end 必须保留。"
+    ],
+    [
+     "return node != null && node.end;",
+     "search 与 startsWith 的唯一区别就在 end。"
+    ]
+   ],
+   "pit": "类名是 Trie 不是 Solution；方法不带 static。"
+  }
+ },
+ "146": {
+  "speed": {
+   "code": "class LRUCache extends LinkedHashMap<Integer, Integer> {\n    private final int cap;\n\n    public LRUCache(int capacity) {\n        super(capacity, 0.75f, true);   // accessOrder = true，get 也算「用过」\n        cap = capacity;\n    }\n\n    public int get(int key) {\n        Integer v = super.get(key);     // 必须走 super.get，它才会刷新访问顺序\n        return v == null ? -1 : v;\n    }\n\n    public void put(int key, int value) {\n        super.put(key, value);\n    }\n\n    @Override\n    protected boolean removeEldestEntry(Map.Entry<Integer, Integer> eldest) {\n        return size() > cap;            // 超容量时自动踢掉最久没用的那条\n    }\n}",
+   "note": "直接继承 `LinkedHashMap` 并打开 **accessOrder=true**，只重写 `removeEldestEntry` 让它在超容量时踢掉最旧的。",
+   "cx": "get/put 均摊 `O(1)`，空间 `O(cap)`"
+  },
+  "opt": {
+   "code": "class LRUCache {\n    static class Node {\n        int k, v;\n        Node prev, next;\n        Node(int k, int v) { this.k = k; this.v = v; }\n    }\n\n    private final int cap;\n    private final Map<Integer, Node> map = new HashMap<>();\n    private final Node head = new Node(0, 0), tail = new Node(0, 0);\n\n    public LRUCache(int capacity) {\n        cap = capacity;\n        head.next = tail;\n        tail.prev = head;\n    }\n\n    public int get(int key) {\n        Node n = map.get(key);\n        if (n == null) return -1;\n        moveToHead(n);\n        return n.v;\n    }\n\n    public void put(int key, int value) {\n        Node n = map.get(key);\n        if (n != null) { n.v = value; moveToHead(n); return; }\n        n = new Node(key, value);\n        map.put(key, n);\n        addToHead(n);\n        if (map.size() > cap) {          // 超容量：删掉表尾，并从 map 同步摘掉\n            Node old = tail.prev;\n            remove(old);\n            map.remove(old.k);\n        }\n    }\n\n    // 摘下来 + 挂到头部，合成一个 moveToHead\n    private void addToHead(Node n) {\n        n.next = head.next; n.prev = head;\n        head.next.prev = n; head.next = n;\n    }\n    private void remove(Node n) { n.prev.next = n.next; n.next.prev = n.prev; }\n    private void moveToHead(Node n) { remove(n); addToHead(n); }\n}",
+   "note": "手写才是面试要的：`HashMap` 存 key→节点，**双向链表**管顺序（头最新、尾最旧），`get`/`put` 都把节点摘下来挂到头部，超容量就删 `tail.prev`。",
+   "cx": "get/put 均 `O(1)`（无哈希扩容抖动），空间 `O(cap)`"
+  },
+  "tests": [
+   {
+    "pre": [
+     "LRUCache c = new LRUCache(2); c.put(1,1); c.put(2,2);"
+    ],
+    "expr": "c.get(1)",
+    "want": "1",
+    "show": "命中"
+   },
+   {
+    "pre": [
+     "LRUCache c = new LRUCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3);"
+    ],
+    "expr": "c.get(2)",
+    "want": "-1",
+    "show": "2 被挤掉"
+   },
+   {
+    "pre": [
+     "LRUCache c = new LRUCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3); c.get(2); c.put(4,4);"
+    ],
+    "expr": "c.get(1)",
+    "want": "-1",
+    "show": "1 被挤掉"
+   },
+   {
+    "pre": [
+     "LRUCache c = new LRUCache(2); c.put(2,1); c.put(2,2);"
+    ],
+    "expr": "c.get(2)",
+    "want": "2",
+    "show": "同键覆盖"
+   },
+   {
+    "pre": [
+     "LRUCache c = new LRUCache(1); c.put(2,1);"
+    ],
+    "expr": "c.get(2)",
+    "want": "1",
+    "show": "容量1"
+   }
+  ],
+  "memo": [
+   "速记版必须写 `super.get(key)`：`getOrDefault` 继承自 HashMap，**不会刷新访问顺序**，淘汰就淘汰错人。",
+   "手写版的哨兵 `head`/`tail` 让插入删除不用判空；淘汰时要从节点里拿 `key` 才能同步删掉 map。",
+   "`put` 已存在的 key 只改值 + 移到头部，**不占新容量**，所以淘汰判断要放在新增之后。"
+  ],
+  "boundary": "容量 1 时每次 put 新键都会淘汰旧的；get 未命中返回 -1 且不改变顺序。",
+  "anno": {
+   "walk": [
+    "O(1) 查 + O(1) 调顺序 → 哈希表 + 双向链表：表管定位，链表管新旧顺序。",
+    "头最新、尾最旧；get/put 命中都把节点摘下来挂到头后。",
+    "put 新键超容量：删 tail.prev（最旧）并同步删 map。",
+    "（速记版继承 LinkedHashMap 只要 17 行；本页注解面试标准的手写版。）"
+   ],
+   "why": "均摊 O(1)；手写版无扩容抖动，是面试标准答案。",
+   "anchors": [
+    [
+     "private final Node head = new Node(0, 0), tail = new Node(0, 0);",
+     "哨兵头尾：插入删除不用判空。"
+    ],
+    [
+     "if (n != null) { n.v = value; moveToHead(n); return; }",
+     "覆盖更新：只改值 + 刷新顺序，不占新容量。"
+    ],
+    [
+     "if (map.size() > cap) {",
+     "淘汰时机：只在**新增**后判断。"
+    ],
+    [
+     "map.remove(old.k);",
+     "链表节点里存 key 就是为了这一刻能同步删 map。"
+    ]
+   ],
+   "pit": "速记版 get 必须写 super.get：getOrDefault 不刷新访问顺序。"
+  }
+ },
+ "198": {
+  "speed": {
+   "code": "class Solution {\n    public int rob(int[] nums) {\n        int prev = 0, cur = 0;\n        for (int x : nums) {\n            int next = Math.max(cur, prev + x);\n            prev = cur;\n            cur = next;\n        }\n        return cur;\n    }\n}",
+   "note": "到第 i 家只有两种选择：不偷（继承 `cur`）或偷（`prev + x`，隔一家）。滚动两个变量即可。",
+   "cx": "时间 `O(n)`，空间 `O(1)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().rob(new int[]{1,2,3,1})",
+    "want": "4",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().rob(new int[]{2,7,9,3,1})",
+    "want": "12",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().rob(new int[]{5})",
+    "want": "5",
+    "show": "单家"
+   },
+   {
+    "expr": "new Solution().rob(new int[]{2,1,1,2})",
+    "want": "4",
+    "show": "首尾都偷"
+   },
+   {
+    "expr": "new Solution().rob(new int[]{0,0})",
+    "want": "0",
+    "show": "全0"
+   }
+  ],
+  "memo": [
+   "转移只有两项：`max(不偷=cur, 偷=prev+x)`，没有第三种。",
+   "更新顺序先算 next 再滚动，别先改 prev。",
+   "初始 `prev=cur=0` 相当于「第 0 家之前没偷过」。"
+  ],
+  "boundary": "单元素直接返回它；相邻不能同时偷；全 0 返回 0。",
+  "anno": {
+   "walk": [
+    "每间房：偷或不偷。偷 i 就不能偷 i-1 → dp[i] = max(dp[i-1], dp[i-2]+nums[i])。",
+    "滚动两个变量省数组。"
+   ],
+   "why": "O(n)/O(1) 最优。",
+   "anchors": [
+    [
+     "int next = Math.max(cur, prev + x);",
+     "cur = 不偷 i（继承前一间最优），prev + x = 偷 i。"
+    ],
+    [
+     "prev = cur;",
+     "滚动：prev 始终是 i-1 的最优。"
+    ],
+    [
+     "return cur;",
+     "循环结束 cur 即 f(n)。"
+    ]
+   ],
+   "pit": "环形版本（213）要拆成「不偷首」和「不偷尾」两次线性 DP。"
+  }
+ },
+ "560": {
+  "speed": {
+   "code": "class Solution {\n    public int subarraySum(int[] nums, int k) {\n        Map<Integer, Integer> pre = new HashMap<>();\n        pre.put(0, 1);\n        int sum = 0, count = 0;\n        for (int x : nums) {\n            sum += x;\n            count += pre.getOrDefault(sum - k, 0);\n            pre.merge(sum, 1, Integer::sum);\n        }\n        return count;\n    }\n}",
+   "note": "前缀和 + 哈希：走到 i 时，历史里有多少个 `sum-k`，就有多少段以 i 结尾的和为 k。",
+   "cx": "时间 `O(n)`，空间 `O(n)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().subarraySum(new int[]{1,1,1}, 2)",
+    "want": "2",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().subarraySum(new int[]{1,2,3}, 3)",
+    "want": "2",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().subarraySum(new int[]{0,0,0}, 0)",
+    "want": "6",
+    "show": "全0"
+   },
+   {
+    "expr": "new Solution().subarraySum(new int[]{-1,-1,1}, 0)",
+    "want": "1",
+    "show": "负数"
+   },
+   {
+    "expr": "new Solution().subarraySum(new int[]{1}, 0)",
+    "want": "0",
+    "show": "无解"
+   }
+  ],
+  "memo": [
+   "`pre.put(0,1)` 必须先放：整段从头开始的和为 k 也要被数到。",
+   "先查 `sum-k` 再 `merge(sum)`，顺序反了会把自己算进去。",
+   "有负数所以不能用滑动窗口，只能前缀和。"
+  ],
+  "boundary": "全 0 且 k=0 时答案是 n(n+1)/2；负数让窗口收缩失效，必须用哈希。",
+  "anno": {
+   "walk": [
+    "子数组和 = 前缀和之差：sum[i..j] = pre[j] - pre[i-1] = k → 对每个 j 数有多少 i 满足 pre[i-1] = pre[j] - k。",
+    "哈希表存「前缀和出现次数」，边扫边查边存。",
+    "初值 put(0,1)：前缀和本身等于 k 的子数组（从 0 开始）也要数到。"
+   ],
+   "why": "O(n) 最优；有负数所以滑窗不可用。",
+   "anchors": [
+    [
+     "pre.put(0, 1);",
+     "空前缀种子：pre[j] == k 时正好命中一次。"
+    ],
+    [
+     "count += pre.getOrDefault(sum - k, 0);",
+     "查「差为 k 的历史前缀」个数。"
+    ],
+    [
+     "pre.merge(sum, 1, Integer::sum);",
+     "先查后存：保证配对前缀下标严格在当前之前。"
+    ]
+   ],
+   "pit": "和 1248/1004 等「可滑窗」题区分：本题数值有负、窗口不单调。"
+  }
+ },
+ "207": {
+  "speed": {
+   "code": "class Solution {\n    public boolean canFinish(int numCourses, int[][] prerequisites) {\n        List<List<Integer>> adj = new ArrayList<>();\n        int[] indeg = new int[numCourses];\n        for (int i = 0; i < numCourses; i++) adj.add(new ArrayList<>());\n        for (int[] e : prerequisites) {\n            adj.get(e[1]).add(e[0]);\n            indeg[e[0]]++;\n        }\n        Deque<Integer> q = new ArrayDeque<>();\n        for (int i = 0; i < numCourses; i++) if (indeg[i] == 0) q.offer(i);\n        int done = 0;\n        while (!q.isEmpty()) {\n            int u = q.poll();\n            done++;\n            for (int v : adj.get(u)) if (--indeg[v] == 0) q.offer(v);\n        }\n        return done == numCourses;\n    }\n}",
+   "note": "Kahn 拓扑：先修关系建成边 `e[1] -> e[0]`，反复摘掉入度为 0 的课；能摘完就没环。",
+   "cx": "时间 `O(V+E)`，空间 `O(V+E)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().canFinish(2, new int[][]{{1,0}})",
+    "want": "true",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().canFinish(2, new int[][]{{1,0},{0,1}})",
+    "want": "false",
+    "show": "环"
+   },
+   {
+    "expr": "new Solution().canFinish(1, new int[][]{})",
+    "want": "true",
+    "show": "无边"
+   },
+   {
+    "expr": "new Solution().canFinish(3, new int[][]{{1,0},{2,1}})",
+    "want": "true",
+    "show": "链"
+   },
+   {
+    "expr": "new Solution().canFinish(3, new int[][]{{0,1},{1,2},{2,0}})",
+    "want": "false",
+    "show": "三元环"
+   }
+  ],
+  "memo": [
+   "边方向是「先修 → 后修」：`prerequisites[i] = [课, 先修]`，所以 `e[1]->e[0]`。",
+   "判环看 `done == numCourses`，不是看队列空。",
+   "入度减到 0 才入队，别减一次就入队。"
+  ],
+  "boundary": "无依赖全为 true；自环 `[0,0]` 为 false；孤立点入度 0 直接可摘。",
+  "anno": {
+   "walk": [
+    "课程依赖 = 有向边，能否修完 = 有无环 → 拓扑排序（Kahn 入度法）。",
+    "建邻接表 + 入度数组；入度 0 的课入队。",
+    "出队一门 = 修完，把它的后继入度 -1，减到 0 入队。",
+    "出队数 == numCourses 即无环。"
+   ],
+   "why": "O(V+E) 最优。",
+   "anchors": [
+    [
+     "adj.get(e[1]).add(e[0]);",
+     "建图方向：p = [a, b] 表示 b → a（先 b 后 a）。"
+    ],
+    [
+     "for (int i = 0; i < numCourses; i++) if (indeg[i] == 0) q.offer(i);",
+     "入度 0 的课先修。"
+    ],
+    [
+     "for (int v : adj.get(u)) if (--indeg[v] == 0) q.offer(v);",
+     "前置全修完才解锁后继。"
+    ],
+    [
+     "return done == numCourses;",
+     "计数法判环：修完数不足说明有环卡住。"
+    ]
+   ],
+   "pit": "210 课程表 II 只需把出队顺序记下来；269/802 是同族变体。"
+  }
+ },
+ "416": {
+  "speed": {
+   "code": "class Solution {\n    public boolean canPartition(int[] nums) {\n        int sum = 0;\n        for (int x : nums) sum += x;\n        if (sum % 2 == 1) return false;\n        int target = sum / 2;\n        boolean[] dp = new boolean[target + 1];\n        dp[0] = true;\n        for (int x : nums) {\n            for (int j = target; j >= x; j--) {\n                if (dp[j - x]) dp[j] = true;\n            }\n        }\n        return dp[target];\n    }\n}",
+   "note": "总和为奇数直接 false；否则 0/1 背包凑 `sum/2`，一维 dp 倒序更新。",
+   "cx": "时间 `O(n × sum/2)`，空间 `O(sum/2)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().canPartition(new int[]{1,5,11,5})",
+    "want": "true",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().canPartition(new int[]{1,2,3,5})",
+    "want": "false",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().canPartition(new int[]{1})",
+    "want": "false",
+    "show": "单元素"
+   },
+   {
+    "expr": "new Solution().canPartition(new int[]{2,2})",
+    "want": "true",
+    "show": "两等值"
+   },
+   {
+    "expr": "new Solution().canPartition(new int[]{1,1})",
+    "want": "true",
+    "show": "两个1"
+   }
+  ],
+  "memo": [
+   "奇数和先排除，省掉一半计算。",
+   "内层 `j` 从 target 倒着走：正序会让同一物品被用多次。",
+   "`dp[0]=true` 是「什么都不选」的基准。"
+  ],
+  "boundary": "单元素必 false；总和奇数必 false；元素大于 target 时内层循环不执行。",
+  "anno": {
+   "walk": [
+    "两子集和相等 ⇔ 存在子集和为 sum/2 → 0-1 背包可行性问题。",
+    "sum 为奇数直接 false。",
+    "布尔 dp[j] = 能否凑出 j；对每个数**倒序**扫容量（0-1 背包防重复选）。"
+   ],
+   "why": "O(n·sum/2) 伪多项式，是子集和的标准最优。",
+   "anchors": [
+    [
+     "if (sum % 2 == 1) return false;",
+     "奇数和不可能平分，先剪。"
+    ],
+    [
+     "dp[0] = true;",
+     "种子：凑 0 永远可行。"
+    ],
+    [
+     "for (int j = target; j >= x; j--) {",
+     "倒序：0-1 背包防重复选；正序就变成完全背包。"
+    ],
+    [
+     "if (dp[j - x]) dp[j] = true;",
+     "可行性转移：选 x 能凑出 j-x ⇒ 能凑出 j。"
+    ]
+   ],
+   "pit": "target = sum/2 而不是 sum；dp[0] = true 是种子。"
+  }
+ },
+ "84": {
+  "speed": {
+   "code": "class Solution {\n    public int largestRectangleArea(int[] heights) {\n        Deque<Integer> stack = new ArrayDeque<>();\n        int best = 0;\n        for (int i = 0; i <= heights.length; i++) {\n            int h = i == heights.length ? 0 : heights[i];\n            while (!stack.isEmpty() && heights[stack.peek()] > h) {\n                int top = stack.pop();\n                int left = stack.isEmpty() ? -1 : stack.peek();\n                best = Math.max(best, heights[top] * (i - left - 1));\n            }\n            stack.push(i);\n        }\n        return best;\n    }\n}",
+   "note": "单调递增栈存下标；遇到更矮的柱子就把比它高的结算掉：宽度 = 右边界 i − 新栈顶 − 1。",
+   "cx": "时间 `O(n)`，空间 `O(n)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().largestRectangleArea(new int[]{2,1,5,6,2,3})",
+    "want": "10",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().largestRectangleArea(new int[]{2,4})",
+    "want": "4",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().largestRectangleArea(new int[]{1})",
+    "want": "1",
+    "show": "单柱"
+   },
+   {
+    "expr": "new Solution().largestRectangleArea(new int[]{2,2,2})",
+    "want": "6",
+    "show": "等高"
+   },
+   {
+    "expr": "new Solution().largestRectangleArea(new int[]{5,4,3,2,1})",
+    "want": "9",
+    "show": "递减"
+   }
+  ],
+  "memo": [
+   "哨兵：循环到 `i == n` 时用高度 0 收尾，把栈里剩的全结算。",
+   "宽度是 `i - left - 1`，left 是弹出后的新栈顶（左边界），不是 top-1。",
+   "弹出条件用严格 `>`：等高不弹，宽度会累计到最后一个。"
+  ],
+  "boundary": "单柱返回自身；全等高返回 n×h；递减序列最后靠哨兵 0 清空栈。",
+  "anno": {
+   "walk": [
+    "以第 i 根柱子为高的最大矩形 = 高 × 「左右第一个比它矮的柱子之间」的宽度。",
+    "单调递增栈存下标：新高度比栈顶矮时，栈顶的右边界就是新位置、左边界就是新栈顶。",
+    "尾部加**虚拟哨兵**：i == n 时取 h = 0，逼栈里所有柱子结算，省掉清栈循环；左边界空栈时回退 -1，不需要头部哨兵。"
+   ],
+   "why": "O(n) 最优。",
+   "anchors": [
+    [
+     "int h = i == heights.length ? 0 : heights[i];",
+     "尾部虚拟哨兵：i == n 时取 0，逼栈里所有柱子结算，省掉清栈循环。"
+    ],
+    [
+     "while (!stack.isEmpty() && heights[stack.peek()] > h) {",
+     "栈顶比当前高 ⇒ 栈顶的右边界就是 i。"
+    ],
+    [
+     "int left = stack.isEmpty() ? -1 : stack.peek();",
+     "左边界 = 弹出后的新栈顶；空栈回退 -1，不需要头部哨兵。"
+    ],
+    [
+     "best = Math.max(best, heights[top] * (i - left - 1));",
+     "面积 = 高 × 开区间宽度 (left, i)。"
+    ]
+   ],
+   "pit": "哨兵版循环从 i=1 到 n+1；不写哨兵就要在循环后清栈，代码更长。"
+  }
+ },
+ "49": {
+  "speed": {
+   "code": "class Solution {\n    public List<List<String>> groupAnagrams(String[] strs) {\n        Map<String, List<String>> groups = new HashMap<>();\n        for (String s : strs) {\n            char[] c = s.toCharArray();\n            Arrays.sort(c);\n            groups.computeIfAbsent(new String(c), k -> new ArrayList<>()).add(s);\n        }\n        return new ArrayList<>(groups.values());\n    }\n}",
+   "note": "把每个串排序当 key：异位词排序后必然相同，自然聚到同一组。",
+   "cx": "时间 `O(n × L log L)`，空间 `O(nL)`"
+  },
+  "opt": {
+   "code": "class Solution {\n    public List<List<String>> groupAnagrams(String[] strs) {\n        Map<String, List<String>> groups = new HashMap<>();\n        for (String s : strs) {\n            int[] cnt = new int[26];\n            for (char c : s.toCharArray()) cnt[c - 'a']++;\n            StringBuilder key = new StringBuilder();\n            for (int i = 0; i < 26; i++) {\n                key.append((char) ('a' + i)).append('#').append(cnt[i]).append('#');\n            }\n            groups.computeIfAbsent(key.toString(), k -> new ArrayList<>()).add(s);\n        }\n        return new ArrayList<>(groups.values());\n    }\n}",
+   "note": "key 换成 26 个字母的计数串：避免排序，长串更快。",
+   "cx": "时间 `O(n × L)`，空间 `O(nL)`"
+  },
+  "tests": [
+   {
+    "expr": "new Solution().groupAnagrams(new String[]{\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"})",
+    "want": "[[eat, tea, ate], [tan, nat], [bat]]",
+    "show": "示例1",
+    "unordered": true
+   },
+   {
+    "expr": "new Solution().groupAnagrams(new String[]{\"\"})",
+    "want": "[[]]",
+    "show": "空串",
+    "unordered": true
+   },
+   {
+    "expr": "new Solution().groupAnagrams(new String[]{\"a\"})",
+    "want": "[[a]]",
+    "show": "单串",
+    "unordered": true
+   }
+  ],
+  "memo": [
+   "排序版 key 是 `new String(sorted)`，不是原串。",
+   "计数版 key 必须带分隔符：`a#1#b#2#` 才不会和 `ab#12#` 撞。",
+   "组内顺序和组间顺序都不要求，判题按集合比。"
+  ],
+  "boundary": "空串自成一组；单串一组；全异位词只有一组。",
+  "anno": {
+   "walk": [
+    "异位词 ⇔ 排序后相同 / 计数相同 → 构造归一化 key 再分组。",
+    "speed 版用 26 位计数串当 key（O(总长)）；opt 版同理。",
+    "HashMap<key, List> 直接分组。"
+   ],
+   "why": "O(Σ len) 计数 key 最优；排序 key 是 O(Σ len log len)。",
+   "anchors": [
+    [
+     "for (char c : s.toCharArray()) cnt[c - 'a']++;",
+     "计数 key：对长度敏感、对顺序不敏感。"
+    ],
+    [
+     "key.append((char) ('a' + i)).append('#').append(cnt[i]).append('#');",
+     "拼成 a#1#b#0#… 形式，分隔符避免 1/11 歧义。"
+    ],
+    [
+     "groups.computeIfAbsent(key.toString(), k -> new ArrayList<>()).add(s);",
+     "一行完成「建组 + 入组」。"
+    ]
+   ],
+   "pit": "key 用排序串更短但慢；计数串拼成 \"a1b2...\" 形式避免分隔符歧义。"
+  }
+ },
+ "763": {
+  "speed": {
+   "code": "class Solution {\n    public List<Integer> partitionLabels(String s) {\n        int[] last = new int[26];\n        for (int i = 0; i < s.length(); i++) last[s.charAt(i) - 'a'] = i;\n        List<Integer> res = new ArrayList<>();\n        int start = 0, end = 0;\n        for (int i = 0; i < s.length(); i++) {\n            end = Math.max(end, last[s.charAt(i) - 'a']);\n            if (i == end) {\n                res.add(end - start + 1);\n                start = i + 1;\n            }\n        }\n        return res;\n    }\n}",
+   "note": "先记每个字母最后出现位置；扫的时候把「当前段最远边界」不断外扩，走到边界就切一段。",
+   "cx": "时间 `O(n)`，空间 `O(1)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().partitionLabels(\"ababcbacadefegdehijhklij\")",
+    "want": "[9, 7, 8]",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().partitionLabels(\"eccbbbbdec\")",
+    "want": "[10]",
+    "show": "全一段"
+   },
+   {
+    "expr": "new Solution().partitionLabels(\"abc\")",
+    "want": "[1, 1, 1]",
+    "show": "每字母一段"
+   },
+   {
+    "expr": "new Solution().partitionLabels(\"a\")",
+    "want": "[1]",
+    "show": "单字符"
+   }
+  ],
+  "memo": [
+   "切段条件是 `i == end`，不是 `i >= end`：end 只会外扩不会回缩。",
+   "先一遍求 last，再一遍切段，两遍不能合并。",
+   "段长是 `end - start + 1`，切完 `start = i + 1`。"
+  ],
+  "boundary": "所有字母只出现一次时每段长 1；某字母贯穿全串时只有一段。",
+  "anno": {
+   "walk": [
+    "同一字母只能在一个片段 → 每个字母的**最后一次出现**决定了片段的右界。",
+    "先扫一遍记 last[26]；再扫一遍维护当前片段右界 end = max(end, last[c])。",
+    "i 走到 end 说明片段内所有字母的末位都在片段内，封口、记长度、开新片段。"
+   ],
+   "why": "两遍扫描 O(n) 最优。",
+   "anchors": [
+    [
+     "for (int i = 0; i < s.length(); i++) last[s.charAt(i) - 'a'] = i;",
+     "第一遍只记每个字母的末位。"
+    ],
+    [
+     "end = Math.max(end, last[s.charAt(i) - 'a']);",
+     "右界只扩不缩：片段必须容纳已见字母的全部出现。"
+    ],
+    [
+     "if (i == end) {",
+     "封口时刻：start..i 即一个片段。"
+    ],
+    [
+     "start = i + 1;",
+     "开新片段。"
+    ]
+   ],
+   "pit": "和 56 合并区间同源：last 数组相当于把每个字母变成区间 [首, 末]。"
+  }
+ },
+ "215": {
+  "speed": {
+   "code": "class Solution {\n    public int findKthLargest(int[] nums, int k) {\n        PriorityQueue<Integer> pq = new PriorityQueue<>();\n        for (int x : nums) {\n            pq.offer(x);\n            if (pq.size() > k) pq.poll();\n        }\n        return pq.peek();\n    }\n}",
+   "note": "大小 k 的小顶堆：装不下就踢掉最小的，最后堆顶就是第 k 大。",
+   "cx": "时间 `O(n log k)`，空间 `O(k)`"
+  },
+  "opt": {
+   "code": "class Solution {\n    public int findKthLargest(int[] nums, int k) {\n        int lo = 0, hi = nums.length - 1;\n        int target = nums.length - k;\n        Random rnd = new Random();\n        while (true) {\n            int p = partition(nums, lo, hi, lo + rnd.nextInt(hi - lo + 1));\n            if (p == target) return nums[p];\n            if (p < target) lo = p + 1;\n            else hi = p - 1;\n        }\n    }\n\n    private int partition(int[] a, int lo, int hi, int pivot) {\n        swap(a, pivot, hi);\n        int store = lo;\n        for (int i = lo; i < hi; i++) {\n            if (a[i] < a[hi]) {\n                swap(a, i, store);\n                store++;\n            }\n        }\n        swap(a, store, hi);\n        return store;\n    }\n\n    private void swap(int[] a, int i, int j) {\n        int t = a[i]; a[i] = a[j]; a[j] = t;\n    }\n}",
+   "note": "快速选择：随机 pivot 分区，第 k 大 = 升序下标 `n-k`；只递归包含目标的那半边。",
+   "cx": "平均 `O(n)`，最坏 `O(n²)`（随机化后概率极低），空间 `O(1)`"
+  },
+  "tests": [
+   {
+    "expr": "new Solution().findKthLargest(new int[]{3,2,1,5,6,4}, 2)",
+    "want": "5",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().findKthLargest(new int[]{3,2,3,1,2,4,5,5,6}, 4)",
+    "want": "4",
+    "show": "示例2 有重复"
+   },
+   {
+    "expr": "new Solution().findKthLargest(new int[]{1}, 1)",
+    "want": "1",
+    "show": "单元素"
+   },
+   {
+    "expr": "new Solution().findKthLargest(new int[]{2,1}, 2)",
+    "want": "1",
+    "show": "k=n"
+   }
+  ],
+  "memo": [
+   "堆版：小顶堆 + 超 k 就 poll，堆顶即答案。",
+   "快选目标下标是 `n - k`（升序位置），别写成 k-1。",
+   "pivot 必须随机：有序输入下定 pivot 会退化 O(n²)。"
+  ],
+  "boundary": "k=1 是最大值，k=n 是最小值；重复元素不影响分区正确性。",
+  "anno": {
+   "walk": [
+    "第 k 大 = 升序第 (n-k) 个（0 基），记 target = n-k。",
+    "快速选择：随机 pivot 分区后看 target 落在哪边，**只递归一边**，平均 O(n)。",
+    "Lomuto 分区：pivot 换到尾部，扫描把比它小的换到左侧 store 位，最后 pivot 归位返回 store。",
+    "p == target 即命中返回；p < target 答案在右收 lo，否则收 hi。",
+    "（速记版是大小 k 的小顶堆 O(n log k)，笔试更稳；本页注解最优版。）"
+   ],
+   "why": "快速选择平均 O(n) 是理论最优；最坏 O(n²) 靠随机化规避。",
+   "anchors": [
+    [
+     "int target = nums.length - k;",
+     "第 k 大 = 升序第 (n-k) 个（0 基），转成「第 target 小」。"
+    ],
+    [
+     "int p = partition(nums, lo, hi, lo + rnd.nextInt(hi - lo + 1));",
+     "随机 pivot 规避最坏 O(n²)。"
+    ],
+    [
+     "if (p == target) return nums[p];",
+     "pivot 落点即答案，直接返回。"
+    ],
+    [
+     "if (a[i] < a[hi]) {",
+     "Lomuto 分区：比 pivot 小的换到左侧 store 位置。"
+    ]
+   ],
+   "pit": "「第 k 大」从大往小数；k=1 是最大值。别和「第 k 小」搞反堆型。"
+  }
+ },
+ "169": {
+  "speed": {
+   "code": "class Solution {\n    public int majorityElement(int[] nums) {\n        Map<Integer, Integer> cnt = new HashMap<>();\n        for (int x : nums) {\n            int c = cnt.merge(x, 1, Integer::sum);\n            if (c > nums.length / 2) return x;\n        }\n        return -1;\n    }\n}",
+   "note": "哈希计数，谁先超过 n/2 就返回谁。",
+   "cx": "时间 `O(n)`，空间 `O(n)`"
+  },
+  "opt": {
+   "code": "class Solution {\n    public int majorityElement(int[] nums) {\n        int cand = 0, votes = 0;\n        for (int x : nums) {\n            if (votes == 0) cand = x;\n            votes += (x == cand) ? 1 : -1;\n        }\n        return cand;\n    }\n}",
+   "note": "摩尔投票：不同元素互相抵消，票数归零就换候选人；多数元素一定活到最后。",
+   "cx": "时间 `O(n)`，空间 `O(1)`"
+  },
+  "tests": [
+   {
+    "expr": "new Solution().majorityElement(new int[]{3,2,3})",
+    "want": "3",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().majorityElement(new int[]{2,2,1,1,1,2,2})",
+    "want": "2",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().majorityElement(new int[]{1})",
+    "want": "1",
+    "show": "单元素"
+   },
+   {
+    "expr": "new Solution().majorityElement(new int[]{6,5,5})",
+    "want": "5",
+    "show": "先出现的是少数"
+   }
+  ],
+  "memo": [
+   "投票版先判 `votes == 0` 换候选，再投票，顺序不能反。",
+   "题目保证多数元素存在，所以投票版不用二次验证。",
+   "哈希版用 `merge` 的返回值直接拿计数，省一次 get。"
+  ],
+  "boundary": "多数元素定义为「严格大于 n/2」；n=1 直接是它。",
+  "anno": {
+   "walk": [
+    "多数元素 > n/2 → 摩尔投票：不同元素两两抵消，剩下的必是多数。",
+    "votes 归零就换候选人；否则同则 +1 异则 -1。",
+    "题目保证存在，不用二次验证。"
+   ],
+   "why": "O(n)/O(1) 最优。",
+   "anchors": [
+    [
+     "if (votes == 0) cand = x;",
+     "先换候选再投票，顺序不能反。"
+    ],
+    [
+     "votes += (x == cand) ? 1 : -1;",
+     "同加异减 = 两两抵消。"
+    ]
+   ],
+   "pit": "不保证存在多数元素时（229 是 >n/3）必须二次计数验证。"
+  }
+ },
+ "39": {
+  "speed": {
+   "code": "class Solution {\n    public List<List<Integer>> combinationSum(int[] candidates, int target) {\n        List<List<Integer>> res = new ArrayList<>();\n        Arrays.sort(candidates);\n        dfs(candidates, target, 0, new ArrayList<>(), res);\n        return res;\n    }\n\n    private void dfs(int[] c, int rest, int from, List<Integer> path, List<List<Integer>> res) {\n        if (rest == 0) {\n            res.add(new ArrayList<>(path));\n            return;\n        }\n        for (int i = from; i < c.length && c[i] <= rest; i++) {\n            path.add(c[i]);\n            dfs(c, rest - c[i], i, path, res);\n            path.remove(path.size() - 1);\n        }\n    }\n}",
+   "note": "排序后从 `from` 开始选（可重复选自己），`c[i] > rest` 就剪枝停。",
+   "cx": "时间指数级（组合数），空间 `O(target/min)` 递归深度"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().combinationSum(new int[]{2,3,6,7}, 7)",
+    "want": "[[2, 2, 3], [7]]",
+    "show": "示例1",
+    "unordered": true
+   },
+   {
+    "expr": "new Solution().combinationSum(new int[]{2,3,5}, 8)",
+    "want": "[[2, 2, 2, 2], [2, 3, 3], [3, 5]]",
+    "show": "示例2",
+    "unordered": true
+   },
+   {
+    "expr": "new Solution().combinationSum(new int[]{2}, 1)",
+    "want": "[]",
+    "show": "无解"
+   },
+   {
+    "expr": "new Solution().combinationSum(new int[]{5}, 5)",
+    "want": "[[5]]",
+    "show": "单元素正好"
+   }
+  ],
+  "memo": [
+   "递归传 `i` 不是 `i+1`：同一数可重复选。",
+   "排序 + `c[i] <= rest` 是剪枝关键，不排序就不能 break。",
+   "`from` 保证组合不重样：不会先选 3 再选 2 产生 [3,2]。"
+  ],
+  "boundary": "无解返回空列表；候选数可重复使用；答案组合内顺序不限。",
+  "anno": {
+   "walk": [
+    "组合总和 = 可重复选的组合枚举 → 回溯时**下一层仍从 i 开始**（不是 i+1）。",
+    "先排序可剪枝：candidates[i] > remain 时后面更大，直接 break。",
+    "remain == 0 收答案；remain < 0 返回。"
+   ],
+   "why": "指数级输出，枚举即最优；剪枝只省常数。",
+   "anchors": [
+    [
+     "for (int i = from; i < c.length && c[i] <= rest; i++) {",
+     "排序后剪枝写进循环条件：candidates[i] > rest 直接停。"
+    ],
+    [
+     "dfs(c, rest - c[i], i, path, res);",
+     "传 i 不传 i+1：同一个数可以再用。"
+    ],
+    [
+     "path.remove(path.size() - 1);",
+     "回溯还原。"
+    ]
+   ],
+   "pit": "和 40（每个数限用一次）区分：40 传 i+1 且同层去重。"
+  }
+ },
+ "238": {
+  "speed": {
+   "code": "class Solution {\n    public int[] productExceptSelf(int[] nums) {\n        int n = nums.length;\n        int[] res = new int[n];\n        res[0] = 1;\n        for (int i = 1; i < n; i++) res[i] = res[i - 1] * nums[i - 1];\n        int right = 1;\n        for (int i = n - 1; i >= 0; i--) {\n            res[i] *= right;\n            right *= nums[i];\n        }\n        return res;\n    }\n}",
+   "note": "第一遍存「左边所有数的积」，第二遍从右往左乘上「右边所有数的积」。",
+   "cx": "时间 `O(n)`，空间 `O(1)`（输出数组不算）"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().productExceptSelf(new int[]{1,2,3,4})",
+    "want": "[24, 12, 8, 6]",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().productExceptSelf(new int[]{-1,1,0,-3,3})",
+    "want": "[0, 0, 9, 0, 0]",
+    "show": "含0"
+   },
+   {
+    "expr": "new Solution().productExceptSelf(new int[]{2,3})",
+    "want": "[3, 2]",
+    "show": "两个元素"
+   },
+   {
+    "expr": "new Solution().productExceptSelf(new int[]{0,0})",
+    "want": "[0, 0]",
+    "show": "两个0"
+   }
+  ],
+  "memo": [
+   "不能用除法：题目禁止，且有 0 会炸。",
+   "第二遍的 `right` 先乘进 res 再更新，顺序别反。",
+   "`res[0]=1` 是「左边没有数」的基准。"
+  ],
+  "boundary": "含一个 0 时只有该位置非 0；含两个 0 全为 0；负数不影响做法。",
+  "anno": {
+   "walk": [
+    "answer[i] = 左积 × 右积；不许除法 → 两次扫描。",
+    "第一遍从左往右把「左侧所有积」写进 answer；第二遍从右往左用变量 right 累积右积乘进去。",
+    "right 变量复用，空间 O(1)（不算输出）。"
+   ],
+   "why": "O(n)/O(1) 额外空间，最优。",
+   "anchors": [
+    [
+     "res[0] = 1;",
+     "左积种子：第 0 位左边没有元素，积为 1。"
+    ],
+    [
+     "for (int i = 1; i < n; i++) res[i] = res[i - 1] * nums[i - 1];",
+     "第一遍：res[i] 暂存「i 左侧所有积」。"
+    ],
+    [
+     "res[i] *= right;",
+     "左积 × 右积 = 答案。"
+    ],
+    [
+     "right *= nums[i];",
+     "right 从右往左累积右积，O(1) 额外空间。"
+    ]
+   ],
+   "pit": "有 0 的数组除法方案会崩；前缀积方案天然免疫。"
+  }
+ },
+ "437": {
+  "speed": {
+   "code": "class Solution {\n    public int pathSum(TreeNode root, int targetSum) {\n        Map<Long, Integer> pre = new HashMap<>();\n        pre.put(0L, 1);\n        return dfs(root, 0L, targetSum, pre);\n    }\n\n    private int dfs(TreeNode node, long sum, int target, Map<Long, Integer> pre) {\n        if (node == null) return 0;\n        sum += node.val;\n        int count = pre.getOrDefault(sum - target, 0);\n        pre.merge(sum, 1, Integer::sum);\n        count += dfs(node.left, sum, target, pre);\n        count += dfs(node.right, sum, target, pre);\n        pre.merge(sum, -1, Integer::sum);\n        return count;\n    }\n}",
+   "note": "前缀和 + 回溯：进入节点时登记当前和，离开时撤销；每点查 `sum - target` 出现几次。",
+   "cx": "时间 `O(n)`，空间 `O(深度)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().pathSum(tree(10,5,-3,3,2,null,11,3,-2,null,1), 8)",
+    "want": "3",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().pathSum(tree(5,4,8,11,null,13,4,7,2,null,null,5,1), 22)",
+    "want": "3",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().pathSum(tree(), 1)",
+    "want": "0",
+    "show": "空树"
+   },
+   {
+    "expr": "new Solution().pathSum(tree(1), 1)",
+    "want": "1",
+    "show": "单节点命中"
+   },
+   {
+    "expr": "new Solution().pathSum(tree(1,-2,-3), -3)",
+    "want": "1",
+    "show": "负数路径"
+   }
+  ],
+  "memo": [
+   "路径必须**向下连续**，所以用前缀和差，不是任意两点。",
+   "回溯时 `merge(sum, -1)` 撤销登记，兄弟子树不能互相污染。",
+   "用 long：值和可能超 int。"
+  ],
+  "boundary": "空树 0；负数让和可增可减，不能剪枝；路径可以从任意节点开始。",
+  "anno": {
+   "walk": [
+    "路径不必从根开始 → 对每个节点问「以它结尾的向下路径里和为 target 的有几条」。",
+    "前缀和：从根到当前节点的路径和 pre，答案增量 = 历史前缀中 pre - target 的出现次数。",
+    "DFS 进入时 cnt[pre]++、退出时 cnt[pre]--（回溯），保证计数只含「当前链上的祖先」。"
+   ],
+   "why": "O(n) 时间 O(h) 空间，最优。",
+   "anchors": [
+    [
+     "pre.put(0L, 1);",
+     "空前缀种子；用 Long 防溢出。"
+    ],
+    [
+     "int count = pre.getOrDefault(sum - target, 0);",
+     "查「祖先前缀 = 当前和 - target」的条数。"
+    ],
+    [
+     "pre.merge(sum, 1, Integer::sum);",
+     "进入节点登记当前前缀和。"
+    ],
+    [
+     "pre.merge(sum, -1, Integer::sum);",
+     "退出撤销：兄弟子树不能看到这条链的前缀。"
+    ]
+   ],
+   "pit": "前缀和用 long：值域 ±1e9 累加会溢出 int。"
+  }
+ },
+ "994": {
+  "speed": {
+   "code": "class Solution {\n    public int orangesRotting(int[][] grid) {\n        Deque<int[]> q = new ArrayDeque<>();\n        int fresh = 0;\n        for (int i = 0; i < grid.length; i++) {\n            for (int j = 0; j < grid[0].length; j++) {\n                if (grid[i][j] == 2) q.offer(new int[]{i, j});\n                else if (grid[i][j] == 1) fresh++;\n            }\n        }\n        int minutes = 0;\n        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n        while (!q.isEmpty() && fresh > 0) {\n            minutes++;\n            for (int n = q.size(); n > 0; n--) {\n                int[] cur = q.poll();\n                for (int[] d : dirs) {\n                    int x = cur[0] + d[0], y = cur[1] + d[1];\n                    if (x < 0 || y < 0 || x >= grid.length || y >= grid[0].length || grid[x][y] != 1) continue;\n                    grid[x][y] = 2;\n                    fresh--;\n                    q.offer(new int[]{x, y});\n                }\n            }\n        }\n        return fresh == 0 ? minutes : -1;\n    }\n}",
+   "note": "多源 BFS：所有烂橘子同时入队当第 0 层，每扩散一轮分钟 +1；最后还有新鲜橘子就 -1。",
+   "cx": "时间 `O(mn)`，空间 `O(mn)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().orangesRotting(new int[][]{{2,1,1},{1,1,0},{0,1,1}})",
+    "want": "4",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().orangesRotting(new int[][]{{2,1,1},{0,1,1},{1,0,1}})",
+    "want": "-1",
+    "show": "示例2 有孤岛"
+   },
+   {
+    "expr": "new Solution().orangesRotting(new int[][]{{0,2}})",
+    "want": "0",
+    "show": "无新鲜"
+   },
+   {
+    "expr": "new Solution().orangesRotting(new int[][]{{1}})",
+    "want": "-1",
+    "show": "只有新鲜"
+   },
+   {
+    "expr": "new Solution().orangesRotting(new int[][]{{2},{1}})",
+    "want": "1",
+    "show": "一轮"
+   }
+  ],
+  "memo": [
+   "循环条件带 `fresh > 0`：没有新鲜橘子就不必再扩散，分钟不多算。",
+   "分层用 `for (n = q.size(); n > 0; n--)`，一轮 = 一分钟。",
+   "返回前判 `fresh == 0`，否则 -1。"
+  ],
+  "boundary": "全 0 或全 2 返回 0；孤立新鲜橘子返回 -1；0 是墙，不扩散。",
+  "anno": {
+   "walk": [
+    "腐烂是「同时、按层」扩散的 → 多源 BFS：所有初始烂橘子一起入队当第 0 层。",
+    "每轮把队列里当前层全部弹出、感染四邻的新鲜橘子入队，轮数 +1。",
+    "用 fresh 计数剩余新鲜橘子：感染一个减一个，减到 0 立刻返回当前分钟，不用扫全图判残留。",
+    "队列空但 fresh > 0 说明有孤立新鲜橘子，返回 -1。"
+   ],
+   "why": "每格入队一次，O(mn) 最优。",
+   "anchors": [
+    [
+     "if (grid[i][j] == 2) q.offer(new int[]{i, j});",
+     "多源：所有初始烂橘子一起入队当第 0 层。"
+    ],
+    [
+     "while (!q.isEmpty() && fresh > 0) {",
+     "fresh 提前到 0 就停，不用等队列排空。"
+    ],
+    [
+     "for (int n = q.size(); n > 0; n--) {",
+     "层序模板：n 快照本层大小，minutes 与轮数对齐。"
+    ],
+    [
+     "grid[x][y] = 2;",
+     "感染即标记，省 visited 数组。"
+    ],
+    [
+     "return fresh == 0 ? minutes : -1;",
+     "收尾判残留：有孤立新鲜橘子返回 -1。"
+    ]
+   ],
+   "pit": "minutes 的自增位置在层循环开头还是结尾要和返回口径一致；本写法是「扩散一轮 +1，fresh 清零时返回」。"
+  }
+ },
+ "554": {
+  "speed": {
+   "code": "class Solution {\n    public int leastBricks(List<List<Integer>> wall) {\n        Map<Integer, Integer> gaps = new HashMap<>();\n        int best = 0;\n        for (List<Integer> row : wall) {\n            int pos = 0;\n            for (int i = 0; i < row.size() - 1; i++) {\n                pos += row.get(i);\n                best = Math.max(best, gaps.merge(pos, 1, Integer::sum));\n            }\n        }\n        return wall.size() - best;\n    }\n}",
+   "note": "统计每行「砖缝」出现在哪些横坐标；缝最多的那一列，穿过的砖最少 = 行数 − 最多缝数。",
+   "cx": "时间 `O(总砖数)`，空间 `O(宽度)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().leastBricks(java.util.Arrays.asList(java.util.Arrays.asList(1,2,2,1), java.util.Arrays.asList(3,1,2), java.util.Arrays.asList(1,3,2), java.util.Arrays.asList(2,4), java.util.Arrays.asList(3,1,2), java.util.Arrays.asList(1,3,1,1)))",
+    "want": "2",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().leastBricks(java.util.Arrays.asList(java.util.Arrays.asList(1), java.util.Arrays.asList(1), java.util.Arrays.asList(1)))",
+    "want": "3",
+    "show": "每行一块"
+   },
+   {
+    "expr": "new Solution().leastBricks(java.util.Arrays.asList(java.util.Arrays.asList(1,1), java.util.Arrays.asList(1,1)))",
+    "want": "0",
+    "show": "缝全对齐"
+   }
+  ],
+  "memo": [
+   "只统计到 `row.size()-1`：行末的边不算缝。",
+   "答案是「行数 − 最大缝数」，不是缝数本身。",
+   "缝坐标用累加和，不是砖的个数。"
+  ],
+  "boundary": "每行只有一块砖时没有缝，答案 = 行数；缝全对齐时答案 0。",
+  "anno": {
+   "walk": [
+    "竖线穿砖最少 ⇔ 经过的**砖缝**最多。",
+    "对每行累加砖宽得到缝的位置（不含最后一块的右边界），用哈希计数。",
+    "答案 = 行数 - 最大缝计数；没有缝（每行一块砖）时答案 = 行数。"
+   ],
+   "why": "O(总砖数) 最优。",
+   "anchors": [
+    [
+     "for (int i = 0; i < row.size() - 1; i++) {",
+     "只累加到倒数第二块：最右边界不算缝。"
+    ],
+    [
+     "pos += row.get(i);",
+     "缝位置是砖宽前缀和（long 防溢出靠 pos 声明）。"
+    ],
+    [
+     "best = Math.max(best, gaps.merge(pos, 1, Integer::sum));",
+     "merge 返回新计数，顺手更新最大缝数。"
+    ],
+    [
+     "return wall.size() - best;",
+     "穿砖数 = 行数 - 最多缝数；无缝时 best=0 即全穿。"
+    ]
+   ],
+   "pit": "用 long 累加位置：砖宽可达 2^31-1。"
+  }
+ },
+ "227": {
+  "speed": {
+   "code": "class Solution {\n    public int calculate(String s) {\n        Deque<Integer> stack = new ArrayDeque<>();\n        int num = 0;\n        char op = '+';\n        for (int i = 0; i < s.length(); i++) {\n            char c = s.charAt(i);\n            if (Character.isDigit(c)) num = num * 10 + (c - '0');\n            if ((!Character.isDigit(c) && c != ' ') || i == s.length() - 1) {\n                if (op == '+') stack.push(num);\n                else if (op == '-') stack.push(-num);\n                else if (op == '*') stack.push(stack.pop() * num);\n                else stack.push(stack.pop() / num);\n                op = c;\n                num = 0;\n            }\n        }\n        int sum = 0;\n        for (int x : stack) sum += x;\n        return sum;\n    }\n}",
+   "note": "记上一个运算符：遇 `+ -` 把数（带符号）压栈，遇 `* /` 立刻和栈顶算完再压；最后全栈求和。",
+   "cx": "时间 `O(n)`，空间 `O(n)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().calculate(\"3+2*2\")",
+    "want": "7",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().calculate(\" 3/2 \")",
+    "want": "1",
+    "show": "示例2 整除"
+   },
+   {
+    "expr": "new Solution().calculate(\" 3+5 / 2 \")",
+    "want": "5",
+    "show": "示例3"
+   },
+   {
+    "expr": "new Solution().calculate(\"1-1+1\")",
+    "want": "1",
+    "show": "连续加减"
+   },
+   {
+    "expr": "new Solution().calculate(\"42\")",
+    "want": "42",
+    "show": "纯数字"
+   },
+   {
+    "expr": "new Solution().calculate(\"14-3/2\")",
+    "want": "13",
+    "show": "除法截断"
+   }
+  ],
+  "memo": [
+   "结算时机是「遇到运算符或到末尾」，末尾那次不能漏。",
+   "`op` 存的是**上一个**运算符，当前字符负责触发结算并接任新 op。",
+   "除法是向零截断的整数除法，Java 默认行为正好。"
+  ],
+  "boundary": "无括号、无负号开头；空格跳过；多位数逐位累加。",
+  "anno": {
+   "walk": [
+    "只有 + - * / 且无括号 → 优先级只有两级，栈存「待加的项」。",
+    "记上一个符号 pre；读完一个数 num：pre 是 + 就压 num、- 压 -num、* / 立刻和栈顶结算再压回。",
+    "最后把栈全加起来。"
+   ],
+   "why": "O(n) 最优。",
+   "anchors": [
+    [
+     "if (Character.isDigit(c)) num = num * 10 + (c - '0');",
+     "多位数累积。"
+    ],
+    [
+     "if ((!Character.isDigit(c) && c != ' ') || i == s.length() - 1) {",
+     "结算时机：数字结束（遇运算符或到末尾）。"
+    ],
+    [
+     "else if (op == '*') stack.push(stack.pop() * num);",
+     "乘除立刻和栈顶结算，栈里只留加减项。"
+    ],
+    [
+     "op = c;",
+     "更新符号供下一个数使用。"
+    ],
+    [
+     "for (int x : stack) sum += x;",
+     "最后把栈全加起来。"
+    ]
+   ],
+   "pit": "除法向零取整：Java 整数除法天然如此，负数也符合题意。"
+  }
+ },
+ "316": {
+  "speed": {
+   "code": "class Solution {\n    public String removeDuplicateLetters(String s) {\n        int[] left = new int[26];\n        for (char c : s.toCharArray()) left[c - 'a']++;\n        boolean[] inStack = new boolean[26];\n        Deque<Character> stack = new ArrayDeque<>();\n        for (char c : s.toCharArray()) {\n            left[c - 'a']--;\n            if (inStack[c - 'a']) continue;\n            while (!stack.isEmpty() && stack.peek() > c && left[stack.peek() - 'a'] > 0) {\n                inStack[stack.pop() - 'a'] = false;\n            }\n            stack.push(c);\n            inStack[c - 'a'] = true;\n        }\n        StringBuilder sb = new StringBuilder();\n        while (!stack.isEmpty()) sb.append(stack.pollLast());\n        return sb.toString();\n    }\n}",
+   "note": "单调栈 + 「后面还有」判断：栈顶比当前大且后面还会出现，就弹掉换更小的上来；最后从栈底往栈顶读。",
+   "cx": "时间 `O(n)`，空间 `O(1)`（26）"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().removeDuplicateLetters(\"bcabc\")",
+    "want": "abc",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().removeDuplicateLetters(\"cbacdcbc\")",
+    "want": "acdb",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().removeDuplicateLetters(\"a\")",
+    "want": "a",
+    "show": "单字符"
+   },
+   {
+    "expr": "new Solution().removeDuplicateLetters(\"abacb\")",
+    "want": "abc",
+    "show": "已有序"
+   }
+  ],
+  "memo": [
+   "弹栈两个条件缺一不可：`栈顶 > 当前` 且 `left[栈顶] > 0`（后面还有）。",
+   "已在栈里的字符直接 skip，但要先 `left--`。",
+   "栈是反的，出栈拼串正好是正序。"
+  ],
+  "boundary": "每个字母恰好保留一次；结果字典序最小；已升序的串原样返回。",
+  "anno": {
+   "walk": [
+    "字典序最小 + 每个字母一次 + 保相对顺序 → 单调栈 + 两个辅助数组。",
+    "remain[c] 记 c 后面还剩几个（还有就敢弹栈）；inStack[c] 记是否已在栈里（在就跳过）。",
+    "新字符比栈顶小且栈顶后面还有 → 弹栈顶（字典序更优）；入栈并标记。"
+   ],
+   "why": "O(n) 最优。",
+   "anchors": [
+    [
+     "left[c - 'a']--;",
+     "先扣剩余计数：后面还有几个 c，决定栈顶敢不敢弹。"
+    ],
+    [
+     "if (inStack[c - 'a']) continue;",
+     "已在栈里的字符跳过（保相对顺序、防重复）。"
+    ],
+    [
+     "while (!stack.isEmpty() && stack.peek() > c && left[stack.peek() - 'a'] > 0) {",
+     "弹栈三条件：栈顶更大 + 后面还有得补。"
+    ],
+    [
+     "inStack[stack.pop() - 'a'] = false;",
+     "弹栈同时复位标记。"
+    ]
+   ],
+   "pit": "弹栈时忘记 remain-- 或 inStack 复位都会错；三个状态要同步维护。"
+  }
+ },
+ "1004": {
+  "speed": {
+   "code": "class Solution {\n    public int longestOnes(int[] nums, int k) {\n        int left = 0, best = 0, zeros = 0;\n        for (int right = 0; right < nums.length; right++) {\n            if (nums[right] == 0) zeros++;\n            while (zeros > k) {\n                if (nums[left] == 0) zeros--;\n                left++;\n            }\n            best = Math.max(best, right - left + 1);\n        }\n        return best;\n    }\n}",
+   "note": "滑动窗口数 0 的个数：超过 k 就收左边界；窗口长度即答案。",
+   "cx": "时间 `O(n)`，空间 `O(1)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().longestOnes(new int[]{1,1,1,0,0,0,1,1,1,1,0}, 2)",
+    "want": "6",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().longestOnes(new int[]{0,0,1,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,1}, 3)",
+    "want": "10",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().longestOnes(new int[]{0,0,0}, 0)",
+    "want": "0",
+    "show": "k=0 全0"
+   },
+   {
+    "expr": "new Solution().longestOnes(new int[]{1,1,1}, 0)",
+    "want": "3",
+    "show": "无0"
+   },
+   {
+    "expr": "new Solution().longestOnes(new int[]{0}, 1)",
+    "want": "1",
+    "show": "翻一个0"
+   }
+  ],
+  "memo": [
+   "窗口内 0 的个数 ≤ k，不是「恰好 k」。",
+   "收缩用 while：可能一次要退多步。",
+   "k ≥ 0 的个数时答案就是全长。"
+  ],
+  "boundary": "k=0 退化成最长连续 1；全 0 且 k=0 返回 0。",
+  "anno": {
+   "walk": [
+    "最多翻 k 个 0 = 窗口内最多含 k 个 0 的最长窗口 → 可变长滑窗。",
+    "右指针吃 0 时 zeros++；zeros > k 就左指针吐到 zeros ≤ k。",
+    "每步用窗口长度更新答案。"
+   ],
+   "why": "O(n) 最优。",
+   "anchors": [
+    [
+     "if (nums[right] == 0) zeros++;",
+     "进窗计数窗口内 0 的个数。"
+    ],
+    [
+     "while (zeros > k) {",
+     "超标收缩：吐出左端，是 0 就 zeros--。"
+    ],
+    [
+     "best = Math.max(best, right - left + 1);",
+     "窗口始终合法才更新答案。"
+    ]
+   ],
+   "pit": "和 424（替换后最长重复字符）同模板：把「0 的个数」换成「非众数字符个数」。"
+  }
+ },
+ "415": {
+  "speed": {
+   "code": "class Solution {\n    public String addStrings(String num1, String num2) {\n        StringBuilder sb = new StringBuilder();\n        int i = num1.length() - 1, j = num2.length() - 1, carry = 0;\n        while (i >= 0 || j >= 0 || carry != 0) {\n            int sum = carry;\n            if (i >= 0) sum += num1.charAt(i--) - '0';\n            if (j >= 0) sum += num2.charAt(j--) - '0';\n            sb.append(sum % 10);\n            carry = sum / 10;\n        }\n        return sb.reverse().toString();\n    }\n}",
+   "note": "字符串版竖式加法：从末位往前加，结果倒着拼，最后 reverse。",
+   "cx": "时间 `O(max(m,n))`，空间 `O(1)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().addStrings(\"11\", \"123\")",
+    "want": "134",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().addStrings(\"456\", \"77\")",
+    "want": "533",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().addStrings(\"0\", \"0\")",
+    "want": "0",
+    "show": "0+0"
+   },
+   {
+    "expr": "new Solution().addStrings(\"9\", \"99\")",
+    "want": "108",
+    "show": "进位变长"
+   },
+   {
+    "expr": "new Solution().addStrings(\"999\", \"1\")",
+    "want": "1000",
+    "show": "连续进位"
+   }
+  ],
+  "memo": [
+   "字符转数字用 `c - '0'`，别用 `Character.getNumericValue`（慢且易混）。",
+   "循环条件带 `carry != 0`，末位进位才不丢。",
+   "append 的是数字字符，reverse 一次就够。"
+  ],
+  "boundary": "无前导零（除 0 本身）；长度差很多时短的先走完。",
+  "anno": {
+   "walk": [
+    "大数加法 = 竖式：从末位往前逐位加，carry 带进位。",
+    "双指针 i、j 从两串末尾往前走，短的先走完补 0。",
+    "结果倒着 append，最后 reverse。"
+   ],
+   "why": "O(max(m,n)) 最优。",
+   "anchors": [
+    [
+     "while (i >= 0 || j >= 0 || carry != 0) {",
+     "carry 带出循环：最高位进位不丢。"
+    ],
+    [
+     "if (i >= 0) sum += num1.charAt(i--) - '0';",
+     "字符转数字 c - '0'；短串走完自动补 0。"
+    ],
+    [
+     "sb.append(sum % 10);",
+     "当前位倒序入结果。"
+    ],
+    [
+     "return sb.reverse().toString();",
+     "一次 reverse 成正序。"
+    ]
+   ],
+   "pit": "字符转数字用 c - '0'；不要 parseInt 整串（会溢出）。"
+  }
+ },
+ "679": {
+  "speed": {
+   "code": "class Solution {\n    public boolean judgePoint24(int[] cards) {\n        List<Double> nums = new ArrayList<>();\n        for (int c : cards) nums.add((double) c);\n        return dfs(nums);\n    }\n\n    private boolean dfs(List<Double> nums) {\n        if (nums.size() == 1) return Math.abs(nums.get(0) - 24) < 1e-6;\n        for (int i = 0; i < nums.size(); i++) {\n            for (int j = 0; j < nums.size(); j++) {\n                if (i == j) continue;\n                List<Double> next = new ArrayList<>();\n                for (int k = 0; k < nums.size(); k++) if (k != i && k != j) next.add(nums.get(k));\n                double a = nums.get(i), b = nums.get(j);\n                for (double r : new double[]{a + b, a - b, a * b, b == 0 ? -1 : a / b}) {\n                    if (r == -1 && b == 0) continue;\n                    next.add(r);\n                    if (dfs(next)) return true;\n                    next.remove(next.size() - 1);\n                }\n            }\n        }\n        return false;\n    }\n}",
+   "note": "任取两个数做四则运算合成一个，递归到剩一个数看是否等于 24；浮点比较用 1e-6 容差。",
+   "cx": "时间常数级（4 张牌固定），空间 `O(1)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().judgePoint24(new int[]{4,1,8,7})",
+    "want": "true",
+    "show": "示例1 (8-4)*(7-1)"
+   },
+   {
+    "expr": "new Solution().judgePoint24(new int[]{1,2,1,2})",
+    "want": "false",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().judgePoint24(new int[]{3,3,8,8})",
+    "want": "true",
+    "show": "8/(3-8/3)"
+   },
+   {
+    "expr": "new Solution().judgePoint24(new int[]{1,1,1,1})",
+    "want": "false",
+    "show": "全1"
+   }
+  ],
+  "memo": [
+   "除法前判 `b == 0`；浮点相等用 `abs(x-24) < 1e-6`。",
+   "取有序对 (i,j)：减法和除法不满足交换律，两个方向都要试。",
+   "3,3,8,8 必须靠分数中间值，别提前取整。"
+  ],
+  "boundary": "只有 4 个数，搜索空间很小；无解要穷尽所有组合才返回 false。",
+  "anno": {
+   "walk": [
+    "4 个数 3 个运算符 = 全枚举：每轮从列表挑两个数、用六种运算合成一个数放回，递归到剩 1 个数判 ≈24。",
+    "实数除法：除数非 0 才做；判等用 1e-6 容差。",
+    "减法除法不交换，所以 (a-b)、(b-a) 都要试。"
+   ],
+   "why": "状态数常数级（4 个数全排列组合），O(1)。",
+   "anchors": [
+    [
+     "if (nums.size() == 1) return Math.abs(nums.get(0) - 24) < 1e-6;",
+     "剩一个数时浮点容差判等。"
+    ],
+    [
+     "for (double r : new double[]{a + b, a - b, a * b, b == 0 ? -1 : a / b}) {",
+     "六种结果里 b==0 的除法用 -1 占位。"
+    ],
+    [
+     "if (r == -1 && b == 0) continue;",
+     "除零保护：跳过占位值。"
+    ],
+    [
+     "next.add(r);",
+     "合成数连同剩余数进入下一层递归。"
+    ]
+   ],
+   "pit": "用 double 全程计算；整数除法会漏掉 8/(3-8/3) 这类解。"
+  }
+ },
+ "134": {
+  "speed": {
+   "code": "class Solution {\n    public int canCompleteCircuit(int[] gas, int[] cost) {\n        int total = 0, tank = 0, start = 0;\n        for (int i = 0; i < gas.length; i++) {\n            int diff = gas[i] - cost[i];\n            total += diff;\n            tank += diff;\n            if (tank < 0) {\n                start = i + 1;\n                tank = 0;\n            }\n        }\n        return total >= 0 ? start : -1;\n    }\n}",
+   "note": "一趟扫描：油箱为负说明起点到 i 之间任何点都当不了起点，起点直接跳到 i+1；总油量够才有解。",
+   "cx": "时间 `O(n)`，空间 `O(1)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().canCompleteCircuit(new int[]{1,2,3,4,5}, new int[]{3,4,5,1,2})",
+    "want": "3",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().canCompleteCircuit(new int[]{2,3,4}, new int[]{3,4,3})",
+    "want": "-1",
+    "show": "示例2 总量不够"
+   },
+   {
+    "expr": "new Solution().canCompleteCircuit(new int[]{5}, new int[]{4})",
+    "want": "0",
+    "show": "单站"
+   },
+   {
+    "expr": "new Solution().canCompleteCircuit(new int[]{3}, new int[]{3})",
+    "want": "0",
+    "show": "刚好够"
+   },
+   {
+    "expr": "new Solution().canCompleteCircuit(new int[]{2,0,1,2,3,4,0}, new int[]{0,1,0,0,0,0,1})",
+    "want": "0",
+    "show": "多段"
+   }
+  ],
+  "memo": [
+   "两个累加器：`total` 判有无解，`tank` 找起点。",
+   "`tank < 0` 时起点跳 `i+1` 并清零，不是回退。",
+   "题目保证解唯一，所以找到的 start 就是答案。"
+  ],
+  "boundary": "总量不足返回 -1；总量恰好为 0 时有解；单站 gas>=cost 即可。",
+  "anno": {
+   "walk": [
+    "总量 sum(gas-cost) < 0 必无解。",
+    "否则答案唯一：从 0 出发模拟，累计 tank；tank 变负说明起点到 i 之间任何点都当不了起点 → 起点跳到 i+1、tank 清零。",
+    "一遍扫完返回 start。"
+   ],
+   "why": "O(n) 最优。",
+   "anchors": [
+    [
+     "int diff = gas[i] - cost[i];",
+     "每站净收益。"
+    ],
+    [
+     "total += diff;",
+     "总量判可行性：< 0 必无解。"
+    ],
+    [
+     "if (tank < 0) {",
+     "tank 变负 = 当前起点到 i 整段都不可行。"
+    ],
+    [
+     "start = i + 1;",
+     "起点直接跳过整段失败区间，tank 清零重来。"
+    ],
+    [
+     "return total >= 0 ? start : -1;",
+     "total ≥ 0 时该 start 必可行（题目保证唯一）。"
+    ]
+   ],
+   "pit": "返回 start 前不用二次验证：total ≥ 0 时该 start 必可行（题目保证唯一）。"
+  }
+ },
+ "820": {
+  "speed": {
+   "code": "class Solution {\n    public int minimumLengthEncoding(String[] words) {\n        Set<String> set = new HashSet<>(Arrays.asList(words));\n        for (String w : words) {\n            for (int i = 1; i < w.length(); i++) {\n                set.remove(w.substring(i));\n            }\n        }\n        int len = 0;\n        for (String w : set) len += w.length() + 1;\n        return len;\n    }\n}",
+   "note": "把每个词的所有真后缀从集合里删掉；剩下的词互不为后缀，各占 `长度+1`（含 #）。",
+   "cx": "时间 `O(Σ len²)`，空间 `O(Σ len)`"
+  },
+  "opt": {
+   "code": "class Solution {\n    public int minimumLengthEncoding(String[] words) {\n        TrieNode root = new TrieNode();\n        Map<TrieNode, Integer> leaves = new HashMap<>();\n        for (int idx = 0; idx < words.length; idx++) {\n            TrieNode node = root;\n            String w = words[idx];\n            for (int i = w.length() - 1; i >= 0; i--) {\n                int c = w.charAt(i) - 'a';\n                if (node.children[c] == null) node.children[c] = new TrieNode();\n                node = node.children[c];\n            }\n            leaves.put(node, idx);\n        }\n        int len = 0;\n        for (Map.Entry<TrieNode, Integer> e : leaves.entrySet()) {\n            if (isLeaf(e.getKey())) len += words[e.getValue()].length() + 1;\n        }\n        return len;\n    }\n\n    private boolean isLeaf(TrieNode n) {\n        for (TrieNode c : n.children) if (c != null) return false;\n        return true;\n    }\n\n    static class TrieNode {\n        TrieNode[] children = new TrieNode[26];\n    }\n}",
+   "note": "反着插进字典树：一个词是另一个词的后缀 ⇔ 它的节点在路径上；只统计叶子节点对应的词。",
+   "cx": "时间 `O(Σ len)`，空间 `O(Σ len × 26)`"
+  },
+  "tests": [
+   {
+    "expr": "new Solution().minimumLengthEncoding(new String[]{\"time\",\"me\",\"bell\"})",
+    "want": "10",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().minimumLengthEncoding(new String[]{\"t\"})",
+    "want": "2",
+    "show": "单词"
+   },
+   {
+    "expr": "new Solution().minimumLengthEncoding(new String[]{\"me\",\"time\"})",
+    "want": "5",
+    "show": "顺序颠倒也要去"
+   },
+   {
+    "expr": "new Solution().minimumLengthEncoding(new String[]{\"a\",\"a\"})",
+    "want": "2",
+    "show": "重复词"
+   }
+  ],
+  "memo": [
+   "删的是**真后缀**（从 i=1 开始），不是前缀。",
+   "答案每个词加 1 是给 `#` 留位。",
+   "重复词靠 Set 自动去重。"
+  ],
+  "boundary": "互为后缀只留长的；完全相同的词只算一次。",
+  "anno": {
+   "walk": [
+    "一个词是另一个词的后缀 → 它可以寄生在对方编码里，不占长度。",
+    "反着插字典树：词 A 是词 B 的后缀 ⇔ A 的反插路径是 B 反插路径的前缀。",
+    "每个词的终点节点记进 leaves；终点是**叶子**（无孩子）说明它不是任何词的后缀，要占 len+1。",
+    "把所有叶子词的长度 + 1 累加即答案。",
+    "（速记版用 Set 删真后缀，len ≤ 7 时更快写完；本页注解最优版。）"
+   ],
+   "why": "speed 版 O(Σ len²) 在 len ≤ 7 时极快；trie 版 O(Σ len) 理论最优。",
+   "anchors": [
+    [
+     "for (int i = w.length() - 1; i >= 0; i--) {",
+     "反着插：后缀关系变成前缀关系。"
+    ],
+    [
+     "leaves.put(node, idx);",
+     "记录每个词的终点节点 → 词下标。"
+    ],
+    [
+     "if (isLeaf(e.getKey())) len += words[e.getValue()].length() + 1;",
+     "终点是叶子 ⇒ 该词不是任何词的后缀，占 len+1（含 #）。"
+    ]
+   ],
+   "pit": "重复词靠 Set 自动去重；`[\"me\",\"time\"]` 顺序颠倒结果不变。"
+  }
+ },
+ "735": {
+  "speed": {
+   "code": "class Solution {\n    public int[] asteroidCollision(int[] asteroids) {\n        Deque<Integer> stack = new ArrayDeque<>();\n        for (int a : asteroids) {\n            boolean alive = true;\n            while (alive && a < 0 && !stack.isEmpty() && stack.peek() > 0) {\n                int top = stack.peek();\n                if (top < -a) {\n                    stack.pop();\n                } else if (top == -a) {\n                    stack.pop();\n                    alive = false;\n                } else {\n                    alive = false;\n                }\n            }\n            if (alive) stack.push(a);\n        }\n        int[] res = new int[stack.size()];\n        for (int i = res.length - 1; i >= 0; i--) res[i] = stack.pop();\n        return res;\n    }\n}",
+   "note": "栈存存活行星；只有「栈顶向右 + 新来向左」才撞：小的炸、相等同归于尽、大的留下。",
+   "cx": "时间 `O(n)`，空间 `O(n)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().asteroidCollision(new int[]{5,10,-5})",
+    "want": "[5, 10]",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().asteroidCollision(new int[]{8,-8})",
+    "want": "[]",
+    "show": "示例2 同归于尽"
+   },
+   {
+    "expr": "new Solution().asteroidCollision(new int[]{10,2,-5})",
+    "want": "[10]",
+    "show": "示例3"
+   },
+   {
+    "expr": "new Solution().asteroidCollision(new int[]{-2,-1,1,2})",
+    "want": "[-2, -1, 1, 2]",
+    "show": "背向不撞"
+   },
+   {
+    "expr": "new Solution().asteroidCollision(new int[]{-2,-2,1,-2})",
+    "want": "[-2, -2, -2]",
+    "show": "连续撞"
+   }
+  ],
+  "memo": [
+   "相撞条件三个：`a<0 && 栈顶>0`，同向或背向都不撞。",
+   "相等时两边都死：弹栈且新来的也不入栈。",
+   "出栈是反的，从后往前填 res。"
+  ],
+  "boundary": "全负或全正原样返回；背向（左负右正）永不撞。",
+  "anno": {
+   "walk": [
+    "只有「栈顶向右、新来的向左」才碰撞 → 栈模拟。",
+    "新行星为负且栈顶为正：比大小，小的炸；相等双炸；新来的炸了栈顶就继续和下一个栈顶比。",
+    "新行星活下来才入栈。"
+   ],
+   "why": "每个行星入栈出栈各一次，O(n) 最优。",
+   "anchors": [
+    [
+     "while (alive && a < 0 && !stack.isEmpty() && stack.peek() > 0) {",
+     "碰撞判据唯一一行：栈顶向右、新来的向左。"
+    ],
+    [
+     "if (top < -a) {",
+     "栈顶小：栈顶炸，继续和下一个栈顶比。"
+    ],
+    [
+     "} else if (top == -a) {",
+     "相等：双炸。"
+    ],
+    [
+     "if (alive) stack.push(a);",
+     "新行星幸存才入栈。"
+    ]
+   ],
+   "pit": "同向（都正或都负）永不撞；左负右正背道而驰也不撞。"
+  }
+ },
+ "329": {
+  "speed": {
+   "code": "class Solution {\n    public int longestIncreasingPath(int[][] matrix) {\n        int m = matrix.length, n = matrix[0].length;\n        int[][] memo = new int[m][n];\n        int best = 0;\n        for (int i = 0; i < m; i++) {\n            for (int j = 0; j < n; j++) {\n                best = Math.max(best, dfs(matrix, memo, i, j));\n            }\n        }\n        return best;\n    }\n\n    private int dfs(int[][] g, int[][] memo, int i, int j) {\n        if (memo[i][j] != 0) return memo[i][j];\n        int best = 1;\n        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n        for (int[] d : dirs) {\n            int x = i + d[0], y = j + d[1];\n            if (x < 0 || y < 0 || x >= g.length || y >= g[0].length || g[x][y] <= g[i][j]) continue;\n            best = Math.max(best, 1 + dfs(g, memo, x, y));\n        }\n        memo[i][j] = best;\n        return best;\n    }\n}",
+   "note": "记忆化 DFS：`memo[i][j]` = 从该格出发的最长严格递增路径；严格递增保证无环，不用 visited。",
+   "cx": "时间 `O(mn)`（每格算一次），空间 `O(mn)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().longestIncreasingPath(new int[][]{{9,9,4},{6,6,8},{2,1,1}})",
+    "want": "4",
+    "show": "示例1 1-2-6-9"
+   },
+   {
+    "expr": "new Solution().longestIncreasingPath(new int[][]{{3,4,5},{3,2,6},{2,2,1}})",
+    "want": "4",
+    "show": "示例2 3-4-5-6"
+   },
+   {
+    "expr": "new Solution().longestIncreasingPath(new int[][]{{1}})",
+    "want": "1",
+    "show": "单格"
+   },
+   {
+    "expr": "new Solution().longestIncreasingPath(new int[][]{{2,2},{2,2}})",
+    "want": "1",
+    "show": "全等"
+   }
+  ],
+  "memo": [
+   "严格递增 ⇒ 无环 ⇒ 不需要 visited 回溯。",
+   "`memo` 初值 0 正好当「未算过」，因为答案至少是 1。",
+   "四方向里只走比当前**大**的邻居。"
+  ],
+  "boundary": "全等矩阵答案 1；单格 1；路径不能斜走。",
+  "anno": {
+   "walk": [
+    "严格递增 ⇒ 不可能走回自己 ⇒ 无环 ⇒ 记忆化 DFS 不需要 visited。",
+    "memo[i][j] = 从该格出发的最长递增路径；四邻比它大的里取 max + 1。",
+    "答案是所有格的最大值。"
+   ],
+   "why": "每格算一次，O(mn) 最优。",
+   "anchors": [
+    [
+     "if (memo[i][j] != 0) return memo[i][j];",
+     "记忆化命中直接返回；初值 0 当「未算」（合法答案 ≥ 1）。"
+    ],
+    [
+     "if (x < 0 || y < 0 || x >= g.length || y >= g[0].length || g[x][y] <= g[i][j]) continue;",
+     "越界 + 非严格递增两个条件一行剪掉。"
+    ],
+    [
+     "best = Math.max(best, 1 + dfs(g, memo, x, y));",
+     "四邻取最大 + 1。"
+    ],
+    [
+     "memo[i][j] = best;",
+     "存结果；严格递增 ⇒ 无环 ⇒ 不需要 visited。"
+    ]
+   ],
+   "pit": "memo 初值 0 即可当「未算」：合法答案 ≥ 1。"
+  }
+ },
+ "373": {
+  "speed": {
+   "code": "class Solution {\n    public List<List<Integer>> kSmallestPairs(int[] nums1, int[] nums2, int k) {\n        List<List<Integer>> res = new ArrayList<>();\n        PriorityQueue<int[]> pq = new PriorityQueue<>(\n                (a, b) -> (nums1[a[0]] + nums2[a[1]]) - (nums1[b[0]] + nums2[b[1]]));\n        int m = Math.min(nums1.length, k);\n        for (int i = 0; i < m; i++) pq.offer(new int[]{i, 0});\n        while (k-- > 0 && !pq.isEmpty()) {\n            int[] cur = pq.poll();\n            res.add(Arrays.asList(nums1[cur[0]], nums2[cur[1]]));\n            if (cur[1] + 1 < nums2.length) pq.offer(new int[]{cur[0], cur[1] + 1});\n        }\n        return res;\n    }\n}",
+   "note": "把每行的第一个配对 `(i,0)` 入堆；弹出 `(i,j)` 后只补 `(i,j+1)`，保证不漏不重。",
+   "cx": "时间 `O(k log min(m,k))`，空间 `O(min(m,k))`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().kSmallestPairs(new int[]{1,7,11}, new int[]{2,4,6}, 3)",
+    "want": "[[1, 2], [1, 4], [1, 6]]",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().kSmallestPairs(new int[]{1,1,2}, new int[]{1,2,3}, 2)",
+    "want": "[[1, 1], [1, 1]]",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().kSmallestPairs(new int[]{1,2}, new int[]{3}, 3)",
+    "want": "[[1, 3], [2, 3]]",
+    "show": "k 大于组合数"
+   },
+   {
+    "expr": "new Solution().kSmallestPairs(new int[]{1}, new int[]{1}, 1)",
+    "want": "[[1, 1]]",
+    "show": "单对"
+   }
+  ],
+  "memo": [
+   "初始只入 `(i,0)`，i 取 `min(m,k)` 个，别全入堆。",
+   "弹出后只向右补一列 `(i,j+1)`，这是不漏不重的关键。",
+   "k 可能超过总对数，循环要判 `!pq.isEmpty()`。"
+  ],
+  "boundary": "k 大于 m×n 时返回全部；两数组已升序是前提。",
+  "anno": {
+   "walk": [
+    "两数组升序 → 和最小的对一定从 (i,0) 起步；用最小堆多路归并。",
+    "初始把 (nums1[i], nums2[0]) 对 i < min(k, m) 入堆。",
+    "每次弹最小对入答案，并把同一 i 的 j+1 入堆（保证不漏不重）。"
+   ],
+   "why": "O(k log min(k,m))，是 k 对问题的标准最优。",
+   "anchors": [
+    [
+     "int m = Math.min(nums1.length, k);",
+     "只入前 min(k, m) 行：更靠后的行进不了前 k 小。"
+    ],
+    [
+     "for (int i = 0; i < m; i++) pq.offer(new int[]{i, 0});",
+     "堆存下标对 (i, 0)，比较器按和排。"
+    ],
+    [
+     "if (cur[1] + 1 < nums2.length) pq.offer(new int[]{cur[0], cur[1] + 1});",
+     "弹出 (i,j) 后只推进 j+1，不漏不重。"
+    ]
+   ],
+   "pit": "堆比较器按和排：(a,b) -> (a[0]+a[1]) - (b[0]+b[1]) 注意溢出，用 Integer.compare。"
+  }
+ },
+ "518": {
+  "speed": {
+   "code": "class Solution {\n    public int change(int amount, int[] coins) {\n        int[] dp = new int[amount + 1];\n        dp[0] = 1;\n        for (int c : coins) {\n            for (int j = c; j <= amount; j++) {\n                dp[j] += dp[j - c];\n            }\n        }\n        return dp[amount];\n    }\n}",
+   "note": "组合数背包：**外层遍历硬币、内层正序遍历金额**，保证同一组合只按硬币顺序数一次。",
+   "cx": "时间 `O(硬币数 × amount)`，空间 `O(amount)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().change(5, new int[]{1,2,5})",
+    "want": "4",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().change(3, new int[]{2})",
+    "want": "0",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().change(10, new int[]{10})",
+    "want": "1",
+    "show": "示例3"
+   },
+   {
+    "expr": "new Solution().change(0, new int[]{1})",
+    "want": "1",
+    "show": "amount=0"
+   },
+   {
+    "expr": "new Solution().change(6, new int[]{1,2,3})",
+    "want": "7",
+    "show": "组合数"
+   }
+  ],
+  "memo": [
+   "外层硬币内层金额 = 组合数；反过来（外层金额）= 排列数，会多算。",
+   "内层**正序**：硬币可重复用。",
+   "`dp[0]=1`：凑 0 元有一种方式（不选）。"
+  ],
+  "boundary": "amount=0 返回 1；硬币比 amount 大时内层不执行。",
+  "anno": {
+   "walk": [
+    "组合数 = 完全背包计数：外层硬币、内层容量**正序**（可重复选）。",
+    "dp[j] += dp[j - c]：用上当前硬币的方案数累加。",
+    "dp[0] = 1 是种子。"
+   ],
+   "why": "O(amount × n) 伪多项式最优。",
+   "anchors": [
+    [
+     "dp[0] = 1;",
+     "种子：凑 0 有一种方案（什么都不拿）。"
+    ],
+    [
+     "for (int j = c; j <= amount; j++) {",
+     "内层正序 = 完全背包（可重复选）。"
+    ],
+    [
+     "dp[j] += dp[j - c];",
+     "累加转移 = 组合数；和 322 的 min 转移是镜像。"
+    ]
+   ],
+   "pit": "amount = 0 返回 1（什么都不拿是一种方案）。"
+  }
+ },
+ "410": {
+  "speed": {
+   "code": "class Solution {\n    public int splitArray(int[] nums, int k) {\n        int lo = 0, hi = 0;\n        for (int x : nums) {\n            lo = Math.max(lo, x);\n            hi += x;\n        }\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (canSplit(nums, mid, k)) hi = mid;\n            else lo = mid + 1;\n        }\n        return lo;\n    }\n\n    private boolean canSplit(int[] nums, int limit, int k) {\n        int parts = 1, cur = 0;\n        for (int x : nums) {\n            if (cur + x > limit) {\n                parts++;\n                cur = x;\n            } else {\n                cur += x;\n            }\n        }\n        return parts <= k;\n    }\n}",
+   "note": "**二分答案**：猜「每段和的上限」`limit`，贪心数一下最多能切几段；段数 ≤ k 说明 limit 还能再压小。",
+   "cx": "时间 `O(n log Σ)`，空间 `O(1)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().splitArray(new int[]{7,2,5,10,8}, 2)",
+    "want": "18",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().splitArray(new int[]{1,2,3,4,5}, 2)",
+    "want": "9",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().splitArray(new int[]{1,4,4}, 3)",
+    "want": "4",
+    "show": "示例3 k=n"
+   },
+   {
+    "expr": "new Solution().splitArray(new int[]{1}, 1)",
+    "want": "1",
+    "show": "单元素"
+   },
+   {
+    "expr": "new Solution().splitArray(new int[]{0,0,0}, 2)",
+    "want": "0",
+    "show": "全 0"
+   },
+   {
+    "expr": "new Solution().splitArray(new int[]{2,3,1,1,1,1,1}, 5)",
+    "want": "3",
+    "show": "多切几刀"
+   }
+  ],
+  "memo": [
+   "二分下界必须是 `max(nums)`（单元素自成一段），上界是 `sum(nums)`（k=1）。",
+   "贪心切段是「能塞就塞，塞不下才新开一段」，段数 `parts` 从 1 开始。",
+   "`canSplit` 判定为真时 `hi = mid`（收缩右界保留答案），为假时 `lo = mid + 1`。"
+  ],
+  "boundary": "k ≥ n 时答案就是 `max(nums)`；k=1 时答案就是总和；数组含 0 不影响贪心。",
+  "anno": {
+   "walk": [
+    "「最大值最小」= 二分答案的信号词。",
+    "猜 limit ∈ [max(nums), sum(nums)]：贪心切段数 ≤ k 说明 limit 可行，往小收；否则往大放。",
+    "贪心切段：能塞就塞，塞不下新开一段。"
+   ],
+   "why": "O(n log Σ) 最优（判定 O(n) × 二分 O(log Σ)）。",
+   "anchors": [
+    [
+     "lo = Math.max(lo, x);",
+     "下界 = max(nums)：单元素自成一段时该段和就是它。"
+    ],
+    [
+     "if (canSplit(nums, mid, k)) hi = mid;",
+     "可行 → 收右界（mid 本身可能是答案）。"
+    ],
+    [
+     "if (cur + x > limit) {",
+     "贪心判定：塞不下就新开一段。"
+    ],
+    [
+     "return parts <= k;",
+     "段数 ≤ k 即 limit 可行。"
+    ]
+   ],
+   "pit": "下界必须是 max(nums)：单元素自成一段时该段和就是它。"
+  }
+ },
+ "539": {
+  "speed": {
+   "code": "class Solution {\n    public int findMinDifference(List<String> timePoints) {\n        int n = timePoints.size();\n        int[] mins = new int[n];\n        for (int i = 0; i < n; i++) {\n            String t = timePoints.get(i);\n            mins[i] = Integer.parseInt(t.substring(0, 2)) * 60 + Integer.parseInt(t.substring(3));\n        }\n        Arrays.sort(mins);\n        int best = mins[0] + 1440 - mins[n - 1];\n        for (int i = 1; i < n; i++) {\n            best = Math.min(best, mins[i] - mins[i - 1]);\n        }\n        return best;\n    }\n}",
+   "note": "全部化成分钟数排序，最小差只可能在**相邻两项**之间；再补一条「首项 + 1440 − 末项」处理跨零点。",
+   "cx": "时间 `O(n log n)`，空间 `O(n)`"
+  },
+  "opt": {
+   "code": "class Solution {\n    public int findMinDifference(List<String> timePoints) {\n        if (timePoints.size() > 1440) return 0;\n        boolean[] seen = new boolean[1441];\n        for (String t : timePoints) {\n            int m = Integer.parseInt(t.substring(0, 2)) * 60 + Integer.parseInt(t.substring(3));\n            if (seen[m]) return 0;\n            seen[m] = true;\n        }\n        int best = Integer.MAX_VALUE, first = -1, prev = -1;\n        for (int m = 0; m <= 1440; m++) {\n            if (!seen[m]) continue;\n            if (first < 0) first = m;\n            else best = Math.min(best, m - prev);\n            prev = m;\n        }\n        return Math.min(best, first + 1440 - prev);\n    }\n}",
+   "note": "分钟只有 1440 种取值 → **鸽笼原理**：超过 1440 个时间必有重复，直接返回 0；否则用桶替代排序，扫一遍分钟轴。",
+   "cx": "时间 `O(n + 1440)`，空间 `O(1440)`"
+  },
+  "tests": [
+   {
+    "expr": "new Solution().findMinDifference(Arrays.asList(\"23:59\",\"00:00\"))",
+    "want": "1",
+    "show": "示例1 跨零点"
+   },
+   {
+    "expr": "new Solution().findMinDifference(Arrays.asList(\"00:00\",\"23:59\",\"00:00\"))",
+    "want": "0",
+    "show": "示例2 有重复"
+   },
+   {
+    "expr": "new Solution().findMinDifference(Arrays.asList(\"01:01\",\"02:02\",\"03:03\"))",
+    "want": "61",
+    "show": "等距"
+   },
+   {
+    "expr": "new Solution().findMinDifference(Arrays.asList(\"05:31\",\"22:08\",\"00:35\"))",
+    "want": "147",
+    "show": "环形最近"
+   },
+   {
+    "expr": "new Solution().findMinDifference(Arrays.asList(\"00:00\",\"00:00\"))",
+    "want": "0",
+    "show": "全同"
+   },
+   {
+    "expr": "new Solution().findMinDifference(Arrays.asList(\"12:00\",\"23:59\"))",
+    "want": "719",
+    "show": "两元素"
+   }
+  ],
+  "memo": [
+   "解析写死 `substring(0,2)*60 + substring(3)`，不要 `split` 再转（慢且啰嗦）。",
+   "**环形**这一刀必须补：`mins[0] + 1440 - mins[n-1]`，漏了 `23:59/00:00` 就答成 1439。",
+   "出现重复时间点答案必为 0，可以第一时间短路返回。"
+  ],
+  "boundary": "重复时间点返回 0；n>1440 时必有重复；`00:00` 与 `23:59` 相差 1 分钟。",
+  "anno": {
+   "walk": [
+    "分钟只有 1440 种取值 → 鸽笼：n > 1440 必有重复，直接返回 0。",
+    "否则用布尔桶代替排序：按分钟轴 0..1440 顺序扫，相邻两个命中分钟的差就是候选。",
+    "环形差 = 首个命中 + 1440 - 末个命中，与相邻差一起取 min。",
+    "（速记版是排序 + 相邻 + 环形一刀，更好背；本页注解最优版。）"
+   ],
+   "why": "排序版 O(n log n)；桶版 O(n + 1440) 理论最优。",
+   "anchors": [
+    [
+     "if (timePoints.size() > 1440) return 0;",
+     "鸽笼短路：分钟只有 1440 种取值。"
+    ],
+    [
+     "if (seen[m]) return 0;",
+     "桶里重复 = 有两个相同时间，差 0。"
+    ],
+    [
+     "else best = Math.min(best, m - prev);",
+     "桶序扫描，相邻命中分钟的差即候选。"
+    ],
+    [
+     "return Math.min(best, first + 1440 - prev);",
+     "环形一刀：首命中 + 1440 - 末命中。"
+    ]
+   ],
+   "pit": "重复时间点答案 0；排序前重复值不影响相邻差为 0。"
+  }
+ },
+ "451": {
+  "speed": {
+   "code": "class Solution {\n    public String frequencySort(String s) {\n        int[] cnt = new int[128];\n        for (char c : s.toCharArray()) cnt[c]++;\n        List<Character> chars = new ArrayList<>();\n        for (int i = 0; i < 128; i++) {\n            if (cnt[i] > 0) chars.add((char) i);\n        }\n        chars.sort((a, b) -> cnt[b] != cnt[a] ? cnt[b] - cnt[a] : a - b);\n        StringBuilder sb = new StringBuilder();\n        for (char c : chars) {\n            for (int i = 0; i < cnt[c]; i++) sb.append(c);\n        }\n        return sb.toString();\n    }\n}",
+   "note": "计数 → 把出现过的字符按**频次降序**排序 → 每个字符连写 `cnt` 次。",
+   "cx": "时间 `O(n + C log C)`，空间 `O(C)`（C=128 字符集）"
+  },
+  "opt": {
+   "code": "class Solution {\n    public String frequencySort(String s) {\n        int[] cnt = new int[128];\n        for (char c : s.toCharArray()) cnt[c]++;\n        List<Character>[] buckets = new List[s.length() + 1];\n        for (int i = 0; i < 128; i++) {\n            if (cnt[i] == 0) continue;\n            int f = cnt[i];\n            if (buckets[f] == null) buckets[f] = new ArrayList<>();\n            buckets[f].add((char) i);\n        }\n        StringBuilder sb = new StringBuilder();\n        for (int f = s.length(); f >= 1; f--) {\n            if (buckets[f] == null) continue;\n            for (char c : buckets[f]) {\n                for (int i = 0; i < f; i++) sb.append(c);\n            }\n        }\n        return sb.toString();\n    }\n}",
+   "note": "**桶排序**替掉排序：`buckets[f]` 装「出现 f 次的字符」，频次最大就是 `n`，从大到小扫桶即得结果，完全免比较。",
+   "cx": "时间 `O(n + C)`，空间 `O(n + C)`"
+  },
+  "tests": [
+   {
+    "expr": "new Solution().frequencySort(\"tree\")",
+    "want": "eert",
+    "show": "示例 tree"
+   },
+   {
+    "expr": "new Solution().frequencySort(\"cccaaa\")",
+    "want": "aaaccc",
+    "show": "频次相同按字符序"
+   },
+   {
+    "expr": "new Solution().frequencySort(\"Aabb\")",
+    "want": "bbAa",
+    "show": "大小写混合"
+   },
+   {
+    "expr": "new Solution().frequencySort(\"2a5544\")",
+    "want": "44552a",
+    "show": "含数字"
+   },
+   {
+    "expr": "new Solution().frequencySort(\"a\")",
+    "want": "a",
+    "show": "单字符"
+   }
+  ],
+  "memo": [
+   "字符集只有大小写字母+数字，`int[128]` 计数够用，别开 `HashMap`（慢一倍）。",
+   "频次相同时题目不规定顺序，但**自己加个字符升序**当 tie-break，输出才可复现。",
+   "桶版从 `s.length()` 往下扫，空桶直接 `continue`。"
+  ],
+  "boundary": "同一字符必须**连续**输出，不能拆开；单字符原样返回；频次相同按 ASCII 升序。",
+  "anno": {
+   "walk": [
+    "先计数，再决定输出顺序。",
+    "桶排序：buckets[f] 装出现 f 次的字符，频次上界就是 n。",
+    "从 n 往下扫桶，每个字符连写 f 次，全程免比较。",
+    "（速记版是计数 + 排序，更好背；本页注解最优版。）"
+   ],
+   "why": "桶版 O(n + C) 最优。",
+   "anchors": [
+    [
+     "for (char c : s.toCharArray()) cnt[c]++;",
+     "128 计数表够用（大小写+数字）。"
+    ],
+    [
+     "if (buckets[f] == null) buckets[f] = new ArrayList<>();",
+     "惰性建桶：桶下标 = 频次。"
+    ],
+    [
+     "for (int f = s.length(); f >= 1; f--) {",
+     "从高频往低频扫，免比较排序。"
+    ],
+    [
+     "for (int i = 0; i < f; i++) sb.append(c);",
+     "同字符连续写 f 次。"
+    ]
+   ],
+   "pit": "同一字符必须连续输出；字符集 128 够用（大小写+数字）。"
+  }
+ },
+ "400": {
+  "speed": {
+   "code": "class Solution {\n    public int findNthDigit(int n) {\n        int digits = 1;\n        long count = 9, start = 1, rest = n;\n        while (rest > (long) digits * count) {\n            rest -= (long) digits * count;\n            digits++;\n            count *= 10;\n            start *= 10;\n        }\n        long num = start + (rest - 1) / digits;\n        return String.valueOf(num).charAt((int) ((rest - 1) % digits)) - '0';\n    }\n}",
+   "note": "先按**位数分层**扣掉整层：1 位数 9 个、2 位数 90 个、3 位数 900 个……剩下的 `rest` 落在某一层里，`/digits` 定第几个数、`%digits` 定第几位。",
+   "cx": "时间 `O(log n)`，空间 `O(1)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().findNthDigit(3)",
+    "want": "3",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().findNthDigit(11)",
+    "want": "0",
+    "show": "示例2 落在 10 的个位"
+   },
+   {
+    "expr": "new Solution().findNthDigit(1)",
+    "want": "1",
+    "show": "第 1 位"
+   },
+   {
+    "expr": "new Solution().findNthDigit(9)",
+    "want": "9",
+    "show": "1 位数末尾"
+   },
+   {
+    "expr": "new Solution().findNthDigit(10)",
+    "want": "1",
+    "show": "2 位数开头"
+   },
+   {
+    "expr": "new Solution().findNthDigit(12)",
+    "want": "1",
+    "show": "11 的首位"
+   },
+   {
+    "expr": "new Solution().findNthDigit(190)",
+    "want": "1",
+    "show": "三位数区"
+   },
+   {
+    "expr": "new Solution().findNthDigit(2147483647)",
+    "want": "2",
+    "show": "n 取到 int 上限"
+   }
+  ],
+  "memo": [
+   "三个量一起走：`digits` 位数、`count` 该层个数、`start` 该层首个数（1 / 10 / 100…）。",
+   "循环条件是 `rest > digits * count`（**严格大于**才继续扣），相等说明正好落在本层末尾。",
+   "定位用 `(rest-1)` 而不是 `rest`：先转成 0 基，`/` 找第几个数、`%` 找第几位。"
+  ],
+  "boundary": "`n` 可达 `2^31-1`，`digits * count` 必须用 `long` 算，否则 int 溢出；`n≤9` 直接返回 `n`。",
+  "anno": {
+   "walk": [
+    "数位分层：1 位数 9 个占 9 位、2 位数 90 个占 180 位、3 位数 900 个占 2700 位……",
+    "逐层扣减直到 rest 落在某层；该层首数 start、位数 digits。",
+    "第 (rest-1)/digits 个数、第 (rest-1)%digits 位，转字符串取字符。"
+   ],
+   "why": "O(log n) 最优。",
+   "anchors": [
+    [
+     "while (rest > (long) digits * count) {",
+     "严格大于才继续扣层；long 防 int 溢出。"
+    ],
+    [
+     "long num = start + (rest - 1) / digits;",
+     "0 基定位第几个数。"
+    ],
+    [
+     "return String.valueOf(num).charAt((int) ((rest - 1) % digits)) - '0';",
+     "取该数的第几位。"
+    ]
+   ],
+   "pit": "digits * count 必须 long：n 到 2^31-1 时 int 乘积溢出。"
+  }
+ },
+ "93": {
+  "speed": {
+   "code": "class Solution {\n    private List<String> res = new ArrayList<>();\n\n    public List<String> restoreIpAddresses(String s) {\n        dfs(s, 0, 0, new StringBuilder());\n        return res;\n    }\n\n    private void dfs(String s, int start, int seg, StringBuilder path) {\n        if (seg == 4) {\n            if (start == s.length()) res.add(path.substring(0, path.length() - 1));\n            return;\n        }\n        for (int len = 1; len <= 3 && start + len <= s.length(); len++) {\n            String part = s.substring(start, start + len);\n            if (len > 1 && part.charAt(0) == '0') break;\n            if (Integer.parseInt(part) > 255) break;\n            int mark = path.length();\n            path.append(part).append('.');\n            dfs(s, start + len, seg + 1, path);\n            path.setLength(mark);\n        }\n    }\n}",
+   "note": "回溯切 4 段：每段试 1~3 个字符，**前导 0** 或 **>255** 就直接 `break`（再长也没戏）；凑满 4 段且刚好用完字符串才收。",
+   "cx": "时间 `O(3^4 × n)`（分支常数级），空间 `O(n)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().restoreIpAddresses(\"25525511135\")",
+    "want": "[255.255.11.135, 255.255.111.35]",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().restoreIpAddresses(\"0000\")",
+    "want": "[0.0.0.0]",
+    "show": "示例2 全 0"
+   },
+   {
+    "expr": "new Solution().restoreIpAddresses(\"101023\")",
+    "want": "[1.0.10.23, 1.0.102.3, 10.1.0.23, 10.10.2.3, 101.0.2.3]",
+    "show": "示例3"
+   },
+   {
+    "expr": "new Solution().restoreIpAddresses(\"1111\")",
+    "want": "[1.1.1.1]",
+    "show": "唯一解"
+   },
+   {
+    "expr": "new Solution().restoreIpAddresses(\"010010\")",
+    "want": "[0.10.0.10, 0.100.1.0]",
+    "show": "前导 0 限制"
+   },
+   {
+    "expr": "new Solution().restoreIpAddresses(\"123\")",
+    "want": "[]",
+    "show": "太短无解"
+   }
+  ],
+  "memo": [
+   "两个剪枝都写 `break` 不是 `continue`：长度只会更长，非法不可能变合法。",
+   "段数满 4 时**必须**再查 `start == s.length()`，否则会用不完字符也收进去。",
+   "结果取 `path.substring(0, len-1)` 砍掉末尾那个多余的 `.`。"
+  ],
+  "boundary": "`s` 长度 <4 或 >12 直接无解；`\"0\"` 合法但 `\"01\"`、`\"025\"` 非法；每段上限 255。",
+  "anno": {
+   "walk": [
+    "IP 四段、每段 1~3 位 → 回溯切 4 刀。",
+    "每段试 len ∈ 1..3：前导 0（len>1 且首字符 0）或值 > 255 直接 break（更长只会更糟）。",
+    "满 4 段且用完字符串才收；path 用 StringBuilder + setLength 回溯。"
+   ],
+   "why": "分支常数级（3^4），O(1)。",
+   "anchors": [
+    [
+     "if (len > 1 && part.charAt(0) == '0') break;",
+     "前导 0 剪枝：\"0\" 合法、\"01\" 非法。"
+    ],
+    [
+     "if (Integer.parseInt(part) > 255) break;",
+     "上界剪枝；break 而非 continue（更长只会更大）。"
+    ],
+    [
+     "if (start == s.length()) res.add(path.substring(0, path.length() - 1));",
+     "双条件收答案：段数满 + 字符用完；substring 砍掉末尾多余的点。"
+    ],
+    [
+     "path.setLength(mark);",
+     "StringBuilder 回溯：截回入栈前长度。"
+    ]
+   ],
+   "pit": "s 长度 > 12 或 < 4 必无解，回溯自然返回空，不用特判。"
+  }
+ },
+ "剑指 Offer 10- II": {
+  "speed": {
+   "code": "class Solution {\n    public int trainWays(int num) {\n        int mod = 1000000007;\n        int a = 1, b = 1;\n        for (int i = 2; i <= num; i++) {\n            int c = (a + b) % mod;\n            a = b;\n            b = c;\n        }\n        return b;\n    }\n}",
+   "note": "就是**斐波那契**：`f(n) = f(n-1) + f(n-2)`，两个滚动变量往前推，每步取模。",
+   "cx": "时间 `O(n)`，空间 `O(1)`"
+  },
+  "opt": {
+   "code": "class Solution {\n    static final int MOD = 1000000007;\n\n    public int trainWays(int num) {\n        if (num < 2) return 1;\n        long[][] m = pow(new long[][]{{1, 1}, {1, 0}}, num - 1);\n        return (int) ((m[0][0] + m[0][1]) % MOD);\n    }\n\n    private long[][] pow(long[][] m, int k) {\n        long[][] res = {{1, 0}, {0, 1}};\n        while (k > 0) {\n            if ((k & 1) == 1) res = mul(res, m);\n            m = mul(m, m);\n            k >>= 1;\n        }\n        return res;\n    }\n\n    private long[][] mul(long[][] a, long[][] b) {\n        long[][] c = new long[2][2];\n        for (int i = 0; i < 2; i++) {\n            for (int j = 0; j < 2; j++) {\n                c[i][j] = (a[i][0] * b[0][j] + a[i][1] * b[1][j]) % MOD;\n            }\n        }\n        return c;\n    }\n}",
+   "note": "**矩阵快速幂**：`[[1,1],[1,0]]^(n-1)` 把递推压成对数次乘法，`g(n) = M^(n-1)[0][0] + M^(n-1)[0][1]`。",
+   "cx": "时间 `O(log n)`，空间 `O(1)`"
+  },
+  "tests": [
+   {
+    "expr": "new Solution().trainWays(0)",
+    "want": "1",
+    "show": "n=0 空平台算 1 种"
+   },
+   {
+    "expr": "new Solution().trainWays(1)",
+    "want": "1",
+    "show": "n=1"
+   },
+   {
+    "expr": "new Solution().trainWays(2)",
+    "want": "2",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().trainWays(5)",
+    "want": "8",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().trainWays(45)",
+    "want": "836311896",
+    "show": "n=45 开始取模"
+   },
+   {
+    "expr": "new Solution().trainWays(100)",
+    "want": "782204094",
+    "show": "n=100 上限"
+   }
+  ],
+  "memo": [
+   "`a`、`b` 都从 **1** 开始：`f(0)=1` 是题目的坑点，不是 0。",
+   "两个数都 < `1e9+7`，相加最多 `2e9+14` 仍在 int 范围内，所以 `a + b` 不会溢出。",
+   "循环从 `i = 2` 起，`num < 2` 时直接返回 `b`（=1）。"
+  ],
+  "boundary": "`n = 0` 返回 1（站在原地算一种）；`n = 100` 时必须取模 `1e9+7`；不能开 `int[n+1]` 数组以外的偷懒写法。",
+  "anno": {
+   "walk": [
+    "跳 1 或 2 格 = 斐波那契：f(n) = f(n-1) + f(n-2)，每步取模，f(0)=1 是坑点。",
+    "速记版两个滚动变量 O(n)，n ≤ 100 完全够用。",
+    "本页注解最优版：矩阵快速幂，[[1,1],[1,0]]^(n-1) 把递推压成 O(log n) 次矩阵乘。",
+    "M^(n-1) 第一行之和 (m00 + m01) 恰为 f(n)。"
+   ],
+   "why": "O(n) 足够（n ≤ 100）；矩阵快速幂是理论最优展示。",
+   "anchors": [
+    [
+     "if (num < 2) return 1;",
+     "f(0) = f(1) = 1：空平台算 1 种，是本题坑点。"
+    ],
+    [
+     "long[][] m = pow(new long[][]{{1, 1}, {1, 0}}, num - 1);",
+     "转移矩阵的 (n-1) 次幂。"
+    ],
+    [
+     "if ((k & 1) == 1) res = mul(res, m);",
+     "快速幂：指数二进制位为 1 时累乘。"
+    ],
+    [
+     "c[i][j] = (a[i][0] * b[0][j] + a[i][1] * b[1][j]) % MOD;",
+     "2×2 矩阵乘 + 每步取模。"
+    ]
+   ],
+   "pit": "和 70 爬楼梯同递推但**这题取模**；n=0 返回 1 不是 0。"
+  }
+ },
+ "20": {
+  "speed": {
+   "code": "class Solution {\n    public boolean isValid(String s) {\n        Deque<Character> st = new ArrayDeque<>();\n        for (char c : s.toCharArray()) {\n            if (c == '(' || c == '[' || c == '{') {\n                st.push(c);\n            } else {\n                char open = c == ')' ? '(' : c == ']' ? '[' : '{';\n                if (st.isEmpty() || st.pop() != open) return false;\n            }\n        }\n        return st.isEmpty();\n    }\n}",
+   "note": "栈里只存**左括号**；遇到右括号就弹出栈顶配对，配不上或栈空直接 false；最后栈必须空。",
+   "cx": "时间 `O(n)`，空间 `O(n)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().isValid(\"()\")",
+    "want": "true",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().isValid(\"()[]{}\")",
+    "want": "true",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().isValid(\"(]\")",
+    "want": "false",
+    "show": "示例3"
+   },
+   {
+    "expr": "new Solution().isValid(\"([])\")",
+    "want": "true",
+    "show": "嵌套"
+   },
+   {
+    "expr": "new Solution().isValid(\"([)]\")",
+    "want": "false",
+    "show": "交叉非法"
+   },
+   {
+    "expr": "new Solution().isValid(\")\")",
+    "want": "false",
+    "show": "右括号开头"
+   },
+   {
+    "expr": "new Solution().isValid(\"(\")",
+    "want": "false",
+    "show": "剩左括号"
+   }
+  ],
+  "memo": [
+   "右括号转左括号用**三元链** `c == ')' ? '(' : c == ']' ? '[' : '{'`，别建 Map。",
+   "先判 `st.isEmpty()` 再 `pop`，顺序反了会 NoSuchElementException。",
+   "返回条件是 `st.isEmpty()`，不是 true：`\"(\"` 要返回 false。"
+  ],
+  "boundary": "空串按题意不会出现（n≥1）；右括号开头、只剩左括号是两个必测边界。",
+  "anno": {
+   "walk": [
+    "括号匹配的本质是「**后出现的左括号先被闭合**」，这正是栈的 LIFO 顺序，所以想到栈。",
+    "左括号没有判断余地，直接压栈；右括号才需要动作：它必须和**栈顶**那个左括号同类型。",
+    "栈空却来了右括号 = 没有左括号可配，立刻 false；栈顶不匹配 = 类型错，也立刻 false。",
+    "扫完后栈里若还剩左括号，说明有括号没被闭合，返回 `st.isEmpty()` 一并处理。"
+   ],
+   "why": "每个字符只看一次、栈操作 O(1)，所以 O(n)；栈深最坏 n。这已经是下限，没有更优版本。",
+   "anchors": [
+    [
+     "Deque<Character> st = new ArrayDeque<>();",
+     "栈里**只放左括号**，右括号永远不进栈，所以栈大小 ≤ n/2。"
+    ],
+    [
+     "char open = c == ')' ? '(' : c == ']' ? '[' : '{';",
+     "把右括号**翻译**成它该配的左括号，后面只需比较字符相等，不用三组 if。"
+    ],
+    [
+     "if (st.isEmpty() || st.pop() != open) return false;",
+     "短路顺序很重要：先判空再 pop，否则空栈 pop 抛异常；`||` 保证失败即返回。"
+    ],
+    [
+     "return st.isEmpty();",
+     "收尾判空处理 `\"((\"` 这类「左括号过剩」，和开头的「右括号过剩」对称。"
+    ]
+   ],
+   "pit": "把右括号也压栈、或者用 Map 存配对关系，都能过但代码变长；三元链是本题最短写法。"
+  }
+ },
+ "15": {
+  "speed": {
+   "code": "class Solution {\n    public List<List<Integer>> threeSum(int[] nums) {\n        Arrays.sort(nums);\n        List<List<Integer>> res = new ArrayList<>();\n        for (int i = 0; i < nums.length - 2; i++) {\n            if (nums[i] > 0) break;\n            if (i > 0 && nums[i] == nums[i - 1]) continue;\n            int lo = i + 1, hi = nums.length - 1;\n            while (lo < hi) {\n                int sum = nums[i] + nums[lo] + nums[hi];\n                if (sum == 0) {\n                    res.add(Arrays.asList(nums[i], nums[lo], nums[hi]));\n                    while (lo < hi && nums[lo] == nums[lo + 1]) lo++;\n                    while (lo < hi && nums[hi] == nums[hi - 1]) hi--;\n                    lo++;\n                    hi--;\n                } else if (sum < 0) {\n                    lo++;\n                } else {\n                    hi--;\n                }\n            }\n        }\n        return res;\n    }\n}",
+   "note": "排序后固定 `i`，剩下两数用**双指针**夹逼；三层去重：`i` 跳过同值、找到答案后 `lo/hi` 跳过同值。",
+   "cx": "时间 `O(n²)`，空间 `O(log n)`（排序栈）"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().threeSum(new int[]{-1,0,1,2,-1,-4})",
+    "want": "[[-1, -1, 2], [-1, 0, 1]]",
+    "show": "示例1",
+    "unordered": true
+   },
+   {
+    "expr": "new Solution().threeSum(new int[]{0,1,1})",
+    "want": "[]",
+    "show": "示例2",
+    "unordered": true
+   },
+   {
+    "expr": "new Solution().threeSum(new int[]{0,0,0})",
+    "want": "[[0, 0, 0]]",
+    "show": "示例3",
+    "unordered": true
+   },
+   {
+    "expr": "new Solution().threeSum(new int[]{-2,0,0,2,2})",
+    "want": "[[-2, 0, 2]]",
+    "show": "重复值去重",
+    "unordered": true
+   }
+  ],
+  "memo": [
+   "`nums[i] > 0` 直接 break：排序后最小的都大于 0，三数和不可能为 0。",
+   "`i` 的去重是和 **nums[i-1]** 比（跳过已做过的起点）；`lo/hi` 的去重是和**下一个待选值**比。",
+   "找到一组答案后 `lo++` 和 `hi--` **都要走**，只走一边会漏或重。"
+  ],
+  "boundary": "全 0 数组只出一组；答案不允许重复三元组，所以去重一步都不能省。",
+  "anno": {
+   "walk": [
+    "暴力三重循环 O(n³) 且去重极难，先**排序**把无序问题变有序问题。",
+    "排序后固定最小数 `nums[i]`，问题退化成「在 i 右侧找两数和为 `-nums[i]`」——这就是有序数组两数之和，双指针 O(n)。",
+    "重复三元组来自重复的起点和重复的配对值，所以去重做在两处：`i` 与 `nums[i-1]` 相同就跳过；命中后 `lo/hi` 跳过相邻同值。",
+    "`nums[i] > 0` 时三数都 ≥ nums[i] > 0，和不可能为 0，直接 break 剪掉大半循环。"
+   ],
+   "why": "排序 O(n log n) + 外层 n × 内层双指针 O(n) = O(n²)，是三数之和的已知最优；哈希做法去重代价更高。",
+   "anchors": [
+    [
+     "if (nums[i] > 0) break;",
+     "排序后的剪枝：最小数为正，三数和必为正。"
+    ],
+    [
+     "if (i > 0 && nums[i] == nums[i - 1]) continue;",
+     "起点去重：同一个值做最小数只会产生重复答案。注意是和**前一个**比。"
+    ],
+    [
+     "while (lo < hi && nums[lo] == nums[lo + 1]) lo++;",
+     "命中后先跳过 lo 侧的重复值，再统一 lo++/hi--，两步合起来才不重不漏。"
+    ],
+    [
+     "} else if (sum < 0) {",
+     "和太小说明左指针的数太小，lo++；反之 hi--。有序性保证方向唯一。"
+    ]
+   ],
+   "pit": "去重写成 `nums[i] == nums[i+1]` 会漏掉 `[-1,-1,2]` 这种合法答案（两个 -1 分别当第一、二个数）。"
+  }
+ },
+ "5": {
+  "speed": {
+   "code": "class Solution {\n    public String longestPalindrome(String s) {\n        int best = 0, start = 0;\n        for (int c = 0; c < s.length(); c++) {\n            for (int dd = 0; dd <= 1; dd++) {\n                int lo = c, hi = c + dd;\n                while (lo >= 0 && hi < s.length() && s.charAt(lo) == s.charAt(hi)) {\n                    if (hi - lo + 1 > best) {\n                        best = hi - lo + 1;\n                        start = lo;\n                    }\n                    lo--;\n                    hi++;\n                }\n            }\n        }\n        return s.substring(start, start + best);\n    }\n}",
+   "note": "**中心扩展**：每个中心试两种（奇数长 `dd=0`、偶数长 `dd=1`），向两边扩到不相等为止，记录最长。",
+   "cx": "时间 `O(n²)`，空间 `O(1)`"
+  },
+  "opt": {
+   "code": "class Solution {\n    public String longestPalindrome(String s) {\n        int n = s.length();\n        int[] p = new int[2 * n + 1];\n        StringBuilder t = new StringBuilder(\"^\");\n        for (char c : s.toCharArray()) t.append('#').append(c);\n        t.append('#').append('$');\n        int center = 0, right = 0;\n        for (int i = 1; i <= 2 * n; i++) {\n            p[i] = i < right ? Math.min(right - i, p[2 * center - i]) : 0;\n            while (t.charAt(i + p[i] + 1) == t.charAt(i - p[i] - 1)) p[i]++;\n            if (i + p[i] > right) {\n                center = i;\n                right = i + p[i];\n            }\n        }\n        int best = 0, ci = 0;\n        for (int i = 1; i <= 2 * n; i++) {\n            if (p[i] > best) {\n                best = p[i];\n                ci = i;\n            }\n        }\n        int start = (ci - best) / 2;\n        return s.substring(start, start + best);\n    }\n}",
+   "note": "**Manacher**：插 `#` 把奇偶统一，`p[i]` = 以 i 为中心的回文半径；利用已算过的镜像 `p[2c-i]` 跳过重复比较，均摊 `O(n)`。",
+   "cx": "时间 `O(n)`，空间 `O(n)`"
+  },
+  "tests": [
+   {
+    "expr": "new Solution().longestPalindrome(\"babad\")",
+    "want": "bab",
+    "show": "示例1 (bab/aba 都对，取先出现的)"
+   },
+   {
+    "expr": "new Solution().longestPalindrome(\"cbbd\")",
+    "want": "bb",
+    "show": "示例2 偶数长"
+   },
+   {
+    "expr": "new Solution().longestPalindrome(\"a\")",
+    "want": "a",
+    "show": "单字符"
+   },
+   {
+    "expr": "new Solution().longestPalindrome(\"ac\")",
+    "want": "a",
+    "show": "无回文对"
+   },
+   {
+    "expr": "new Solution().longestPalindrome(\"aaaa\")",
+    "want": "aaaa",
+    "show": "全同"
+   }
+  ],
+  "memo": [
+   "中心有两种：奇中心 `(c,c)`、偶中心 `(c,c+1)`，用一个 `dd ∈ {0,1}` 循环搞定。",
+   "记录答案要在**扩展循环内**更新（每次扩成功都比较），不是扩完再算。",
+   "Manacher 还原起点：`start = (ci - best) / 2`，长度就是 `best`。"
+  ],
+  "boundary": "偶数长回文靠 `dd=1` 中心覆盖；全同串答案就是整串；`\"ac\"` 返回第一个字符。",
+  "anno": {
+   "walk": [
+    "枚举中心比枚举两端自然：回文关于中心对称，中心定了向两边扩即可验证。",
+    "但中心扩展是 O(n²)；要 O(n) 就上 **Manacher**：先在字符间插 `#`（首尾再加 `^` `$` 哨兵），把奇偶长度统一成奇数。",
+    "定义 `p[i]` = 新串里以 i 为中心的回文半径。关键性质：`p` 数组对应的原串回文长度恰好等于 `p[i]`。",
+    "维护「当前能到最右的回文」的 center 和 right：i 在 right 内时，镜像位置 `2*center-i` 的半径可以直接抄，但要用 `right-i` 截断（镜像回文可能伸出已知边界）。",
+    "抄完半径后再朴素向外扩（均摊 O(1)），并用 i 的回文右界尝试推进 right。",
+    "最后取最大半径的位置 ci，还原原串起点 `(ci - best) / 2`、长度 `best`。"
+   ],
+   "why": "Manacher 均摊 O(n)：每个字符最多被「朴素扩」成功一次，right 单调不减。这是回文子串问题的理论最优。",
+   "anchors": [
+    [
+     "for (char c : s.toCharArray()) t.append('#').append(c);",
+     "插 `#` 把偶数长回文也变成奇数长（`bb` → `#b#b#`），一种中心逻辑全覆盖。"
+    ],
+    [
+     "p[i] = i < right ? Math.min(right - i, p[2 * center - i]) : 0;",
+     "镜像初始化：`2*center-i` 是 i 关于 center 的对称点；`right-i` 截断保证不抄过界。"
+    ],
+    [
+     "while (t.charAt(i + p[i] + 1) == t.charAt(i - p[i] - 1)) p[i]++;",
+     "哨兵 `^` `$` 让扩到边界自动停，不用写越界判断。"
+    ],
+    [
+     "if (i + p[i] > right) {",
+     "只有 i 的回文伸出已知右界时才更新 center/right，right 单调不减是均摊 O(n) 的来源。"
+    ],
+    [
+     "int start = (ci - best) / 2;",
+     "新串半径 best = 原串回文长度；起点换算公式背住即可。"
+    ]
+   ],
+   "pit": "笔试写中心扩展（O(n²)）完全够；Manacher 只在面试追问 O(n) 时上，别在笔试默写它。"
+  }
+ },
+ "53": {
+  "speed": {
+   "code": "class Solution {\n    public int maxSubArray(int[] nums) {\n        int best = nums[0], cur = nums[0];\n        for (int i = 1; i < nums.length; i++) {\n            cur = Math.max(nums[i], cur + nums[i]);\n            best = Math.max(best, cur);\n        }\n        return best;\n    }\n}",
+   "note": "**Kadane**：`cur` = 以 i 结尾的最大子数组和；旧 `cur` 是负贡献就扔掉从 `nums[i]` 重新起头。",
+   "cx": "时间 `O(n)`，空间 `O(1)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().maxSubArray(new int[]{-2,1,-3,4,-1,2,1,-5,4})",
+    "want": "6",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().maxSubArray(new int[]{1})",
+    "want": "1",
+    "show": "单元素"
+   },
+   {
+    "expr": "new Solution().maxSubArray(new int[]{5,4,-1,7,8})",
+    "want": "23",
+    "show": "全正段"
+   },
+   {
+    "expr": "new Solution().maxSubArray(new int[]{-3,-1,-2})",
+    "want": "-1",
+    "show": "全负取最大单个"
+   }
+  ],
+  "memo": [
+   "初值用 `nums[0]` 不是 0：全负数组答案也是负数，用 0 会错。",
+   "`cur` 的转移是 `max(nums[i], cur + nums[i])`：**二选一**，不是加完再和 0 比。",
+   "`best` 每步都更新，别只在循环结束取 `cur`。"
+  ],
+  "boundary": "全负数组返回最大的那个负数；子数组至少含一个元素（不能空）。",
+  "anno": {
+   "walk": [
+    "子数组 O(n²) 枚举太多；观察「以 i 结尾的子数组」只有 n 个，把问题压缩到 n 个状态。",
+    "定义 `cur` = 以当前位置结尾的最大和：要么把前面那段接上（cur + x），要么前面是负贡献、从 x 重新起头。",
+    "两者取 max 就是 Kadane 转移；全局答案 best 在每步之后刷新。",
+    "初值必须用 nums[0]：全负数组的合法答案也是负数，用 0 初始化会得到错误的 0。"
+   ],
+   "why": "一次扫描、两个变量，O(n)/O(1)，已是下限。",
+   "anchors": [
+    [
+     "int best = nums[0], cur = nums[0];",
+     "两个初值都锚在第一个元素上，避免「空子数组」这个非法解混进来。"
+    ],
+    [
+     "cur = Math.max(nums[i], cur + nums[i]);",
+     "转移只有两种选择：接上 or 重起。负贡献的旧 cur 在这一步被自然丢弃。"
+    ],
+    [
+     "best = Math.max(best, cur);",
+     "best 记录的是**历史所有结尾位置**的最大值，不是最后一个 cur。"
+    ]
+   ],
+   "pit": "和 713/1004 等滑窗题混淆：本题有负数，窗口不单调，**不能**用滑动窗口。"
+  }
+ },
+ "322": {
+  "speed": {
+   "code": "class Solution {\n    public int coinChange(int[] coins, int amount) {\n        int[] dp = new int[amount + 1];\n        Arrays.fill(dp, amount + 1);\n        dp[0] = 0;\n        for (int i = 1; i <= amount; i++) {\n            for (int c : coins) {\n                if (c <= i && dp[i - c] + 1 < dp[i]) {\n                    dp[i] = dp[i - c] + 1;\n                }\n            }\n        }\n        return dp[amount] > amount ? -1 : dp[amount];\n    }\n}",
+   "note": "`dp[i]` = 凑出 i 的**最少枚数**；每个金额试所有硬币取最小；初值设 `amount+1` 当「无穷大」。",
+   "cx": "时间 `O(amount × n)`，空间 `O(amount)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().coinChange(new int[]{1,2,5}, 11)",
+    "want": "3",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().coinChange(new int[]{2}, 3)",
+    "want": "-1",
+    "show": "示例2 凑不出"
+   },
+   {
+    "expr": "new Solution().coinChange(new int[]{1}, 0)",
+    "want": "0",
+    "show": "金额 0"
+   },
+   {
+    "expr": "new Solution().coinChange(new int[]{2,5}, 11)",
+    "want": "4",
+    "show": "5+2+2+2"
+   }
+  ],
+  "memo": [
+   "「无穷大」用 `amount + 1`：任何合法答案枚数都不会超过 amount，最后用 `> amount` 判 -1。",
+   "`dp[0] = 0` 是唯一的合法起点，别填 1。",
+   "这是**最少枚数**（min + 1），和 518 的**组合数**（累加）转移完全不同，别混。"
+  ],
+  "boundary": "amount = 0 返回 0；凑不出返回 -1 而不是 0；硬币面额 ≥1 不会死循环。",
+  "anno": {
+   "walk": [
+    "「最少枚数」是典型完全背包：金额是容量，硬币是物品且无限取。",
+    "定义 dp[i] = 凑出 i 的最少枚数；转移：最后一枚是 c，则 dp[i] = dp[i-c] + 1，对所有 c 取 min。",
+    "不可达状态需要一个「无穷大」：取 amount+1（任何真实答案枚数 ≤ amount），最后用它判 -1。",
+    "dp[0] = 0 是唯一种子：凑 0 元不需要硬币。"
+   ],
+   "why": "O(amount × n) 是伪多项式最优；硬币面额无规律时没有更快的通用解法。",
+   "anchors": [
+    [
+     "Arrays.fill(dp, amount + 1);",
+     "用 amount+1 当 ∞：比任何合法答案都大，且 dp[i-c]+1 不会溢出 int。"
+    ],
+    [
+     "dp[0] = 0;",
+     "种子状态；若漏了这行，所有 dp 都保持 ∞，全返回 -1。"
+    ],
+    [
+     "if (c <= i && dp[i - c] + 1 < dp[i]) {",
+     "c <= i 保证下标非负；min 转移体现「最少枚数」，和 518 的累加转移是镜像关系。"
+    ],
+    [
+     "return dp[amount] > amount ? -1 : dp[amount];",
+     "∞ 的判定：仍等于初始的大数说明凑不出。"
+    ]
+   ],
+   "pit": "把转移写成 `dp[i] += dp[i-c]` 就变成数组合数（518）；min 与 sum 一字之差、题意全变。"
+  }
+ },
+ "45": {
+  "speed": {
+   "code": "class Solution {\n    public int jump(int[] nums) {\n        int jumps = 0, curEnd = 0, farthest = 0;\n        for (int i = 0; i < nums.length - 1; i++) {\n            farthest = Math.max(farthest, i + nums[i]);\n            if (i == curEnd) {\n                jumps++;\n                curEnd = farthest;\n            }\n        }\n        return jumps;\n    }\n}",
+   "note": "贪心按「**这一跳能到的边界**」分批：走到边界 `curEnd` 时必须起跳，跳数 +1，新边界换成期间探到的最远 `farthest`。",
+   "cx": "时间 `O(n)`，空间 `O(1)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().jump(new int[]{2,3,1,1,4})",
+    "want": "2",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().jump(new int[]{2,3,0,1,4})",
+    "want": "2",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().jump(new int[]{0})",
+    "want": "0",
+    "show": "单元素不用跳"
+   },
+   {
+    "expr": "new Solution().jump(new int[]{1,2})",
+    "want": "1",
+    "show": "两元素"
+   }
+  ],
+  "memo": [
+   "循环只到 `n-2`（`i < length-1`）：站在最后一格不需要再跳。",
+   "`jumps++` 的时机是 `i == curEnd`，不是 `i == farthest`。",
+   "题目保证能到终点，所以不用处理 `farthest == i` 的卡死情况。"
+  ],
+  "boundary": "n=1 返回 0；`nums[i]=0` 的坑由「保证可达」兜住；边界更新必须在 jumps++ 同一拍完成。",
+  "anno": {
+   "walk": [
+    "每步都「尽量跳远」并不对（可能落在 0 上），但**跳数最少**的结构是：第 t 跳能到的范围是一个连续区间。",
+    "于是按区间分批：在区间 [.., curEnd] 内走时，顺手记录能探到的最远 farthest。",
+    "走到 curEnd 说明这一跳的额度用完，必须起跳：jumps++，新区间右端就是 farthest。",
+    "最后一格不需要再跳，所以循环到 n-2 为止。"
+   ],
+   "why": "每个下标访问一次，O(n)/O(1)，最优。",
+   "anchors": [
+    [
+     "for (int i = 0; i < nums.length - 1; i++) {",
+     "停在 n-2：站在终点不算跳，多走一步会多计一次。"
+    ],
+    [
+     "farthest = Math.max(farthest, i + nums[i]);",
+     "在当前跳的额度内不断试探能到的最远处，作为下一跳的右界。"
+    ],
+    [
+     "if (i == curEnd) {",
+     "额度用完的时刻就是起跳时刻；贪心的正确性来自「区间内任意点起跳都不优于在边界起跳」。"
+    ],
+    [
+     "curEnd = farthest;",
+     "新旧边界交接：下一跳的活动范围更新为刚才探到的最远。"
+    ]
+   ],
+   "pit": "和 55 跳跃游戏（只判可达）混淆：55 只需维护 farthest ≥ n-1，不用计数。"
+  }
+ },
+ "300": {
+  "speed": {
+   "code": "class Solution {\n    public int lengthOfLIS(int[] nums) {\n        int[] dp = new int[nums.length];\n        Arrays.fill(dp, 1);\n        int best = 1;\n        for (int i = 1; i < nums.length; i++) {\n            for (int j = 0; j < i; j++) {\n                if (nums[j] < nums[i]) {\n                    dp[i] = Math.max(dp[i], dp[j] + 1);\n                }\n            }\n            best = Math.max(best, dp[i]);\n        }\n        return best;\n    }\n}",
+   "note": "`dp[i]` = 以 i **结尾**的最长递增子序列；往前扫所有 j，`nums[j] < nums[i]` 就能接上去。",
+   "cx": "时间 `O(n²)`，空间 `O(n)`"
+  },
+  "opt": {
+   "code": "class Solution {\n    public int lengthOfLIS(int[] nums) {\n        List<Integer> tails = new ArrayList<>();\n        for (int x : nums) {\n            int lo = 0, hi = tails.size();\n            while (lo < hi) {\n                int mid = (lo + hi) / 2;\n                if (tails.get(mid) < x) lo = mid + 1;\n                else hi = mid;\n            }\n            if (lo == tails.size()) tails.add(x);\n            else tails.set(lo, x);\n        }\n        return tails.size();\n    }\n}",
+   "note": "**耐心排序**：`tails[k]` = 长度为 k+1 的递增子序列的**最小结尾**；它单调递增，所以新元素用二分找第一个 ≥ 它的位置替换，找不到就追加。",
+   "cx": "时间 `O(n log n)`，空间 `O(n)`"
+  },
+  "tests": [
+   {
+    "expr": "new Solution().lengthOfLIS(new int[]{10,9,2,5,3,7,101,18})",
+    "want": "4",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().lengthOfLIS(new int[]{0,1,0,3,2,3})",
+    "want": "4",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().lengthOfLIS(new int[]{7,7,7,7})",
+    "want": "1",
+    "show": "全同不算递增"
+   },
+   {
+    "expr": "new Solution().lengthOfLIS(new int[]{1})",
+    "want": "1",
+    "show": "单元素"
+   }
+  ],
+  "memo": [
+   "是**严格递增**：接的条件 `nums[j] < nums[i]`、二分里 `tails[mid] < x` 都用 `<` 不用 `<=`。",
+   "二分版返回的是 `tails.size()`，**tails 本身不是答案序列**，只是长度对。",
+   "`dp` 初值全 1（每个元素自己就是长度 1 的子序列）。"
+  ],
+  "boundary": "全同数组答案是 1；递减数组答案也是 1；子序列不要求连续。",
+  "anno": {
+   "walk": [
+    "O(n²) DP：dp[i] = 以 i 结尾的 LIS 长度，往前找所有能接的 j 取 max。好背但慢。",
+    "优化视角：我们只关心「长度为 L 的递增子序列，结尾最小能是多少」，记作 tails[L-1]。",
+    "tails 单调递增（长的结尾不可能比短的小），所以新元素 x 可以**二分**找第一个 ≥ x 的位置替换。",
+    "x 比所有结尾都大 → 能延长序列，append；否则替换掉第一个 ≥ x 的结尾，保持 tails 尽量小。",
+    "最终 tails 的长度就是答案（tails 内容本身不是真实子序列）。"
+   ],
+   "why": "tails 二分把内层 O(n) 降到 O(log n)，总 O(n log n)，是 LIS 的已知最优。",
+   "anchors": [
+    [
+     "if (tails.get(mid) < x) lo = mid + 1;",
+     "找「第一个 ≥ x 的位置」：tails[mid] < x 说明 x 还能接在更长的序列后面，往右找。"
+    ],
+    [
+     "if (lo == tails.size()) tails.add(x);",
+     "比所有结尾都大 → 序列变长，这是唯一让答案 +1 的分支。"
+    ],
+    [
+     "else tails.set(lo, x);",
+     "替换不改变当前长度，但让该长度的结尾更小，为后续扩展留余地。"
+    ],
+    [
+     "return tails.size();",
+     "长度即答案；切勿返回 tails 本身当子序列。"
+    ]
+   ],
+   "pit": "非严格递增（可相等）时把 `<` 全改成 `<=`；本题是严格递增，保持 `<`。"
+  }
+ },
+ "54": {
+  "speed": {
+   "code": "class Solution {\n    public List<Integer> spiralOrder(int[][] matrix) {\n        List<Integer> res = new ArrayList<>();\n        int top = 0, bottom = matrix.length - 1, left = 0, right = matrix[0].length - 1;\n        while (top <= bottom && left <= right) {\n            for (int j = left; j <= right; j++) res.add(matrix[top][j]);\n            top++;\n            for (int i = top; i <= bottom; i++) res.add(matrix[i][right]);\n            right--;\n            if (top <= bottom) {\n                for (int j = right; j >= left; j--) res.add(matrix[bottom][j]);\n                bottom--;\n            }\n            if (left <= right) {\n                for (int i = bottom; i >= top; i--) res.add(matrix[i][left]);\n                left++;\n            }\n        }\n        return res;\n    }\n}",
+   "note": "四个边界 `top/bottom/left/right` 围成一圈，按「右→下→左→上」剥洋葱；**走完一条边立刻收缩对应边界**，后两条边要先检查边界还活着。",
+   "cx": "时间 `O(mn)`，空间 `O(1)`（不计结果）"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().spiralOrder(new int[][]{{1,2,3},{4,5,6},{7,8,9}})",
+    "want": "[1, 2, 3, 6, 9, 8, 7, 4, 5]",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().spiralOrder(new int[][]{{1,2,3,4},{5,6,7,8},{9,10,11,12}})",
+    "want": "[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().spiralOrder(new int[][]{{1}})",
+    "want": "[1]",
+    "show": "单格"
+   },
+   {
+    "expr": "new Solution().spiralOrder(new int[][]{{1},{2},{3}})",
+    "want": "[1, 2, 3]",
+    "show": "单列"
+   }
+  ],
+  "memo": [
+   "收缩顺序固定：走完上边 `top++`、走完右边 `right--`、走完下边 `bottom--`、走完左边 `left++`。",
+   "**第三、四条边必须再判一次** `top <= bottom` / `left <= right`，单行单列矩阵否则会重复加。",
+   "循环条件是 `top <= bottom && left <= right`，两个都要。"
+  ],
+  "boundary": "单行、单列、单格矩阵靠两个 if 兜住；m×n 不一定方阵。",
+  "anno": {
+   "walk": [
+    "螺旋没有数学公式，只能**模拟**；模拟的难点是「什么时候拐弯、什么时候停」。",
+    "用四个边界把未遍历区域框成一个矩形，每走完一条边，对应边界向内收缩一格。",
+    "顺序固定：上边（左→右）、右边（上→下）、下边（右→左）、左边（下→上）。",
+    "单行/单列矩阵在走完前两条边后矩形已退化，后两条边必须先检查边界是否还有效，否则会重复添加。"
+   ],
+   "why": "每个元素恰好访问一次，O(mn) 最优。",
+   "anchors": [
+    [
+     "while (top <= bottom && left <= right) {",
+     "矩形还活着就继续剥；两个条件缺一不可。"
+    ],
+    [
+     "top++;",
+     "走完上边立刻收缩，下一条边的起点才是对的。"
+    ],
+    [
+     "if (top <= bottom) {",
+     "第三边的守卫：单行矩阵此时 top 已越过 bottom，再走会把上边重复加。"
+    ],
+    [
+     "if (left <= right) {",
+     "第四边的守卫：单列矩阵同理。"
+    ]
+   ],
+   "pit": "收缩和遍历的先后顺序写反（先收缩再走）会漏掉整行整列。"
+  }
+ },
+ "70": {
+  "speed": {
+   "code": "class Solution {\n    public int climbStairs(int n) {\n        int a = 1, b = 1;\n        for (int i = 2; i <= n; i++) {\n            int c = a + b;\n            a = b;\n            b = c;\n        }\n        return b;\n    }\n}",
+   "note": "斐波那契：到第 i 阶 = 到 i-1 阶（迈 1 步）+ 到 i-2 阶（迈 2 步）；两个滚动变量推到 n。",
+   "cx": "时间 `O(n)`，空间 `O(1)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().climbStairs(1)",
+    "want": "1",
+    "show": "n=1"
+   },
+   {
+    "expr": "new Solution().climbStairs(2)",
+    "want": "2",
+    "show": "示例 n=2"
+   },
+   {
+    "expr": "new Solution().climbStairs(3)",
+    "want": "3",
+    "show": "n=3"
+   },
+   {
+    "expr": "new Solution().climbStairs(45)",
+    "want": "1836311903",
+    "show": "n=45 上限"
+   }
+  ],
+  "memo": [
+   "初值 `a = b = 1`：`f(0)=1, f(1)=1`，和青蛙跳台阶同款（但那题要取模，这题不用）。",
+   "n 最大 45，`f(45)` 约 18 亿，int 刚好装下，**不需要 long 也不需要取模**。",
+   "循环从 2 开始，n<2 直接返回 b。"
+  ],
+  "boundary": "n=1 返回 1；和「剑指 10-II」唯一区别是**不取模**，别背串。",
+  "anno": {
+   "walk": [
+    "到第 i 阶的最后一步只有两种：从 i-1 迈 1 步，或从 i-2 迈 2 步。",
+    "两类方案互不重叠且覆盖全部，所以 f(i) = f(i-1) + f(i-2)，斐波那契。",
+    "只需要前两项，用两个滚动变量 a、b 往前推，省掉数组。",
+    "n ≤ 45 且 f(45) ≈ 1.84e9 < 2^31，int 安全、无需取模。"
+   ],
+   "why": "O(n)/O(1)；矩阵快速幂可 O(log n) 但 n ≤ 45 毫无必要。",
+   "anchors": [
+    [
+     "int a = 1, b = 1;",
+     "f(0)=1、f(1)=1：空台阶算 1 种方案，和青蛙跳台阶一致。"
+    ],
+    [
+     "int c = a + b;",
+     "递推本体；不取模是本题与剑指 10-II 的唯一区别。"
+    ],
+    [
+     "return b;",
+     "循环结束时 b 恰好是 f(n)；n<2 时循环不执行，直接返回 b=f(n)。"
+    ]
+   ],
+   "pit": "和「剑指 Offer 10-II」背串：那题每步 `% 1000000007`，这题不取模。"
+  }
+ },
+ "94": {
+  "speed": {
+   "code": "class Solution {\n    public List<Integer> inorderTraversal(TreeNode root) {\n        List<Integer> res = new ArrayList<>();\n        Deque<TreeNode> st = new ArrayDeque<>();\n        TreeNode cur = root;\n        while (cur != null || !st.isEmpty()) {\n            while (cur != null) {\n                st.push(cur);\n                cur = cur.left;\n            }\n            cur = st.pop();\n            res.add(cur.val);\n            cur = cur.right;\n        }\n        return res;\n    }\n}",
+   "note": "迭代中序：**一路向左压栈**，压不动了就弹一个、记值、转去它的右子树，循环到「栈空且 cur 空」。",
+   "cx": "时间 `O(n)`，空间 `O(h)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().inorderTraversal(tree(1,null,2,3))",
+    "want": "[1, 3, 2]",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().inorderTraversal(tree())",
+    "want": "[]",
+    "show": "空树"
+   },
+   {
+    "expr": "new Solution().inorderTraversal(tree(1))",
+    "want": "[1]",
+    "show": "单节点"
+   },
+   {
+    "expr": "new Solution().inorderTraversal(tree(4,2,6,1,3,5,7))",
+    "want": "[1, 2, 3, 4, 5, 6, 7]",
+    "show": "BST 中序即升序"
+   }
+  ],
+  "memo": [
+   "循环条件是 `cur != null || !st.isEmpty()`：**两个都不满足才停**，只写一个会提前退出。",
+   "内层 while 只压不记值；**记值发生在 pop 之后**，这就是「左-根-右」的根。",
+   "转右子树写 `cur = cur.right`，右子树为空时下一轮自然走 pop 分支。"
+  ],
+  "boundary": "空树返回空列表；只有左链/只有右链的退化树也要走通。",
+  "anno": {
+   "walk": [
+    "递归中序一行写完，但面试常要迭代版：用栈显式模拟「一路向左」的调用栈。",
+    "外层循环维持「还有活没干完」= cur 非空或栈非空。",
+    "内层循环把左链全部压栈（对应递归 descent）；压不动时弹栈顶 = 回到父节点，记值。",
+    "记完值转向右子树：右子树为空则下一轮继续弹栈，正好是「左-根-右」。"
+   ],
+   "why": "每个节点入栈出栈各一次，O(n)/O(h)，与递归同阶且无栈溢出风险。",
+   "anchors": [
+    [
+     "while (cur != null || !st.isEmpty()) {",
+     "双条件：cur 空但栈里还有未记值的节点时不能停。"
+    ],
+    [
+     "st.push(cur);",
+     " descent：先压再往左，栈顶永远是「还没记值的最左未访问节点」。"
+    ],
+    [
+     "cur = st.pop();",
+     "弹栈 = 左子树处理完毕，轮到根。"
+    ],
+    [
+     "res.add(cur.val);",
+     "记值位置在 pop 之后、转右之前，正是中序的「根」。"
+    ],
+    [
+     "cur = cur.right;",
+     "转向右子树；为 null 时下一轮直接走 pop 分支回溯。"
+    ]
+   ],
+   "pit": "把记值放在 push 旁边就变成前序；放在转右之后就变成后序风格，位置是三种遍历的唯一区别。"
+  }
+ },
+ "75": {
+  "speed": {
+   "code": "class Solution {\n    public void sortColors(int[] nums) {\n        int zero = 0, two = nums.length - 1, i = 0;\n        while (i <= two) {\n            if (nums[i] == 0) {\n                int t = nums[i]; nums[i] = nums[zero]; nums[zero] = t;\n                zero++;\n                i++;\n            } else if (nums[i] == 2) {\n                int u = nums[i]; nums[i] = nums[two]; nums[two] = u;\n                two--;\n            } else {\n                i++;\n            }\n        }\n        return;\n    }\n}",
+   "note": "**荷兰国旗**三指针：`zero` 管 0 的右界、`two` 管 2 的左界；换到 0 时 i 敢往前走，换到 2 时 i **不能走**（换回来的还没看过）。",
+   "cx": "时间 `O(n)` 一趟，空间 `O(1)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "pre": [
+     "int[] a = {2,0,2,1,1,0}; new Solution().sortColors(a);"
+    ],
+    "expr": "a",
+    "want": "[0, 0, 1, 1, 2, 2]",
+    "show": "示例1"
+   },
+   {
+    "pre": [
+     "int[] a = {2,0,1}; new Solution().sortColors(a);"
+    ],
+    "expr": "a",
+    "want": "[0, 1, 2]",
+    "show": "示例2"
+   },
+   {
+    "pre": [
+     "int[] a = {0}; new Solution().sortColors(a);"
+    ],
+    "expr": "a",
+    "want": "[0]",
+    "show": "单元素"
+   },
+   {
+    "pre": [
+     "int[] a = {1,2,0}; new Solution().sortColors(a);"
+    ],
+    "expr": "a",
+    "want": "[0, 1, 2]",
+    "show": "2 换回 0 后还要再看一眼"
+   },
+   {
+    "pre": [
+     "int[] a = {2,2,2}; new Solution().sortColors(a);"
+    ],
+    "expr": "a",
+    "want": "[2, 2, 2]",
+    "show": "全 2"
+   }
+  ],
+  "memo": [
+   "循环条件 `i <= two` 带等号：`two` 位置上的元素还没被检查过。",
+   "换 0 之后 `i++`，换 2 之后 `i` 不动——**这是本题唯一的坑**。",
+   "原地修改、无返回值，Java 里方法签名是 `void`。"
+  ],
+  "boundary": "全 0 / 全 2 数组指针会一路对撞；`[1,2,0]` 这种「2 换回 0」的用例必须过。",
+  "anno": {
+   "walk": [
+    "只有三种值，排序信息量极低，不需要比较排序；目标是**一趟扫描、原地**。",
+    "维护三个区域：[0,zero) 全是 0、(two,n) 全是 2、中间是待检查区。",
+    "i 扫到 0：和 zero 交换，zero 右移；换过来的是已检查区的值（只可能是 0 或 1），i 可以放心前进。",
+    "i 扫到 2：和 two 交换，two 左移；但换回来的值**没检查过**，i 原地不动再看一次。",
+    "i 扫到 1：本来就属于中间区，直接前进。"
+   ],
+   "why": "一趟扫描 O(n)、O(1) 空间，满足进阶要求，即最优。",
+   "anchors": [
+    [
+     "while (i <= two) {",
+     "带等号：two 位置上的元素尚未检查，循环必须覆盖到它。"
+    ],
+    [
+     "zero++;",
+     "换 0 后 zero 区扩大；此时 i 位置已是合法值，i++ 安全。"
+    ],
+    [
+     "two--;",
+     "换 2 后 two 区扩大；i 不动，因为从 two 换回来的值未知。"
+    ],
+    [
+     "} else {",
+     "值为 1 的分支：什么都不做，i++。"
+    ]
+   ],
+   "pit": "换 2 之后写 i++ 是本题最经典错误：`[1,2,0]` 这类用例会把 0 漏在中间。"
+  }
+ },
+ "105": {
+  "speed": {
+   "code": "class Solution {\n    private int[] pre;\n    private Map<Integer, Integer> idx = new HashMap<>();\n\n    public TreeNode buildTree(int[] preorder, int[] inorder) {\n        pre = preorder;\n        for (int i = 0; i < inorder.length; i++) idx.put(inorder[i], i);\n        return build(0, preorder.length - 1, 0, inorder.length - 1);\n    }\n\n    private TreeNode build(int pl, int pr, int il, int ir) {\n        if (pl > pr) return null;\n        TreeNode root = new TreeNode(pre[pl]);\n        int k = idx.get(pre[pl]);\n        int leftSize = k - il;\n        root.left = build(pl + 1, pl + leftSize, il, k - 1);\n        root.right = build(pl + leftSize + 1, pr, k + 1, ir);\n        return root;\n    }\n}",
+   "note": "前序第一个是根；用哈希表在**中序里 O(1) 找到根的位置** `k`，左边 `k-il` 个就是左子树，据此把前序也切成两半递归。",
+   "cx": "时间 `O(n)`，空间 `O(n)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().buildTree(new int[]{3,9,20,15,7}, new int[]{9,3,15,20,7})",
+    "want": "[3, 9, 20, null, null, 15, 7]",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().buildTree(new int[]{-1}, new int[]{-1})",
+    "want": "[-1]",
+    "show": "单节点"
+   },
+   {
+    "expr": "new Solution().buildTree(new int[]{1,2}, new int[]{2,1})",
+    "want": "[1, 2]",
+    "show": "只有左子树"
+   }
+  ],
+  "memo": [
+   "切分公式只记一个量：`leftSize = k - il`；前序左段 = `[pl+1, pl+leftSize]`。",
+   "哈希表存的是**中序值→下标**，值互不相同才敢这么存（题目保证）。",
+   "递归出口 `pl > pr` 返回 null，别写成 `pl == pr`。"
+  ],
+  "boundary": "斜树（全左/全右）时某一边区间为空，靠 `pl > pr` 兜住；负数值也能做 key。",
+  "anno": {
+   "walk": [
+    "前序的第一个元素必是根；中序里根把序列切成「左子树 | 根 | 右子树」。",
+    "在中序里找根的位置如果线性扫是 O(n²)，预建哈希表「值→中序下标」降到 O(1)。",
+    "左子树节点数 leftSize = k - il，据此把前序也切成 [pl+1, pl+leftSize] 和剩余两段。",
+    "递归建左右子树；区间空（pl > pr）返回 null。"
+   ],
+   "why": "每个节点处理一次，O(n)；哈希 O(n) 空间换定位速度，已最优。",
+   "anchors": [
+    [
+     "for (int i = 0; i < inorder.length; i++) idx.put(inorder[i], i);",
+     "值互不相同才敢用值做 key；一次建表、全程 O(1) 查询。"
+    ],
+    [
+     "int k = idx.get(pre[pl]);",
+     "当前子树的根在中序里的位置，是切分的唯一依据。"
+    ],
+    [
+     "int leftSize = k - il;",
+     "中序里根左边的个数 = 左子树节点数；前序左段长度与它相同。"
+    ],
+    [
+     "root.left = build(pl + 1, pl + leftSize, il, k - 1);",
+     "前序左段紧跟根之后；中序左段在根左边。两个区间长度必然相等。"
+    ]
+   ],
+   "pit": "前序右段起点是 pl+leftSize+1，漏了 +1 会把根重复用一次。"
+  }
+ },
+ "128": {
+  "speed": {
+   "code": "class Solution {\n    public int longestConsecutive(int[] nums) {\n        Set<Integer> set = new HashSet<>();\n        for (int x : nums) set.add(x);\n        int best = 0;\n        for (int x : set) {\n            if (set.contains(x - 1)) continue;   // 只从每段的起点出发\n            int len = 1;\n            while (set.contains(x + len)) len++;\n            best = Math.max(best, len);\n        }\n        return best;\n    }\n}",
+   "note": "全部丢进 HashSet；**只从「每段连续序列的起点」开始数**（即 `x-1` 不在集合里），向后 `x+1, x+2...` 一路数到底。",
+   "cx": "时间 `O(n)` 均摊，空间 `O(n)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().longestConsecutive(new int[]{100,4,200,1,3,2})",
+    "want": "4",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().longestConsecutive(new int[]{0,3,7,2,5,8,4,6,0,1})",
+    "want": "9",
+    "show": "示例2 含重复 0"
+   },
+   {
+    "expr": "new Solution().longestConsecutive(new int[]{})",
+    "want": "0",
+    "show": "空数组"
+   },
+   {
+    "expr": "new Solution().longestConsecutive(new int[]{5})",
+    "want": "1",
+    "show": "单元素"
+   }
+  ],
+  "memo": [
+   "**起点的判据是 `!set.contains(x-1)`**，漏了这行就退化成 O(n²)。",
+   "遍历用 `for (int x : set)` 不是 nums：重复值只数一次。",
+   "内层 while 用 `x + len` 递增探测，不用再维护游标变量。"
+  ],
+  "boundary": "空数组返回 0；含重复值先靠 Set 去重；不要求原数组有序（不能排序，要求 O(n)）。",
+  "anno": {
+   "walk": [
+    "要求 O(n) 就排除了排序（O(n log n)），只能用哈希。",
+    "全部入 Set 后，一条连续序列会被它的每个元素各数一遍 → O(n²)；必须让**只有起点**才数。",
+    "起点特征：x-1 不在集合里。从起点出发 while 探测 x+1, x+2… 数出整段长度。",
+    "每个元素最多被「起点扫描」经过一次，均摊 O(n)。"
+   ],
+   "why": "均摊 O(n) 时间、O(n) 空间，是本题要求的最优解。",
+   "anchors": [
+    [
+     "if (set.contains(x - 1)) continue;",
+     "只从段首出发：这一行把复杂度从 O(n²) 降到 O(n)，是本题灵魂。"
+    ],
+    [
+     "while (set.contains(x + len)) len++;",
+     "从起点连续往后数；len 从 1 起（x 自己）。"
+    ],
+    [
+     "for (int x : set) {",
+     "遍历 Set 而非 nums：重复值只触发一次判断。"
+    ]
+   ],
+   "pit": "用 nums 遍历 + contains(x-1) 判断也能过，但重复值会重复探测；遍历 set 更干净。"
+  }
+ },
+ "76": {
+  "speed": {
+   "code": "class Solution {\n    public String minWindow(String s, String t) {\n        int[] need = new int[128];\n        int missing = t.length();\n        for (char c : t.toCharArray()) need[c]++;\n        int best = Integer.MAX_VALUE, start = 0;\n        for (int lo = 0, hi = 0; hi < s.length(); hi++) {\n            if (need[s.charAt(hi)]-- > 0) missing--;\n            while (missing == 0) {\n                if (hi - lo + 1 < best) {\n                    best = hi - lo + 1;\n                    start = lo;\n                }\n                if (need[s.charAt(lo)]++ == 0) missing++;\n                lo++;\n            }\n        }\n        return best == Integer.MAX_VALUE ? \"\" : s.substring(start, start + best);\n    }\n}",
+   "note": "滑动窗口 + 欠账表：`need[c] > 0` 表示还欠 c；`missing` 记总欠账，进窗口还债、出窗口加债，**欠账为 0 时收缩左边界并记答案**。",
+   "cx": "时间 `O(|s| + |t|)`，空间 `O(128)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().minWindow(\"ADOBECODEBANC\", \"ABC\")",
+    "want": "BANC",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().minWindow(\"a\", \"a\")",
+    "want": "a",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().minWindow(\"a\", \"aa\")",
+    "want": "",
+    "show": "示例3 覆盖不了"
+   },
+   {
+    "expr": "new Solution().minWindow(\"aa\", \"aa\")",
+    "want": "aa",
+    "show": "刚好等长"
+   },
+   {
+    "expr": "new Solution().minWindow(\"bba\", \"ab\")",
+    "want": "ba",
+    "show": "左边界收缩要准"
+   }
+  ],
+  "memo": [
+   "`need[c]-- > 0` 和 `need[c]++ == 0` 是**后置自增自减**：先判断旧值再改，一行同时完成「判断 + 更新欠账」。",
+   "`missing` 初值是 `t.length()`（总欠账数），不是字符种类数。",
+   "无解返回空串：用 `best == MAX_VALUE` 判，别返回 null。"
+  ],
+  "boundary": "t 比 s 长必无解；s、t 含大小写（128 的表够用）；答案唯一时直接 substring。",
+  "anno": {
+   "walk": [
+    "「包含 t 全部字符的最小子串」= 可变长滑动窗口的标准形态：右扩到满足、左缩到刚好不满足。",
+    "用 need[128] 当欠账表：need[c] > 0 表示还欠 c 几个；missing 记总欠账数。",
+    "右指针进窗：该字符欠账减 1；若减之前 > 0 说明还的是真债，missing--。",
+    "missing == 0 时窗口已合法：记答案，然后左指针出窗（欠账加回），直到重新欠债。",
+    "自增自减的后置写法让「判断旧值 + 更新」合成一行。"
+   ],
+   "why": "左右指针各走一遍 s，O(|s|+|t|)，最优。",
+   "anchors": [
+    [
+     "if (need[s.charAt(hi)]-- > 0) missing--;",
+     "进窗还债：后置 -- 先取旧值判断是否真欠债，再更新表。"
+    ],
+    [
+     "while (missing == 0) {",
+     "债清即合法：进入收缩循环。"
+    ],
+    [
+     "if (hi - lo + 1 < best) {",
+     "只在合法窗口内记答案；best 记长度、start 记起点，最后 substring。"
+    ],
+    [
+     "if (need[s.charAt(lo)]++ == 0) missing++;",
+     "出窗加债：旧值 0 表示这个字符刚好不欠，拿走就重新欠 1。"
+    ]
+   ],
+   "pit": "missing 初值写成字符种类数：t 有重复字符时会提前认为已覆盖。初值必须是 t.length()。"
+  }
+ },
+ "124": {
+  "speed": {
+   "code": "class Solution {\n    private int best = Integer.MIN_VALUE;\n\n    public int maxPathSum(TreeNode root) {\n        dfs(root);\n        return best;\n    }\n\n    private int dfs(TreeNode node) {\n        if (node == null) return 0;\n        int left = Math.max(dfs(node.left), 0);\n        int right = Math.max(dfs(node.right), 0);\n        best = Math.max(best, node.val + left + right);\n        return node.val + Math.max(left, right);\n    }\n}",
+   "note": "后序 DFS 返回「**从该节点往下走一条链**的最大和」（只能选一边）；但在每个节点处用「左链+右链+自己」更新全局答案（路径可以拐弯）。",
+   "cx": "时间 `O(n)`，空间 `O(h)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().maxPathSum(tree(1,2,3))",
+    "want": "6",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().maxPathSum(tree(-10,9,20,null,null,15,7))",
+    "want": "42",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().maxPathSum(tree(-3))",
+    "want": "-3",
+    "show": "全负单节点"
+   },
+   {
+    "expr": "new Solution().maxPathSum(tree(-2,-1))",
+    "want": "-1",
+    "show": "负值链取最大单点"
+   }
+  ],
+  "memo": [
+   "**返回值和更新值不一样**：返回 `val + max(left,right)`（一条链），更新用 `val + left + right`（拐弯路径）。",
+   "`left/right` 都要和 0 取 max：负贡献的子链直接不要。",
+   "全局 `best` 初值 `MIN_VALUE`：全负树的答案也是负数。"
+  ],
+  "boundary": "路径至少一个节点；全负树返回最大的单个节点值；路径不必过根。",
+  "anno": {
+   "walk": [
+    "路径「可以拐弯一次」：在某个节点处把左链和右链拼起来。拐弯点在哪不知道 → 每个节点都试。",
+    "DFS 返回「从该节点往下、只走一条链」的最大和：`val + max(left, right)`，负贡献的子链用 0 截断。",
+    "但在返回之前，用「左链 + 右链 + 自己」更新全局 best——这才是拐弯路径的和。",
+    "返回值与更新值分离，是本题唯一难点：返回的必须是一条链（父节点还要接着用），更新的可以是拐弯的（已经是完整路径）。"
+   ],
+   "why": "每个节点访问一次，O(n)/O(h)，最优。",
+   "anchors": [
+    [
+     "int left = Math.max(dfs(node.left), 0);",
+     "负贡献子链直接不要（和 0 取 max），等价于「这条链不选」。"
+    ],
+    [
+     "best = Math.max(best, node.val + left + right);",
+     "拐弯路径只在当前节点处成立，所以在这里更新全局答案。"
+    ],
+    [
+     "return node.val + Math.max(left, right);",
+     "返回给父节点的必须是一条链：左右只能选一边。"
+    ]
+   ],
+   "pit": "全负树：best 初值 MIN_VALUE，且 max(…,0) 保证链可以为「只含自己」。"
+  }
+ },
+ "51": {
+  "speed": {
+   "code": "class Solution {\n    private List<List<String>> res = new ArrayList<>();\n    private int n;\n    private char[][] board;\n    private boolean[] col, diag, anti;\n\n    public List<List<String>> solveNQueens(int n) {\n        this.n = n;\n        board = new char[n][n];\n        for (char[] row : board) Arrays.fill(row, '.');\n        col = new boolean[n];\n        diag = new boolean[2 * n];\n        anti = new boolean[2 * n];\n        dfs(0);\n        return res;\n    }\n\n    private void dfs(int r) {\n        if (r == n) {\n            List<String> one = new ArrayList<>();\n            for (char[] row : board) one.add(new String(row));\n            res.add(one);\n            return;\n        }\n        for (int c = 0; c < n; c++) {\n            if (col[c] || diag[r - c + n] || anti[r + c]) continue;\n            board[r][c] = 'Q';\n            col[c] = diag[r - c + n] = anti[r + c] = true;\n            dfs(r + 1);\n            board[r][c] = '.';\n            col[c] = diag[r - c + n] = anti[r + c] = false;\n        }\n    }\n}",
+   "note": "逐行放皇后，用三个布尔数组拦冲突：列 `col[c]`、主对角线 `diag[r-c+n]`、副对角线 `anti[r+c]`；回溯时**放什么就撤什么**。",
+   "cx": "时间 `O(n!)` 级，空间 `O(n)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().solveNQueens(4)",
+    "want": "[[.Q.., ...Q, Q..., ..Q.], [..Q., Q..., ...Q, .Q..]]",
+    "show": "示例1 n=4",
+    "unordered": true
+   },
+   {
+    "expr": "new Solution().solveNQueens(1)",
+    "want": "[[Q]]",
+    "show": "示例2 n=1",
+    "unordered": true
+   },
+   {
+    "expr": "new Solution().solveNQueens(2)",
+    "want": "[]",
+    "show": "n=2 无解",
+    "unordered": true
+   }
+  ],
+  "memo": [
+   "对角线索引：主对角线 `r - c` 会负，**加 n 偏移**；副对角线 `r + c` 天然非负，范围 `2n`。",
+   "每行恰好放一个，所以递归深度 = 行号，不用 visited 行数组。",
+   "收答案要**深拷贝成字符串列表**，board 是复用的。"
+  ],
+  "boundary": "n=2、3 无解返回空列表；n=1 返回 `[[\"Q\"]]`；棋盘字符是 `.` 和 `Q`。",
+  "anno": {
+   "walk": [
+    "每行恰好一个皇后 → 递归深度 = 行号，逐行枚举列。",
+    "冲突检测如果扫棋盘是 O(n)，用三个布尔数组 O(1)：列 col[c]、主对角 r-c（加 n 偏移防负）、副对角 r+c。",
+    "放皇后 = 改 board + 置三个标记；递归返回后全部还原（回溯）。",
+    "r == n 说明 n 行都放好了，把棋盘快照成字符串列表收进答案。"
+   ],
+   "why": "解的数量本身就是 O(n!) 级，枚举不可避免；优化只在常数（位运算版），不必背。",
+   "anchors": [
+    [
+     "if (col[c] || diag[r - c + n] || anti[r + c]) continue;",
+     "一行拦三种冲突；主对角线索引加 n 是因为 r-c ∈ (-n, n)。"
+    ],
+    [
+     "board[r][c] = 'Q';",
+     "放置；board 是全局复用的 char 矩阵，收答案时才转字符串。"
+    ],
+    [
+     "col[c] = diag[r - c + n] = anti[r + c] = true;",
+     "三个标记同时置位，保证下一行的检测是 O(1)。"
+    ],
+    [
+     "board[r][c] = '.';",
+     "回溯还原：放什么就撤什么，顺序与放置相反。"
+    ]
+   ],
+   "pit": "收答案时 `new String(row)` 是深拷贝；直接存 char[] 引用会被后续回溯改坏。"
+  }
+ },
+ "101": {
+  "speed": {
+   "code": "class Solution {\n    public boolean isSymmetric(TreeNode root) {\n        return mirror(root, root);\n    }\n\n    private boolean mirror(TreeNode a, TreeNode b) {\n        if (a == null && b == null) return true;\n        if (a == null || b == null) return false;\n        return a.val == b.val && mirror(a.left, b.right) && mirror(a.right, b.left);\n    }\n}",
+   "note": "把根和自己配对递归：比较 `a.left` 与 `b.right`、`a.right` 与 `b.left`——**外侧对外侧、内侧对内侧**。",
+   "cx": "时间 `O(n)`，空间 `O(h)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().isSymmetric(tree(1,2,2,3,4,4,3))",
+    "want": "true",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().isSymmetric(tree(1,2,2,null,3,null,3))",
+    "want": "false",
+    "show": "示例2 同侧偏"
+   },
+   {
+    "expr": "new Solution().isSymmetric(tree(1))",
+    "want": "true",
+    "show": "单节点"
+   },
+   {
+    "expr": "new Solution().isSymmetric(tree(1,2))",
+    "want": "false",
+    "show": "只有一边"
+   }
+  ],
+  "memo": [
+   "空判顺序：先「都空 true」再「一空一非空 false」，反了会把 null 当值比。",
+   "递归是 `mirror(a.left, b.right) && mirror(a.right, b.left)`，**交叉配**，不是 left 对 left。",
+   "入口传 `(root, root)`，不用额外构造镜像树。"
+  ],
+  "boundary": "单节点对称；只有一棵子树必不对称；值相同但结构歪的也要 false。",
+  "anno": {
+   "walk": [
+    "对称 = 左子树和右子树互为镜像。镜像的定义递归地是：值相等，且 a 的左 ↔ b 的右、a 的右 ↔ b 的左。",
+    "入口传 (root, root)，让根和自己配对，省掉特判。",
+    "空判两行：都空 true；一空一非空 false。顺序不能反。"
+   ],
+   "why": "每个节点访问一次，O(n)/O(h)，最优。",
+   "anchors": [
+    [
+     "if (a == null && b == null) return true;",
+     "两边同时到底，这一段对称。"
+    ],
+    [
+     "if (a == null || b == null) return false;",
+     "一边到底一边还有 → 结构不对称。必须在值比较之前判。"
+    ],
+    [
+     "return a.val == b.val && mirror(a.left, b.right) && mirror(a.right, b.left);",
+     "交叉配对是镜像的本质：外侧对外侧、内侧对内侧。"
+    ]
+   ],
+   "pit": "写成 mirror(a.left, b.left) 就变成「判断两棵树相同」（100 题），不是对称。"
+  }
+ },
+ "104": {
+  "speed": {
+   "code": "class Solution {\n    public int maxDepth(TreeNode root) {\n        if (root == null) return 0;\n        return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));\n    }\n}",
+   "note": "深度 = 1 + 左右子树深度的较大者；空树是 0。三行递归，别想复杂。",
+   "cx": "时间 `O(n)`，空间 `O(h)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().maxDepth(tree(3,9,20,null,null,15,7))",
+    "want": "3",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().maxDepth(tree(1,null,2))",
+    "want": "2",
+    "show": "示例2 斜树"
+   },
+   {
+    "expr": "new Solution().maxDepth(tree())",
+    "want": "0",
+    "show": "空树"
+   },
+   {
+    "expr": "new Solution().maxDepth(tree(1))",
+    "want": "1",
+    "show": "单节点"
+   }
+  ],
+  "memo": [
+   "出口返回 **0** 不是 1：空树没有节点，深度从叶子那层的 1 累加上来。",
+   "用 `1 + max(左, 右)`，不是 `max(左,右)+1` 之外的任何变体（比如相加）。",
+   "和 543 直径区分：直径是「左深+右深」的最大值，深度是取 max。"
+  ],
+  "boundary": "空树 0；斜树深度 = 节点数；单节点 1。",
+  "anno": {
+   "walk": [
+    "深度定义递归：空树 0；否则 1 + 左右子树深度的较大者。",
+    "没有别的状态要维护，三行写完。"
+   ],
+   "why": "O(n)/O(h)，最优。",
+   "anchors": [
+    [
+     "if (root == null) return 0;",
+     "出口返回 0：深度从叶子那层的 1 一路累加上来。"
+    ],
+    [
+     "return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));",
+     "取 max 不是相加：深度是最长那条链。"
+    ]
+   ],
+   "pit": "和 543 混淆：543 记 left+right（直径，边数），104 取 max+1（深度，节点数）。"
+  }
+ },
+ "79": {
+  "speed": {
+   "code": "class Solution {\n    public boolean exist(char[][] board, String word) {\n        char[] w = word.toCharArray();\n        for (int i = 0; i < board.length; i++) {\n            for (int j = 0; j < board[0].length; j++) {\n                if (dfs(board, w, i, j, 0)) return true;\n            }\n        }\n        return false;\n    }\n\n    private boolean dfs(char[][] b, char[] w, int i, int j, int k) {\n        if (k == w.length) return true;\n        if (i < 0 || j < 0 || i == b.length || j == b[0].length || b[i][j] != w[k]) return false;\n        char save = b[i][j];\n        b[i][j] = '#';\n        boolean ok = dfs(b, w, i + 1, j, k + 1) || dfs(b, w, i - 1, j, k + 1)\n                  || dfs(b, w, i, j + 1, k + 1) || dfs(b, w, i, j - 1, k + 1);\n        b[i][j] = save;\n        return ok;\n    }\n}",
+   "note": "从每个格子出发 DFS 匹配 `word[k]`；**原地把走过的格子改成 `#` 当 visited**，回溯时还原。",
+   "cx": "时间 `O(mn × 3^L)`，空间 `O(L)` 递归栈"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().exist(new char[][]{{'A','B','C','E'},{'S','F','C','S'},{'A','D','E','E'}}, \"ABCCED\")",
+    "want": "true",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().exist(new char[][]{{'A','B','C','E'},{'S','F','C','S'},{'A','D','E','E'}}, \"SEE\")",
+    "want": "true",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().exist(new char[][]{{'A','B','C','E'},{'S','F','C','S'},{'A','D','E','E'}}, \"ABCB\")",
+    "want": "false",
+    "show": "示例3 不能重复踩"
+   },
+   {
+    "expr": "new Solution().exist(new char[][]{{'a'}}, \"a\")",
+    "want": "true",
+    "show": "单格"
+   }
+  ],
+  "memo": [
+   "**先判越界和字符不等再改板子**，顺序反了会污染棋盘。",
+   "还原 `b[i][j] = save` 在四个方向递归**之后**、return 之前，漏了就是全局污染。",
+   "四个方向用 `||` 短路：一条路走通就不试其余。"
+  ],
+  "boundary": "单词比格子总数长必 false；不能重复使用同一格；单格板子要能过。",
+  "anno": {
+   "walk": [
+    "单词要连续拼出 → 从每个格子出发做 DFS，匹配 word[k]。",
+    "visited 不用额外数组：把走过的格子临时改成 '#'（不可能等于任何字母），回溯时还原。",
+    "递归先判终止（k == len）和非法（越界/字符不等），再改板子、四向扩展、还原。",
+    "四个方向用 || 短路，一条路通就返回 true。"
+   ],
+   "why": "最坏 O(mn·3^L)（每步最多 3 个新方向），回溯题的标准复杂度，无更优通用解。",
+   "anchors": [
+    [
+     "if (k == w.length) return true;",
+     "终止条件放在最前：k 走完说明整词匹配成功。"
+    ],
+    [
+     "if (i < 0 || j < 0 || i == b.length || j == b[0].length || b[i][j] != w[k]) return false;",
+     "越界与字符不等合并成一行剪枝；必须在改板子之前判。"
+    ],
+    [
+     "b[i][j] = '#';",
+     "原地标记 visited，省一个 boolean 数组。"
+    ],
+    [
+     "b[i][j] = save;",
+     "回溯还原：无论成功失败都要还原本字符，否则污染其它起点的搜索。"
+    ]
+   ],
+   "pit": "还原写在 `return ok` 之后就不会执行；必须在 return 之前。"
+  }
+ },
+ "62": {
+  "speed": {
+   "code": "class Solution {\n    public int uniquePaths(int m, int n) {\n        int[] dp = new int[n];\n        Arrays.fill(dp, 1);\n        for (int i = 1; i < m; i++) {\n            for (int j = 1; j < n; j++) {\n                dp[j] += dp[j - 1];\n            }\n        }\n        return dp[n - 1];\n    }\n}",
+   "note": "`dp[j]` = 到当前行第 j 列的路径数；**上一行的 dp[j]（从上来）+ 本行 dp[j-1]（从左来）**，一维滚动。",
+   "cx": "时间 `O(mn)`，空间 `O(n)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().uniquePaths(3,7)",
+    "want": "28",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().uniquePaths(3,2)",
+    "want": "3",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().uniquePaths(1,1)",
+    "want": "1",
+    "show": "单格"
+   },
+   {
+    "expr": "new Solution().uniquePaths(1,5)",
+    "want": "1",
+    "show": "单行只有一条路"
+   }
+  ],
+  "memo": [
+   "初值全 1：第 0 行每格都只有「一直向右」一条路。",
+   "内层从 `j=1` 开始：`dp[0]` 每行恒为 1（一直向下）。",
+   "转移就一行 `dp[j] += dp[j-1]`：等号右边旧 `dp[j]` 是上一行的值。"
+  ],
+  "boundary": "m 或 n 为 1 时答案 1；只能向右/向下，不能回头。",
+  "anno": {
+   "walk": [
+    "到 (i,j) 只能从 (i-1,j) 或 (i,j-1) 来 → dp[i][j] = dp[i-1][j] + dp[i][j-1]。",
+    "第 0 行、第 0 列都只有 1 条路 → 一维数组初值全 1。",
+    "滚动：新 dp[j] = 旧 dp[j]（从上来）+ 新 dp[j-1]（从左来），一行转移。"
+   ],
+   "why": "O(mn) 时间；一维把空间压到 O(n)。组合数公式 C(m+n-2, m-1) 是 O(min(m,n)) 但有溢出风险，不背。",
+   "anchors": [
+    [
+     "Arrays.fill(dp, 1);",
+     "第 0 行每格只有一条「一直向右」的路。"
+    ],
+    [
+     "for (int j = 1; j < n; j++) {",
+     "j 从 1 起：dp[0] 恒为 1（一直向下），不用更新。"
+    ],
+    [
+     "dp[j] += dp[j - 1];",
+     "等号右边旧 dp[j] 是上一行的值（从上来），dp[j-1] 是本行已更新的值（从左来）。"
+    ]
+   ],
+   "pit": "内层写成倒序就变成 0-1 背包的写法；网格路径必须正序。"
+  }
+ },
+ "236": {
+  "speed": {
+   "code": "class Solution {\n    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n        if (root == null || root == p || root == q) return root;\n        TreeNode left = lowestCommonAncestor(root.left, p, q);\n        TreeNode right = lowestCommonAncestor(root.right, p, q);\n        if (left != null && right != null) return root;\n        return left != null ? left : right;\n    }\n}",
+   "note": "后序递归：左右两边**各找到一个**目标，LCA 就是当前根；只有一边找到，就把那边的结果往上抛。",
+   "cx": "时间 `O(n)`，空间 `O(h)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "pre": [
+     "TreeNode r = tree(3,5,1,6,2,0,8,null,null,7,4); TreeNode p = r.left; TreeNode q = r.right;"
+    ],
+    "expr": "new Solution().lowestCommonAncestor(r, p, q).val",
+    "want": "3",
+    "show": "示例1"
+   },
+   {
+    "pre": [
+     "TreeNode r = tree(3,5,1,6,2,0,8,null,null,7,4); TreeNode p = r.left; TreeNode q = r.left.right.right;"
+    ],
+    "expr": "new Solution().lowestCommonAncestor(r, p, q).val",
+    "want": "5",
+    "show": "示例2 祖先是自己"
+   },
+   {
+    "pre": [
+     "TreeNode r = tree(1,2); TreeNode p = r; TreeNode q = r.left;"
+    ],
+    "expr": "new Solution().lowestCommonAncestor(r, p, q).val",
+    "want": "1",
+    "show": "示例3"
+   }
+  ],
+  "memo": [
+   "递归出口三合一：`null / p / q` 都直接返回，**p 本身可以是 LCA**。",
+   "「左右都非空 → 返回 root」是本题唯一的核心判断。",
+   "测试里用 `tree(5)` 造同值节点：本题按**值唯一**定位，LeetCode 原意是按引用，但值唯一时等价。"
+  ],
+  "boundary": "p、q 一定存在于树中；一个是另一个的祖先时返回祖先本身。",
+  "anno": {
+   "walk": [
+    "后序递归：先问左右子树「你那边找到 p/q 了吗」。",
+    "两边都找到 → p、q 分居两侧，当前根就是 LCA。",
+    "只有一边找到 → 两个目标都在那边（或那边只找到一个、另一个在更深处），把那边的结果原样上抛。",
+    "出口三合一：null / p / q 都直接返回——遇到 p 就把它当「找到了」上抛，天然支持「p 是 q 的祖先」。"
+   ],
+   "why": "O(n)/O(h)，一次遍历，最优。",
+   "anchors": [
+    [
+     "if (root == null || root == p || root == q) return root;",
+     "三合一出口：碰到目标立刻上抛，不再往下找。"
+    ],
+    [
+     "if (left != null && right != null) return root;",
+     "核心判断：左右各一个 → 当前根分家，即 LCA。"
+    ],
+    [
+     "return left != null ? left : right;",
+     "单边上抛：把找到的那个（或更深的 LCA）传上去。"
+    ]
+   ],
+   "pit": "本题按节点引用比较；自测里用值唯一的树等价模拟。"
+  }
+ },
+ "148": {
+  "speed": {
+   "code": "class Solution {\n    public ListNode sortList(ListNode head) {\n        if (head == null || head.next == null) return head;\n        ListNode slow = head, fast = head, prev = null;\n        while (fast != null && fast.next != null) {\n            prev = slow;\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n        prev.next = null;\n        ListNode a = sortList(head), b = sortList(slow);\n        return merge(a, b);\n    }\n\n    private ListNode merge(ListNode a, ListNode b) {\n        ListNode dummy = new ListNode(0), cur = dummy;\n        while (a != null && b != null) {\n            if (a.val <= b.val) { cur.next = a; a = a.next; }\n            else { cur.next = b; b = b.next; }\n            cur = cur.next;\n        }\n        cur.next = a != null ? a : b;\n        return dummy.next;\n    }\n}",
+   "note": "**归并排序**：快慢指针找中点（`prev` 记住慢指针前一位用来断链），切成两半递归排，再合并两个有序链表。",
+   "cx": "时间 `O(n log n)`，空间 `O(log n)` 递归栈"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().sortList(list(4,2,1,3))",
+    "want": "[1, 2, 3, 4]",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().sortList(list(-1,5,3,4,0))",
+    "want": "[-1, 0, 3, 4, 5]",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().sortList(list()) == null",
+    "want": "true",
+    "show": "空链表"
+   },
+   {
+    "expr": "new Solution().sortList(list(2,2))",
+    "want": "[2, 2]",
+    "show": "重复值"
+   }
+  ],
+  "memo": [
+   "断链靠 `prev.next = null`：**没有 prev 就切不开**，会无限递归栈溢出。",
+   "快慢指针写法：`fast` 走两步、`slow` 走一步，`fast` 判空条件带 `fast.next`。",
+   "合并时 `a.val <= b.val` 取等号放 a，保证**稳定**且不会死循环。"
+  ],
+  "boundary": "空链表、单节点直接返回；全同值链表要能排；负数正常参与比较。",
+  "anno": {
+   "walk": [
+    "链表不能随机访问 → 数组快排/堆排都不方便；归并只需要「切两半 + 合并有序表」，天然适合链表。",
+    "切两半靠快慢指针：fast 走两步 slow 走一步，fast 到尾时 slow 在中点；prev 记录 slow 前一位用来断链。",
+    "递归排两半，再用 21 题的合并两个有序链表拼起来。",
+    "合并用 dummy 头简化边界。"
+   ],
+   "why": "O(n log n) 时间；递归栈 O(log n)。进阶的 O(1) 空间是「自底向上归并」，代码量大，笔试不写。",
+   "anchors": [
+    [
+     "if (head == null || head.next == null) return head;",
+     "递归出口：空或单节点已有序。"
+    ],
+    [
+     "prev = slow;",
+     "没有 prev 就断不开链：prev.next = null 把左半截出来，否则无限递归。"
+    ],
+    [
+     "prev.next = null;",
+     "断链动作；断完 head..prev 是左半，slow..尾 是右半。"
+    ],
+    [
+     "if (a.val <= b.val) { cur.next = a; a = a.next; }",
+     "取等号放 a 保证稳定排序，也避免两值相等时死循环。"
+    ]
+   ],
+   "pit": "快慢指针的 while 条件写成 `fast.next != null && fast.next.next != null` 也能过，但中点位置差一格，和 prev 断链要配套。"
+  }
+ },
+ "189": {
+  "speed": {
+   "code": "class Solution {\n    public void rotate(int[] nums, int k) {\n        k %= nums.length;\n        if (k == 0) return;\n        reverse(nums, 0, nums.length - 1);\n        reverse(nums, 0, k - 1);\n        reverse(nums, k, nums.length - 1);\n        return;\n    }\n\n    private void reverse(int[] a, int lo, int hi) {\n        while (lo < hi) {\n            int t = a[lo]; a[lo] = a[hi]; a[hi] = t;\n            lo++;\n            hi--;\n        }\n    }\n}",
+   "note": "**三次翻转**：整体翻 → 前 k 个翻 → 剩下翻。右旋 k 位 = 把末尾 k 个搬到前面。",
+   "cx": "时间 `O(n)`，空间 `O(1)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "pre": [
+     "int[] a = {1,2,3,4,5,6,7}; new Solution().rotate(a, 3);"
+    ],
+    "expr": "a",
+    "want": "[5, 6, 7, 1, 2, 3, 4]",
+    "show": "示例1"
+   },
+   {
+    "pre": [
+     "int[] a = {-1,-100,3,99}; new Solution().rotate(a, 2);"
+    ],
+    "expr": "a",
+    "want": "[3, 99, -1, -100]",
+    "show": "示例2"
+   },
+   {
+    "pre": [
+     "int[] a = {1,2}; new Solution().rotate(a, 2);"
+    ],
+    "expr": "a",
+    "want": "[1, 2]",
+    "show": "k = n 等于不转"
+   },
+   {
+    "pre": [
+     "int[] a = {1}; new Solution().rotate(a, 99);"
+    ],
+    "expr": "a",
+    "want": "[1]",
+    "show": "单元素"
+   }
+  ],
+  "memo": [
+   "**先 `k %= n`**：k 可以比 n 大，不取模翻转区间会越界。",
+   "翻转顺序固定：全 → 前 k → 后 n-k；记成「先整体搬家再各自理顺」。",
+   "原地 void 方法，测试要用 pre 块。"
+  ],
+  "boundary": "k = 0 或 k = n 时数组不变；k > n 靠取模；单元素数组随便转。",
+  "anno": {
+   "walk": [
+    "右旋 k 位 = 把末尾 k 个元素整体搬到前面。",
+    "三次翻转可以做到：整体翻转后，末尾 k 个跑到了前面但内部是反的 → 再把前 k 个翻正、后 n-k 个翻正。",
+    "k 可能 ≥ n，先取模；k == 0 直接返回。"
+   ],
+   "why": "O(n)/O(1)，满足原地要求，最优。",
+   "anchors": [
+    [
+     "k %= nums.length;",
+     "k = n 等于不转；不取模翻转区间会越界。"
+    ],
+    [
+     "reverse(nums, 0, nums.length - 1);",
+     "第一步整体翻：[1..7] → [7..1]。"
+    ],
+    [
+     "reverse(nums, 0, k - 1);",
+     "把搬到前面的 k 个翻回正序。"
+    ],
+    [
+     "reverse(nums, k, nums.length - 1);",
+     "剩下的 n-k 个也翻回正序，完成。"
+    ]
+   ],
+   "pit": "翻转区间是闭区间 [lo, hi]；写成半开会把边界元素漏掉或重复。"
+  }
+ },
+ "142": {
+  "speed": {
+   "code": "public class Solution {\n    public ListNode detectCycle(ListNode head) {\n        ListNode slow = head, fast = head;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n            if (slow == fast) {\n                ListNode p = head;\n                while (p != slow) {\n                    p = p.next;\n                    slow = slow.next;\n                }\n                return p;\n            }\n        }\n        return null;\n    }\n}",
+   "note": "快慢指针相遇后，**一个从头、一个从相遇点同速走**，再次相遇处就是环入口（Floyd 判环）。",
+   "cx": "时间 `O(n)`，空间 `O(1)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "pre": [
+     "ListNode h = list(3,2,0,-4); ListNode t = h.next; h.next.next.next.next = t;"
+    ],
+    "expr": "new Solution().detectCycle(h) == t",
+    "want": "true",
+    "show": "示例1 环入口是下标1"
+   },
+   {
+    "pre": [
+     "ListNode h = list(1,2); h.next.next = h;"
+    ],
+    "expr": "new Solution().detectCycle(h) == h",
+    "want": "true",
+    "show": "示例2 环入口是头"
+   },
+   {
+    "expr": "new Solution().detectCycle(list(1))",
+    "want": "null",
+    "show": "示例3 无环"
+   },
+   {
+    "expr": "new Solution().detectCycle(null)",
+    "want": "null",
+    "show": "空链表"
+   }
+  ],
+  "memo": [
+   "相遇后第二阶段是 `p` 从 **head** 出发、`slow` 从相遇点出发，**都走一步**。",
+   "返回的是**节点引用**不是下标；无环返回 null。",
+   "while 条件 `fast != null && fast.next != null` 保证 `fast.next.next` 不 NPE。"
+  ],
+  "boundary": "无环返回 null；环入口可以是头节点；自环（next 指自己）也要检出。",
+  "anno": {
+   "walk": [
+    "第一阶段 Floyd 判环：快慢指针，快两步慢一步，有环必在环内相遇。",
+    "数学结论：设头到入口 a、入口到相遇点 b、环长 c，则相遇时慢走了 a+b，快走了 a+b+kc；由 2(a+b)=a+b+kc 得 a = kc - b，即「从头走 a 步」与「从相遇点走 a 步」会同时到入口。",
+    "所以第二阶段：p 从头、slow 从相遇点，同速各走一步，相遇处即入口。",
+    "无环时 fast 先撞 null，返回 null。"
+   ],
+   "why": "O(n)/O(1)，最优（哈希表法 O(n) 空间）。",
+   "anchors": [
+    [
+     "while (fast != null && fast.next != null) {",
+     "保证 fast.next.next 不 NPE；也是无环的退出条件。"
+    ],
+    [
+     "if (slow == fast) {",
+     "相遇 = 有环，进入第二阶段。"
+    ],
+    [
+     "ListNode p = head;",
+     "p 从头出发，与 slow 同速；两者再相遇就是入口。"
+    ],
+    [
+     "return null;",
+     "循环自然结束说明无环。"
+    ]
+   ],
+   "pit": "第二阶段两个指针都只走一步；有人误让 slow 继续走两步，永远遇不上。"
+  }
+ },
+ "41": {
+  "speed": {
+   "code": "class Solution {\n    public int firstMissingPositive(int[] nums) {\n        int n = nums.length;\n        for (int i = 0; i < n; i++) {\n            while (nums[i] >= 1 && nums[i] <= n && nums[nums[i] - 1] != nums[i]) {\n                int t = nums[nums[i] - 1];\n                nums[nums[i] - 1] = nums[i];\n                nums[i] = t;\n            }\n        }\n        for (int i = 0; i < n; i++) {\n            if (nums[i] != i + 1) return i + 1;\n        }\n        return n + 1;\n    }\n}",
+   "note": "**原地哈希**：把值 v 换到下标 v-1 上（`while` 换到就位为止）；扫一遍，第一个 `nums[i] != i+1` 的位置就是答案。",
+   "cx": "时间 `O(n)`，空间 `O(1)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().firstMissingPositive(new int[]{1,2,0})",
+    "want": "3",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().firstMissingPositive(new int[]{3,4,-1,1})",
+    "want": "2",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().firstMissingPositive(new int[]{7,8,9,11,12})",
+    "want": "1",
+    "show": "示例3"
+   },
+   {
+    "expr": "new Solution().firstMissingPositive(new int[]{1,2,3})",
+    "want": "4",
+    "show": "1..n 全在返回 n+1"
+   },
+   {
+    "expr": "new Solution().firstMissingPositive(new int[]{1,1})",
+    "want": "2",
+    "show": "重复值防死循环"
+   }
+  ],
+  "memo": [
+   "while 条件第三个 `nums[nums[i]-1] != nums[i]` 是**防死循环关键**：重复值不换（换了也白换）。",
+   "交换要用临时变量先存 `nums[nums[i]-1]`，直接写会覆盖掉索引源。",
+   "答案只可能是 `1..n+1`，所以只关心值在 `[1,n]` 内的元素。"
+  ],
+  "boundary": "全正连续 1..n 返回 n+1；含重复值不能死循环；负数和大于 n 的值原地忽略。",
+  "anno": {
+   "walk": [
+    "答案只可能是 1..n+1（n 个格子最多装下 1..n），所以大于 n 和 ≤0 的值都是垃圾，可以无视。",
+    "原地哈希：值 v 应该住在下标 v-1；用 while 把每个值换到它的家，直到当前位置已就位或值是垃圾。",
+    "重复值会让交换死循环 → 条件里加 `nums[nums[i]-1] != nums[i]`：目标位置已经是正确值就不换。",
+    "最后扫一遍，第一个 `nums[i] != i+1` 的位置 i+1 就是缺失的最小正数；全对则返回 n+1。"
+   ],
+   "why": "O(n)/O(1)，满足题目硬性要求，最优。",
+   "anchors": [
+    [
+     "while (nums[i] >= 1 && nums[i] <= n && nums[nums[i] - 1] != nums[i]) {",
+     "三个条件：值在有效范围 + 目标位置还没就位（防重复值死循环）。"
+    ],
+    [
+     "int t = nums[nums[i] - 1];",
+     "先存目标位置旧值；nums[i] 随后会被覆盖，索引源必须提前保存。"
+    ],
+    [
+     "if (nums[i] != i + 1) return i + 1;",
+     "下标 i 该住 i+1；住错了说明 i+1 缺失。"
+    ],
+    [
+     "return n + 1;",
+     "1..n 全在位，缺的是 n+1。"
+    ]
+   ],
+   "pit": "交换写成 `nums[nums[i]-1] = nums[i]; nums[i] = ...` 直接赋值会丢值；必须用临时变量且先取目标旧值。"
+  }
+ },
+ "543": {
+  "speed": {
+   "code": "class Solution {\n    private int best = 0;\n\n    public int diameterOfBinaryTree(TreeNode root) {\n        depth(root);\n        return best;\n    }\n\n    private int depth(TreeNode node) {\n        if (node == null) return 0;\n        int left = depth(node.left);\n        int right = depth(node.right);\n        best = Math.max(best, left + right);\n        return 1 + Math.max(left, right);\n    }\n}",
+   "note": "和 104 同款递归，但**顺手记 `left + right`**：经过当前节点的最长路径 = 左深 + 右深（边数）。",
+   "cx": "时间 `O(n)`，空间 `O(h)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "expr": "new Solution().diameterOfBinaryTree(tree(1,2,3,4,5))",
+    "want": "3",
+    "show": "示例1"
+   },
+   {
+    "expr": "new Solution().diameterOfBinaryTree(tree(1,2))",
+    "want": "1",
+    "show": "示例2"
+   },
+   {
+    "expr": "new Solution().diameterOfBinaryTree(tree(1))",
+    "want": "0",
+    "show": "单节点直径 0"
+   },
+   {
+    "expr": "new Solution().diameterOfBinaryTree(tree(1,2,3,4,5,null,6,7))",
+    "want": "5",
+    "show": "最深路径不过根"
+   }
+  ],
+  "memo": [
+   "直径记的是**边数**：`left + right`，不加 1；深度返回才加 1。",
+   "`best` 在递归**内部**更新，入口方法返回 best 而不是 depth(root)。",
+   "和 124 区分：124 是节点值和且可负要夹 0，543 是边数天然非负。"
+  ],
+  "boundary": "单节点直径 0；斜树直径 = 边数 = n-1；最长路径可以不过根。",
+  "anno": {
+   "walk": [
+    "直径 = 某节点左子树深度 + 右子树深度（边数）的最大值；拐弯点未知 → 每个节点都算一次。",
+    "复用 104 的深度递归，在返回前顺手 best = max(best, left+right)。",
+    "注意直径数边：left+right 不加 1；深度返回值才 +1。"
+   ],
+   "why": "O(n)/O(h)，一次遍历，最优。",
+   "anchors": [
+    [
+     "best = Math.max(best, left + right);",
+     "经过当前节点的最长路径 = 左深 + 右深（边数）。"
+    ],
+    [
+     "return 1 + Math.max(left, right);",
+     "返回深度（节点数口径），供父节点继续累加。"
+    ]
+   ],
+   "pit": "best 初值 0 即可（单节点直径 0）；若初值 -1 会把单节点算成 -1。"
+  }
+ },
+ "295": {
+  "speed": {
+   "code": "class MedianFinder {\n    private final Queue<Integer> small = new PriorityQueue<>(Collections.reverseOrder());\n    private final Queue<Integer> large = new PriorityQueue<>();\n\n    public MedianFinder() {\n    }\n\n    public void addNum(int num) {\n        small.offer(num);\n        large.offer(small.poll());\n        if (large.size() > small.size()) {\n            small.offer(large.poll());\n        }\n    }\n\n    public double findMedian() {\n        if (small.size() > large.size()) return small.peek();\n        return (small.peek() + large.peek()) / 2.0;\n    }\n}",
+   "note": "**对顶堆**：`small` 大顶堆存较小一半、`large` 小顶堆存较大一半；保持 `small` 比 `large` 多 0 或 1 个，中位数就在堆顶。",
+   "cx": "addNum `O(log n)`，findMedian `O(1)`"
+  },
+  "opt": null,
+  "tests": [
+   {
+    "pre": [
+     "MedianFinder m = new MedianFinder(); m.addNum(1); m.addNum(2);"
+    ],
+    "expr": "m.findMedian()",
+    "want": "1.5",
+    "show": "偶数个取平均"
+   },
+   {
+    "pre": [
+     "MedianFinder m = new MedianFinder(); m.addNum(1); m.addNum(2); m.addNum(3);"
+    ],
+    "expr": "m.findMedian()",
+    "want": "2.0",
+    "show": "奇数个取中间"
+   },
+   {
+    "pre": [
+     "MedianFinder m = new MedianFinder(); m.addNum(5);"
+    ],
+    "expr": "m.findMedian()",
+    "want": "5.0",
+    "show": "单元素"
+   },
+   {
+    "pre": [
+     "MedianFinder m = new MedianFinder(); m.addNum(-1); m.addNum(-2); m.addNum(-3);"
+    ],
+    "expr": "m.findMedian()",
+    "want": "-2.0",
+    "show": "负数"
+   }
+  ],
+  "memo": [
+   "平衡口诀：**先塞 small、弹给 large、large 多了再还回 small**，三步保证 small ≥ large 且差 ≤1。",
+   "`small` 要**大顶堆**：`new PriorityQueue<>(Collections.reverseOrder())`。",
+   "偶数个时 `(a + b) / 2.0` 带 `.0`，整数除法会丢精度。"
+  ],
+  "boundary": "调用 findMedian 前至少有一个元素；负数、重复值都正常；返回 double。",
+  "anno": {
+   "walk": [
+    "中位数只关心「排序后中间一两个数」→ 不需要真排序，只要把数分成「小的一半」和「大的一半」。",
+    "小的一半用大顶堆 small（堆顶是小半里最大的），大的一半用小顶堆 large（堆顶是大半里最小的）。",
+    "插入三步保持平衡：先塞 small → 把 small 堆顶弹给 large（保证 small ≤ large 的划分正确）→ 若 large 比 small 多就还一个回来（保证 small 只多不少、差 ≤1）。",
+    "查询：奇数个时 small 堆顶；偶数个时两堆顶平均。"
+   ],
+   "why": "addNum O(log n)、findMedian O(1)，是数据流中位数的标准最优结构。",
+   "anchors": [
+    [
+     "private final Queue<Integer> small = new PriorityQueue<>(Collections.reverseOrder());",
+     "small 必须是**大顶堆**，否则堆顶不是小半的最大值。"
+    ],
+    [
+     "small.offer(num);",
+     "新数先无脑进小半。"
+    ],
+    [
+     "large.offer(small.poll());",
+     "立刻把小半的最大值移去大半，修正划分。"
+    ],
+    [
+     "if (large.size() > small.size()) {",
+     "平衡：small 允许比 large 多 1，但不允许少。"
+    ],
+    [
+     "return (small.peek() + large.peek()) / 2.0;",
+     "偶数取平均；/2.0 防整数除法。"
+    ]
+   ],
+   "pit": "addNum 里三步顺序不能换：先平衡再插入会导致划分错乱。"
+  }
+ }
+}

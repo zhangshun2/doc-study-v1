@@ -7,15 +7,16 @@ titleCn: "课程表"
 titleEn: "Course Schedule"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/course-schedule/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "d8a0fb3ccc2eb38186d8d33f3331cbf2d2f03b636b1015b7d6dd33bc4861299c"
-sourceFactsSha256: "4704c73597e42cd96123725313b44f8cb8bea59ad75a9c118e8bc35797edb0f5"
+sourceFactsSha256: "abeee878a3435e513332cce23dec9630d6a29e02fbacbe5fe2d03ebd35adf08e"
 sourceSectionHashes:
-  description: "c189258c99e1790b39d5ffd00c2d8f28d3159fd3158b73de227efed3bc4bcff0"
-  examples: "90da197d66d003fb1020c8fd959c08281075bd6a14665250d45b0dd48d132a6f"
-  constraints: "40b78de049bc9625514945f79a69c48818e3ac2b15d8677e06d68bda81cdad1d"
+  description: "c1202ea873adabe6d52f1994639d8a4a31296d476fc7c0bd7d8965415c869ea0"
+  examples: "92adc01fb0831d88916e699aed8c69cb703daa0facd52bb301fc657167dfbff4"
+  constraints: "6b15fbeaa6244f971baa7fa66b874eb2ad2300d0327004b9b99cd9ef989421f4"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "5941ac480fb66c39727d90cd861b7d6222c60d2519f18c1bdc05e7f0e76631ea"
-  tags: "012cb2c4e2c0d3881e6507b0e906bb03dabbdedeba70a686959bf66eb28d3cd3"
+  tags: "4859b4e38e16074e08ef103f668d1647b7f88f47eccaea9ab892c62d41319b06"
   signature: "f41953c694c1b5e81d6580b41795d596b31362a961947ca066e140acb6515cbf"
   javaTemplate: "8c7250025f08e7fcbe760af4ea12a15946ed24233dac7998bba3e8c60df95941"
 primaryPattern: "图与搜索"
@@ -23,7 +24,7 @@ topics: ["图与搜索","深度优先搜索","广度优先搜索","图","拓扑�
 priority: "P1"
 checklistPriorities: ["P1"]
 checklistTags: ["Graph 图","Topological Sort 拓扑排序"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,7 +51,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 你这个学期必须选修 `numCourses` 门课程，记为 `0` 到 `numCourses - 1` 。
@@ -62,7 +62,6 @@ independentAttempts: 0
 请你判断是否可能完成所有课程的学习？如果可以，返回 `true` ；否则，返回 `false` 。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -82,7 +81,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= numCourses <= 2000`
 
 - `0 <= prerequisites.length <= 5000`
@@ -94,7 +92,6 @@ independentAttempts: 0
 - `prerequisites[i]` 中的所有课程对 **互不相同**
 
 ## 官方额外提示
-
 
 > 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 

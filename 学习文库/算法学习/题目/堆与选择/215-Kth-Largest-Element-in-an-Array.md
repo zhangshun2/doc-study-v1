@@ -7,15 +7,16 @@ titleCn: "数组中的第K个最大元素"
 titleEn: "Kth Largest Element in an Array"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/kth-largest-element-in-an-array/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "8f73d3a1149d31b0acb1e740a184c6578427b346d90f56f3bfcc7eb25a289788"
-sourceFactsSha256: "967606a922921e6660ca6897c5f71857d79cadb7ee47c1ece70efdee55eea582"
+sourceFactsSha256: "a50903f7c3a6e9d46201455f75f7c94328ade3d188c746fd95773f048806a0af"
 sourceSectionHashes:
-  description: "b080c602bceba7ec85003b4b95e6a43bbc8c39e6a5094a63be85261ff3c420a7"
-  examples: "d0bcf7de7d5cbf2458e4ad07764864bd0140b12cf8be771d653314824de5cb9c"
-  constraints: "80c4dfb5ef01a8340609b9153eb7dbdf1b7b9b3694c2a851f35d0d2b54ff6ecd"
+  description: "27fea87e867a17eafd5d34b89702be4b79e2019656d264b9faa544dd943ded22"
+  examples: "8c240a6146c47cb8d0ee2edd658ced0d7bfd09a5c54f99f2883f6c5ff717bff4"
+  constraints: "fa0d7959e38b9b041cd0a6ef84ddc0a960daeb9ae53cdd7906c976267c9a6c7c"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "486d5422a1df76e7d8710f6ac7126a5a33fb13f0475d0783833dc93f2c089110"
+  tags: "e3358dd22f32eff2b10e570ca3fa8713cfc52994a6a28780cd54f3656e95e424"
   signature: "737c3d6a38c1b4c0aefc7d5f106d2d05ba8585ed630b6d5a35104f9c7fa06863"
   javaTemplate: "eb1dce62d3d2c9fbc270640469139874916a75cd60d2311c5bd0242bd1a54a27"
 primaryPattern: "堆与选择"
@@ -23,7 +24,7 @@ topics: ["堆与选择","数组","分治","快速选择","排序","堆（优先�
 priority: "P0"
 checklistPriorities: ["P0","P2"]
 checklistTags: ["Sorting 排序","Heap (Priority Queue) 堆","Quickselect 快速选择"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,7 +51,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给定整数数组 `nums` 和整数 `k`，请返回数组中第 `k` 个最大的元素。
@@ -60,7 +60,6 @@ independentAttempts: 0
 你必须设计并实现时间复杂度为 `O(n)` 的算法解决此问题。
 
 ## 官方示例
-
 
 **示例 1:**
 
@@ -78,13 +77,11 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= k <= nums.length <= 10^5`
 
 - `-10^4 <= nums[i] <= 10^4`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

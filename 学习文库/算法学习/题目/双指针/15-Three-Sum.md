@@ -7,23 +7,24 @@ titleCn: "三数之和"
 titleEn: "3Sum"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/3sum/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "63eb6d79808da6c9139c2505d6dac316c0c0735ae8a6c02ff7866ca6673e7f37"
-sourceFactsSha256: "54330425666213a6c5c5ef8ad3c7e2434110a61068dd8847e16f956f1c222acd"
+sourceFactsSha256: "a5c58c5f120af3fbbcf6e8e225d1dde375da5e532e644aed9dcc0437bd43d227"
 sourceSectionHashes:
-  description: "49740de145a3490d3b39744fd3cae4df667fce5784835e7784507f00ac57730f"
-  examples: "092a86e13d1bf9cc91999e53bdb155b281b626d6214ebf49bd2b5350e0e91028"
-  constraints: "1652a7159e3e2b736ac3d3f49592dbc2a4dfcf2ee48e3dd54d41b7c588435a05"
+  description: "f7d3dbecd1884067133d87810408a029a833a6aacb2f62c1157f64493305defe"
+  examples: "694d9a6bf994bfc770292deb27c0cb6e81ad0ff3d4cd50827a22e389efd7b4a8"
+  constraints: "779b65cf9dff8c1de80eb9e3ff755b548edb32e206654fae1fcdd3c68c87569a"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "d67caaefb28c173def890505e64b99138761141aba51092f8b6e08b72af3e1ab"
-  tags: "316c5a97dc534411ef9fd2ab73ee2a9eac796899783f0ea30d16827c3307e485"
-  signature: "95c6f0466f8c9f1237c904233bac7e29b760c420bc3c456dd00961e1b4103c31"
+  tags: "57adbc45b958dc5233fce44a5ae156683b086579bca3c6b3a63f7b3e1e847b5c"
+  signature: "77a6ac4d3eac902802a721e4d1ae83674bd58f362acc5896bb049951c69664e0"
   javaTemplate: "09afe50bc55196805e48da515eb983ade851035640da658793a3b14bc9249c25"
 primaryPattern: "双指针"
 topics: ["双指针","数组","排序"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Two Pointers 双指针"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,7 +51,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个整数数组 `nums` ，判断是否存在三元组 `[nums[i], nums[j], nums[k]]` 满足 `i != j`、`i != k` 且 `j != k` ，同时还满足 `nums[i] + nums[j] + nums[k] == 0` 。请你返回所有和为 `0` 且不重复的三元组。
@@ -58,7 +58,6 @@ independentAttempts: 0
 **注意：**答案中不可以包含重复的三元组。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -91,13 +90,11 @@ nums[0] + nums[3] + nums[4] = (-1) + 2 + (-1) = 0 。
 
 ## 官方约束
 
-
 - `3 <= nums.length <= 3000`
 
 - `-10^5 <= nums[i] <= 10^5`
 
 ## 官方额外提示
-
 
 > 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 

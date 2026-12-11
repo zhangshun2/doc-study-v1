@@ -7,15 +7,16 @@ titleCn: "跳跃游戏"
 titleEn: "Jump Game"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/jump-game/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "b3c6b2adabfe4dd6b96e15a4f210f33c533503534a5d385f21508eb7c8e2f4c4"
-sourceFactsSha256: "10ace42f7ee6e16091dfa4c99eb9097fe14fe80cc9969af3713bc77fbd265e3f"
+sourceFactsSha256: "db467dc6b348c20abee543dab956ba9fdb07afb2d1e8886aa9e25bafbd9903de"
 sourceSectionHashes:
-  description: "0d4f66e13caaced3e0f09991f5c1b71380adf94e4f8608037e97bd1e84039320"
-  examples: "906a774ee25ad60de7543afc8152893c817f6e8ccfb7cae498e84e66188d0a42"
-  constraints: "a7cd1e522015fcd1b161fa77143aed36a7486434fd9ee1f86b7ebece0998631a"
+  description: "4b0a4885ea967d2c1f62e4bbf215465f3738d4d0e56aaedef5bfb1c264f5ffc1"
+  examples: "4cdbe37a121859e711f841a18e7733f73fa399840f247c052e31d15ec5d91aa8"
+  constraints: "f990e837bb8731c4236134e454d5d8b2bfda1ac372fd1812fe050dee88b8e4c4"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "50138f4725e2b1ef5a622c840c91295240fe97e4f26b5e926075b4b0abbb6902"
+  tags: "ab60396bd98c687d34b3a872e640a4a543f7472de4caa10f77c9e3a58caf7dd2"
   signature: "f70a6df4c2a36b5c82f3322fae8653c39b3ba4e5b898accdf4340f1bbc40d7d2"
   javaTemplate: "8c813375d7382dfd6da3ebf3a3fe9b1b6ace8756414031f83591ec93dd4c2c36"
 primaryPattern: "贪心"
@@ -23,7 +24,7 @@ topics: ["贪心","数组","动态规划"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Greedy 贪心"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,7 +51,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个非负整数数组 `nums` ，你最初位于数组的 **第一个下标** 。数组中的每个元素代表你在该位置可以跳跃的最大长度。
@@ -58,7 +58,6 @@ independentAttempts: 0
 判断你是否能够到达最后一个下标，如果可以，返回 `true` ；否则，返回 `false` 。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -78,13 +77,11 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= nums.length <= 10^4`
 
 - `0 <= nums[i] <= 10^5`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

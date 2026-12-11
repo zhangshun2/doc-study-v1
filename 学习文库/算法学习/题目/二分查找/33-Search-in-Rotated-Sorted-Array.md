@@ -7,15 +7,16 @@ titleCn: "搜索旋转排序数组"
 titleEn: "Search in Rotated Sorted Array"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/search-in-rotated-sorted-array/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "20df2be1d0b62e2502b4e7a10c9ec27a18c7845515726727744eb4aae03948fb"
-sourceFactsSha256: "4ca0d92f6ff1a8f1224dd4b852b24a4b88fd7396ca40c7d40f58d2c424c4638e"
+sourceFactsSha256: "dbd322c0f430cb1de016c838f30faf86928b7d6311b6930b80c02d5e44d8794f"
 sourceSectionHashes:
-  description: "8718246d164ad43dd90f76481f959ffcc6166bfaff41e65c611ceb2a8715af4b"
-  examples: "bd50b96cae2ecedae2785c3a4dcad642bf789ee3c8bd53400084a3027421c044"
-  constraints: "ee8145e9ad075c20fe590a9b18c9abeb0a915d343fec6d3953691d1fe0638526"
+  description: "b7e09e8a8e954a5a13eee293fcac6fd17ee607fa3ec5fa2a20a874331a91ea6d"
+  examples: "eaeafe397924fbd6a2354585871739416ccebc92648229f46628033714248267"
+  constraints: "9a6cebf8fca52b8b5c12a2306d415f9af4492b7671b0c4b0a0ae20d71bf19af2"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "627d17842be8001c5ad93db5fb84aa0fb45086f17bd41b33b5240354bef91285"
+  tags: "14cce1fe65211760a6d50ced077f74647fdc911d66771ff6bd004eced9f60328"
   signature: "db80a0fefc8e2f37f14975f4c2729dc95a875b485e11ef7abaefac0853abed9f"
   javaTemplate: "c0b901bb35c29a818930dad470b557c749988d2334f4c4a80cd7da31becc3c8d"
 primaryPattern: "二分查找"
@@ -23,7 +24,7 @@ topics: ["二分查找","数组"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Binary Search 二分查找"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,7 +51,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 整数数组 `nums` 按升序排列，数组中的值 **互不相同** 。
@@ -62,7 +62,6 @@ independentAttempts: 0
 你必须设计一个时间复杂度为 `O(log n)` 的算法解决此问题。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -87,7 +86,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= nums.length <= 5000`
 
 - `-10^4 <= nums[i] <= 10^4`
@@ -99,7 +97,6 @@ independentAttempts: 0
 - `-10^4 <= target <= 10^4`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

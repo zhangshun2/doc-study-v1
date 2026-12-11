@@ -14,7 +14,7 @@ topics: ["字符串", "字典树", "数组"]
 priority: "P1"
 problemPath: "题目/字符串/14-Longest-Common-Prefix.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

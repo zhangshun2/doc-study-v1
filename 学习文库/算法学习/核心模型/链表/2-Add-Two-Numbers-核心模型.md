@@ -14,7 +14,7 @@ topics: ["链表", "递归", "数学"]
 priority: "P0"
 problemPath: "题目/链表/2-Add-Two-Numbers.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

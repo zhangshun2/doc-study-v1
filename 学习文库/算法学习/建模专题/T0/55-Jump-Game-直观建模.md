@@ -21,7 +21,7 @@ primaryPattern: "贪心"
 topics: ["贪心","数组","动态规划"]
 priority: "P0"
 sourceProblem: "题目/贪心/55-Jump-Game.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

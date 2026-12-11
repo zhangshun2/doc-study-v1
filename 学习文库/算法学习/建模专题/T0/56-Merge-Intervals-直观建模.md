@@ -21,7 +21,7 @@ primaryPattern: "排序"
 topics: ["排序","数组","快速排序"]
 priority: "P0"
 sourceProblem: "题目/排序/56-Merge-Intervals.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

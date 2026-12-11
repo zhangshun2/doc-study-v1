@@ -7,15 +7,16 @@ titleCn: "不同路径"
 titleEn: "Unique Paths"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/unique-paths/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "5dff079f199b339f20a1b640283e31564a7acad237310cfaacfee293b4b2aa29"
-sourceFactsSha256: "764f942398811ddc525530f391db2620b3c3c3a475974ff6a389a3e332079f79"
+sourceFactsSha256: "584ff822b6c494b7099550b503f5d715905efc48b1ea197d7c4b33f0d5bd0a4b"
 sourceSectionHashes:
-  description: "c96677f7b287391f09e7e2a0789931106adda671ddb526fef00b4b0dd1a400bb"
-  examples: "8589661e4ebbff97d43297e7606abfe436772755a0ca6ee3a244356ec103f61f"
-  constraints: "e4c893ee18e9a77d2d3027906a0027b58c7638577bf998549deb8a8c5718daac"
+  description: "c44381795bdfaa32e78647d6854bba3a385282d6cc869c41e4bafe668bb791d3"
+  examples: "8ba76b68abf3cabb9d0734ce9575c5af3d04f51b1c5f8db6a0c67ba9c1fddba1"
+  constraints: "7880b067d55738d8848c5d2b5fbd17a2b4056c3cb16020e248af9e9a0eb2fa96"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "d83af970bc4f59b4191769566e83001ab129523eccc8eba0352f1e3080874f9d"
+  tags: "443ebce62167adcb261219c34791713ad9f1c93c42e5117c3eb2ca15b43b80c7"
   signature: "3dbe5f6f11697531c3c3b3472cc96e2a349d077448709515398861ac4c659d0d"
   javaTemplate: "9974e78d2dfb5d3611c1bad17c82cbc79b70ecd32ed339ebc5781acf711cbb17"
 primaryPattern: "动态规划"
@@ -23,7 +24,7 @@ topics: ["动态规划","数学","组合数学"]
 priority: "P1"
 checklistPriorities: ["P1","P2"]
 checklistTags: ["Math 数学","Combinatorics 组合数学"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,17 +50,15 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
-一个机器人位于一个 `m x n`* *网格的左上角 （起始点在下图中标记为 “Start” ）。
+一个机器人位于一个 `m x n`**网格的左上角 （起始点在下图中标记为 “Start” ）。
 
 机器人每次只能向下或者向右移动一步。机器人试图达到网格的右下角（在下图中标记为 “Finish” ）。
 
 问总共有多少条不同的路径？
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -98,13 +97,11 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= m, n <= 100`
 
 - 题目数据保证答案小于等于 `2 * 10^9`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

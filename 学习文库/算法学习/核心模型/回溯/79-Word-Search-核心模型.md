@@ -14,7 +14,7 @@ topics: ["回溯", "深度优先搜索", "数组", "字符串", "矩阵"]
 priority: "P0"
 problemPath: "题目/回溯/79-Word-Search.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

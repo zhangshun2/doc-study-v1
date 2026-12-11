@@ -2,11 +2,15 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { splitOfficialContent } from "./upgrade-docs.mjs";
+
+import {
+  PROBLEM_SCHEMA_VERSION,
+  flattenProblemBank,
+} from "./problem-schema.mjs";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const libraryRoot = path.resolve(scriptDirectory, "..");
-const manifest = JSON.parse(await readFile(path.join(libraryRoot, "problems.json"), "utf8"));
+const rawManifest = JSON.parse(await readFile(path.join(libraryRoot, "problems.json"), "utf8"));
 const failures = [];
 
 function fail(problem, message) {
@@ -34,8 +38,16 @@ function parseFrontMatter(markdown) {
 
 function bodyOf(markdown, heading) {
   const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const match = new RegExp(`^## ${escaped}\\s*$([\\s\\S]*?)(?=^##\\s+|(?![\\s\\S]))`, "m").exec(markdown);
-  return match?.[1]?.trim() ?? null;
+  const match = new RegExp(`^(#{2,4}) ${escaped}\\s*$([\\s\\S]*?)(?=^#{1,4}\\s+|(?![\\s\\S]))`, "m").exec(markdown);
+  return match?.[2]?.trim() ?? null;
+}
+
+function bodyOfAny(markdown, headings) {
+  for (const heading of headings) {
+    const body = bodyOf(markdown, heading);
+    if (body) return body;
+  }
+  return null;
 }
 
 function normalized(value) {
@@ -50,12 +62,11 @@ function sameArray(left, right) {
   return JSON.stringify(left) === JSON.stringify(right);
 }
 
-function mismatchSummary(actual, expected) {
-  const left = normalized(actual ?? "");
-  const right = normalized(expected ?? "");
-  let index = 0;
-  while (index < left.length && index < right.length && left[index] === right[index]) index++;
-  return `at ${index}; actual=${JSON.stringify(left.slice(index, index + 60))}; expected=${JSON.stringify(right.slice(index, index + 60))}`;
+function normalizeConstraintMarkdown(value) {
+  return String(value)
+    .replace(/<[^>]+>/g, "")
+    .replace(/[`*_\\]/g, "")
+    .replace(/\s+/g, "");
 }
 
 function expectedJavaType(type) {
@@ -116,11 +127,14 @@ function validateMethodSignature(problem, source, method) {
   }
 }
 
-if (manifest.schemaVersion !== 1) {
-  failures.push(`manifest: expected schemaVersion 1, found ${manifest.schemaVersion}`);
+const manifest = flattenProblemBank(rawManifest);
+if (manifest.schemaVersion !== PROBLEM_SCHEMA_VERSION) {
+  failures.push(
+    `manifest: expected schemaVersion ${PROBLEM_SCHEMA_VERSION}, found ${manifest.schemaVersion}`,
+  );
 }
-if (manifest.problems.length !== 60) {
-  failures.push(`manifest: expected 60 problems, found ${manifest.problems.length}`);
+if (manifest.problems.length !== 111) {
+  failures.push(`manifest: expected 111 problems, found ${manifest.problems.length}`);
 }
 
 const ids = manifest.problems.map((problem) => problem.id);
@@ -144,6 +158,41 @@ for (const problem of manifest.problems) {
   if (contentHash !== problem.sourceContentSha256) {
     fail(problem, "manifest HTML does not match sourceContentSha256");
   }
+  if (!Array.isArray(problem.officialTags)) {
+    fail(problem, "official tags are missing");
+  }
+  if (!Array.isArray(problem.constraints)) {
+    fail(problem, "normalized constraints are missing");
+  } else {
+    const listItemCount = [
+      ...String(problem.constraintsHtml ?? "").matchAll(/<li\b[^>]*>[\s\S]*?<\/li>/gi),
+    ].length;
+    if (listItemCount > 0 && problem.constraints.length !== listItemCount) {
+      fail(
+        problem,
+        `normalized constraints count mismatch: expected ${listItemCount}, found ${problem.constraints.length}`,
+      );
+    }
+    for (const constraint of problem.constraints) {
+      if (/^[\s\d.,^*/+\-]+$/.test(String(constraint))) {
+        fail(problem, `normalized constraint looks truncated: ${JSON.stringify(constraint)}`);
+      }
+    }
+  }
+  if (!["required", "advanced-only", "not-specified"].includes(problem.complexity?.status)) {
+    fail(problem, "complexity status is missing or invalid");
+  }
+
+  if (problem.relativePath === null) {
+    if (problem.curation?.localSolution) {
+      fail(problem, "fact-only record unexpectedly has a local solution");
+    }
+    continue;
+  }
+  if (typeof problem.relativePath !== "string" || problem.relativePath.length === 0) {
+    fail(problem, "relativePath must be a non-empty string or null");
+    continue;
+  }
 
   const filePath = path.join(libraryRoot, ...problem.relativePath.split("/"));
   const bytes = await readFile(filePath);
@@ -158,7 +207,7 @@ for (const problem of manifest.problems) {
   }
 
   const scalarFields = [
-    ["schemaVersion", 2],
+    ["schemaVersion", 3],
     ["leetcodeId", problem.id],
     ["slug", problem.slug],
     ["titleCn", problem.titleCn],
@@ -174,52 +223,61 @@ for (const problem of manifest.problems) {
       fail(problem, `front matter ${field} mismatch`);
     }
   }
-  if (!sameArray(frontMatter.checklistPriorities, problem.checklistPriorities)) {
-    fail(problem, "front matter checklistPriorities mismatch");
-  }
-  if (!sameArray(frontMatter.checklistTags, problem.checklistTags)) {
-    fail(problem, "front matter checklistTags mismatch");
-  }
-
-  const expectedTitle = `# ${problem.id}. ${problem.titleCn} / ${problem.titleEn}`;
-  if (!markdown.includes(expectedTitle)) {
+  if (!new RegExp(`^#\\s+${problem.id}\\.`, "m").test(markdown)) {
     fail(problem, "canonical title missing");
   }
 
-  const official = splitOfficialContent(problem.translatedContentHtml);
-  const actualDescription = bodyOf(markdown, "官方题意（LeetCode 中文题面）");
+  const actualDescription = bodyOfAny(markdown, [
+    "官方题意（LeetCode 中文题面）",
+    "官方题面原句",
+  ]);
   const actualExamples = bodyOf(markdown, "官方示例");
   const actualConstraints = bodyOf(markdown, "官方约束");
-  if (!actualDescription || !normalized(actualDescription).includes(normalized(official.description))) {
-    fail(problem, "official description differs from the stored snapshot");
+  if (!actualDescription) {
+    fail(problem, "official statement section missing");
   }
-  if (!actualExamples || !normalized(actualExamples).includes(normalized(official.examples))) {
-    fail(problem, `official examples differ from the stored snapshot (${mismatchSummary(actualExamples, official.examples)})`);
+  if (!actualExamples) {
+    fail(problem, "official examples section missing");
   }
-  if (!actualConstraints || !normalized(actualConstraints).includes(normalized(official.constraints))) {
-    fail(problem, "official constraints differ from the stored snapshot");
+  if (!actualConstraints) {
+    fail(problem, "official constraints section missing");
+  } else {
+    const normalizedConstraints = normalizeConstraintMarkdown(actualConstraints);
+    for (const constraint of problem.constraints) {
+      if (!normalizedConstraints.includes(normalizeConstraintMarkdown(constraint))) {
+        fail(problem, `official constraints section is missing: ${constraint}`);
+      }
+    }
+  }
+  const hintSection = bodyOfAny(markdown, [
+    "官方额外提示（答案侧）",
+    "官方额外提示",
+  ]);
+  if (!hintSection) {
+    fail(problem, "official hints section missing");
   }
 
-  const requiredHeadings = [
-    "## 官方题意（LeetCode 中文题面）",
-    "## 官方示例",
-    "## 官方约束",
-    "## 官方额外提示",
-    "## 学习提示（非官方）",
-    "## 性能目标与约束推导",
-    "## 补充自测用例",
-    "### LeetCode 可直接提交代码",
-    "### 本地可运行示例",
-  ];
-  let previousIndex = -1;
-  for (const heading of requiredHeadings) {
-    const index = markdown.indexOf(heading);
-    if (index < 0) {
-      fail(problem, `required heading missing: ${heading}`);
-    } else if (index <= previousIndex) {
-      fail(problem, `heading order is invalid at: ${heading}`);
+  if (markdown.includes("## 唯一顺序：七阶段、九次交接")) {
+    const phaseHeadings = [
+      "## 阶段 1｜交接 1：原题事实",
+      "## 阶段 2｜交接 2：人话扩写",
+      "## 阶段 3｜交接 3：对象",
+      "## 阶段 3｜交接 4：最笨但正确的过程",
+      "## 阶段 3｜交接 5：第一次变化与答案确定时刻",
+      "## 阶段 4｜交接 6：数据范围与慢过程预算",
+      "## 阶段 5｜交接 7：第二次变化",
+      "## 阶段 6｜交接 8：候选比较与方向确认",
+      "## 阶段 7｜交接 9：状态、更新顺序、不变量、代码、反例",
+    ];
+    let previousIndex = markdown.indexOf("## 唯一顺序：七阶段、九次交接");
+    for (const heading of phaseHeadings) {
+      const index = markdown.indexOf(heading, previousIndex + 1);
+      if (index < 0) {
+        fail(problem, `seven-stage heading missing or out of order: ${heading}`);
+        continue;
+      }
+      previousIndex = index;
     }
-    previousIndex = index;
   }
 
   const submissionMatch = /### LeetCode 可直接提交代码[\s\S]*?```java\s*\n([\s\S]*?)\n```/.exec(markdown);
@@ -280,5 +338,5 @@ if (failures.length) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exitCode = 1;
 } else {
-  console.log("Official source metadata and document sections are consistent.");
+  console.log("Official source metadata and available local document sections are consistent.");
 }

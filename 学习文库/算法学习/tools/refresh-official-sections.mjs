@@ -7,10 +7,13 @@ import {
   officialTagText,
   splitOfficialContent,
 } from "./upgrade-docs.mjs";
+import { flattenProblemBank } from "./problem-schema.mjs";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const libraryRoot = path.resolve(scriptDirectory, "..");
-const manifest = JSON.parse(await readFile(path.join(libraryRoot, "problems.json"), "utf8"));
+const manifest = flattenProblemBank(
+  JSON.parse(await readFile(path.join(libraryRoot, "problems.json"), "utf8")),
+);
 
 function replaceSection(markdown, heading, body) {
   const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -41,6 +44,7 @@ function infoSection(markdown, problem) {
 
 const updates = [];
 for (const problem of manifest.problems) {
+  if (!problem.relativePath) continue;
   const filePath = path.join(libraryRoot, ...problem.relativePath.split("/"));
   let markdown = await readFile(filePath, "utf8");
   if (!/^---\s*\n[\s\S]*?schemaVersion:\s*2\b/m.test(markdown)) {

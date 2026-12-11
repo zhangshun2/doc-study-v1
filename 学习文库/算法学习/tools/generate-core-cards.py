@@ -8,6 +8,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from problem_schema import flatten_problem_bank
+
 
 LIBRARY_ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = LIBRARY_ROOT / "problems.json"
@@ -916,14 +918,20 @@ def core_body(
 
 
 def main() -> None:
-    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    manifest = flatten_problem_bank(
+        json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    )
     modeling_by_id = {
         int(match.group(1)): path
         for path in MODELING_ROOT.glob("*.md")
         if (match := re.match(r"^(\d+)-", path.name))
     }
     written = 0
+    skipped = 0
     for problem in manifest["problems"]:
+        if not problem.get("relativePath"):
+            skipped += 1
+            continue
         standard_path = LIBRARY_ROOT / problem["relativePath"]
         markdown = standard_path.read_text(encoding="utf-8")
         core_dir = CORE_ROOT / problem["primaryPattern"]
@@ -936,7 +944,10 @@ def main() -> None:
             encoding="utf-8",
         )
         written += 1
-    print(f"Generated {written} core-model cards.")
+    print(
+        f"Generated {written} core-model cards; "
+        f"skipped {skipped} fact-only problems."
+    )
 
 
 if __name__ == "__main__":

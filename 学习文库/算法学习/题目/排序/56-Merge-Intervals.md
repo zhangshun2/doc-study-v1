@@ -7,15 +7,16 @@ titleCn: "合并区间"
 titleEn: "Merge Intervals"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/merge-intervals/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "1e38974de587578f75aa3bd186d6ad591714f04ea1f287a6cb34d189cf35a734"
-sourceFactsSha256: "288c6343904b13a72ff52e5eeab227a15eb96577b8fd5fd1baf849e63d94ddf0"
+sourceFactsSha256: "94ab80857af27f7d48b06e533a5000b51f24231802745a056cd7cfe28f40d553"
 sourceSectionHashes:
-  description: "2c385bfe5e7eeaf24104c886ba406c353deb27b96770ac034a40522fe154f27c"
-  examples: "c6b562ece04910b485d95f66ff0474e1f6bdc61338e469d27801f81c69f8a35d"
-  constraints: "5a106c56632e99d5a33e299e09a5de63d04276ad258eebc326b53b11090257df"
+  description: "894648b01b3f2e6ad07e2f841cedb3c78128c2758442eff64baed1e7991501e1"
+  examples: "e9e1897d6898ef2c19994df97a909c94ad58d21e5aabcacd637346b3abdae7c7"
+  constraints: "191f89977f6e2475ff595450d7cb5012489ecc8d0035ff8d3fa757065afac696"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "411190fe64aad93808f795689e71ef3912fad775ea95fffdea7603e867ee106d"
+  tags: "064888da656df2af1d35697d09a687731273501234fe7f0cf1168ee0bf7605ff"
   signature: "1ceed6b4db0b37d3f122aaca1c21ac6cd1d10fe46b9f3a175c58fec71e315ddc"
   javaTemplate: "2b54fecb949c5b2c680f3141ef1640f7626e135d537301422f24ff97c87f259b"
 primaryPattern: "排序"
@@ -23,7 +24,7 @@ topics: ["排序","数组","快速排序"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Sorting 排序"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,13 +51,11 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 以数组 `intervals` 表示若干个区间的集合，其中单个区间为 `intervals[i] = [start_i, end_i]` 。请你合并所有重叠的区间，并返回 *一个不重叠的区间数组，该数组需恰好覆盖输入中的所有区间* 。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -84,7 +83,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= intervals.length <= 10^4`
 
 - `intervals[i].length == 2`
@@ -92,7 +90,6 @@ independentAttempts: 0
 - `0 <= start_i <= end_i <= 10^4`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

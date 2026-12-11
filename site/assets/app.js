@@ -26,6 +26,9 @@ const state = {
   bankDifficulty: "all",
   bankStage: 1,
   bankHandoff: 3,
+  bankMode: "read",
+  bankEvidenceNotice: null,
+  bankBlindAttemptNew: false,
   bankDetailActive: false,
 };
 
@@ -49,6 +52,15 @@ const elements = {
   revisionLabel: document.querySelector("#revision-label"),
   buildLabel: document.querySelector("#build-label"),
 };
+
+const BANK_EVIDENCE_STORAGE_KEY = "algorithm-site-bank-evidence-v1";
+const BANK_EVIDENCE_SAVE_DELAY = 350;
+const BANK_EVIDENCE_BACKUP_SCHEMA_VERSION = 1;
+const BANK_EVIDENCE_IMPORT_MAX_BYTES = 10 * 1024 * 1024;
+const BLIND_COMPARISON_SCHEMA_VERSION = 2;
+const BANK_RECALL_SCHEMA_VERSION = 2;
+const MIN_COMPARISON_TEXT_LENGTH = 8;
+const bankEvidenceSaveTimers = new Map();
 
 const HANDOFFS = [
   {
@@ -267,10 +279,21 @@ const EXPERIMENT_DIMENSION_LABELS = {
 
 const EXPERIMENT_GATE_LABELS = {
   factGate: "事实保真",
-  naturalReachability: "自然可达",
   causalClosure: "因果闭包",
   codeTraceability: "代码可定位",
-  closedBookRegeneration: "闭卷可再生",
+};
+
+const EXPERIMENT_EVIDENCE_LABELS = {
+  authorReview: "作者事后重建",
+  userClosedBook: "本人闭卷",
+  verifiedRuntime: "运行验证",
+};
+
+const EXPERIMENT_EVIDENCE_STATE_LABELS = {
+  complete: "已完成",
+  partial: "部分完成",
+  "not-tested": "未测试",
+  failed: "失败",
 };
 
 const TWO_SUM_NINE_HANDOFF_DEMO = [
@@ -917,8 +940,8 @@ function renderSidebar() {
       <a class="review-nav-link fact-bank-nav-link ${state.bankActive ? "active" : ""}" href="#/bank">
         <span class="review-nav-icon"><i data-lucide="library-big"></i></span>
         <span>
-          <strong>官方事实题库</strong>
-          <small>原题事实 · 约束 · 四类视图</small>
+          <strong>算法题库与推导</strong>
+          <small>官方题面 · 分层推导 · 五类视图</small>
         </span>
         <i data-lucide="arrow-up-right"></i>
       </a>
@@ -1364,16 +1387,17 @@ function renderHome() {
       <div class="band-head">
         <div>
           <h2>知识覆盖</h2>
-          <p>数据在每次发布时从 Markdown 与属性区重新生成。</p>
+          <p>数据在每次发布时从 Markdown 与属性区重新生成；文档数量不等于完整推导数量。</p>
         </div>
       </div>
       <div class="stats-grid">
-        ${renderStat("官方题面事实", state.manifest.factBank?.stats.records || stats.problems, "题", "library-big", `${state.manifest.factBank?.stats.interview || 0} 道本地 P0 策展`)}
-        ${renderStat("标准题解", stats.problems, "题", "list-checks", "含官方事实与 Java 实现")}
+        ${renderStat("本地 Hot 100 覆盖", `${state.manifest.factBank?.stats.hot100Covered || 0}/${state.manifest.factBank?.stats.hot100Total || 0}`, "题", "library-big", `事实库共 ${state.manifest.factBank?.stats.records || stats.problems} 道官方题面；本地题单仍有 ${state.manifest.factBank?.stats.hot100Missing || 0} 道未入库`)}
+        ${renderStat("完整人本推导链", state.manifest.factBank?.stats.humanChainComplete || 0, "题", "list-checks", `当前 ${state.manifest.factBank?.stats.humanChainComplete || 0}/${state.manifest.factBank?.stats.records || stats.problems} 题有完整链；其余 ${state.manifest.factBank?.stats.conclusionFirst || 0} 题仍是旧式结论题解`)}
+        ${renderStat("复习字段结构完整", state.manifest.factBank?.stats.reviewEntryComplete || 0, "题", "repeat-2", "只说明字段存在，不代表已经实际复习，也不代表本人能够闭卷重现")}
         ${renderStat("核心模型", stats.core, "张", "boxes", "负责快速理解和复述")}
         ${renderStat("完整建模", stats.models, "篇", "network", "保留试错、证明与迁移")}
         ${renderStat("Java 速查", stats.java, "页", "coffee", "集合、队列、比较器与工具")}
-        ${renderStat("复习资料", stats.reviews, "篇", "repeat-2", "完整链、长时段、计划与记录")}
+        ${renderStat("复习资料", stats.reviews, "篇", "book-open-check", "计划、方法、记录与练习流程")}
       </div>
     </section>
 
@@ -1439,7 +1463,7 @@ function renderHome() {
             : `
               <div class="home-note">
                 <strong>还没有最近记录</strong>
-                打开一道标准题解或核心模型后，这里会显示当前浏览器里的访问顺序。
+                打开一道题目文档或核心模型后，这里会显示当前浏览器里的访问顺序。
               </div>
             `
         }
@@ -1653,7 +1677,7 @@ function renderReviewCenter(query = null) {
             <i data-lucide="message-circle-more"></i>小白现场示范
           </a>
           <a class="secondary-button" href="${docHref("LeetCode-系统复习/05-单题流程/人类推导样板与评分.md")}">
-            <i data-lucide="notebook-tabs"></i>四题推导样板
+            <i data-lucide="notebook-tabs"></i>推导样板
           </a>
           <a class="secondary-button" href="${docHref("03-资料/高效理解与回忆方法.md")}">
             <i data-lucide="brain"></i>理解与回忆方法
@@ -2332,16 +2356,18 @@ async function renderFactBank(query = new URLSearchParams()) {
   state.bankDifficulty = normalizeBankDifficulty(query.get("difficulty"));
   state.bankStage = normalizeBankStage(query.get("stage"));
   state.bankHandoff = state.bankStage === 3 ? normalizeBankHandoff(query.get("handoff")) : 3;
+  state.bankMode = normalizeBankMode(query.get("mode"));
+  state.bankBlindAttemptNew = query.get("attempt") === "new";
   state.bankDetailActive = Number(query.get("id")) > 0;
   document.body.classList.toggle(
     "bank-stage-focus",
-    state.bankDetailActive && state.bankStage < 6
+    state.bankDetailActive && (state.bankStage < 6 || state.bankMode === "blind")
   );
   const selectedId = Number(query.get("id"));
   const requestId = ++state.factBankRequest;
 
-  elements.content.innerHTML = loadingMarkup("正在读取官方题面事实...");
-  document.title = `官方事实题库 · ${state.manifest.title}`;
+  elements.content.innerHTML = loadingMarkup("正在读取题库事实与策展视图...");
+  document.title = `算法题库 · ${state.manifest.title}`;
 
   try {
     await loadFactBank();
@@ -2354,10 +2380,10 @@ async function renderFactBank(query = new URLSearchParams()) {
     state.bankDetailActive = Boolean(selected);
     document.body.classList.toggle(
       "bank-stage-focus",
-      state.bankDetailActive && state.bankStage < 6
+      state.bankDetailActive && (state.bankStage < 6 || state.bankMode === "blind")
     );
     let experiment = null;
-    if (selected && state.bankStage === 6) {
+    if (selected && state.bankView === "analysis" && state.bankStage === 6) {
       elements.content.innerHTML = loadingMarkup("正在读取候选比较与方向确认证据...");
       experiment = await loadAnalysisExperiment(selected.id);
       if (requestId !== state.factBankRequest || !state.bankActive) {
@@ -2372,8 +2398,8 @@ async function renderFactBank(query = new URLSearchParams()) {
       }
     });
     document.title = selected
-      ? `${selected.id}. ${selected.titleCn} · 官方事实题库`
-      : `官方事实题库 · ${state.manifest.title}`;
+      ? `${selected.id}. ${selected.titleCn} · 算法题库`
+      : `算法题库 · ${state.manifest.title}`;
     window.scrollTo({ top: 0, behavior: "auto" });
     refreshIcons();
   } catch (error) {
@@ -2444,11 +2470,17 @@ async function loadAnalysisExperiment(problemId) {
 }
 
 function normalizeBankView(value) {
-  return ["official", "interview", "system", "tags"].includes(value) ? value : "official";
+  return ["official", "analysis", "interview", "system", "tags"].includes(value)
+    ? value
+    : "official";
 }
 
 function normalizeBankDifficulty(value) {
   return ["Easy", "Medium", "Hard"].includes(value) ? value : "all";
+}
+
+function normalizeBankMode(value) {
+  return value === "blind" ? "blind" : "read";
 }
 
 function normalizeBankStage(value) {
@@ -2471,10 +2503,13 @@ function bankHref({
   id = null,
   stage = 1,
   handoff = state.bankHandoff,
+  mode = "read",
+  attempt = "",
 } = {}) {
   const params = new URLSearchParams();
+  const normalizedView = normalizeBankView(view);
   const normalizedStage = normalizeBankStage(stage);
-  params.set("view", normalizeBankView(view));
+  params.set("view", normalizedView);
   if (group && group !== "all") {
     params.set("group", group);
   }
@@ -2491,6 +2526,12 @@ function bankHref({
       params.set("handoff", String(normalizeBankHandoff(handoff)));
     }
   }
+  if (normalizedView === "analysis" && normalizeBankMode(mode) === "blind") {
+    params.set("mode", "blind");
+    if (attempt === "new") {
+      params.set("attempt", "new");
+    }
+  }
   return `#/bank?${params.toString()}`;
 }
 
@@ -2499,21 +2540,30 @@ function renderFactBankPage(selectedRecord, experiment = null) {
   const stats = factBank.stats;
   const views = factBank.views;
   const currentView = views[state.bankView];
+  const intro = bankPageIntro(state.bankView);
   return `
     <section class="fact-bank">
       <header class="bank-hero">
-        <p class="review-eyebrow"><i data-lucide="library-big"></i>官方题面事实</p>
-        <h1>先读原题，再让推导长出来</h1>
+        <p class="review-eyebrow"><i data-lucide="library-big"></i>${escapeHtml(intro.eyebrow)}</p>
+        <h1>${escapeHtml(intro.title)}</h1>
         <p>
-          这里只负责给出题面已经写了什么、明确约束了什么，以及哪些内容仍未知。
-          不从标签直接宣布算法，也不把本地题解伪装成平台事实。先完成扩写，留下当前困惑、纸面动作和新增证据，再填对象表、走人工过程、读范围并做第二次变化。
+          ${escapeHtml(intro.body)}
+        </p>
+        <p class="bank-evidence-boundary">
+          官方题面快照、本地策展和人工推导现在是三种不同证据。
+          当前题库快照中，本人闭卷验证 ${stats.closedBookVerified || 0} 道，运行验证 ${stats.runtimeVerified || 0} 道；页面内新登记的自述只保存在这台电脑的浏览器里。
+          其余题目不能据此声称“已经理解”或“已经记住”。
         </p>
         <div class="bank-stat-line">
           <span><strong>${stats.records}</strong> 道原题事实</span>
           <span><strong>${stats.easy}</strong> 简单</span>
           <span><strong>${stats.medium}</strong> 中等</span>
           <span><strong>${stats.hard}</strong> 困难</span>
-          <span><strong>${stats.interview}</strong> 道本地 P0</span>
+          <span><strong>${stats.complexityNotSpecified}</strong> 道未规定复杂度</span>
+          <span><strong>${stats.closedBookVerified || 0}</strong> 道本人闭卷通过</span>
+          <span><strong>${stats.runtimeVerified || 0}</strong> 道运行验证通过</span>
+          <span><strong>${stats.hot100Covered}/${stats.hot100Total}</strong> 本地 Hot 100 已入事实库</span>
+          <span><strong>${stats.systemFormUnmapped}</strong> 道未显式归入体系形态</span>
         </div>
       </header>
 
@@ -2521,7 +2571,7 @@ function renderFactBankPage(selectedRecord, experiment = null) {
         ${Object.entries(views)
           .map(
             ([id, view]) => `
-              <a class="bank-view-tab ${id === state.bankView ? "active" : ""}" href="${bankHref({ view: id })}">
+              <a class="bank-view-tab ${id === state.bankView ? "active" : ""}" href="${bankHref({ view: id, mode: "read" })}">
                 <span>${escapeHtml(view.label)}</span>
                 <small>${escapeHtml(bankViewMeta(id))}</small>
               </a>
@@ -2535,18 +2585,278 @@ function renderFactBankPage(selectedRecord, experiment = null) {
         <p>${escapeHtml(currentView.description)}</p>
       </section>
 
-      ${selectedRecord ? renderBankDetail(selectedRecord, state.bankStage, experiment) : renderBankBrowser()}
+      ${state.bankView === "analysis" && !selectedRecord ? renderLocalEvidenceOverview() : ""}
+
+      ${selectedRecord ? renderSelectedBankDetail(selectedRecord, state.bankStage, experiment) : renderBankBrowser()}
     </section>
   `;
+}
+
+function renderLocalEvidenceOverview() {
+  const evidence = summarizeLocalEvidence();
+  const breakpointRows = [1, 2, 3, 4, 5, 6, 7].map((stage) => ({
+    stage,
+    count: evidence.breakpointCounts.get(stage) || 0,
+  }));
+  const noBreakpoint = evidence.breakpointCounts.get(0) || 0;
+  const maxCount = Math.max(1, ...breakpointRows.map((item) => item.count), noBreakpoint);
+  const recent = evidence.records
+    .filter((item) => Boolean(sealedClosedBookAttempt(item.record)))
+    .sort(
+      (left, right) =>
+        new Date(right.record.closedBook?.recordedAt || 0) -
+        new Date(left.record.closedBook?.recordedAt || 0)
+    )
+    .slice(0, 5);
+  return `
+    <section class="bank-local-evidence" aria-label="本机学习证据摘要">
+      <header class="bank-local-evidence-head">
+        <div>
+          <span>LOCAL EVIDENCE · ONLY THIS BROWSER</span>
+          <h2>先看真实留下的证据，不看生成数量</h2>
+        </div>
+        <div class="bank-local-evidence-actions">
+          <button class="secondary-button compact" type="button" data-bank-evidence-export>
+            <i data-lucide="download"></i>导出本机记录
+          </button>
+          <label class="secondary-button compact bank-evidence-import-label">
+            <i data-lucide="upload"></i>恢复备份
+            <input type="file" accept="application/json,.json" data-bank-evidence-import hidden />
+          </label>
+        </div>
+      </header>
+      <p class="bank-local-evidence-boundary">
+        阶段草稿和闭卷登记都来自本机自述，不是系统判分，也不写回题库快照。导出的文件用于备份或带到其他设备；恢复备份会整体替换本机记录，并先请求确认。
+      </p>
+      ${renderBankEvidenceNotice()}
+      <div class="bank-local-evidence-stats">
+        <span><strong>${evidence.withDrafts}</strong><small>道题留有阶段草稿</small></span>
+        <span><strong>${evidence.sealedClosedBookCount}</strong><small>道题留有密封盲测</small></span>
+        <span><strong>${evidence.dueRecallCount}</strong><small>次延迟回访已到期</small></span>
+        <span><strong>${evidence.recallCount}</strong><small>次延迟复述已登记</small></span>
+      </div>
+      <div class="bank-local-evidence-grid">
+        <div class="bank-breakpoint-panel">
+          <div class="bank-local-evidence-subhead">
+            <h3>最早断点分布</h3>
+            <span>${evidence.sealedClosedBookCount ? "只按密封盲测统计" : evidence.closedBookCount ? "历史自述不进入断点统计" : "还没有密封记录"}</span>
+          </div>
+          <div class="bank-breakpoint-list">
+            ${breakpointRows
+              .map(
+                ({ stage, count }) => `
+                  <div class="bank-breakpoint-row">
+                    <span>阶段 ${stage} · ${escapeHtml(BANK_STAGES[stage - 1].label)}</span>
+                    <i style="--breakpoint-width: ${Math.max(0, (count / maxCount) * 100).toFixed(2)}%"></i>
+                    <strong>${count}</strong>
+                  </div>
+                `
+              )
+              .join("")}
+            <div class="bank-breakpoint-row bank-breakpoint-zero">
+              <span>密封无空白 · 不等于推导正确</span>
+              <i style="--breakpoint-width: ${Math.max(0, (noBreakpoint / maxCount) * 100).toFixed(2)}%"></i>
+              <strong>${noBreakpoint}</strong>
+            </div>
+          </div>
+        </div>
+        <div class="bank-recent-evidence">
+          <div class="bank-local-evidence-subhead">
+            <h3>最近登记</h3>
+            <span>${recent.length ? "从最近一次断点继续" : "完成一次闭卷后再看"}</span>
+          </div>
+          ${
+            recent.length
+              ? `<ol class="bank-recent-evidence-list">${recent
+                  .map(({ id, record }) => {
+                    const problem = state.factBank.recordById[String(id)];
+                    const sealedAttempt = sealedClosedBookAttempt(record);
+                    const comparison = blindComparisonForAttempt(record, sealedAttempt);
+                    const comparisonComplete = blindComparisonIsComplete(
+                      comparison,
+                      sealedAttempt
+                    );
+                    const blankBreakpoint = Number.parseInt(sealedAttempt?.breakpoint, 10);
+                    const checkedBreakpoint = Number.parseInt(
+                      comparisonComplete ? comparison.correctnessBreakpoint : "",
+                      10
+                    );
+                    const breakpoint = Number.isInteger(checkedBreakpoint)
+                      ? checkedBreakpoint
+                      : blankBreakpoint;
+                    const stage = breakpoint > 0 ? breakpoint : 7;
+                    const recallSchedule = bankRecallSchedule(record);
+                    const recalls = sealedAttempt && Array.isArray(record.recalls)
+                      ? record.recalls.filter(
+                          (recall) =>
+                            recall?.attemptId === sealedAttempt.id &&
+                            recall.recallSchemaVersion === BANK_RECALL_SCHEMA_VERSION
+                        )
+                      : [];
+                    const breakpointLabel = !sealedAttempt
+                      ? "历史自述，未通过独立盲测"
+                      : !comparison
+                        ? blankBreakpoint === 0
+                          ? "密封试写九栏均非空；尚未核对正确性"
+                          : `密封最早空白在阶段 ${blankBreakpoint}；尚未核对正确性`
+                        : !comparisonComplete
+                          ? comparison.schemaVersion === BLIND_COMPARISON_SCHEMA_VERSION
+                            ? "核对不完整；不能开放延迟回访"
+                            : "旧版核对缺少逐项依据；不能开放延迟回访"
+                        : breakpoint === 0
+                          ? "逐项核对与最小输入均未发现不一致；仍需延迟回访"
+                          : Number.isInteger(breakpoint)
+                            ? `核对后最早不一致在阶段 ${breakpoint} · ${BANK_STAGES[breakpoint - 1]?.label || "未记录"}`
+                            : "核对断点未记录";
+                    return `
+                      <li>
+                        <a href="${bankHref({
+                          view: "analysis",
+                          group: "all",
+                          id,
+                          stage,
+                        })}">
+                          <span>${problem ? `${escapeHtml(problem.id)} · ${escapeHtml(problem.titleCn)}` : `题目 ${escapeHtml(id)}`}</span>
+                          <strong>${escapeHtml(breakpointLabel)} · 已复述 ${recalls.length} 次${recallSchedule?.isDue ? " · 已到期" : ""}</strong>
+                          <small>${escapeHtml(formatLocalEvidenceTime(record.closedBook?.recordedAt))}</small>
+                          <i data-lucide="arrow-up-right"></i>
+                        </a>
+                      </li>
+                    `;
+                  })
+                  .join("")}</ol>`
+              : `<div class="bank-local-evidence-empty">
+                  <strong>没有本人闭卷记录</strong>
+                  <p>这里为空是有效信息：当前没有任何记录能支持“标准有效”或“题目已掌握”的说法。</p>
+                  <a href="${bankHref({ view: "analysis", group: "all", id: 11, stage: 1 })}">从题目 11 开始记录<i data-lucide="arrow-right"></i></a>
+                </div>`
+          }
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function summarizeLocalEvidence() {
+  const store = readBankEvidenceStore();
+  const records = Object.entries(store)
+    .map(([id, record]) => ({ id, record }))
+    .filter(({ record }) => record && typeof record === "object");
+  const breakpointCounts = new Map();
+  let withDrafts = 0;
+  let closedBookCount = 0;
+  let sealedClosedBookCount = 0;
+  let dueRecallCount = 0;
+  let recallCount = 0;
+  for (const { record } of records) {
+    const stages = record.stages && typeof record.stages === "object" ? record.stages : {};
+    if (Object.values(stages).some((entry) => String(entry?.text || "").trim())) {
+      withDrafts += 1;
+    }
+    const sealedAttempt = sealedClosedBookAttempt(record);
+    if (sealedAttempt) {
+      closedBookCount += 1;
+      sealedClosedBookCount += 1;
+      const breakpoint = Number.parseInt(sealedAttempt.breakpoint, 10);
+      if (Number.isInteger(breakpoint)) {
+        breakpointCounts.set(breakpoint, (breakpointCounts.get(breakpoint) || 0) + 1);
+      }
+      const comparison = blindComparisonForAttempt(record, sealedAttempt);
+      if (!blindComparisonIsComplete(comparison, sealedAttempt)) {
+        continue;
+      }
+      const recalls = (Array.isArray(record.recalls) ? record.recalls : []).filter(
+        (recall) =>
+          recall?.attemptId === sealedAttempt.id &&
+          recall.recallSchemaVersion === BANK_RECALL_SCHEMA_VERSION
+      );
+      recallCount += recalls.length;
+      if (bankRecallSchedule(record)?.isDue) {
+        dueRecallCount += 1;
+      }
+    }
+  }
+  return {
+    records,
+    withDrafts,
+    closedBookCount,
+    sealedClosedBookCount,
+    dueRecallCount,
+    recallCount,
+    breakpointCounts,
+  };
+}
+
+function bankPageIntro(view) {
+  return {
+    official: {
+      eyebrow: "LeetCode 原题快照",
+      title: "先确认题目到底写了什么",
+      body: "这一页只展示题面、示例、约束、复杂度原文状态、官方标签和签名。数据范围不提前替你宣布算法，官方提示默认折叠，本地推导不混进原题事实。",
+    },
+    analysis: {
+      eyebrow: "人工推导现场",
+      title: "按人的顺序，把每一步为什么出现走清楚",
+      body: "先读题并扩写，再辨对象、走慢过程、捕捉第一次变化；读过范围后才做第二次变化，最后比较候选并确认算法。这里没有“标题齐全就等于掌握”的捷径。",
+    },
+    interview: {
+      eyebrow: "本地 Hot 100 策展",
+      title: "按面试复习章节定位题目",
+      body: "章节和 P0/P1/P2 来自仓库本地题单，不是 LeetCode 官方评级。打开题目后可查看官方事实、策展信息和独立的人工推导入口。",
+    },
+    system: {
+      eyebrow: "计算机体系形态",
+      title: "按问题在计算过程中承担的角色找题",
+      body: "主体形态互斥，关联形态允许多归属。分类是本地建模工具，不是题目的唯一正确答案，也不替代从题面走到方向确认的过程。",
+    },
+    tags: {
+      eyebrow: "LeetCode 官方标签",
+      title: "按平台标签检索，但不让标签替你选算法",
+      body: "标签是题目属性，不是解题顺序。点击题目后先看原题事实；推导要从对象、过程和数据范围重新长出来。",
+    },
+  }[view];
 }
 
 function bankViewMeta(view) {
   return {
     official: "Platform snapshot",
-    interview: "Local P0 only",
-    system: "By problem form",
+    analysis: "Human-first reasoning",
+    interview: "Local Hot 100",
+    system: "Explicit local mapping",
     tags: "LeetCode tags",
   }[view] || "";
+}
+
+function renderHot100Coverage(view) {
+  const groups = Array.isArray(view.groups) ? view.groups : [];
+  return `
+    <section class="bank-hot100-coverage" aria-label="本地 Hot 100 覆盖情况">
+      <div class="bank-hot100-coverage-head">
+        <div>
+          <span>LOCAL CURATION · ${escapeHtml(view.checkedAt || "日期未记录")}</span>
+          <strong>${view.coveredCount}/${view.totalIds} 道已有官方题面事实</strong>
+        </div>
+        <p>${escapeHtml(view.sourcePath || "来源未记录")}。缺失题号保留在这里，避免把“事实库 66 道”误说成“Hot 100 已整理完”。</p>
+      </div>
+      <div class="bank-hot100-chapter-list">
+        ${groups
+          .map(
+            (group) => `
+              <div>
+                <span>${escapeHtml(group.label)}</span>
+                <strong>${group.problemIds.length}/${group.problemIds.length + (group.missingProblemIds?.length || 0)}</strong>
+                ${
+                  group.missingProblemIds?.length
+                    ? `<small>缺 ${group.missingProblemIds.map((id) => escapeHtml(String(id))).join("、")}</small>`
+                    : `<small>已覆盖全章</small>`
+                }
+              </div>
+            `
+          )
+          .join("")}
+      </div>
+    </section>
+  `;
 }
 
 function renderBankBrowser() {
@@ -2557,11 +2867,12 @@ function renderBankBrowser() {
   const groups = view.groups || [];
   return `
     <section class="bank-browser" id="bank-browser">
+      ${state.bankView === "interview" ? renderHot100Coverage(view) : ""}
       <div class="bank-toolbar">
         <label class="bank-search-control">
           <span>${state.bankView === "official" ? "搜索题号、题目名或原题词句" : "搜索题号、题目名或当前视图要素"}</span>
           <i data-lucide="search"></i>
-          <input id="bank-query" type="search" value="${escapeAttribute(state.bankQuery)}" placeholder="${state.bankView === "official" ? "例如：两数之和、target =、1-Two-Sum" : "例如：单调栈、P0、数组与哈希"}">
+          <input id="bank-query" type="search" value="${escapeAttribute(state.bankQuery)}" placeholder="${state.bankView === "official" ? "例如：两数之和、target =、1-Two-Sum" : "例如：Hot 100、P0、动态规划、数组"}">
         </label>
         <label>
           <span>当前视图分组</span>
@@ -2569,11 +2880,21 @@ function renderBankBrowser() {
             <option value="all" ${state.bankGroup === "all" ? "selected" : ""}>全部（${state.factBank.stats.records}）</option>
             ${groups
               .map(
-                (group) => `
-                  <option value="${escapeAttribute(group.id)}" ${group.id === state.bankGroup ? "selected" : ""}>
-                    ${escapeHtml(group.label)}（${group.problemIds.length}）
-                  </option>
-                `
+                (group) => {
+                  const total = Number(group.problemIds?.length || 0);
+                  const missing = Number(group.missingProblemIds?.length || 0);
+                  const primaryCount = Number(group.primaryProblemIds?.length || 0);
+                  const relatedCount = Number(group.relatedProblemIds?.length || 0);
+                  const countLabel =
+                    primaryCount || relatedCount
+                      ? `${total} · 主体 ${primaryCount} / 关联 ${relatedCount}`
+                      : `${total}${missing ? `/${total + missing}` : ""}`;
+                  return `
+                    <option value="${escapeAttribute(group.id)}" ${group.id === state.bankGroup ? "selected" : ""}>
+                      ${escapeHtml(group.label)}（${countLabel}）
+                    </option>
+                  `;
+                }
               )
               .join("")}
           </select>
@@ -2601,6 +2922,7 @@ function renderBankOption(value, label, selected) {
 
 function renderBankResults() {
   const records = filteredBankRecords();
+  const evidenceStore = readBankEvidenceStore();
   const view = state.factBank.views[state.bankView];
   const group = view.groups.find((item) => item.id === state.bankGroup);
   const context = group ? group.label : view.label;
@@ -2608,11 +2930,11 @@ function renderBankResults() {
     <div class="bank-results-meta">
       <span>${escapeHtml(context)}</span>
       <strong>${records.length} 道</strong>
-      <small>普通列表不展示算法标签；打开题目后先停在原题事实。</small>
+      <small>列表只表示当前视图的分类位置；不表示已经理解、记住或通过闭卷复现。</small>
     </div>
     ${
       records.length
-        ? `<div class="bank-problem-list">${records.map(renderBankProblemRow).join("")}</div>`
+        ? `<div class="bank-problem-list">${records.map((record) => renderBankProblemRow(record, group, evidenceStore)).join("")}</div>`
         : `
           <div class="bank-empty">
             <i data-lucide="search-x"></i>
@@ -2633,7 +2955,15 @@ function filteredBankRecords() {
   return state.factBank.records
     .filter((record) => !allowedIds || allowedIds.has(String(record.id)))
     .filter((record) => state.bankDifficulty === "all" || record.difficulty === state.bankDifficulty)
-    .filter((record) => !query || bankRecordSearchText(record, includeFacets).includes(query))
+    .filter(
+      (record) =>
+        !query ||
+        bankRecordSearchText(
+          record,
+          includeFacets,
+          state.bankView === "system" ? systemFormRole(record, group) : ""
+        ).includes(query)
+    )
     .sort(
       (left, right) =>
         ["Easy", "Medium", "Hard"].indexOf(left.difficulty) -
@@ -2642,14 +2972,24 @@ function filteredBankRecords() {
     );
 }
 
-function bankRecordSearchText(record, includeFacets = false) {
-  const cacheKey = includeFacets ? "_searchTextWithFacets" : "_searchText";
+function bankRecordSearchText(record, includeFacets = false, systemRole = "") {
+  const cacheKey = includeFacets
+    ? `_searchTextWithFacets${systemRole ? `_${systemRole}` : ""}`
+    : "_searchText";
   if (!record[cacheKey]) {
+    const forms = record.systemForms || [];
     const facets = includeFacets
       ? [
-          record.primaryPattern,
-          ...(record.priorities || []),
-          ...(record.checklistTags || []),
+          record.hot100?.chapterLabel,
+          record.hot100?.priority,
+          ...forms.map((form) => `${form.label} ${form.role}`),
+          systemRole === "primary"
+            ? "主体形态 主体 primary"
+            : systemRole === "related"
+              ? "关联形态 关联 related"
+              : "主体形态 关联形态 primary related",
+          record.humanChain?.label,
+          record.reviewEntry?.label,
           ...(record.officialTags || []).map((tag) => tag.translatedName),
         ]
       : [];
@@ -2667,10 +3007,58 @@ function bankRecordSearchText(record, includeFacets = false) {
   return record[cacheKey];
 }
 
-function renderBankProblemRow(record) {
-  const priorities = record.priorities || [];
+function systemFormRole(record, group = null) {
+  if (group?.primaryProblemIds?.map(String).includes(String(record.id))) {
+    return "primary";
+  }
+  if (group?.relatedProblemIds?.map(String).includes(String(record.id))) {
+    return "related";
+  }
+  if ((record.primarySystemForms || []).length) {
+    return "primary";
+  }
+  if ((record.relatedSystemForms || []).length) {
+    return "related";
+  }
+  return "";
+}
+
+function renderSystemFormChips(record, group = null) {
+  const forms = record.systemForms || [];
+  if (!forms.length) {
+    return "";
+  }
+  const currentRole = group ? systemFormRole(record, group) : "";
+  const primaryForms = forms.filter(
+    (form) => form.role === "primary" || (!form.role && !currentRole)
+  );
+  const relatedForms = forms.filter(
+    (form) => form.role === "related" || (!form.role && currentRole === "related")
+  );
+  const visible = [
+    ...primaryForms.slice(0, 1).map((form) => ({ form, role: "primary" })),
+    ...relatedForms.slice(0, 2).map((form) => ({ form, role: "related" })),
+  ];
+  const hiddenRelated = Math.max(0, relatedForms.length - 2);
+  return `
+    ${visible
+      .map(
+        ({ form, role }) => `
+          <span class="bank-system-form bank-system-form-${role}">
+            <b>${role === "primary" ? "主体" : "关联"}</b>${escapeHtml(form.label)}
+          </span>
+        `
+      )
+      .join("")}
+    ${hiddenRelated ? `<span class="bank-system-form-more">+${hiddenRelated} 关联形态</span>` : ""}
+  `;
+}
+
+function renderBankProblemRow(record, group = null, evidenceStore = readBankEvidenceStore()) {
   const showLocalPriority = state.bankView === "interview";
   const showOfficialTags = state.bankView === "tags";
+  const showSystemForms = state.bankView === "system";
+  const hot100 = record.hot100;
   return `
     <a class="bank-problem-row" href="${bankHref({
       view: state.bankView,
@@ -2686,7 +3074,13 @@ function renderBankProblemRow(record) {
       </span>
       <span class="bank-problem-tags">
         <span class="bank-difficulty bank-difficulty-${escapeAttribute(record.difficulty)}">${escapeHtml(difficultyLabel(record.difficulty))}</span>
-        ${showLocalPriority ? priorities.map((priority) => `<span class="bank-priority">${escapeHtml(priority)}</span>`).join("") : ""}
+        ${
+          state.bankView === "analysis"
+            ? `<span class="bank-evidence-inline">${escapeHtml(localEvidenceStatusLabel(evidenceStore[String(record.id)]))}</span>`
+            : ""
+        }
+        ${showSystemForms ? renderSystemFormChips(record, group) : ""}
+        ${showLocalPriority && hot100 ? `<span>${escapeHtml(hot100.chapterLabel)}</span><span class="bank-priority">${escapeHtml(hot100.priority)}</span><span>本地题单</span>` : ""}
         ${showOfficialTags ? record.officialTags.slice(0, 2).map((tag) => `<span>${escapeHtml(tag.translatedName)}</span>`).join("") : ""}
       </span>
       <i data-lucide="arrow-up-right"></i>
@@ -2694,8 +3088,887 @@ function renderBankProblemRow(record) {
   `;
 }
 
+function localEvidenceStatusLabel(record) {
+  const sealedAttempt = sealedClosedBookAttempt(record);
+  if (sealedAttempt) {
+    const comparison = blindComparisonForAttempt(record, sealedAttempt);
+    if (!comparison) {
+      return "盲测已密封，待核对";
+    }
+    if (!blindComparisonIsComplete(comparison, sealedAttempt)) {
+      return comparison.schemaVersion === BLIND_COMPARISON_SCHEMA_VERSION
+        ? "核对不完整，未开放回访"
+        : "旧版核对，缺少逐项依据";
+    }
+    const recallSchedule = bankRecallSchedule(record);
+    if (recallSchedule?.isDue) {
+      return "本机回访已到期";
+    }
+    if (
+      Array.isArray(record.recalls) &&
+      record.recalls.some(
+        (recall) =>
+          recall?.attemptId === sealedAttempt.id &&
+          recall.recallSchemaVersion === BANK_RECALL_SCHEMA_VERSION
+      )
+    ) {
+      return "本机有延迟复述";
+    }
+    return "已核对，待延迟回访";
+  }
+  if (record?.closedBook?.status === "complete") {
+    return "历史自述，未通过盲测";
+  }
+  if (
+    record?.blindDraft?.answers &&
+    typeof record.blindDraft.answers === "object" &&
+    Object.values(record.blindDraft.answers).some((value) => String(value || "").trim())
+  ) {
+    return "本机有盲测草稿";
+  }
+  const stages = record?.stages && typeof record.stages === "object" ? record.stages : {};
+  if (Object.values(stages).some((entry) => String(entry?.text || "").trim())) {
+    return "本机有阶段草稿";
+  }
+  return "本机无学习记录";
+}
+
+function formatLocalEvidenceTime(value) {
+  if (!value) {
+    return "时间未记录";
+  }
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return "时间未记录";
+  }
+  return date.toLocaleString("zh-CN", { hour12: false });
+}
+
+function evidenceLabel(value, prefix) {
+  return {
+    complete: `${prefix}已通过`,
+    partial: `${prefix}部分完成`,
+    failed: `${prefix}失败`,
+    "not-tested": `${prefix}未测试`,
+  }[value] || `${prefix}未测试`;
+}
+
+function renderSelectedBankDetail(record, stage, experiment = null) {
+  if (state.bankView === "official") {
+    return renderOfficialDetail(record);
+  }
+  if (state.bankView === "analysis") {
+    if (state.bankMode === "blind") {
+      return renderBlindDetail(record);
+    }
+    return renderBankDetail(record, stage, experiment);
+  }
+  return renderCurationDetail(record);
+}
+
+function renderOfficialDetail(record) {
+  const complexity = record.complexity || {};
+  const complexityLabels = {
+    required: "LeetCode 题面有强制复杂度语句",
+    "advanced-only": "只有 LeetCode 进阶文字提到复杂度",
+    "not-specified": "LeetCode 原题未规定复杂度",
+  };
+  const sourceSha = record.sourceFactsSha256
+    ? record.sourceFactsSha256.slice(0, 12)
+    : "未记录";
+  return `
+    <section class="bank-detail bank-official-detail">
+      <div class="bank-detail-top">
+        <a class="secondary-button compact" href="${bankHref({
+          view: state.bankView,
+          group: state.bankGroup,
+          q: state.bankQuery,
+          difficulty: state.bankDifficulty,
+        })}">
+          <i data-lucide="arrow-left"></i>返回题目列表
+        </a>
+        <span>LeetCode 快照核验 ${escapeHtml(record.sourceCheckedAt || "未记录")}</span>
+      </div>
+      <header class="bank-detail-head">
+        <p class="bank-detail-number">LeetCode ${escapeHtml(record.id)} · ${escapeHtml(difficultyLabel(record.difficulty))}</p>
+        <h1>${escapeHtml(record.titleCn)}</h1>
+        <p>${escapeHtml(record.titleEn || "")}</p>
+        <div class="bank-chip-row bank-chain-status">
+          <span class="bank-chain-status-item"><i data-lucide="database"></i>来源：LeetCode 平台快照</span>
+          <span class="bank-chain-status-item"><i data-lucide="fingerprint"></i>事实摘要 ${escapeHtml(sourceSha)}</span>
+        </div>
+      </header>
+      <div class="bank-official-layout">
+        <main class="bank-official-main">
+          <section class="bank-fact-section">
+            <div class="bank-section-heading">
+              <span>01</span>
+              <div>
+                <h2>原题题面</h2>
+                <p>保留平台中文题面原文；图片、变量名和措辞均不在这里改写。</p>
+              </div>
+            </div>
+            <div class="markdown-body bank-statement">${sanitizeHtml(record.descriptionHtml)}</div>
+          </section>
+          <section class="bank-fact-section">
+            <div class="bank-section-heading">
+              <span>02</span>
+              <div>
+                <h2>官方示例</h2>
+                <p>示例用于核对输入输出，不替你完成过程扩写。</p>
+              </div>
+            </div>
+            ${
+              record.officialExamples?.length
+                ? `<div class="bank-examples">${record.officialExamples
+                    .map(
+                      (example, index) => `
+                        <div class="bank-example">
+                          <span>示例 ${index + 1}</span>
+                          <pre><code>输入：${escapeHtml(example.input || "")}\n输出：${escapeHtml(example.output || "")}${
+                            example.explanation ? `\n解释：${escapeHtml(example.explanation)}` : ""
+                          }</code></pre>
+                        </div>
+                      `
+                    )
+                    .join("")}</div>`
+                : `<p class="bank-muted">LeetCode 快照中没有结构化示例。</p>`
+            }
+          </section>
+          <section class="bank-fact-section">
+            <div class="bank-section-heading">
+              <span>03</span>
+              <div>
+                <h2>约束与数据范围</h2>
+                <p>只抄平台明确写出的条件；这里是输入边界，不是算法结论。</p>
+              </div>
+            </div>
+            ${
+              record.constraints?.length
+                ? `<ul class="bank-official-constraints">${record.constraints
+                    .map((item) => `<li><code>${escapeHtml(item)}</code></li>`)
+                    .join("")}</ul>`
+                : `<p class="bank-muted">LeetCode 快照中没有单独列出约束。</p>`
+            }
+          </section>
+          <section class="bank-fact-section">
+            <div class="bank-section-heading">
+              <span>04</span>
+              <div>
+                <h2>复杂度原文状态</h2>
+                <p>这里只说明 LeetCode 题面有没有提出复杂度要求，不补充本地推导的复杂度。</p>
+              </div>
+            </div>
+            <div class="bank-complexity-status bank-complexity-status-${escapeAttribute(complexity.status || "not-specified")}">
+              <span>${escapeHtml(complexityLabels[complexity.status] || "复杂度状态未记录")}</span>
+              ${
+                complexity.required?.length
+                  ? `<ul>${complexity.required.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
+                  : ""
+              }
+              ${
+                complexity.advanced?.length
+                  ? `<p>进阶文字：${complexity.advanced.map((item) => escapeHtml(item)).join("；")}</p>`
+                  : ""
+              }
+            </div>
+          </section>
+        </main>
+        <aside class="bank-detail-aside bank-official-aside">
+          <section>
+            <span class="bank-aside-label">官方标签</span>
+            <div class="bank-chip-row">
+              ${
+                record.officialTags?.length
+                  ? record.officialTags
+                      .map((tag) => `<span>${escapeHtml(tag.translatedName || tag.name)}</span>`)
+                      .join("")
+                  : "<span>无标签</span>"
+              }
+            </div>
+            <p>标签描述平台归类，不推出唯一解法。</p>
+          </section>
+          <section>
+            <span class="bank-aside-label">来源</span>
+            <a href="${escapeAttribute(record.sourceUrl || "#")}" target="_blank" rel="noreferrer">
+              打开 LeetCode 原题<i data-lucide="external-link"></i>
+            </a>
+            <dl class="bank-source-facts">
+              <div><dt>核验日期</dt><dd>${escapeHtml(record.sourceCheckedAt || "未记录")}</dd></div>
+              <div><dt>事实摘要</dt><dd><code>${escapeHtml(sourceSha)}</code></dd></div>
+            </dl>
+          </section>
+          <section>
+            <span class="bank-aside-label">默认折叠</span>
+            <details class="bank-official-hints">
+              <summary>
+                <span>
+                  <strong>签名与 Java 模板</strong>
+                  <small>模板只规定接口形态，不规定算法。</small>
+                </span>
+                <i data-lucide="chevron-down"></i>
+              </summary>
+              <div class="bank-code-body">
+                <p>${escapeHtml(renderSignatureText(record.signature))}</p>
+                <pre><code class="language-java">${escapeHtml(record.javaTemplate || "当前快照没有 Java 模板。")}</code></pre>
+              </div>
+            </details>
+            <details class="bank-official-hints">
+              <summary>
+                <span>
+                  <strong>LeetCode 官方提示</strong>
+                  <small>${record.officialHints?.length || 0} 条；可能提前泄露方向。</small>
+                </span>
+                <i data-lucide="chevron-down"></i>
+              </summary>
+              <ol>
+                ${
+                  record.officialHints?.length
+                    ? record.officialHints.map((hint) => `<li>${sanitizeHtml(hint)}</li>`).join("")
+                    : "<li>当前快照没有官方提示。</li>"
+                }
+              </ol>
+            </details>
+          </section>
+          <section>
+            <span class="bank-aside-label">独立入口</span>
+            <p>需要看本地推导时，进入人工推导视图；它不会回流污染这一页的官方事实。</p>
+            <a class="primary-button compact" href="${bankHref({
+              view: "analysis",
+              group: "all",
+              id: record.id,
+              stage: 1,
+            })}">进入人工推导<i data-lucide="arrow-right"></i></a>
+          </section>
+        </aside>
+      </div>
+    </section>
+  `;
+}
+
+function renderCurationDetail(record) {
+  const hot100 = record.hot100;
+  const solution = record.solution;
+  return `
+    <section class="bank-detail">
+      <div class="bank-detail-top">
+        <a class="secondary-button compact" href="${bankHref({
+          view: state.bankView,
+          group: state.bankGroup,
+          q: state.bankQuery,
+          difficulty: state.bankDifficulty,
+        })}">
+          <i data-lucide="arrow-left"></i>返回题目列表
+        </a>
+        <span>${escapeHtml(state.factBank.views[state.bankView]?.label || "本地策展")}</span>
+      </div>
+      <header class="bank-detail-head">
+        <p class="bank-detail-number">LeetCode ${escapeHtml(record.id)} · ${escapeHtml(difficultyLabel(record.difficulty))}</p>
+        <h1>${escapeHtml(record.titleCn)}</h1>
+        <p>${escapeHtml(record.titleEn || "")}</p>
+        <div class="bank-chip-row">
+          ${
+            hot100
+              ? `<span>${escapeHtml(hot100.chapterLabel)}</span><span class="bank-priority">${escapeHtml(hot100.priority)}</span><span>本地题单</span>`
+              : ""
+          }
+          ${renderSystemFormChips(record)}
+          ${(record.officialTags || []).map((tag) => `<span>${escapeHtml(tag.translatedName)}</span>`).join("")}
+        </div>
+      </header>
+      <div class="bank-detail-layout">
+        <main class="bank-detail-main">
+          <section class="bank-fact-section">
+            <div class="bank-section-heading">
+              <span>原</span>
+              <div>
+                <h2>先保留官方题面</h2>
+                <p>策展信息只负责定位，不改变题目事实。</p>
+              </div>
+            </div>
+            <div class="markdown-body bank-statement">${sanitizeHtml(record.descriptionHtml)}</div>
+          </section>
+          <nav class="bank-reading-links">
+            <a href="${bankHref({ view: "official", id: record.id, stage: 1 })}"><i data-lucide="database"></i>只看官方事实</a>
+            <a href="${bankHref({ view: "analysis", group: "all", id: record.id, stage: 1 })}"><i data-lucide="git-branch"></i>进入人工推导</a>
+            ${
+              solution?.path
+                ? `<a href="${docHref(solution.path, solution.reasoningAnchor)}"><i data-lucide="file-search"></i>本地题解文档</a>`
+                : ""
+            }
+          </nav>
+        </main>
+        <aside class="bank-detail-aside">
+          <section>
+            <span class="bank-aside-label">本地策展边界</span>
+            <p>Hot 100 章节、优先级和体系形态来自仓库人工归档，不是 LeetCode 官方评级。</p>
+          </section>
+          <section>
+            <span class="bank-aside-label">体系形态</span>
+            <div class="bank-chip-row">${renderSystemFormChips(record) || "<span>未分类</span>"}</div>
+          </section>
+          <section>
+            <span class="bank-aside-label">证据状态</span>
+            <p>${escapeHtml(evidenceLabel(record.evidence?.userClosedBook, "本人闭卷"))}；${escapeHtml(evidenceLabel(record.evidence?.verifiedRuntime, "运行验证"))}。</p>
+          </section>
+        </aside>
+      </div>
+    </section>
+  `;
+}
+
+function bankStageForHandoff(handoff) {
+  return {
+    1: 1,
+    2: 2,
+    3: 3,
+    4: 3,
+    5: 3,
+    6: 4,
+    7: 5,
+    8: 6,
+    9: 7,
+  }[handoff] || 1;
+}
+
+function latestBlindAttempt(stored) {
+  const attempts = Array.isArray(stored?.blindAttempts) ? stored.blindAttempts : [];
+  return attempts.length ? attempts[attempts.length - 1] : null;
+}
+
+function sealedClosedBookAttempt(stored) {
+  const closedBook = stored?.closedBook;
+  if (closedBook?.evidenceSource !== "sealed-blind-attempt" || !closedBook.attemptId) {
+    return null;
+  }
+  const attempts = Array.isArray(stored.blindAttempts) ? stored.blindAttempts : [];
+  return attempts.find(
+    (attempt) =>
+      attempt?.id === closedBook.attemptId &&
+      attempt.mode === "blind" &&
+      attempt.sealedBeforeReference === true
+  ) || null;
+}
+
+function blindComparisonForAttempt(stored, attempt) {
+  if (!attempt?.id) {
+    return null;
+  }
+  const comparisons = Array.isArray(stored?.blindComparisons) ? stored.blindComparisons : [];
+  return comparisons.find((comparison) => comparison?.attemptId === attempt.id) || null;
+}
+
+function hasComparisonText(value, minimumLength = MIN_COMPARISON_TEXT_LENGTH) {
+  return String(value || "").trim().length >= minimumLength;
+}
+
+function comparisonCorrectionIsSpecific(value) {
+  const text = String(value || "").trim();
+  if (/^(未发现差异|没有发现差异|无差异)[。.!！]?$/.test(text)) {
+    return true;
+  }
+  return hasComparisonText(text) && !/^(无|没有|不知道|未核对)[。.!！]?$/.test(text);
+}
+
+function blindComparisonIsComplete(comparison, attempt = null) {
+  if (!comparison || comparison.schemaVersion !== BLIND_COMPARISON_SCHEMA_VERSION) {
+    return false;
+  }
+  const verdicts = comparison.verdicts || {};
+  const handoffEvidence = comparison.handoffEvidence || {};
+  const answers = attempt?.answers || {};
+  const handoffsComplete = HANDOFFS.every((_, index) => {
+    const handoff = String(index + 1);
+    const verdict = verdicts[handoff];
+    if (!["match", "partial", "mismatch"].includes(verdict)) {
+      return false;
+    }
+    if (!hasComparisonText(handoffEvidence[handoff])) {
+      return false;
+    }
+    if (!String(answers[handoff] || "").trim() && verdict !== "mismatch") {
+      return false;
+    }
+    return true;
+  });
+  const probe = comparison.probe || {};
+  const probeComplete =
+    ["hand-calculation", "code-run"].includes(probe.method) &&
+    hasComparisonText(probe.input, 2) &&
+    hasComparisonText(probe.expected, 1) &&
+    hasComparisonText(probe.observed, 1) &&
+    ["match", "mismatch"].includes(probe.agreement);
+  if (
+    !handoffsComplete ||
+    !probeComplete ||
+    !comparisonCorrectionIsSpecific(comparison.correction)
+  ) {
+    return false;
+  }
+  const hasMismatch = HANDOFFS.some(
+    (_, index) => verdicts[String(index + 1)] !== "match"
+  );
+  return hasMismatch || probe.agreement === "match";
+}
+
+function blindComparisonDraftForAttempt(stored, attempt) {
+  if (!attempt?.id) {
+    return {};
+  }
+  const drafts = stored?.blindComparisonDrafts;
+  const draft = drafts?.[attempt.id];
+  return draft && typeof draft === "object" ? draft : {};
+}
+
+function renderBlindDetail(record) {
+  const stored = readBankEvidence(record.id);
+  const latest = sealedClosedBookAttempt(stored) || latestBlindAttempt(stored);
+  const chainComplete = record.humanChain?.status === "complete";
+  const showForm = chainComplete && (!latest || state.bankBlindAttemptNew);
+  return `
+    <section class="bank-detail blind-detail" data-bank-mode="blind" data-blind-problem-id="${escapeAttribute(record.id)}">
+      <div class="bank-detail-top">
+        <a class="secondary-button compact" href="${bankHref({
+          view: "analysis",
+          group: state.bankGroup,
+          q: state.bankQuery,
+          difficulty: state.bankDifficulty,
+          id: record.id,
+          stage: 1,
+          mode: "read",
+        })}">
+          <i data-lucide="arrow-left"></i>退出盲测并查看参考
+        </a>
+        <span>BLIND INTERFACE · 本机自述 · 不自动判分</span>
+      </div>
+      <header class="bank-detail-head blind-detail-head">
+        <p class="bank-detail-number">LeetCode ${escapeHtml(record.id)} · ${escapeHtml(difficultyLabel(record.difficulty))}</p>
+        <h1>${escapeHtml(record.titleCn)}</h1>
+        <p>${escapeHtml(record.titleEn || "")}</p>
+        <div class="blind-boundary">
+          <i data-lucide="shield"></i>
+          <div>
+            <strong>提交前不渲染作者推导、结论、代码和平台提示</strong>
+            <p>这个界面只能证明页面在你密封前隐藏了什么，不能证明你没有使用其他标签页、浏览器工具或纸面资料。最早断点只按空白栏计算，不从内容自动判断对错。</p>
+          </div>
+        </div>
+      </header>
+      ${renderBlindOfficialFacts(record)}
+      ${
+        !chainComplete
+          ? `<section class="bank-solution-gate blind-unavailable">
+              <strong>本题没有可用的完整九交接模板</strong>
+              <p>当前本地文档只有旧式结论题解。这里不把结论题解冒充现场推导，也不提供“完成盲测”的假入口。你仍可回到官方事实页阅读原题。</p>
+              <a class="secondary-button compact" href="${bankHref({
+                view: "official",
+                id: record.id,
+                stage: 1,
+                mode: "read",
+              })}"><i data-lucide="database"></i>只看官方事实</a>
+            </section>`
+          : showForm
+            ? renderBlindAttemptForm(record, stored)
+            : renderBlindSealedState(record, stored, latest)
+      }
+    </section>
+  `;
+}
+
+function renderBlindOfficialFacts(record) {
+  return `
+    <section class="bank-fact-section blind-fact-section">
+      <div class="bank-section-heading">
+        <span>00</span>
+        <div>
+          <h2>官方题面与示例</h2>
+          <p>这里只保留作答所必需的 LeetCode 原文和示例。数据范围放在交接 6；标签、官方提示、作者推导和代码在密封前都不出现。</p>
+        </div>
+      </div>
+      <div class="markdown-body bank-statement">${sanitizeHtml(record.descriptionHtml)}</div>
+      ${
+        record.officialExamples?.length
+          ? `<div class="bank-examples blind-examples">${record.officialExamples
+              .map(
+                (example, index) => `
+                  <div class="bank-example">
+                    <span>示例 ${index + 1}</span>
+                    <pre><code>输入：${escapeHtml(example.input || "")}\n输出：${escapeHtml(example.output || "")}${
+                      example.explanation ? `\n解释：${escapeHtml(example.explanation)}` : ""
+                    }</code></pre>
+                  </div>
+                `
+              )
+              .join("")}</div>`
+          : `<p class="bank-muted">当前快照没有结构化示例。</p>`
+      }
+    </section>
+  `;
+}
+
+function renderBlindAttemptForm(record, stored) {
+  const draft = stored.blindDraft?.answers && typeof stored.blindDraft.answers === "object"
+    ? stored.blindDraft.answers
+    : {};
+  const previousCount = Array.isArray(stored.blindAttempts) ? stored.blindAttempts.length : 0;
+  return `
+    <section class="blind-attempt" data-bank-blind-attempt data-problem-id="${escapeAttribute(record.id)}">
+      <header class="blind-attempt-head">
+        <div>
+          <span class="bank-aside-label">SEALED ATTEMPT · 独立试写</span>
+          <h2>${previousCount ? `第 ${previousCount + 1} 轮盲测` : "先按人的顺序走完，再允许自己看参考"}</h2>
+        </div>
+        <span>${previousCount ? `已保留 ${previousCount} 次密封记录` : "尚未密封"}</span>
+      </header>
+      <p class="blind-attempt-note">
+        九栏不是提交前的提示清单。每次只回答当时已经能回答的内容；写不出来就让这一栏保持空白。点击密封后，九栏会作为不可编辑快照保存，最早空白处会被记为本次断点。
+      </p>
+      <ol class="blind-handoff-list">
+        ${HANDOFFS.map((handoff, index) =>
+          renderBlindHandoffField(record, handoff, index + 1, draft)
+        ).join("")}
+      </ol>
+      <label class="blind-attestation">
+        <input type="checkbox" data-bank-blind-attest />
+        <span>我确认：密封前没有打开作者推导、题解、代码、官方提示或其他标签页；上面的内容是我此刻真实写出的，空白也保留为空白。</span>
+      </label>
+      <div class="blind-seal-actions">
+        <button class="primary-button compact" type="button" data-bank-blind-seal>
+          <i data-lucide="lock-keyhole"></i>密封九栏并揭示参考入口
+        </button>
+        <span data-bank-blind-feedback>密封后不能修改这次记录；仍可开始新一轮盲测。</span>
+      </div>
+    </section>
+  `;
+}
+
+function renderBlindHandoffField(record, handoff, handoffNumber, draft) {
+  const value = draft[String(handoffNumber)] || "";
+  const showConstraints = handoffNumber === 6;
+  return `
+    <li class="blind-handoff-item" data-bank-blind-handoff="${handoffNumber}">
+      <header>
+        <span>交接 ${handoffNumber}</span>
+        <div>
+          <small>${escapeHtml(handoff.stage)} · ${escapeHtml(handoff.stageTitle)}</small>
+          <h3>${escapeHtml(handoff.title)}</h3>
+        </div>
+      </header>
+      <p class="blind-handoff-question"><strong>此刻只能问：</strong>${escapeHtml(handoff.question)}</p>
+      <p class="blind-handoff-evidence"><strong>完工后应留下：</strong>${escapeHtml(handoff.evidence)}</p>
+      ${
+        showConstraints
+          ? `<div class="blind-constraint-reveal">
+              <span>交接 6 现在才展开 LeetCode 数据范围</span>
+              ${
+                record.constraints?.length
+                  ? `<ul>${record.constraints.map((item) => `<li><code>${escapeHtml(item)}</code></li>`).join("")}</ul>`
+                  : "<p>当前快照没有单独列出约束。</p>"
+              }
+            </div>`
+          : ""
+      }
+      <label>
+        <span>我的纸面内容</span>
+        <textarea
+          data-bank-blind-answer
+          data-handoff-index="${handoffNumber}"
+          rows="${handoffNumber === 4 || handoffNumber === 9 ? 8 : 6}"
+          placeholder="只写此刻真实能得到的内容；没有就留空。"
+        >${escapeHtml(value)}</textarea>
+      </label>
+    </li>
+  `;
+}
+
+function renderBlindSealedState(record, stored, attempt) {
+  const attempts = Array.isArray(stored.blindAttempts) ? stored.blindAttempts : [];
+  const comparison = blindComparisonForAttempt(stored, attempt);
+  const comparisonDraft = blindComparisonDraftForAttempt(stored, attempt);
+  const breakpoint = Number.parseInt(attempt.breakpoint, 10);
+  const earliestHandoff = Number.parseInt(attempt.earliestBlankHandoff, 10);
+  const breakpointLabel = breakpoint === 0
+    ? "九栏均有文字；仅表示没有空白，不代表推导正确"
+    : `阶段 ${breakpoint} · ${BANK_STAGES[breakpoint - 1]?.label || "未记录"}；交接 ${earliestHandoff} 最先空白`;
+  return `
+    <section class="blind-sealed" data-bank-blind-sealed>
+      <header class="blind-sealed-head">
+        <div>
+          <span class="bank-aside-label">SEALED BEFORE REFERENCE</span>
+          <h2>这次盲测已在查看作者参考前密封</h2>
+          <p>${escapeHtml(formatLocalEvidenceTime(attempt.recordedAt))} · 本机第 ${attempts.length} 次记录</p>
+        </div>
+        <span class="blind-sealed-badge"><i data-lucide="lock"></i>不可编辑快照</span>
+      </header>
+      <div class="blind-sealed-breakpoint">
+        <span>界面能算出的最早空白</span>
+        <strong>${escapeHtml(breakpointLabel)}</strong>
+        <p>空白位置是确定事实；答案是否正确仍需对照参考、逐交接核对并用输入验证。密封本身没有给这次推导判分，也不会自动开启延迟回访。</p>
+      </div>
+      <div class="blind-sealed-reveal">
+        <div>
+          <span class="bank-aside-label">REFERENCE NOW UNLOCKED</span>
+          <h3>参考入口现在才出现</h3>
+          <p>先保留你刚才的答案，再逐栏对照作者材料。不要直接覆盖原答案；下一轮盲测会创建新的密封记录。</p>
+        </div>
+        <div class="blind-sealed-actions">
+          <a class="primary-button compact" href="${bankHref({
+            view: "analysis",
+            group: state.bankGroup,
+            q: state.bankQuery,
+            difficulty: state.bankDifficulty,
+            id: record.id,
+            stage: 1,
+            mode: "read",
+          })}"><i data-lucide="git-branch"></i>打开作者参考</a>
+          <a class="secondary-button compact" href="${bankHref({
+            view: "analysis",
+            group: state.bankGroup,
+            q: state.bankQuery,
+            difficulty: state.bankDifficulty,
+            id: record.id,
+            stage: 1,
+            mode: "blind",
+            attempt: "new",
+          })}"><i data-lucide="rotate-ccw"></i>开始新一轮盲测</a>
+        </div>
+      </div>
+      <ol class="blind-sealed-answer-list">
+        ${HANDOFFS.map((handoff, index) => {
+          const answer = attempt.answers?.[String(index + 1)] || "";
+          return `
+            <li>
+              <details>
+                <summary>
+                  <span>交接 ${index + 1} · ${escapeHtml(handoff.stageTitle)}</span>
+                  <strong>${answer.trim() ? "已留下文字" : "空白 · 最早断点候选"}</strong>
+                  <i data-lucide="chevron-down"></i>
+                </summary>
+                <p>${answer.trim() ? escapeHtml(answer) : "这一栏在密封时为空白。"}</p>
+              </details>
+            </li>
+          `;
+        }).join("")}
+      </ol>
+      ${renderBlindComparison(record, attempt, comparison, comparisonDraft)}
+    </section>
+  `;
+}
+
+function renderBlindComparison(record, attempt, comparison, draft) {
+  const verdictLabels = {
+    match: "与参考一致",
+    partial: "部分一致",
+    mismatch: "不一致或缺失",
+  };
+  const verdictOptions = [
+    ["", "尚未核对"],
+    ["match", verdictLabels.match],
+    ["partial", verdictLabels.partial],
+    ["mismatch", verdictLabels.mismatch],
+  ];
+  const verdicts = comparison?.verdicts || draft.verdicts || {};
+  const handoffEvidence = comparison?.handoffEvidence || draft.handoffEvidence || {};
+  const probe = comparison?.probe || draft.probe || {};
+  const mismatches = HANDOFFS.map((_, index) => index + 1).filter(
+    (handoff) => verdicts[String(handoff)] && verdicts[String(handoff)] !== "match"
+  );
+  const firstMismatch = mismatches[0] || 0;
+  if (comparison) {
+    const comparisonComplete = blindComparisonIsComplete(comparison, attempt);
+    const currentSchema =
+      comparison.schemaVersion === BLIND_COMPARISON_SCHEMA_VERSION;
+    const stateLabel = comparisonComplete
+      ? "完整核对已保存"
+      : currentSchema
+        ? "核对不完整，未开放回访"
+        : "旧版核对，缺少逐项依据";
+    const summary = comparisonComplete
+      ? firstMismatch
+        ? `最早不一致在交接 ${firstMismatch}，映射到阶段 ${bankStageForHandoff(firstMismatch)}。`
+        : "九次交接都记为与参考一致，最小输入也与预期一致；这只表示本次核对未发现差异，不代表以后仍能独立回忆。"
+      : "这条记录只保留当时写下的内容，不能作为延迟回访、连续成功或掌握证据。请开始新一轮密封盲测，再按当前字段完成核对。";
+    return `
+      <section class="blind-comparison ${comparisonComplete ? "is-checked" : "is-incomplete"}" data-bank-blind-comparison data-problem-id="${escapeAttribute(record.id)}" data-attempt-id="${escapeAttribute(attempt.id)}">
+        <header>
+          <div>
+            <span class="bank-aside-label">REFERENCE CHECK RECORD</span>
+            <h3>${comparisonComplete ? "这次核对通过了完整性门控" : "这次核对不能作为回访依据"}</h3>
+          </div>
+          <span class="blind-comparison-state">
+            <i data-lucide="${comparisonComplete ? "file-check-2" : "circle-alert"}"></i>
+            ${escapeHtml(stateLabel)}
+          </span>
+        </header>
+        <p>
+          核对时间 ${escapeHtml(formatLocalEvidenceTime(comparison.checkedAt))}。
+          ${summary}
+        </p>
+        <div class="blind-comparison-verdicts">
+          ${HANDOFFS.map((handoff, index) => {
+            const handoffNumber = index + 1;
+            const verdict = verdicts[String(handoffNumber)] || "";
+            return `
+              <span class="blind-comparison-verdict blind-comparison-${escapeAttribute(verdict || "unchecked")}">
+                <b>交接 ${handoffNumber}</b>
+                ${escapeHtml(verdictLabels[verdict] || "未记录")}
+              </span>
+            `;
+          }).join("")}
+        </div>
+        <ol class="blind-comparison-evidence-list">
+          ${HANDOFFS.map((handoff, index) => {
+            const handoffNumber = index + 1;
+            return `
+              <li>
+                <strong>交接 ${handoffNumber} · ${escapeHtml(handoff.stageTitle)}</strong>
+                <p>${escapeHtml(
+                  handoffEvidence[String(handoffNumber)] ||
+                    "旧版记录没有保存这一项的对照依据。"
+                )}</p>
+              </li>
+            `;
+          }).join("")}
+        </ol>
+        <dl class="blind-comparison-record">
+          <div>
+            <dt>核对后补上的因果</dt>
+            <dd>${escapeHtml(comparison.correction || "未记录")}</dd>
+          </div>
+          ${
+            currentSchema
+              ? `
+                <div>
+                  <dt>最小输入或边界</dt>
+                  <dd>${escapeHtml(probe.input || "未记录")}</dd>
+                </div>
+                <div>
+                  <dt>预期结果</dt>
+                  <dd>${escapeHtml(probe.expected || "未记录")}</dd>
+                </div>
+                <div>
+                  <dt>实际结果</dt>
+                  <dd>${escapeHtml(probe.observed || "未记录")}</dd>
+                </div>
+                <div>
+                  <dt>核对方式</dt>
+                  <dd>${escapeHtml(
+                    probe.method === "code-run" ? "运行实现" : probe.method === "hand-calculation" ? "手工演算" : "未记录"
+                  )}</dd>
+                </div>
+                <div>
+                  <dt>实际与预期</dt>
+                  <dd>${escapeHtml(
+                    probe.agreement === "match"
+                      ? "一致"
+                      : probe.agreement === "mismatch"
+                        ? "不一致"
+                        : "未记录"
+                  )}</dd>
+                </div>
+              `
+              : `
+                <div>
+                  <dt>旧版最小输入记录</dt>
+                  <dd>${escapeHtml(comparison.counterexample || "未记录")}</dd>
+                </div>
+              `
+          }
+        </dl>
+        <p class="blind-comparison-boundary">${escapeHtml(comparison.evidenceBoundary || "本机自述；未自动判分。")}</p>
+      </section>
+    `;
+  }
+  return `
+    <section class="blind-comparison" data-bank-blind-comparison data-problem-id="${escapeAttribute(record.id)}" data-attempt-id="${escapeAttribute(attempt.id)}">
+      <header>
+        <div>
+          <span class="bank-aside-label">REFERENCE CHECK · 不计为已经通过</span>
+          <h3>看完参考后，逐交接核对原始快照</h3>
+        </div>
+        <span class="blind-comparison-state"><i data-lucide="scan-search"></i>等待核对</span>
+      </header>
+      <p>
+        这一步不修改上面的原始答案。逐项判断当时写下的内容是否真的由题目事实推出；
+        不能因为最终代码看起来对，就把前面的空栏或错误推导改记为“一致”。
+      </p>
+      <div class="blind-comparison-grid">
+        ${HANDOFFS.map((handoff, index) => {
+          const handoffNumber = index + 1;
+          const selected = verdicts[String(handoffNumber)] || "";
+          const evidence = handoffEvidence[String(handoffNumber)] || "";
+          return `
+            <label class="blind-comparison-handoff">
+              <span>交接 ${handoffNumber} · ${escapeHtml(handoff.stageTitle)}</span>
+              <select data-bank-comparison-verdict data-handoff-index="${handoffNumber}">
+                ${verdictOptions
+                  .map(
+                    ([value, label]) =>
+                      `<option value="${value}" ${selected === value ? "selected" : ""}>${escapeHtml(label)}</option>`
+                  )
+                  .join("")}
+              </select>
+              <textarea
+                data-bank-comparison-evidence
+                data-handoff-index="${handoffNumber}"
+                rows="3"
+                placeholder="写出原快照的哪句话与参考的哪一步对应，或具体缺了哪段因果。"
+              >${escapeHtml(evidence)}</textarea>
+            </label>
+          `;
+        }).join("")}
+      </div>
+      <div class="blind-comparison-probe">
+        <label class="is-wide">
+          <span>最小输入或边界</span>
+          <textarea data-bank-comparison-probe="input" rows="2" placeholder="选一个能触发关键关系的最小输入，或只改变一个条件后的边界。">${escapeHtml(probe.input || "")}</textarea>
+        </label>
+        <label>
+          <span>预期结果</span>
+          <textarea data-bank-comparison-probe="expected" rows="2" placeholder="先写不看代码时预期的值、位置或停止时刻。">${escapeHtml(probe.expected || "")}</textarea>
+        </label>
+        <label>
+          <span>实际结果</span>
+          <textarea data-bank-comparison-probe="observed" rows="2" placeholder="写手工演算或运行当前实现后真正得到的结果。">${escapeHtml(probe.observed || "")}</textarea>
+        </label>
+        <label>
+          <span>核对方式</span>
+          <select data-bank-comparison-probe="method">
+            <option value="" ${probe.method ? "" : "selected"}>请选择</option>
+            <option value="hand-calculation" ${probe.method === "hand-calculation" ? "selected" : ""}>手工演算</option>
+            <option value="code-run" ${probe.method === "code-run" ? "selected" : ""}>运行实现</option>
+          </select>
+        </label>
+        <label>
+          <span>实际与预期</span>
+          <select data-bank-comparison-probe="agreement">
+            <option value="" ${probe.agreement ? "" : "selected"}>请选择</option>
+            <option value="match" ${probe.agreement === "match" ? "selected" : ""}>一致</option>
+            <option value="mismatch" ${probe.agreement === "mismatch" ? "selected" : ""}>不一致</option>
+          </select>
+        </label>
+      </div>
+      <label class="blind-comparison-field">
+        <span>核对后补上的最早因果</span>
+        <textarea data-bank-comparison-correction rows="4" placeholder="只写原始快照里缺了什么，以及参考中的哪一步补上了它。没有差异就写“未发现差异”。">${escapeHtml(draft.correction || "")}</textarea>
+      </label>
+      <label class="blind-comparison-attest">
+        <input type="checkbox" data-bank-comparison-attest />
+        <span>我确认：逐交接写过对照依据，最小输入记录的是实际核对结果；上面的记录不会覆盖密封答案。</span>
+      </label>
+      <div class="blind-comparison-actions">
+        <button class="primary-button compact" type="button" data-bank-comparison-save>
+          <i data-lucide="file-check-2"></i>保存核对结果
+        </button>
+        <span data-bank-comparison-feedback>九项依据和最小输入均完整后才开放到期回访；记录仍是本机自述，不是系统判分。</span>
+      </div>
+    </section>
+  `;
+}
+
 function renderBankDetail(record, stage, experiment = null) {
-  stage = normalizeBankStage(stage);
+  const requestedStage = normalizeBankStage(stage);
+  const availableStages = record.humanChain?.availableStages || [1];
+  stage = availableStages.includes(requestedStage) ? requestedStage : 1;
   return `
     <section class="bank-detail" data-bank-stage="${stage}">
       <div class="bank-detail-top">
@@ -2707,13 +3980,29 @@ function renderBankDetail(record, stage, experiment = null) {
         })}">
           <i data-lucide="arrow-left"></i>返回题目列表
         </a>
-        <span>Source checked ${escapeHtml(record.sourceCheckedAt || "未记录")}</span>
+        <div class="bank-detail-top-actions">
+          <span>REFERENCE MODE · 作者参考，不作为你的闭卷证据</span>
+          ${
+            record.humanChain?.status === "complete"
+              ? `<a class="primary-button compact" href="${bankHref({
+                  view: "analysis",
+                  group: state.bankGroup,
+                  q: state.bankQuery,
+                  difficulty: state.bankDifficulty,
+                  id: record.id,
+                  stage: 1,
+                  mode: "blind",
+                })}"><i data-lucide="eye-off"></i>进入独立盲测</a>`
+              : ""
+          }
+        </div>
       </div>
       ${renderBankDetailHeader(record, stage)}
       ${renderBankStageNavigation(record, stage)}
       <div class="bank-detail-layout">
         <div class="bank-detail-main">
           ${renderBankStageContent(record, stage, experiment)}
+          ${renderBankEvidencePanel(record, stage)}
           ${renderBankStageGate(record, stage)}
         </div>
         ${renderBankDetailAside(record, stage)}
@@ -2722,20 +4011,286 @@ function renderBankDetail(record, stage, experiment = null) {
   `;
 }
 
+function renderBankEvidencePanel(record, stage) {
+  const handoff = stage === 3 ? normalizeBankHandoff(state.bankHandoff) : null;
+  const evidenceId = bankEvidenceId(record.id, stage, handoff);
+  const stored = readBankEvidence(record.id);
+  const entry = stored.stages?.[evidenceId] || {};
+  const current = handoff ? HANDOFFS[handoff - 1] : BANK_STAGES[stage - 1];
+  const savedAt = entry.savedAt
+    ? new Date(entry.savedAt).toLocaleString("zh-CN", { hour12: false })
+    : "";
+  return `
+    <section class="bank-evidence-entry" data-bank-evidence-entry data-problem-id="${escapeAttribute(record.id)}" data-stage="${stage}" data-handoff="${handoff || ""}">
+      <div class="bank-evidence-head">
+        <div>
+          <span class="bank-aside-label">本机现场证据</span>
+          <h3>${handoff ? `交接 ${handoff}` : `阶段 ${stage}`} 先留下刚才真实写出的内容</h3>
+        </div>
+        <span class="bank-evidence-save-state" data-bank-evidence-state>${savedAt ? `上次保存 ${escapeHtml(savedAt)}` : "尚未保存"}</span>
+      </div>
+      <p>只写你刚才实际写出的内容。没有推出来就直接记卡点，不要回头补一份“当时应该想到”的答案。内容只保存在这台电脑的浏览器里。</p>
+      <label for="bank-evidence-${escapeAttribute(evidenceId)}">
+        <strong>本次要留下的证据</strong>
+        <span>${escapeHtml(current.evidence)}</span>
+      </label>
+      <textarea
+        id="bank-evidence-${escapeAttribute(evidenceId)}"
+        data-bank-evidence-textarea
+        data-evidence-id="${escapeAttribute(evidenceId)}"
+        rows="7"
+        placeholder="写下当前阶段的对象、原句、过程、变化、预算、操作、方向或实现证据；写不出来时写下最早卡住的位置。"
+      >${escapeHtml(entry.text || "")}</textarea>
+      <div class="bank-evidence-actions">
+        <button class="secondary-button compact" type="button" data-bank-evidence-save>
+          <i data-lucide="save"></i>保存本阶段记录
+        </button>
+        <span>自动保存草稿；刷新后仍会保留。</span>
+      </div>
+      ${
+        stage === 7
+          ? `${renderBankClosedBookRecord(record, stored)}${renderBankRecallRecord(stored)}`
+          : ""
+      }
+    </section>
+  `;
+}
+
+function renderBankClosedBookRecord(record, stored) {
+  const closedBook = stored.closedBook || {};
+  const sealedAttempt = sealedClosedBookAttempt(stored);
+  const comparison = blindComparisonForAttempt(stored, sealedAttempt);
+  const comparisonComplete = blindComparisonIsComplete(comparison, sealedAttempt);
+  const isRecorded = ["sealed", "checked", "complete"].includes(closedBook.status);
+  const isSealed = Boolean(sealedAttempt);
+  const isLegacy = isRecorded && !isSealed;
+  const breakpoint = Number.parseInt(closedBook.breakpoint, 10);
+  const recordedAt = closedBook.recordedAt
+    ? new Date(closedBook.recordedAt).toLocaleString("zh-CN", { hour12: false })
+    : "";
+  const breakpointLabel = Number.isInteger(breakpoint)
+    ? breakpoint === 0
+      ? "九栏均有文字；不代表推导正确"
+      : `阶段 ${breakpoint} · ${BANK_STAGES[breakpoint - 1]?.label || "未记录"}`
+    : "最早断点未记录";
+  const badgeLabel = isSealed
+    ? comparisonComplete
+      ? "已密封并完成逐项核对"
+      : comparison
+        ? "核对不完整，回访未开放"
+      : "已密封，待逐交接核对"
+    : isLegacy
+      ? "历史自述，未通过独立盲测"
+      : "尚无密封盲测记录";
+  return `
+    <div class="bank-closed-book-record">
+      <div class="bank-closed-book-head">
+        <div>
+          <span class="bank-aside-label">闭卷证据门控</span>
+          <h4>参考页不再接受一次勾选就登记 E2</h4>
+        </div>
+        <span class="bank-evidence-badge ${comparisonComplete ? "is-recorded" : ""}" data-bank-closed-book-state>
+          ${escapeHtml(badgeLabel)}
+        </span>
+      </div>
+      <p>
+        闭卷记录必须先在独立盲测页完成九栏试写并密封。参考页无法证明刚才看过什么，因此这里只展示已有结果，
+        不再提供手填断点或勾选登记的入口。密封仍只是本机自述，界面不能证明其他标签页、浏览器工具或纸面资料没有被使用。
+      </p>
+      ${
+        isSealed
+          ? `<div class="bank-recall-history">
+              <span>密封于 ${escapeHtml(formatLocalEvidenceTime(sealedAttempt.recordedAt))}</span>
+              <strong>${escapeHtml(
+                comparisonComplete
+                  ? Number.parseInt(comparison.correctnessBreakpoint, 10) === 0
+                    ? "逐项核对未发现不一致，最小输入也与预期一致；仍需延迟回访"
+                    : `逐项核对后最早不一致在阶段 ${comparison.correctnessBreakpoint}`
+                  : comparison
+                    ? "旧版或不完整核对只保留可读，不能开放延迟回访"
+                  : breakpointLabel
+              )}</strong>
+            </div>`
+          : isLegacy
+            ? `<div class="bank-recall-locked">
+                <i data-lucide="history"></i>
+                <span>这是一条旧版自述记录${recordedAt ? `（${escapeHtml(recordedAt)}）` : ""}，保留可读，但不会被升级成密封盲测，也不开放延迟回访。</span>
+              </div>`
+            : `<div class="bank-recall-locked">
+                <i data-lucide="lock"></i>
+                <span>当前没有密封盲测。参考页上的“看懂了”不能替代一次封闭试写。</span>
+              </div>`
+      }
+      <div class="bank-evidence-actions">
+        <a class="primary-button compact" href="${bankHref({
+          view: "analysis",
+          group: state.bankGroup,
+          q: state.bankQuery,
+          difficulty: state.bankDifficulty,
+          id: record.id,
+          stage: 1,
+          mode: "blind",
+          attempt: isSealed ? "" : "new",
+        })}">
+          <i data-lucide="${isSealed ? "lock" : "eye-off"}"></i>${isSealed ? "查看已密封记录" : "进入独立盲测"}
+        </a>
+        <span>${isSealed ? `记录时间 ${escapeHtml(recordedAt || "未记录")}` : "密封后才能查看作者参考。"}</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderBankRecallRecord(stored) {
+  const schedule = bankRecallSchedule(stored);
+  const sealedAttempt = sealedClosedBookAttempt(stored);
+  const comparison = blindComparisonForAttempt(stored, sealedAttempt);
+  const comparisonComplete = blindComparisonIsComplete(comparison, sealedAttempt);
+  const allRecalls = Array.isArray(stored.recalls) ? stored.recalls : [];
+  const recalls = sealedAttempt
+    ? allRecalls.filter(
+        (recall) =>
+          recall?.attemptId === sealedAttempt.id &&
+          recall.recallSchemaVersion === BANK_RECALL_SCHEMA_VERSION
+      )
+    : [];
+  const hasLegacyClosedBook =
+    stored.closedBook?.status === "complete" && !sealedAttempt;
+  const hasClosedBook = Boolean(sealedAttempt);
+  const latest = recalls[recalls.length - 1];
+  const dueLabel = hasLegacyClosedBook
+    ? "历史自述不开放延迟回访"
+    : !hasClosedBook
+      ? "先完成一次独立盲测"
+      : !comparison
+        ? "先逐交接核对参考"
+        : !comparisonComplete
+          ? "旧版或不完整核对，回访未开放"
+        : schedule?.isDue
+          ? "现在可以延迟回访"
+          : `${recalls.length ? `已登记 ${recalls.length} 次 · ` : ""}最早 ${formatLocalEvidenceTime(schedule?.dueAt)} 回访`;
+  const lockedMessage = hasLegacyClosedBook
+    ? "这条闭卷记录来自旧版自述，不会自动升级；请先在独立盲测页完成并密封一次九栏试写。"
+    : !hasClosedBook
+      ? "还没有密封盲测记录，暂不开放延迟回访登记。"
+      : !comparison
+        ? "这次盲测已经密封，但还没有逐交接对照参考。先记录一致、部分一致或不一致，再开放延迟回访。"
+        : "这次核对缺少九项逐项依据或完整的最小输入结果，不能开放延迟回访。请开始新一轮盲测并按当前字段重做。";
+  return `
+    <div class="bank-recall-record">
+      <div class="bank-closed-book-head">
+        <div>
+          <span class="bank-aside-label">延迟回忆与条件变化</span>
+          <h4>隔一段时间，不看资料重新生成；再只改变一个最小条件</h4>
+        </div>
+        <span class="bank-evidence-badge ${schedule?.isDue || recalls.length ? "is-recorded" : ""}" data-bank-recall-state>
+          ${escapeHtml(dueLabel)}
+        </span>
+      </div>
+      <p>这一栏用来暴露遗忘和迁移缺口，不统计连续打卡。每次只改一个会影响答案位置、停止时刻、对象寿命或更新顺序的条件；说不清最早失效位置时，如实记录断点。</p>
+      ${
+        !hasClosedBook || !comparisonComplete
+          ? `<div class="bank-recall-locked">
+              <i data-lucide="lock"></i>
+              <span>${escapeHtml(lockedMessage)}</span>
+            </div>`
+          : `
+            <div class="bank-recall-history">
+              <span>${latest ? `上次回访 ${escapeHtml(formatLocalEvidenceTime(latest.recordedAt))}` : `闭卷登记 ${escapeHtml(formatLocalEvidenceTime(stored.closedBook.recordedAt))}`}</span>
+              <strong>${latest ? `第 ${recalls.length} 次 · 间隔 ${escapeHtml(String(latest.intervalDays || 1))} 天` : "等待第一次延迟回访"}</strong>
+            </div>
+            <div class="bank-recall-fields">
+              <label for="bank-recall-condition-${escapeAttribute(stored.closedBook?.recordedAt || "new")}">
+                <strong>这次只改变了哪个最小条件</strong>
+                <textarea id="bank-recall-condition-${escapeAttribute(stored.closedBook?.recordedAt || "new")}" data-bank-recall-condition rows="4" placeholder="例如：某个相同值多出一个不同位置；停止时刻从“取到目标”改成“恰好越过目标”。"></textarea>
+              </label>
+              <label for="bank-recall-breakpoint-${escapeAttribute(stored.closedBook?.recordedAt || "new")}">
+                <strong>条件改变后，最早从哪里失效</strong>
+                <select id="bank-recall-breakpoint-${escapeAttribute(stored.closedBook?.recordedAt || "new")}" data-bank-recall-breakpoint>
+                  <option value="">请选择</option>
+                  ${[1, 2, 3, 4, 5, 6, 7]
+                    .map(
+                      (stage) =>
+                        `<option value="${stage}">阶段 ${stage} · ${escapeHtml(BANK_STAGES[stage - 1].label)}</option>`
+                    )
+                    .join("")}
+                  <option value="0">没有失效，条件变化后仍能重建</option>
+                </select>
+              </label>
+            </div>
+            <label class="bank-closed-book-attest bank-recall-attest">
+              <input type="checkbox" data-bank-recall-attest />
+              <span>这次回访确实发生在到期后，我隐藏了题解、代码和阶段笔记；先独立复述，再改变一个条件检查迁移。</span>
+            </label>
+            <div class="bank-evidence-actions">
+              <button class="primary-button compact" type="button" data-bank-recall-save>
+                <i data-lucide="history"></i>登记本次延迟复述
+              </button>
+              <span data-bank-recall-feedback>${schedule?.isDue ? "到期后仍可如实记录失败，失败不是欠账。" : "未到期前不能登记，避免把短时重读误当成长期记忆。"}</span>
+            </div>
+          `
+      }
+    </div>
+  `;
+}
+
+function bankRecallSchedule(record) {
+  const sealedAttempt = sealedClosedBookAttempt(record);
+  if (!sealedAttempt) {
+    return null;
+  }
+  const comparison = blindComparisonForAttempt(record, sealedAttempt);
+  if (!blindComparisonIsComplete(comparison, sealedAttempt)) {
+    return null;
+  }
+  const recalls = (Array.isArray(record.recalls) ? record.recalls : []).filter(
+    (recall) =>
+      recall?.attemptId === sealedAttempt.id &&
+      recall.recallSchemaVersion === BANK_RECALL_SCHEMA_VERSION
+  );
+  const latest = recalls[recalls.length - 1];
+  const baseValue = latest?.recordedAt || comparison.checkedAt || sealedAttempt.recordedAt;
+  const baseTime = Date.parse(baseValue);
+  if (!Number.isFinite(baseTime)) {
+    return null;
+  }
+  let successStreak = 0;
+  for (let index = recalls.length - 1; index >= 0; index -= 1) {
+    if (Number(recalls[index].breakpoint) !== 0) {
+      break;
+    }
+    successStreak += 1;
+  }
+  const intervals = [1, 3, 7, 14, 30];
+  const intervalDays = intervals[Math.min(successStreak, intervals.length - 1)];
+  const dueTime = baseTime + intervalDays * 24 * 60 * 60 * 1000;
+  return {
+    intervalDays,
+    dueAt: new Date(dueTime).toISOString(),
+    isDue: Date.now() >= dueTime,
+  };
+}
+
 function renderBankDetailHeader(record, stage) {
   const showCuration = stage >= 6;
-  const priorities = record.priorities || [];
   const tags = (record.officialTags || []).map((tag) => tag.translatedName);
+  const chain = record.humanChain || {};
+  const reviewEntry = record.reviewEntry || {};
+  const hot100 = record.hot100;
   return `
     <header class="bank-detail-head">
       <p class="bank-detail-number">LeetCode ${escapeHtml(record.id)} · ${escapeHtml(difficultyLabel(record.difficulty))}</p>
       <h1>${escapeHtml(record.titleCn)}</h1>
       <p>${escapeHtml(record.titleEn || "")}</p>
+      <div class="bank-chip-row bank-chain-status">
+        <span class="bank-chain-status-item"><i data-lucide="file-check-2"></i>官方事实可追溯</span>
+        <span class="bank-chain-${escapeAttribute(chain.status || "conclusion-first")}"><i data-lucide="git-branch"></i>${escapeHtml(chain.label || "交接标题状态未记录")}</span>
+        <span class="bank-chain-${escapeAttribute(reviewEntry.status || "missing")}"><i data-lucide="repeat-2"></i>${escapeHtml(reviewEntry.label || "复习入口未记录")}</span>
+      </div>
       ${
         showCuration
           ? `<div class="bank-chip-row">
-              ${priorities.map((priority) => `<span class="bank-priority">${escapeHtml(priority)}</span>`).join("")}
-              <span><i data-lucide="network"></i>${escapeHtml(record.system?.label || "未分类")}</span>
+              ${hot100 ? `<span>${escapeHtml(hot100.chapterLabel)}</span><span class="bank-priority">${escapeHtml(hot100.priority)}</span><span>本地题单 · ${escapeHtml(hot100.checkedAt)}</span>` : ""}
+              ${renderSystemFormChips(record)}
               ${tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}
             </div>`
           : `<p class="bank-stage-hold">当前只展开事实与过程证据；标签、主分类和题解关联到方向确认阶段才出现。</p>`
@@ -2745,12 +4300,13 @@ function renderBankDetailHeader(record, stage) {
 }
 
 function renderBankStageNavigation(record, stage) {
+  const availableStages = record.humanChain?.availableStages || [1];
   return `
     <nav class="bank-stage-navigation" aria-label="当前推导阶段">
       <ol class="bank-stage-list">
         ${BANK_STAGES.map((item) => {
           const isCurrent = item.index === stage;
-          const isAvailable = item.index <= stage;
+          const isAvailable = availableStages.includes(item.index) && item.index <= stage;
           const className = [isCurrent ? "active" : "", isAvailable ? "available" : "locked"]
             .filter(Boolean)
             .join(" ");
@@ -2804,6 +4360,7 @@ function renderBankStageContent(record, stage, experiment = null) {
 
 function renderBankStageOne(record) {
   const statement = sanitizeHtml(record.descriptionHtml);
+  const isConclusionFirst = record.humanChain?.status === "conclusion-first";
   return `
     <section class="bank-fact-section" data-stage-panel="1">
       <div class="bank-section-heading">
@@ -2818,6 +4375,14 @@ function renderBankStageOne(record) {
         <strong>读题结束时，纸上至少留下</strong>
         <p>输入是什么；要交回数量、值、下标、路径还是布尔值；示例怎样走到输出；题目保证什么、禁止什么；哪一句我还没读懂。</p>
       </div>
+      ${
+        isConclusionFirst
+          ? `<div class="bank-solution-gate">
+              <strong>这道题目前只有官方事实与旧式结论题解</strong>
+              <p>本地文档没有留下九次交接，因此不会把旧题解伪装成现场推导。下面仍是完整官方题面；需要旧结论时，从页尾明确进入，并把它当作事后校验。</p>
+            </div>`
+          : ""
+      }
       <div class="markdown-body bank-statement">${statement}</div>
     </section>
   `;
@@ -2933,6 +4498,17 @@ function renderBankStageThree(record) {
 function renderBankStageFour(record) {
   const requiredComplexity = record.complexity?.required || [];
   const advancedComplexity = record.complexity?.advanced || [];
+  const complexityStatus = record.complexity?.status || "not-specified";
+  const complexityLabels = {
+    required: "题面有强制复杂度要求",
+    "advanced-only": "只有进阶文字提到复杂度",
+    "not-specified": "题面未规定复杂度",
+  };
+  const complexityNotes = {
+    required: "先把题面强制要求当作必须满足的预算边界，再检查慢过程能否通过。",
+    "advanced-only": "正文没有强制预算；进阶问题只能作为更高目标，不能冒充基础提交要求。",
+    "not-specified": "题面没有给出复杂度承诺；只能从数据范围估算最坏操作量，不能编造官方要求。",
+  };
   return `
     <section class="bank-fact-section" data-stage-panel="4">
       <div class="bank-section-heading">
@@ -2943,6 +4519,10 @@ function renderBankStageFour(record) {
         </div>
       </div>
       ${renderLiveHandoffCard(HANDOFFS[5], { compact: true })}
+      <div class="bank-complexity-status bank-complexity-status-${escapeAttribute(complexityStatus)}">
+        <span>${escapeHtml(complexityLabels[complexityStatus] || "复杂度状态未记录")}</span>
+        <p>${escapeHtml(complexityNotes[complexityStatus] || "")}</p>
+      </div>
       <div class="bank-constraint-block">
         <h3>官方约束</h3>
         ${
@@ -2957,7 +4537,11 @@ function renderBankStageFour(record) {
           ${
             requiredComplexity.length
               ? `<ul>${requiredComplexity.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
-              : `<p class="bank-muted">题面没有提取到相关句子。</p>`
+              : `<p class="bank-muted">${
+                  complexityStatus === "advanced-only"
+                    ? "题面正文没有强制复杂度要求；只在“进阶”里提到一个可选目标。"
+                    : "题面没有提取到强制复杂度句子。"
+                }</p>`
           }
         </div>
         <div>
@@ -2970,6 +4554,7 @@ function renderBankStageFour(record) {
         </div>
       </div>
       <p class="bank-source-note">这两栏是从题面文字提取的句子，不是平台提供的独立复杂度字段。</p>
+      ${record.complexity?.note ? `<p class="bank-source-note">${escapeHtml(record.complexity.note)}</p>` : ""}
       <div class="bank-budget-prompt">
         <strong>接下来由你补上的三层</strong>
         <p>官方事实：上面已经列出。操作预算：最慢的人工过程大约重复多少次？排除范围：哪些复杂度家族不能稳定承受最坏输入？方法记忆另写成六项待验证方向，不把熟悉感当成选择依据。</p>
@@ -3024,7 +4609,7 @@ function renderBankStageSix(record, experiment = null) {
       </div>
       ${
         experiment
-          ? renderAnalysisExperiment(experiment)
+          ? renderAnalysisExperiment(experiment, record)
           : `<div class="bank-solution-gate">
               <strong>本题还没有 v2 实验记录</strong>
               <p>这里不补造候选，也不把旧题解的结论伪装成现场推导。继续使用上面的问题写自己的比较；已有题解只能作为事后校验入口。</p>
@@ -3040,21 +4625,27 @@ function renderBankStageSix(record, experiment = null) {
                 <a href="${docHref(solution.path, solution.answerAnchor)}"><i data-lucide="shield-check"></i>答案与不变量</a>
               </div>
             </div>`
-          : `<p class="bank-muted">当前快照没有关联到本地标准题解。</p>`
+          : `<p class="bank-muted">当前快照没有关联到本地题目文档。</p>`
       }
     </section>
   `;
 }
 
-function renderAnalysisExperiment(experiment) {
+function renderAnalysisExperiment(experiment, record = null) {
   const paths = Array.isArray(experiment.paths) ? experiment.paths : [];
   const selected = paths.find((path) => path.id === experiment.selectedPath) || null;
   const migrationLabel = {
-    "complete-human-chain": "已迁移为完整人类现场链",
-    "post-hoc-pending-migration": "结论可用，人类推导链待迁移",
+    "complete-human-chain": "作者事后重建链可复核",
+    "post-hoc-pending-migration": "作者事后重建链未完整",
   }[experiment.migrationStatus] || "迁移状态未记录";
+  const userClosedBookTested = paths.some(
+    (path) => path.evidence?.userClosedBook === "complete"
+  );
+  const runtimeTested = paths.some(
+    (path) => path.evidence?.verifiedRuntime === "complete"
+  );
   const groups = [
-    { status: "main", title: "主方向", description: "通过五项门槛，并能在当前预算内承担操作需求。" },
+    { status: "main", title: "主方向", description: "作者复核事实、因果闭包与代码定位；不代表自然可达或已经掌握。" },
     { status: "alternative", title: "合法替代", description: "方案本身合法，保留下来用于查漏和比较适用边界。" },
     { status: "superseded", title: "被预算淘汰", description: "最笨过程本身正确，但最坏代价不能稳定承受。" },
     { status: "rejected", title: "被门槛或反例淘汰", description: "留下最早失败位置，避免只记结果而忘记为什么失效。" },
@@ -3063,15 +4654,29 @@ function renderAnalysisExperiment(experiment) {
     <section class="bank-experiment" aria-label="候选比较与方向确认实验">
       <div class="bank-experiment-head">
         <div>
-          <span class="bank-aside-label">事后校验记录</span>
+          <span class="bank-aside-label">作者事后重建记录</span>
           <h3>${escapeHtml(experiment.selectedMethod || "未记录主方向")}</h3>
-          <p>${escapeHtml(experiment.selectedReason || "未记录选择理由")}</p>
+          <p>先比较候选是否由题面事实产生、是否闭合因果、是否逐段落到代码，再讨论哪条更适合长期复习。</p>
         </div>
         <span class="experiment-migration">${escapeHtml(migrationLabel)}</span>
       </div>
-      <div class="experiment-checked-alternative">
-        <strong>已经实际检查过的替代方向</strong>
-        <p>${escapeHtml(experiment.checkedAlternative || "没有记录已检查的替代方向")}</p>
+      <div class="experiment-evidence-warning">
+        <strong>这份记录不是你的闭卷证据</strong>
+        <p>${
+          userClosedBookTested || runtimeTested
+            ? `当前记录中${userClosedBookTested ? "已有本人闭卷记录" : "仍无本人闭卷记录"}，${runtimeTested ? "已有运行验证记录" : "仍无运行验证记录"}。`
+            : "当前实验记录中的本人闭卷和运行验证都标为“未测试”。作者能复述因果链，不等于你能不看资料重建。"
+        }</p>
+      </div>
+      <div class="experiment-decision">
+        <div>
+          <span>为什么主方向胜出</span>
+          <p>${escapeHtml(experiment.selectedReason || "未记录选择理由")}</p>
+        </div>
+        <div>
+          <span>已经实际检查过的替代方向</span>
+          <p>${escapeHtml(experiment.checkedAlternative || "没有记录已检查的替代方向")}</p>
+        </div>
       </div>
       ${groups
         .map((group) => {
@@ -3096,10 +4701,12 @@ function renderAnalysisExperiment(experiment) {
         })
         .join("")}
       <p class="experiment-score-disclaimer">
-        六维评分和总分只用于同一道题内部比较候选，不能证明已经理解。事实错误仍是一票否决；闭卷回忆第一次卡住的位置才是复习断点。
+        六维评分和总分都是作者事后评分，只用于同一道题内部比较候选，不能证明已经理解，也不能证明学习效果。事实错误仍是一票否决；只有本人闭卷时第一次卡住的位置，才是真实复习断点。
       </p>
+      ${selected ? renderExperimentNextSteps(selected, experiment) : ""}
       ${selected ? renderExperimentCodeMappings(selected, experiment) : ""}
-      ${renderExperimentReferences(experiment)}
+      ${selected ? renderReviewExtraction(selected, experiment) : ""}
+      ${renderExperimentReferences(experiment, record)}
     </section>
   `;
 }
@@ -3113,6 +4720,19 @@ function renderExperimentPath(path, isSelected) {
         </span>
       `
     )
+    .join("");
+  const evidence = Object.entries(EXPERIMENT_EVIDENCE_LABELS)
+    .map(([key, label]) => {
+      const state = path.evidence?.[key] || "not-tested";
+      const icon = state === "complete" ? "check" : state === "failed" ? "x" : state === "partial" ? "circle-alert" : "minus";
+      return `
+        <span class="experiment-evidence-state is-${escapeAttribute(state)}">
+          <i data-lucide="${icon}"></i>
+          <span>${escapeHtml(label)}</span>
+          <strong>${escapeHtml(EXPERIMENT_EVIDENCE_STATE_LABELS[state] || state)}</strong>
+        </span>
+      `;
+    })
     .join("");
   const scores = Object.entries(EXPERIMENT_DIMENSION_LABELS)
     .map(
@@ -3129,29 +4749,92 @@ function renderExperimentPath(path, isSelected) {
     (sum, key) => sum + Number(path.scores?.[key] ?? 0),
     0
   );
+  const lowest = experimentLowestDimensions(path);
   return `
     <article class="experiment-path ${isSelected ? "is-selected" : ""}">
       <header class="experiment-path-head">
         <span class="experiment-path-index">${isSelected ? "SELECTED" : escapeHtml(path.status.toUpperCase())}</span>
         <div>
           <h4>${escapeHtml(path.label || path.id)}</h4>
-          <p>${escapeHtml(path.evidence || "没有记录证据")}</p>
         </div>
         <span class="experiment-total"><strong>${total}</strong><small>/24</small></span>
       </header>
+      <div class="experiment-path-fit">
+        <span>这条路径为什么能从当前题面成立</span>
+        <p>${escapeHtml(path.authorSummary || "没有记录作者判断")}</p>
+      </div>
+      <div class="experiment-method-boundary">
+        <div>
+          <span>自然起点</span>
+          <p>${escapeHtml(path.naturalStartingPoint || "未记录")}</p>
+        </div>
+        <div>
+          <span>边界</span>
+          <p>${escapeHtml(path.boundary || "未记录")}</p>
+        </div>
+        <div>
+          <span>必要提示</span>
+          <p>${escapeHtml(path.necessaryPrompt || "未记录")}</p>
+        </div>
+      </div>
       <div class="experiment-stage-evidence">
         <div>
-          <span>最早出现</span>
+          <span>作者标注的最早坐标</span>
           <strong>${escapeHtml(formatExperimentStage(path.firstSeenStage))}</strong>
         </div>
         <div>
-          <span>最早失败</span>
+          <span>作者标注的最早失败坐标</span>
           <strong>${escapeHtml(formatExperimentStage(path.earliestFailure))}</strong>
         </div>
       </div>
-      <div class="experiment-gates" aria-label="五项准入门槛">${gates}</div>
-      <div class="experiment-scores" aria-label="六维候选择分">${scores}</div>
+      <div class="experiment-gates" aria-label="三项文档复核门槛">${gates}</div>
+      <div class="experiment-evidence-states" aria-label="三层证据状态">${evidence}</div>
+      <div class="experiment-scores" aria-label="六维作者事后评分">${scores}</div>
+      <div class="experiment-bottleneck">
+        <span>最低瓶颈维度</span>
+        <strong>${escapeHtml(lowest.labels.join(" / "))} · ${lowest.score}/4</strong>
+      </div>
     </article>
+  `;
+}
+
+function experimentLowestDimensions(path) {
+  const entries = Object.entries(EXPERIMENT_DIMENSION_LABELS).map(([key, label]) => ({
+    key,
+    label,
+    score: Number(path.scores?.[key] ?? 0),
+  }));
+  const lowestScore = Math.min(...entries.map((entry) => entry.score));
+  return {
+    score: lowestScore,
+    labels: entries.filter((entry) => entry.score === lowestScore).map((entry) => entry.label),
+  };
+}
+
+function renderExperimentNextSteps(selected, experiment) {
+  const steps = [];
+  if (selected.evidence?.authorReview !== "complete") {
+    steps.push("先回到题面、约束和最小反例，把作者判断与事实重新对齐。");
+  }
+  if (selected.evidence?.userClosedBook !== "complete") {
+    steps.push("关闭题解，只看原题和当前路径名，按七阶段复述；记录第一次卡住的位置。");
+  }
+  if (selected.evidence?.verifiedRuntime !== "complete") {
+    steps.push("独立写出 Java 代码，运行官方示例、边界输入和当前路径对应的反例。");
+  }
+  if (!selected.codeMappings?.length) {
+    steps.push("把对象、动作、状态、更新顺序和反例逐项映射到真实代码行。");
+  }
+  steps.push("把本次断点、复述结果和运行结果写回复习闭环，再决定下一道题是否换分析路径。");
+  return `
+    <section class="experiment-next-steps" aria-label="主方向的生产与复习步骤">
+      <div>
+        <span class="bank-aside-label">下一步生产</span>
+        <h3>把作者可复核的路径变成你需要亲自走通的闭环</h3>
+        <p>${escapeHtml(experiment.experimentDate || "日期未记录")} 的实验只确认候选结构可比，不确认你已掌握。</p>
+      </div>
+      <ol>${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+    </section>
   `;
 }
 
@@ -3223,20 +4906,154 @@ function renderExperimentCodeMappings(selected, experiment) {
   `;
 }
 
-function renderExperimentReferences(experiment) {
+function renderReviewExtraction(selected, experiment) {
+  const extraction = experiment.reviewExtraction;
+  if (!extraction || extraction.selectedPath !== selected.id) {
+    return "";
+  }
+  const levels = Array.isArray(extraction.levels) ? extraction.levels : [];
+  const expectedLevels = ["L0", "L1", "L2", "L3"];
+  if (levels.map((level) => level.level).join("|") !== expectedLevels.join("|")) {
+    return "";
+  }
+  const earliestReturns = Array.isArray(extraction.earliestReturns)
+    ? extraction.earliestReturns
+    : [];
+  const commonErrors = Array.isArray(extraction.commonErrors)
+    ? extraction.commonErrors
+    : [];
+  const closedBookState = selected.evidence?.userClosedBook || "not-tested";
+  const runtimeState = selected.evidence?.verifiedRuntime || "not-tested";
+  return `
+    <section class="review-extraction" data-review-extraction="true" aria-label="每日温度四层复习提取">
+      <div class="review-extraction-head">
+        <div>
+          <span class="bank-aside-label">复习提取 · 作者准备材料</span>
+          <h3>先从 L0 闭卷写，卡住后才看最小提示</h3>
+          <p>这份材料规定从哪一层开始、每一层先写什么、卡住时最多看什么，以及什么证据才算恢复；它不是你的闭卷记录。</p>
+        </div>
+        <span class="review-extraction-pilot">739 · 样板</span>
+      </div>
+      <div class="review-extraction-boundary">
+        <strong>这是作者准备的材料，不是本人闭卷记录</strong>
+        <p>当前主路径本人闭卷：${escapeHtml(EXPERIMENT_EVIDENCE_STATE_LABELS[closedBookState] || closedBookState)}；运行验证：${escapeHtml(EXPERIMENT_EVIDENCE_STATE_LABELS[runtimeState] || runtimeState)}。未完成真实闭卷和运行记录前，只能验证材料是否可执行，不能证明学习效果。</p>
+      </div>
+      <div class="review-extraction-question">
+        <span>闭卷第一问</span>
+        <p>${escapeHtml(extraction.firstQuestion || "")}</p>
+      </div>
+      <div class="review-extraction-levels">
+        ${levels
+          .map(
+            (level) => `
+              <article class="review-extraction-level" data-review-level="${escapeAttribute(level.level || "")}">
+                <header>
+                  <span class="review-extraction-level-code">${escapeHtml(level.level || "")}</span>
+                  <div>
+                    <strong>${escapeHtml(level.label || "")}</strong>
+                    <small>${level.level === "L0" ? "无方法提示" : "卡住后再用最小提示"}</small>
+                  </div>
+                </header>
+                <div class="review-extraction-field">
+                  <span>不看资料先写什么</span>
+                  <p>${escapeHtml(level.writeFirst || "")}</p>
+                </div>
+                <div class="review-extraction-field">
+                  <span>卡住后才允许看的最小提示</span>
+                  <p>${escapeHtml(level.minimumHint || "")}</p>
+                </div>
+                <div class="review-extraction-field review-extraction-recovery">
+                  <span>什么证据算恢复</span>
+                  <p>${escapeHtml(level.recoveryEvidence || "")}</p>
+                </div>
+              </article>
+            `
+          )
+          .join("")}
+      </div>
+      <div class="review-extraction-diagnostics">
+        <section class="review-extraction-diagnostic">
+          <div class="review-extraction-diagnostic-head">
+            <span>最早回退</span>
+            <strong>不是从头重看，只退到第一次说不清的地方</strong>
+          </div>
+          <ol class="review-extraction-return-list">
+            ${earliestReturns
+              .map(
+                (item) => `
+                  <li>
+                    <span>${escapeHtml(formatExperimentStage(item.breakpoint))}</span>
+                    <p>${escapeHtml(item.symptom || "")}</p>
+                    <strong>${escapeHtml(item.paperAction || "")}</strong>
+                  </li>
+                `
+              )
+              .join("")}
+          </ol>
+        </section>
+        <section class="review-extraction-diagnostic">
+          <div class="review-extraction-diagnostic-head">
+            <span>常见错误</span>
+            <strong>每个错误都配一个会立刻暴露它的小输入</strong>
+          </div>
+          <ol class="review-extraction-error-list">
+            ${commonErrors
+              .map(
+                (item) => `
+                  <li>
+                    <p>${escapeHtml(item.error || "")}</p>
+                    <code>${escapeHtml(item.counterexample || "")}</code>
+                    <span>最早退回 ${escapeHtml(formatExperimentStage(item.earliestReturn))}</span>
+                  </li>
+                `
+              )
+              .join("")}
+          </ol>
+        </section>
+      </div>
+      <div class="review-extraction-next">
+        <span>下一次唯一纸面动作</span>
+        <p>${escapeHtml(extraction.nextPaperAction || "")}</p>
+      </div>
+    </section>
+  `;
+}
+
+function renderExperimentReferences(experiment, record = null) {
   const references = experiment.references || {};
   const links = [
+    record
+      ? {
+          href: bankHref({
+            view: state.bankView,
+            group: state.bankGroup,
+            q: state.bankQuery,
+            difficulty: state.bankDifficulty,
+            id: record.id,
+            stage: 1,
+          }),
+          icon: "file-text",
+          label: "回到本题原题事实",
+        }
+      : null,
     references.solutionPath && references.reasoningAnchor
-      ? { path: references.solutionPath, anchor: references.reasoningAnchor, icon: "git-branch", label: "标准题解推导" }
+      ? { href: docHref(references.solutionPath, references.reasoningAnchor), icon: "git-branch", label: "题目文档推导" }
       : null,
     references.solutionPath && references.answerAnchor
-      ? { path: references.solutionPath, anchor: references.answerAnchor, icon: "shield-check", label: "答案与不变量" }
+      ? { href: docHref(references.solutionPath, references.answerAnchor), icon: "shield-check", label: "答案与不变量" }
       : null,
     references.coreModelPath && references.coreModelAnchor
-      ? { path: references.coreModelPath, anchor: references.coreModelAnchor, icon: "boxes", label: "核心模型" }
+      ? { href: docHref(references.coreModelPath, references.coreModelAnchor), icon: "boxes", label: "核心模型" }
       : null,
     references.solutionPath && references.codeAnchor
-      ? { path: references.solutionPath, anchor: references.codeAnchor, icon: "braces", label: "Java 代码锚点" }
+      ? { href: docHref(references.solutionPath, references.codeAnchor), icon: "braces", label: "Java 代码锚点" }
+      : null,
+    record?.solution?.path && record.reviewEntry?.anchor
+      ? {
+          href: docHref(record.solution.path, record.reviewEntry.anchor),
+          icon: "repeat-2",
+          label: "本题复习闭环",
+        }
       : null,
   ].filter(Boolean);
   if (!links.length) {
@@ -3247,7 +5064,7 @@ function renderExperimentReferences(experiment) {
       ${links
         .map(
           (link) => `
-            <a href="${docHref(link.path, link.anchor)}">
+            <a href="${escapeAttribute(link.href)}">
               <i data-lucide="${link.icon}"></i>${escapeHtml(link.label)}
             </a>
           `
@@ -3312,19 +5129,27 @@ function renderBankStageGate(record, stage) {
   const handoff = stage === 3 ? normalizeBankHandoff(state.bankHandoff) : null;
   const current = handoff ? HANDOFFS[handoff - 1] : BANK_STAGES[stage - 1];
   const currentIndex = handoff || stage;
+  const availableStages = record.humanChain?.availableStages || [1];
+  const stagePosition = availableStages.indexOf(stage);
   const previous = handoff
     ? handoff === 3
       ? { stage: 2, handoff: null }
       : { stage: 3, handoff: handoff - 1 }
-    : stage > 1
-      ? { stage: stage - 1, handoff: null }
+    : stagePosition > 0
+      ? { stage: availableStages[stagePosition - 1], handoff: null }
       : null;
   const next = handoff
     ? handoff === 5
-      ? { stage: 4, handoff: null }
+      ? availableStages.includes(4)
+        ? { stage: 4, handoff: null }
+        : null
       : { stage: 3, handoff: handoff + 1 }
-    : stage < BANK_STAGES.length
-      ? { stage: stage + 1, handoff: null }
+    : stagePosition >= 0 && stagePosition < availableStages.length - 1
+      ? { stage: availableStages[stagePosition + 1], handoff: null }
+      : null;
+  const legacySolution =
+    !next && record.humanChain?.status !== "complete" && record.solution
+      ? record.solution
       : null;
   const previousLabel = handoff ? "返回上一份交接" : "回到上一阶段";
   const nextLabel = handoff && handoff < 5 ? "继续到下一份交接" : current.next;
@@ -3360,12 +5185,20 @@ function renderBankStageGate(record, stage) {
                 stage: next.stage,
                 handoff: next.handoff ?? state.bankHandoff,
               })}">${escapeHtml(nextLabel)}<i data-lucide="arrow-right"></i></a>`
-            : `<a class="primary-button compact" href="${bankHref({
-                view: state.bankView,
-                group: state.bankGroup,
-                q: state.bankQuery,
-                difficulty: state.bankDifficulty,
-              })}">${escapeHtml(current.next)}<i data-lucide="arrow-right"></i></a>`
+            : legacySolution
+              ? `<a class="secondary-button compact" href="${docHref(legacySolution.path, legacySolution.reasoningAnchor)}"><i data-lucide="file-search"></i>查看旧式结论题解</a>
+                 <a class="primary-button compact" href="${bankHref({
+                   view: state.bankView,
+                   group: state.bankGroup,
+                   q: state.bankQuery,
+                   difficulty: state.bankDifficulty,
+                 })}">返回题目列表<i data-lucide="arrow-right"></i></a>`
+              : `<a class="primary-button compact" href="${bankHref({
+                  view: state.bankView,
+                  group: state.bankGroup,
+                  q: state.bankQuery,
+                  difficulty: state.bankDifficulty,
+                })}">${escapeHtml(current.next)}<i data-lucide="arrow-right"></i></a>`
         }
       </div>
     </section>
@@ -3375,6 +5208,8 @@ function renderBankStageGate(record, stage) {
 function renderBankDetailAside(record, stage) {
   const sourceSha = record.sourceFactsSha256 ? record.sourceFactsSha256.slice(0, 12) : "未记录";
   const showCuration = stage >= 6;
+  const chain = record.humanChain || {};
+  const reviewEntry = record.reviewEntry || {};
   return `
     <aside class="bank-detail-aside">
       <section>
@@ -3385,9 +5220,11 @@ function renderBankDetailAside(record, stage) {
         <dl class="bank-source-facts">
           <div><dt>核验日期</dt><dd>${escapeHtml(record.sourceCheckedAt || "未记录")}</dd></div>
           <div><dt>快照摘要</dt><dd><code>${escapeHtml(sourceSha)}</code></dd></div>
+          <div><dt>交接标题</dt><dd>${escapeHtml(chain.label || "未记录")} · ${(chain.completedHandoffs || []).length}/9</dd></div>
+          <div><dt>复习字段</dt><dd>${escapeHtml(reviewEntry.label || "未记录")}；不代表已复习</dd></div>
           ${
             showCuration
-              ? `<div><dt>主分类</dt><dd>${escapeHtml(record.primaryPattern || "未分类")}</dd></div>`
+              ? `<div><dt>体系形态</dt><dd>${escapeHtml((record.systemForms || []).map((form) => form.label).join(" / ") || "未分类")}</dd></div>`
               : ""
           }
         </dl>
@@ -3400,7 +5237,11 @@ function renderBankDetailAside(record, stage) {
       </section>
       <section>
         <span class="bank-aside-label">当前断点</span>
-        <p>现在只停留在阶段 ${stage}。如果这一份纸面证据还写不出，就退回上一阶段；不要用打开题解替代当前证据。</p>
+        <p>${
+          chain.status === "complete"
+            ? `现在停留在阶段 ${stage}。如果这一份纸面证据还写不出，就退回上一阶段；不要用打开题解替代当前证据。`
+            : "这道题的本地文档没有齐全的九次交接标题。当前只列官方事实与标题状态；旧题解入口明确标成事后校验。"
+        }</p>
         <a href="${docHref("学习看板/单题复习工作台.md")}">记录本题断点<i data-lucide="arrow-right"></i></a>
       </section>
     </aside>
@@ -3439,7 +5280,7 @@ function renderBankError(error) {
   return `
     <div class="error-state">
       <i data-lucide="database-zap"></i>
-      <h1>官方事实题库暂时无法读取</h1>
+      <h1>题库暂时无法读取</h1>
       <p>${escapeHtml(error.message)}</p>
       <p>请先运行 <code>python3 site/build.py</code>，确认生成了 <code>_site/assets/fact-bank.json</code>。</p>
       <a class="primary-button" href="#/">返回学习首页</a>
@@ -3450,6 +5291,63 @@ function renderBankError(error) {
 function handleContentControls(event) {
   handleReviewControls(event);
   handleBankControls(event);
+  handleBankEvidenceControls(event);
+}
+
+function handleBankEvidenceControls(event) {
+  const target = event.target;
+  if (target instanceof HTMLInputElement && target.matches("[data-bank-evidence-import]")) {
+    importBankEvidenceFile(target);
+    return;
+  }
+  const comparisonPanel = target.closest?.("[data-bank-blind-comparison]");
+  if (
+    comparisonPanel &&
+    target.matches(
+      "[data-bank-comparison-verdict], [data-bank-comparison-evidence], [data-bank-comparison-probe], [data-bank-comparison-correction]"
+    )
+  ) {
+    const attemptId = comparisonPanel.dataset.attemptId;
+    const scheduleKey = `comparison:${attemptId}`;
+    window.clearTimeout(bankEvidenceSaveTimers.get(scheduleKey));
+    const timer = window.setTimeout(() => {
+      saveBlindComparisonDraft(comparisonPanel);
+      bankEvidenceSaveTimers.delete(scheduleKey);
+    }, BANK_EVIDENCE_SAVE_DELAY);
+    bankEvidenceSaveTimers.set(scheduleKey, timer);
+    return;
+  }
+  if (!(target instanceof HTMLTextAreaElement)) {
+    return;
+  }
+  if (target.matches("[data-bank-blind-answer]")) {
+    const panel = target.closest("[data-bank-blind-attempt]");
+    if (!panel) {
+      return;
+    }
+    const scheduleKey = `blind:${panel.dataset.problemId}`;
+    window.clearTimeout(bankEvidenceSaveTimers.get(scheduleKey));
+    const timer = window.setTimeout(() => {
+      saveBlindDraft(panel);
+      bankEvidenceSaveTimers.delete(scheduleKey);
+    }, BANK_EVIDENCE_SAVE_DELAY);
+    bankEvidenceSaveTimers.set(scheduleKey, timer);
+    return;
+  }
+  if (!target.matches("[data-bank-evidence-textarea]")) {
+    return;
+  }
+  const panel = target.closest("[data-bank-evidence-entry]");
+  if (!panel) {
+    return;
+  }
+  const scheduleKey = `${panel.dataset.problemId}:${panel.dataset.stage}:${panel.dataset.handoff}`;
+  window.clearTimeout(bankEvidenceSaveTimers.get(scheduleKey));
+  const timer = window.setTimeout(() => {
+    saveBankEvidenceText(panel, target.value, { announce: false });
+    bankEvidenceSaveTimers.delete(scheduleKey);
+  }, BANK_EVIDENCE_SAVE_DELAY);
+  bankEvidenceSaveTimers.set(scheduleKey, timer);
 }
 
 function handleBankControls(event) {
@@ -3497,6 +5395,85 @@ function handleReviewControls(event) {
 }
 
 function handleContentClick(event) {
+  const evidenceExportButton = event.target.closest("[data-bank-evidence-export]");
+  if (evidenceExportButton) {
+    exportBankEvidence();
+    return;
+  }
+
+  const evidenceSaveButton = event.target.closest("[data-bank-evidence-save]");
+  if (evidenceSaveButton) {
+    const panel = evidenceSaveButton.closest("[data-bank-evidence-entry]");
+    const textarea = panel?.querySelector("[data-bank-evidence-textarea]");
+    if (panel && textarea) {
+      saveBankEvidenceText(panel, textarea.value, { announce: true });
+    }
+    return;
+  }
+
+  const blindSealButton = event.target.closest("[data-bank-blind-seal]");
+  if (blindSealButton) {
+    const panel = blindSealButton.closest("[data-bank-blind-attempt]");
+    const attestation = panel?.querySelector("[data-bank-blind-attest]");
+    const feedback = panel?.querySelector("[data-bank-blind-feedback]");
+    if (!panel || !attestation || !feedback) {
+      return;
+    }
+    if (!attestation.checked) {
+      feedback.textContent = "先确认页面边界和这次试写确实发生在密封之前，再密封。";
+      return;
+    }
+    commitBlindAttempt(panel, feedback);
+    return;
+  }
+
+  const comparisonSaveButton = event.target.closest("[data-bank-comparison-save]");
+  if (comparisonSaveButton) {
+    const panel = comparisonSaveButton.closest("[data-bank-blind-comparison]");
+    const attestation = panel?.querySelector("[data-bank-comparison-attest]");
+    const feedback = panel?.querySelector("[data-bank-comparison-feedback]");
+    if (!panel || !attestation || !feedback) {
+      return;
+    }
+    if (!attestation.checked) {
+      feedback.textContent = "先确认已经逐交接对照参考，且清楚保存结果不会覆盖原始快照。";
+      return;
+    }
+    commitBlindComparison(panel, feedback);
+    return;
+  }
+
+  const recallSaveButton = event.target.closest("[data-bank-recall-save]");
+  if (recallSaveButton) {
+    const panel = recallSaveButton.closest("[data-bank-evidence-entry]");
+    const changedCondition = panel?.querySelector("[data-bank-recall-condition]");
+    const breakpoint = panel?.querySelector("[data-bank-recall-breakpoint]");
+    const attestation = panel?.querySelector("[data-bank-recall-attest]");
+    const feedback = panel?.querySelector("[data-bank-recall-feedback]");
+    if (!panel || !changedCondition || !breakpoint || !attestation || !feedback) {
+      return;
+    }
+    if (!attestation.checked) {
+      feedback.textContent = "先确认这次是在到期后隐藏全部参考完成，再登记延迟复述。";
+      return;
+    }
+    if (!changedCondition.value.trim()) {
+      feedback.textContent = "请写清这次只改变了哪一个最小条件。";
+      return;
+    }
+    if (!breakpoint.value) {
+      feedback.textContent = "请选择条件改变后的最早失效位置；没有失效就选择最后一项。";
+      return;
+    }
+    commitBankRecallRecord(
+      panel,
+      changedCondition.value.trim(),
+      Number(breakpoint.value),
+      feedback
+    );
+    return;
+  }
+
   const copyButton = event.target.closest(".copy-code");
   if (copyButton) {
     const code = copyButton.closest("pre")?.querySelector("code");
@@ -3521,6 +5498,509 @@ function handleContentClick(event) {
       anchor.classList.add("missing");
     }
   }
+}
+
+function exportBankEvidence() {
+  const records = readBankEvidenceStore();
+  const payload = {
+    schemaVersion: BANK_EVIDENCE_BACKUP_SCHEMA_VERSION,
+    exportedAt: new Date().toISOString(),
+    evidenceBoundary:
+      "本机自述记录。密封盲测只证明页面在密封前隐藏了作者参考，不证明其他标签页、浏览器工具或纸面资料未被使用。参考核对由本人逐交接标记，不是系统判分；核对完成也不证明延迟后仍能回忆。旧版闭卷勾选记录仅为历史自述，不会自动升级。",
+    records,
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {
+    type: "application/json;charset=utf-8",
+  });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = `doc-study-local-evidence-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+function renderBankEvidenceNotice() {
+  const notice = state.bankEvidenceNotice;
+  if (!notice?.message) {
+    return "";
+  }
+  const tone =
+    notice.tone === "error" ? "is-error" : notice.tone === "info" ? "is-info" : "is-success";
+  return `
+    <p class="bank-evidence-import-notice ${tone}" data-bank-evidence-import-feedback role="${notice.tone === "error" ? "alert" : "status"}">
+      ${escapeHtml(notice.message)}
+    </p>
+  `;
+}
+
+function parseBankEvidenceBackup(text) {
+  let payload;
+  try {
+    payload = JSON.parse(text);
+  } catch {
+    throw new Error("文件不是有效的 JSON 备份。");
+  }
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    throw new Error("备份文件的顶层结构不正确。");
+  }
+  if (payload.schemaVersion !== BANK_EVIDENCE_BACKUP_SCHEMA_VERSION) {
+    throw new Error(`备份版本不受支持：${String(payload.schemaVersion ?? "未记录")}。`);
+  }
+  if (!payload.records || typeof payload.records !== "object" || Array.isArray(payload.records)) {
+    throw new Error("备份文件缺少题目记录。");
+  }
+  const records = {};
+  for (const [problemId, record] of Object.entries(payload.records)) {
+    if (!/^[1-9]\d*$/.test(problemId)) {
+      throw new Error(`题号 ${problemId} 不是有效编号。`);
+    }
+    if (!record || typeof record !== "object" || Array.isArray(record)) {
+      throw new Error(`题目 ${problemId} 的记录结构不正确。`);
+    }
+    records[problemId] = record;
+  }
+  if (!Object.keys(records).length) {
+    throw new Error("备份中没有可恢复的题目记录。");
+  }
+  return {
+    records,
+    exportedAt: typeof payload.exportedAt === "string" ? payload.exportedAt : "",
+  };
+}
+
+async function importBankEvidenceFile(input) {
+  const file = input.files?.[0];
+  input.value = "";
+  if (!file) {
+    return;
+  }
+  try {
+    if (file.size > BANK_EVIDENCE_IMPORT_MAX_BYTES) {
+      throw new Error("备份文件超过 10 MB，未读取。");
+    }
+    const backup = parseBankEvidenceBackup(await file.text());
+    const importedCount = Object.keys(backup.records).length;
+    const localCount = Object.keys(readBankEvidenceStore()).length;
+    if (
+      localCount > 0 &&
+      !window.confirm(
+        `恢复备份会替换本机现有的 ${localCount} 道题记录，改为备份中的 ${importedCount} 道题记录。未另存的本机记录将丢失。确定继续吗？`
+      )
+    ) {
+      state.bankEvidenceNotice = {
+        tone: "info",
+        message: "已取消恢复；本机记录没有变化。",
+      };
+      refreshCurrentBankView();
+      return;
+    }
+    localStorage.setItem(BANK_EVIDENCE_STORAGE_KEY, JSON.stringify(backup.records));
+    state.bankEvidenceNotice = {
+      tone: "success",
+      message: `已从备份恢复 ${importedCount} 道题的本机记录${backup.exportedAt ? `；备份导出时间 ${formatLocalEvidenceTime(backup.exportedAt)}` : ""}。`,
+    };
+  } catch (error) {
+    state.bankEvidenceNotice = {
+      tone: "error",
+      message: `未能恢复备份：${error instanceof Error ? error.message : String(error)}`,
+    };
+  }
+  refreshCurrentBankView();
+}
+
+function bankEvidenceId(problemId, stage, handoff = null) {
+  return `${problemId}:${stage}${handoff ? `-${handoff}` : ""}`;
+}
+
+function readBankEvidenceStore() {
+  try {
+    const value = JSON.parse(localStorage.getItem(BANK_EVIDENCE_STORAGE_KEY) || "{}");
+    return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  } catch {
+    return {};
+  }
+}
+
+function readBankEvidence(problemId) {
+  const store = readBankEvidenceStore();
+  const record = store[String(problemId)];
+  return record && typeof record === "object" ? record : {};
+}
+
+function writeBankEvidence(problemId, record) {
+  const store = readBankEvidenceStore();
+  store[String(problemId)] = record;
+  localStorage.setItem(BANK_EVIDENCE_STORAGE_KEY, JSON.stringify(store));
+}
+
+function saveBankEvidenceText(panel, text, { announce = false } = {}) {
+  const problemId = String(panel.dataset.problemId);
+  const evidenceId = panel.querySelector("[data-bank-evidence-textarea]")?.dataset.evidenceId;
+  if (!evidenceId) {
+    return;
+  }
+  const record = readBankEvidence(problemId);
+  record.stages = record.stages && typeof record.stages === "object" ? record.stages : {};
+  record.stages[evidenceId] = {
+    text,
+    savedAt: new Date().toISOString(),
+  };
+  writeBankEvidence(problemId, record);
+  const stateLabel = panel.querySelector("[data-bank-evidence-state]");
+  if (stateLabel) {
+    stateLabel.textContent = announce ? "已保存到本机浏览器" : "草稿已自动保存";
+  }
+}
+
+function collectBlindAnswers(panel) {
+  const answers = {};
+  for (let handoff = 1; handoff <= HANDOFFS.length; handoff += 1) {
+    const field = panel.querySelector(
+      `[data-bank-blind-handoff="${handoff}"] [data-bank-blind-answer]`
+    );
+    answers[String(handoff)] = field?.value || "";
+  }
+  return answers;
+}
+
+function saveBlindDraft(panel) {
+  const problemId = String(panel.dataset.problemId);
+  const record = readBankEvidence(problemId);
+  record.blindDraft = {
+    answers: collectBlindAnswers(panel),
+    savedAt: new Date().toISOString(),
+  };
+  writeBankEvidence(problemId, record);
+}
+
+function collectBlindComparison(panel) {
+  const verdicts = {};
+  const handoffEvidence = {};
+  panel.querySelectorAll("[data-bank-comparison-verdict]").forEach((field) => {
+    verdicts[String(field.dataset.handoffIndex)] = field.value;
+  });
+  panel.querySelectorAll("[data-bank-comparison-evidence]").forEach((field) => {
+    handoffEvidence[String(field.dataset.handoffIndex)] = field.value;
+  });
+  return {
+    verdicts,
+    handoffEvidence,
+    correction: panel.querySelector("[data-bank-comparison-correction]")?.value || "",
+    probe: {
+      input:
+        panel.querySelector('[data-bank-comparison-probe="input"]')?.value || "",
+      expected:
+        panel.querySelector('[data-bank-comparison-probe="expected"]')?.value || "",
+      observed:
+        panel.querySelector('[data-bank-comparison-probe="observed"]')?.value || "",
+      method:
+        panel.querySelector('[data-bank-comparison-probe="method"]')?.value || "",
+      agreement:
+        panel.querySelector('[data-bank-comparison-probe="agreement"]')?.value || "",
+    },
+  };
+}
+
+function saveBlindComparisonDraft(panel) {
+  const problemId = String(panel.dataset.problemId);
+  const attemptId = String(panel.dataset.attemptId);
+  if (!attemptId) {
+    return;
+  }
+  const record = readBankEvidence(problemId);
+  record.blindComparisonDrafts =
+    record.blindComparisonDrafts && typeof record.blindComparisonDrafts === "object"
+      ? record.blindComparisonDrafts
+      : {};
+  record.blindComparisonDrafts[attemptId] = {
+    ...collectBlindComparison(panel),
+    savedAt: new Date().toISOString(),
+  };
+  writeBankEvidence(problemId, record);
+}
+
+function commitBlindComparison(panel, feedback) {
+  const problemId = String(panel.dataset.problemId);
+  const attemptId = String(panel.dataset.attemptId);
+  const comparisonDraftTimerKey = `comparison:${attemptId}`;
+  window.clearTimeout(bankEvidenceSaveTimers.get(comparisonDraftTimerKey));
+  bankEvidenceSaveTimers.delete(comparisonDraftTimerKey);
+  const record = readBankEvidence(problemId);
+  const attempt = (Array.isArray(record.blindAttempts) ? record.blindAttempts : []).find(
+    (item) => item?.id === attemptId
+  );
+  if (!attempt || sealedClosedBookAttempt(record)?.id !== attemptId) {
+    feedback.textContent = "找不到这次密封快照，不能登记核对结果。";
+    return;
+  }
+  const comparison = collectBlindComparison(panel);
+  const missingVerdicts = HANDOFFS.map((_, index) => index + 1).filter(
+    (handoff) => !comparison.verdicts[String(handoff)]
+  );
+  if (missingVerdicts.length) {
+    feedback.textContent = `还有交接 ${missingVerdicts.join("、")} 没有逐项核对。`;
+    return;
+  }
+  const blankOverrideHandoffs = HANDOFFS.map((_, index) => index + 1).filter(
+    (handoff) =>
+      !String(attempt.answers?.[String(handoff)] || "").trim() &&
+      comparison.verdicts[String(handoff)] !== "mismatch"
+  );
+  if (blankOverrideHandoffs.length) {
+    feedback.textContent = `交接 ${blankOverrideHandoffs.join("、")} 在密封时是空白，只能标记“不一致或缺失”。`;
+    return;
+  }
+  const missingEvidence = HANDOFFS.map((_, index) => index + 1).filter(
+    (handoff) => !hasComparisonText(comparison.handoffEvidence[String(handoff)])
+  );
+  if (missingEvidence.length) {
+    feedback.textContent = `交接 ${missingEvidence.join("、")} 还缺少具体的对照依据。`;
+    return;
+  }
+  if (!comparisonCorrectionIsSpecific(comparison.correction)) {
+    feedback.textContent = "写清核对后补上的最早因果；没有差异就明确写“未发现差异”。";
+    return;
+  }
+  const missingProbeFields = [
+    ["input", "最小输入或边界", 2],
+    ["expected", "预期结果", 1],
+    ["observed", "实际结果", 1],
+  ]
+    .filter(([field, , minimumLength]) =>
+      !hasComparisonText(comparison.probe[field], minimumLength)
+    )
+    .map(([, label]) => label);
+  if (missingProbeFields.length) {
+    feedback.textContent = `最小输入核对还缺少：${missingProbeFields.join("、")}。`;
+    return;
+  }
+  if (!["hand-calculation", "code-run"].includes(comparison.probe.method)) {
+    feedback.textContent = "请选择最小输入是用手工演算还是运行实现核对的。";
+    return;
+  }
+  if (!["match", "mismatch"].includes(comparison.probe.agreement)) {
+    feedback.textContent = "请选择最小输入的实际结果与预期是否一致。";
+    return;
+  }
+  const allHandoffsMatch = HANDOFFS.every(
+    (_, index) => comparison.verdicts[String(index + 1)] === "match"
+  );
+  if (allHandoffsMatch && comparison.probe.agreement === "mismatch") {
+    feedback.textContent =
+      "九个交接都标成一致，但最小输入实际与预期不一致；先回去找出最早断点，不能直接保存。";
+    return;
+  }
+  const normalizedComparison = {
+    ...comparison,
+    schemaVersion: BLIND_COMPARISON_SCHEMA_VERSION,
+    verdicts: { ...comparison.verdicts },
+    handoffEvidence: Object.fromEntries(
+      HANDOFFS.map((_, index) => {
+        const handoff = String(index + 1);
+        return [handoff, comparison.handoffEvidence[handoff].trim()];
+      })
+    ),
+    correction: comparison.correction.trim(),
+    probe: {
+      input: comparison.probe.input.trim(),
+      expected: comparison.probe.expected.trim(),
+      observed: comparison.probe.observed.trim(),
+      method: comparison.probe.method,
+      agreement: comparison.probe.agreement,
+    },
+  };
+  if (!blindComparisonIsComplete(normalizedComparison, attempt)) {
+    feedback.textContent = "核对记录还没有通过完整性检查，请补全交接依据和最小输入结果。";
+    return;
+  }
+  const probeMethodLabel =
+    normalizedComparison.probe.method === "code-run" ? "运行实现" : "手工演算";
+  const probeAgreementLabel =
+    normalizedComparison.probe.agreement === "match" ? "一致" : "不一致";
+  const counterexample = [
+    `输入或边界：${normalizedComparison.probe.input}`,
+    `预期：${normalizedComparison.probe.expected}`,
+    `实际：${normalizedComparison.probe.observed}`,
+    `方式：${probeMethodLabel}`,
+    `实际与预期：${probeAgreementLabel}`,
+  ].join("\n");
+  const earliestMismatchHandoff =
+    HANDOFFS.map((_, index) => index + 1).find(
+      (handoff) => normalizedComparison.verdicts[String(handoff)] !== "match"
+    ) || 0;
+  const correctnessBreakpoint = earliestMismatchHandoff
+    ? bankStageForHandoff(earliestMismatchHandoff)
+    : 0;
+  record.blindComparisons = Array.isArray(record.blindComparisons)
+    ? record.blindComparisons
+    : [];
+  record.blindComparisons = record.blindComparisons.filter(
+    (item) => item?.attemptId !== attemptId
+  );
+  record.blindComparisons.push({
+    schemaVersion: BLIND_COMPARISON_SCHEMA_VERSION,
+    attemptId,
+    checkedAt: new Date().toISOString(),
+    verdicts: normalizedComparison.verdicts,
+    handoffEvidence: normalizedComparison.handoffEvidence,
+    probe: normalizedComparison.probe,
+    earliestMismatchHandoff,
+    correctnessBreakpoint,
+    correction: normalizedComparison.correction,
+    counterexample,
+    evidenceBoundary:
+      "本机自述；已逐交接记录对照依据，并记录一次最小输入的预期、实际和核对方式。未自动判分，也不能证明没有查看其他资料。",
+  });
+  record.closedBook = {
+    ...(record.closedBook || {}),
+    status: "checked",
+    breakpoint: Number.parseInt(attempt.breakpoint, 10),
+    correctnessBreakpoint,
+    recordedAt: attempt.recordedAt,
+    checkedAt: new Date().toISOString(),
+    evidenceSource: "sealed-blind-attempt",
+    attemptId,
+  };
+  if (record.blindComparisonDrafts && typeof record.blindComparisonDrafts === "object") {
+    delete record.blindComparisonDrafts[attemptId];
+  }
+  writeBankEvidence(problemId, record);
+  feedback.textContent =
+    correctnessBreakpoint === 0
+      ? "已保存逐交接核对结果；未发现不一致，但仍要等待到期后的隐藏资料复述。"
+      : `已保存逐交接核对结果；最早不一致映射到阶段 ${correctnessBreakpoint}。`;
+  window.setTimeout(refreshCurrentBankView, 180);
+}
+
+function commitBlindAttempt(panel, feedback) {
+  const problemId = String(panel.dataset.problemId);
+  const blindDraftTimerKey = `blind:${problemId}`;
+  window.clearTimeout(bankEvidenceSaveTimers.get(blindDraftTimerKey));
+  bankEvidenceSaveTimers.delete(blindDraftTimerKey);
+  const record = readBankEvidence(problemId);
+  const answers = collectBlindAnswers(panel);
+  const earliestBlankHandoff =
+    HANDOFFS.map((_, index) => index + 1).find(
+      (handoff) => !String(answers[String(handoff)] || "").trim()
+    ) || 0;
+  const breakpoint = earliestBlankHandoff
+    ? bankStageForHandoff(earliestBlankHandoff)
+    : 0;
+  const recordedAt = new Date().toISOString();
+  const attemptId =
+    typeof window.crypto?.randomUUID === "function"
+      ? window.crypto.randomUUID()
+      : `blind-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  record.blindAttempts = Array.isArray(record.blindAttempts) ? record.blindAttempts : [];
+  record.blindAttempts.push({
+    id: attemptId,
+    mode: "blind",
+    recordedAt,
+    breakpoint,
+    earliestBlankHandoff,
+    answers,
+    sealedBeforeReference: true,
+    evidenceBoundary: "本机自述；页面级隐藏边界，不自动判分",
+  });
+  record.closedBook = {
+    status: "sealed",
+    breakpoint,
+    recordedAt,
+    evidenceSource: "sealed-blind-attempt",
+    attemptId,
+  };
+  delete record.blindDraft;
+  writeBankEvidence(problemId, record);
+  feedback.textContent =
+    breakpoint === 0
+      ? "九栏已密封；没有空白只说明有文字，不代表推导正确。正在显示参考入口。"
+      : `已密封；最早空白是交接 ${earliestBlankHandoff}，映射到阶段 ${breakpoint}。正在显示参考入口。`;
+  const sealedHash = bankHref({
+    view: "analysis",
+    group: state.bankGroup,
+    q: state.bankQuery,
+    difficulty: state.bankDifficulty,
+    id: problemId,
+    stage: 1,
+    mode: "blind",
+  });
+  window.setTimeout(() => {
+    if (window.location.hash !== sealedHash) {
+      window.history.replaceState(null, "", sealedHash);
+    }
+    refreshCurrentBankView();
+  }, 180);
+}
+
+function commitBankRecallRecord(panel, changedCondition, breakpoint, feedback) {
+  const problemId = String(panel.dataset.problemId);
+  const record = readBankEvidence(problemId);
+  const sealedAttempt = sealedClosedBookAttempt(record);
+  const comparison = blindComparisonForAttempt(record, sealedAttempt);
+  const schedule = bankRecallSchedule(record);
+  if (!schedule) {
+    feedback.textContent =
+      sealedAttempt && !comparison
+        ? "这次盲测还没有逐交接核对参考；先保存核对结果，再登记延迟复述。"
+        : sealedAttempt && !blindComparisonIsComplete(comparison, sealedAttempt)
+          ? "核对记录缺少逐项依据或完整的最小输入结果，不能登记延迟复述。"
+        : record.closedBook?.status === "complete" && !sealedAttempt
+          ? "旧版闭卷自述不会自动升级成密封盲测，不能据此登记延迟复述。"
+          : "缺少密封盲测记录，不能登记延迟复述。";
+    return;
+  }
+  if (!sealedAttempt) {
+    feedback.textContent = "缺少可追溯的密封盲测快照，不能登记延迟复述。";
+    return;
+  }
+  if (!schedule.isDue) {
+    feedback.textContent = `最早 ${formatLocalEvidenceTime(schedule.dueAt)} 回访，现在登记会破坏延迟提取。`;
+    return;
+  }
+  const recordedAt = new Date().toISOString();
+  record.recalls = Array.isArray(record.recalls) ? record.recalls : [];
+  record.recalls.push({
+    recallSchemaVersion: BANK_RECALL_SCHEMA_VERSION,
+    status: "complete",
+    recordedAt,
+    intervalDays: schedule.intervalDays,
+    changedCondition,
+    breakpoint,
+    evidenceSource: "sealed-blind-attempt",
+    attemptId: sealedAttempt.id,
+  });
+  writeBankEvidence(problemId, record);
+  const badge = panel.querySelector("[data-bank-recall-state]");
+  if (badge) {
+    const validRecallCount = record.recalls.filter(
+      (recall) =>
+        recall?.attemptId === sealedAttempt.id &&
+        recall.recallSchemaVersion === BANK_RECALL_SCHEMA_VERSION
+    ).length;
+    badge.textContent = `已登记 ${validRecallCount} 次延迟复述`;
+    badge.classList.add("is-recorded");
+  }
+  const attestation = panel.querySelector("[data-bank-recall-attest]");
+  if (attestation) {
+    attestation.checked = false;
+  }
+  feedback.textContent = "已保存本次延迟复述；下一次最早回访时间按本次断点重新计算。";
+  window.setTimeout(refreshCurrentBankView, 180);
+}
+
+function refreshCurrentBankView() {
+  const hash = window.location.hash;
+  if (!hash.startsWith("#/bank")) {
+    return;
+  }
+  const query = new URLSearchParams(hash.split("?")[1] || "");
+  const scrollPosition = window.scrollY;
+  renderFactBank(query).then(() => {
+    window.scrollTo({ top: scrollPosition, behavior: "auto" });
+  });
 }
 
 function addCopyButtons(container) {

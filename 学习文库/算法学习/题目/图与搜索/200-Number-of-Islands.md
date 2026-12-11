@@ -7,23 +7,24 @@ titleCn: "岛屿数量"
 titleEn: "Number of Islands"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/number-of-islands/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "10a22fad93fdb92f5db5b577ba9b5645dac433300433a8c4101b1bffffe8473d"
-sourceFactsSha256: "af07384bea2d5b2c5954ff83f3711b414411491319573bca9397db97fb7bb95f"
+sourceFactsSha256: "5f1a940510b0295521313b4059d2ca52b282b15dd452a2106a1ff3b1ee4ad6b0"
 sourceSectionHashes:
-  description: "5b598fddb7242029208ba8d84d6279f4dd31398a07bdf0631f55f3381c6952c5"
-  examples: "e9bf3adffe1f317732ca9de037c55bc8c81fc1c14d4778e18e09bde731dbc315"
-  constraints: "49fdb00debdbb8f2ad28ed2c1df8fed53b8a252e40cefd617224fa4090dbec17"
+  description: "51017f84dce923e67171ea0ebbbdfb408fb81b91d414ab6abc296b462788508b"
+  examples: "444a1f80db205ad07db7a4183ef318790107ab944fd0dbec879288921f754d3b"
+  constraints: "d99e3c138c3d6da2e6d8beacc936ae0785db14bfacb1475749fe6604932fda5e"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "d255f3ca08b65278e6383f36fda53f06debd3e64847878ee09a0c749f6111909"
-  signature: "693369d26dbb91c3a51ea5c4f042de4cd3a0b2820c19784b9c9ca3f8dcd2c2ba"
+  tags: "7e139fda6e4622c9976b3e4a05bef4c382c429b6b8b1041f2fcabb8c68522985"
+  signature: "e06acc0d7a76de5615a4a337430fab15077420cf31bd7a8d25ce4ecb38215980"
   javaTemplate: "44f908077b79aa31d967271378fd35883e65958f11de678dc6191bff91b57c9e"
 primaryPattern: "图与搜索"
 topics: ["图与搜索","深度优先搜索","广度优先搜索","并查集","数组","矩阵"]
 priority: "P0"
 checklistPriorities: ["P0","P1"]
 checklistTags: ["Depth-First Search 深度优先","Breadth-First Search 广度优先","Matrix 矩阵","Union Find 并查集"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,7 +51,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个由 `'1'`（陆地）和 `'0'`（水）组成的的二维网格，请你计算网格中岛屿的数量。
@@ -60,7 +60,6 @@ independentAttempts: 0
 此外，你可以假设该网格的四条边均被水包围。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -88,7 +87,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `m == grid.length`
 
 - `n == grid[i].length`
@@ -98,7 +96,6 @@ independentAttempts: 0
 - `grid[i][j]` 的值为 `'0'` 或 `'1'`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

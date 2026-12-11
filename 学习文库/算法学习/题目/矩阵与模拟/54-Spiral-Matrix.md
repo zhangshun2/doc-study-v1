@@ -7,23 +7,24 @@ titleCn: "螺旋矩阵"
 titleEn: "Spiral Matrix"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/spiral-matrix/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "30883cbb111891d12751304a9bea6743ff3165b82f7b8a75c18dfa654ff04a02"
-sourceFactsSha256: "8357c432bbc9f71c6ff2e6f08fae7a4555a6b56b6894fc11e14134feb4f672df"
+sourceFactsSha256: "c6fe0def6c207477288f94d1ba3d2e3a7fee88528e7a37f29d159e2e3ae7d545"
 sourceSectionHashes:
-  description: "14ae91b5a3778d3a397acd123b273c696ab4f89b249b40fe68f9b8315bba24c2"
-  examples: "7c2621a044bb74bc24ceb8b4a300bed416026cd588ae463eaf0d3d1fe8d2bc06"
-  constraints: "050e2822019d2739ba9dd352abc534e9beb362c2e5da00df465fea8259bc9f22"
+  description: "229e625246b08b9b070e73475b04eca7d97faa900820c72e84a5289a01410d30"
+  examples: "03612a8b301203b58921088b0ee83748774b1a386ccd3a25713b3a65bf7b19cd"
+  constraints: "2dc6ef9d57c839c015bb5778b80fbb17f13652bc25c796ac806fcd5c9da8de2a"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "8780853d9e8e0df63049dbc54f3ec8259759ccbde2f11f672ecd730da545c1ef"
-  tags: "6030179a05d6e17da679cc94228dbfaa9410b0d2b10b6212f0d0051f595af5a5"
-  signature: "e131281732a57fb50fe7a44c1291736b6ebbeaf182d29a59aabe618cf62292b8"
+  tags: "350b7c18f51a2f9c8f752563dbac3af4083c49b263abecd1e081a1eb991d81f4"
+  signature: "4aaf3a2f94ef1f6fc4782e3066f0257b3145c52f258e8c9d0494589be8a3dd74"
   javaTemplate: "62ceb01f6e92aa65f9f17fe400766b9e86e41477686d0c4ca0e3ff362b60093c"
 primaryPattern: "矩阵与模拟"
 topics: ["矩阵与模拟","数组","矩阵","模拟"]
 priority: "P1"
 checklistPriorities: ["P1","P2"]
 checklistTags: ["Matrix 矩阵","Simulation 模拟"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,13 +50,11 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个 `m` 行 `n` 列的矩阵 `matrix` ，请按照 **顺时针螺旋顺序** ，返回矩阵中的所有元素。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -77,7 +76,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `m == matrix.length`
 
 - `n == matrix[i].length`
@@ -87,7 +85,6 @@ independentAttempts: 0
 - `-100 <= matrix[i][j] <= 100`
 
 ## 官方额外提示
-
 
 > 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 

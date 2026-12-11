@@ -14,7 +14,7 @@ topics: ["动态规划", "字典树", "记忆化", "数组", "哈希表", "字�
 priority: "P1"
 problemPath: "题目/动态规划/139-Word-Break.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

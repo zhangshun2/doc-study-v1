@@ -14,7 +14,7 @@ topics: ["栈","数组","数学"]
 priority: "P0"
 problemPath: "题目/栈/150-Evaluate-Reverse-Polish-Notation.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

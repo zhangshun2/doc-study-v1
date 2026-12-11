@@ -1,0 +1,85 @@
+{
+ "complexity": [
+  [
+   "暴力（转整数 / BigInteger）",
+   "时间 O(m+n)，但 100 位必溢出 long；BigInteger 还要额外 O(m+n) 空间，且完全偏离考点"
+  ],
+  [
+   "次优（抄进数组再逐位加）",
+   "时间 O(m+n)，空间 O(m+n)，多出来的那份数组是白花的"
+  ],
+  [
+   "主解法（哑结点 + 逐位进位）",
+   "时间 O(max(m,n))，全部消耗在那一个 while 上，最多 max(m,n)+1 轮；除结果链表外额外空间 O(1)"
+  ]
+ ],
+ "decisions": [
+  [
+   "用哑结点，不特判头节点",
+   "否则每插一个节点都要问一句“是不是第一个”，多一层 if，还容易漏"
+  ],
+  [
+   "循环条件里的 carry != 0 不能省",
+   "两条链都空了但进位还是 1 时（如 99 + 1），必须再补一个最高位，否则结果少一位"
+  ],
+  [
+   "短链走空就按 0 算，不补零节点",
+   "补零要多遍历一次、多建节点；而 if 判空是 O(1) 的，还不会改动输入"
+  ],
+  [
+   "边遍历边建结果链表，不先把数字抄进数组",
+   "省掉 O(n) 的数组，而且结果天然低位在前，不用再反转一次"
+  ]
+ ],
+ "evolution": "① 最笨：把两条链表还原成整数再加，再拆回链表。位数最多 100，10^100 早就撑爆 long（long 只有 19 位），换 BigInteger 又多出字符串转换和 O(n) 空间，而且“逆序存”这个免费条件一点没用上。\n② 次笨：先把两条链表反转，从低位对齐再加。可它们本来就是逆序的，个位已经在头上，反转纯粹白走一遍 O(n)，还把输入改坏了。\n③ 主解法：顺着原链表走，carry 用一个 int 带着。每个节点只读一次、只造一次——这里消掉的重复工作是“先把整个数还原出来、加完再拆开”这一整轮搬运，因为逐位相加从头到尾都不需要知道那个数有多大。n = 100 时总操作在 100 次量级。",
+ "hook": "哑头开路，逐位加，进位随行",
+ "idea": "链表是逆序存的，个位就摆在头上，所以从两个头同步往后走，正好是小学竖式从低位算起；进位用一个 int 带着走，全程不用反转链表，也不用知道那个数到底有多大。",
+ "java": "/**\n * Definition for singly-linked list.\n * public class ListNode {\n *     int val;\n *     ListNode next;\n *     ListNode() {}\n *     ListNode(int val) { this.val = val; }\n *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }\n * }\n */\nclass Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        // 哑结点占住结果链表的头，省掉“第一个节点”的特判\n        ListNode dummy = new ListNode(0);\n        // tail 始终指向结果链表最后一个节点，新节点往它后面挂\n        ListNode tail = dummy;\n        // carry 是上一位传下来的进位，只可能是 0 或 1\n        int carry = 0;\n\n        // 两条链表没走完，或者还有进位没处理，就继续算\n        while (l1 != null || l2 != null || carry != 0) {\n            // 这一位的和先放上进位\n            int sum = carry;\n\n            // l1 还有位就取出来，取完往后走一步；走空了就按 0 算\n            if (l1 != null) {\n                sum = sum + l1.val;\n                l1 = l1.next;\n            }\n\n            // l2 同理：取当前位，然后后移\n            if (l2 != null) {\n                sum = sum + l2.val;\n                l2 = l2.next;\n            }\n\n            // 和的个位才是这一位的数字，节点只能存一位\n            int digit = sum % 10;\n            // 新建节点挂到结果链表尾部，tail 跟着后移\n            tail.next = new ListNode(digit);\n            tail = tail.next;\n\n            // 十位留作进位，交给下一轮\n            carry = sum / 10;\n        }\n\n        // 哑结点是假的，真头在它的 next 上\n        return dummy.next;\n    }\n}",
+ "mainSolution": "哑结点 + 逐位竖式进位",
+ "pitfalls": [
+  [
+   "while (l1 != null || l2 != null) 就收工",
+   "while (l1 != null || l2 != null || carry != 0)",
+   "[9,9] + [1] = 100，两条链都走空时 carry 还是 1，不加这一项最高位直接丢掉，返回 [0,0] 而不是 [0,0,1]"
+  ],
+  [
+   "new ListNode(sum)",
+   "new ListNode(sum % 10)",
+   "sum 可能是 10~19，而题目规定每个节点只存一位数字，直接挂 sum 会造出值为 10 的非法节点"
+  ],
+  [
+   "sum = sum + l1.val; l1 = l1.next; 不判空",
+   "if (l1 != null) { sum = sum + l1.val; l1 = l1.next; }",
+   "两条链长度不同，短的那条先变 null，不判空就是 NullPointerException"
+  ],
+  [
+   "return dummy;",
+   "return dummy.next;",
+   "哑结点是自己造的假头，val = 0，留着会让结果凭空多一位前导零"
+  ]
+ ],
+ "range": "节点数在 [1, 100]，每位 0~9，所以数字最大到 10^100 量级。这个范围的第一作用不是卡复杂度，而是堵死“转成整数再相加”：long 只装得下 19 位，100 位必然溢出。\n真正的计算量很小：n ≤ 100，连 O(n²) = 10^4 都毫无压力，任何逐位模拟都能过；选主解法是为了代码短、边界少。\n主解法复杂度：时间 O(max(m,n))，完全由那一个 while 循环贡献，最多执行 max(m,n) + 1 轮（+1 是最后的纯进位轮），每轮 O(1)；空间除必须新建的结果链表 O(max(m,n)) 外，额外只有 dummy、tail、carry 三个变量，O(1)。",
+ "selfTest": [
+  "把循环条件里的 carry != 0 删掉，请举出一组会算错的输入，并说出错误输出长什么样。",
+  "主解法最多转几轮？用 m、n 表示，并说明哪一轮是“纯进位轮”、它为什么不能和普通轮合并。",
+  "哑结点 dummy 的 val 是多少？它为什么不会出现在返回值里？如果把 return dummy.next 改成 return dummy 会多出什么？",
+  "为什么这题顺着原链表走就行，而“两数相加 II”（数字正序存）要先反转或用栈？差别只在哪个字上？",
+  "两条链长度是 1 和 100 时，while 里那两次 if 判空各自执行多少轮？是谁在替“补零”干活？"
+ ],
+ "signals": [
+  "链表按逆序存数字（个位在头）→ 从两个头同步遍历就是从低位算起，不需要任何反转",
+  "两条链长度可能不同、末尾可能还留一个进位 → 循环条件必须写成 l1 != null || l2 != null || carry != 0",
+  "需要边算边造一条新链表 → 用哑结点占住头部，省掉“第一个节点”的特判"
+ ],
+ "spaceComplexity": "O(1)（不计必须新建的结果链表）",
+ "timeComplexity": "O(max(m,n))",
+ "trace": [
+  "造哑结点 dummy，tail 指向它，carry = 0。",
+  "第 1 轮：sum = 0 + 2 + 5 = 7，个位 7 挂到 tail 后面，carry = 0；l1 移到 4，l2 移到 6。",
+  "第 2 轮：sum = 0 + 4 + 6 = 10，个位 0 挂上，carry = 1；l1 移到 3，l2 移到 4。",
+  "第 3 轮：sum = 1 + 3 + 4 = 8，个位 8 挂上，carry = 0；l1、l2 同时变 null。",
+  "循环条件三个都空/为 0，退出 while。",
+  "返回 dummy.next，拿到 7 → 0 → 8，正好是 807 的逆序。"
+ ],
+ "variants": "① 两数相加 II（445）：数字正序存储，最高位在头，必须先用栈或反转把低位翻到前面；识别信号是“链表头是最高位”。② 字符串 / 数组大数相加：换成下标从末尾往前，carry 逻辑一模一样；识别信号是“长度超过 19 位，long 装不下”。③ 二进制相加（67）：把 % 10、/ 10 换成 % 2、/ 2，carry 最大仍然是 1。"
+}

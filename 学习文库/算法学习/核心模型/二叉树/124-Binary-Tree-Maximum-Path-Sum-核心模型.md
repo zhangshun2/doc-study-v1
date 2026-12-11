@@ -14,7 +14,7 @@ topics: ["二叉树", "树", "深度优先搜索", "动态规划", "树形 DP"]
 priority: "P0"
 problemPath: "题目/二叉树/124-Binary-Tree-Maximum-Path-Sum.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

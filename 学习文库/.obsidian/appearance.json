@@ -1,7 +1,7 @@
 {
-  "accentColor": "#0f0f0f",
+  "accentColor": "#000000",
   "cssTheme": "Minimal",
-  "theme": "system",
+  "theme": "obsidian",
   "baseFontSize": 16,
   "translucency": true,
   "enabledCssSnippets": [

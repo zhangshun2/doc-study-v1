@@ -7,23 +7,24 @@ titleCn: "两数相加"
 titleEn: "Add Two Numbers"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/add-two-numbers/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "fb53844dfd9f825bf70a94e5cdf18b4ce9020ebc2650e5d837b0bad3d926ead7"
-sourceFactsSha256: "76775a3d0b01da90d1f0ae8262accb2dc964bb00b232d178e4dec084c2dfb630"
+sourceFactsSha256: "48337f03cc07ac81494f5ee4b734988fcb4531180d0ded84c49e0d6e0d6de831"
 sourceSectionHashes:
-  description: "624582e4733af669ae30ddb8a5db4dbfbf81b9bad1d81ac6c9a70db1e7ace25e"
-  examples: "076a13bce312ca5c431d5d5f4b9df533dec4571c6a249b86d95b4f6a1233fbca"
-  constraints: "81c6eef27aaabfd18703df6e44255bc60d40209626302cd919bc7716e89a0a88"
+  description: "cf8ff8e800661032875e730cf179cb49e8d5de31697c6c81d79a916cda8ce694"
+  examples: "1b43198a9beabbc4b4ee38e1b5af9f1aefe93b7398f3d7f1d0ea4914985a7a9d"
+  constraints: "19e1248672bb2f4c978eb71cb94ed8b1c034693f08c16821ce95165f08224e4d"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "62a8c9467b9ee24982bb927c76877ae3a7d644ce35508ed4683dc77bb842bb5d"
-  signature: "ae3970d1ce1e6e5655b597cfeeee3a432263766179fa1ad65e9401f283f992df"
+  tags: "cd5361532e48a0d9af78dd0ddbcab3daaaed7896168b9e5dcb16508587765ece"
+  signature: "4e2bec2a52d065a94e846e541c98db4cca4e2f6f48310ccd421d47cd12e515cc"
   javaTemplate: "3d2b6ccd1cea8e8f3452725b3df44325713f89dd0daa03d2710a14307e11759e"
 primaryPattern: "链表"
 topics: ["链表","递归","数学"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Linked List 链表","Recursion 递归"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你两个 **非空** 的链表，表示两个非负的整数。它们每位数字都是按照 **逆序** 的方式存储的，并且每个节点只能存储 **一位** 数字。
@@ -59,7 +59,6 @@ independentAttempts: 0
 你可以假设除了数字 0 之外，这两个数都不会以 0 开头。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -87,7 +86,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - 每个链表中的节点数在范围 `[1, 100]` 内
 
 - `0 <= Node.val <= 9`
@@ -95,7 +93,6 @@ independentAttempts: 0
 - 题目数据保证列表表示的数字不含前导零
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

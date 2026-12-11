@@ -7,15 +7,16 @@ titleCn: "除了自身以外数组的乘积"
 titleEn: "Product of Array Except Self"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/product-of-array-except-self/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "896ff275fd4d361e76611bc72f06deb54e0f59cfc6aa15fa23a85d51cf09b7db"
-sourceFactsSha256: "fa3260ef4dccb3742fa42c3f1ee4864fbc229159dcb345dc8152931450f00fa2"
+sourceFactsSha256: "543028662398fb6f7945ac08f903c1569bd7c5c1f11645d19db01fd16d31ef9b"
 sourceSectionHashes:
-  description: "963357c84782488a0b2b256e1d6656a86a9e89b04c6cef6e3c0c8bd2036798cd"
-  examples: "18abb024871f9e36847af12132d1eed364d5b0eea1b1dc56c0050dcc0e4d7733"
-  constraints: "ccec775d32398d5ac161ed2d4785abc8cac5eb241394a543324e0f328c33879b"
+  description: "dd44b3e39a2a2849091c28ecce51a11810e91bdc1c614132510ddb348f149e57"
+  examples: "ec294b9220c47d362d339188aa9c3861d165584386918600476547f00c4a5b03"
+  constraints: "ec3935ecf57a28e31493de9df50aebdd261f2d37f69ed8e638ecee65b7fa71f5"
+  advanced: "a3c0aa48fd6f55c56331c9b4f8ed782dc68ed1222a8110574eb8529e40aa4b22"
   hints: "e22fdfb337e02c2a298d6074316ebd42fdcb526f1592834bd1bf7622f0872cb7"
-  tags: "08044c56993fd5d8606f8da5c3e8800c30098596ccc95866088e95764f41b2a3"
+  tags: "60959580e02db24a13222d5f7f429df8366b1f8dc664ae685e5eb52da31307e9"
   signature: "c1a71387b902b886962bd7d8fc6ce9f93e94e91682e82b60b815b1f1e6d70478"
   javaTemplate: "0a2e3dcc3b0dba37368e3a0f708b78658480f2eaa921b93e3282284ad5da93c7"
 primaryPattern: "数组与哈希"
@@ -23,7 +24,7 @@ topics: ["数组与哈希","数组","前缀和"]
 priority: "P1"
 checklistPriorities: ["P1"]
 checklistTags: ["Prefix Sum 前缀和"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个整数数组 `nums`，返回 数组 `answer` ，其中 `answer[i]` 等于 `nums` 中除了 `nums[i]` 之外其余各元素的乘积 。
@@ -59,7 +59,6 @@ independentAttempts: 0
 请 **不要使用除法，**且在 `O(n)` 时间复杂度内完成此题。
 
 ## 官方示例
-
 
 **示例 1:**
 
@@ -77,17 +76,15 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `2 <= nums.length <= 10^5`
 
 - `-30 <= nums[i] <= 30`
 
 - 输入 **保证** 数组 `answer[i]` 在  **32 位** 整数范围内
 
-**进阶：**你可以在 `O(1)` 的额外空间复杂度内完成这个题目吗？（ 出于对空间复杂度分析的目的，输出数组 **不被视为 **额外空间。）
+**进阶：**你可以在 `O(1)` 的额外空间复杂度内完成这个题目吗？（ 出于对空间复杂度分析的目的，输出数组 **不被视为**额外空间。）
 
 ## 官方额外提示
-
 
 > 以下内容来自官方接口的额外提示字段；保留接口返回语言，不把学习提示冒充为官方提示。
 

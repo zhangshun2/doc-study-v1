@@ -7,15 +7,16 @@ titleCn: "寻找重复数"
 titleEn: "Find the Duplicate Number"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/find-the-duplicate-number/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "a65273f0499cd050712bf93e1319780f04585dc6ea5e0a035424efbd5683d89b"
-sourceFactsSha256: "40d8542d22206458b7ab6ebb5c11c3e79f418ec8db3cf1a030a3219fa1cef516"
+sourceFactsSha256: "206db32ce86c8ae04e0bf9ff09b9dc250dfe24016c55b7d3c527227f29a5d12e"
 sourceSectionHashes:
-  description: "343289bd70870b17464ec6a5183a3026634e4a94892e215c3e8efb2fba5043fa"
-  examples: "44db0e661c06b9a1ca9ae386fc64efab495940383e802bf897d360b0e440f229"
-  constraints: "3bed0333274a25d3a781eb2781b87892171f765a07006efdc32c73216f1f5500"
+  description: "cbec3e44fbd713977ee0e7e1b0b3b3384393517093c6427aac04d84c544a79aa"
+  examples: "17695f512299f8a9dbf6c33026a979edbd4c73b55fbc923ca62bbb9de0e8fc16"
+  constraints: "266aed76d0fad6fbc87df13007d4dd008ef1946f52f10e2ab9402e64daac08a8"
+  advanced: "26ec3ce4692a9db4cbc26e2bb12e01100856a3cfab99bd421f0d204c24de41e5"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "22717d32071180a0d62f6454db1429ede055914ef23cf37db237245a6fcf7958"
+  tags: "04552930ca4f638189291419967f43ebd2ba1fcd2fcf6318069d8f0862246b48"
   signature: "df612c7bee54ea07e9b0b0230928faf0a4f4989bdc57764c3d6baf16aab152ae"
   javaTemplate: "d18ad9e7854f1b1d22bd5a8a3ae466b6c3f35155ba0a50080cda0d6ad94c56fa"
 primaryPattern: "数组与哈希"
@@ -23,7 +24,7 @@ topics: ["数组与哈希","位运算","数组","双指针","二分查找","Floy
 priority: "P1"
 checklistPriorities: ["P1"]
 checklistTags: ["Bit Manipulation 位运算"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给定一个包含 `n + 1` 个整数的数组 `nums` ，其数字都在 `[1, n]` 范围内（包括 `1` 和 `n`），可知至少存在一个重复的整数。
@@ -59,7 +59,6 @@ independentAttempts: 0
 你设计的解决方案必须 **不修改** 数组 `nums` 且只用常量级 `O(1)` 的额外空间。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -84,7 +83,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= n <= 10^5`
 
 - `nums.length == n + 1`
@@ -93,14 +91,7 @@ independentAttempts: 0
 
 - `nums` 中 **只有一个整数** 出现 **两次或多次** ，其余整数均只出现 **一次**
 
-进阶：
-
-- 如何证明 `nums` 中至少存在一个重复的数字?
-
-- 你可以设计一个线性级时间复杂度 `O(n)` 的解决方案吗？
-
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

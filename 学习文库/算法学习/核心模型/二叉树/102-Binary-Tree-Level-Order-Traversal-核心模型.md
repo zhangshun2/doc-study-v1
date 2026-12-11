@@ -14,7 +14,7 @@ topics: ["二叉树", "树", "广度优先搜索"]
 priority: "P0"
 problemPath: "题目/二叉树/102-Binary-Tree-Level-Order-Traversal.md"
 deepDivePath: "建模专题/T0/102-Binary-Tree-Level-Order-Traversal-直观建模.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

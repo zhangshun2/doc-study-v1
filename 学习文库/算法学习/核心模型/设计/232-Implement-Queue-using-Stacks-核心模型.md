@@ -14,7 +14,7 @@ topics: ["设计","栈","队列"]
 priority: "P1"
 problemPath: "题目/设计/232-Implement-Queue-using-Stacks.md"
 deepDivePath: null
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

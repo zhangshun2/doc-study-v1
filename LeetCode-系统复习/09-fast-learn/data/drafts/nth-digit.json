@@ -1,0 +1,92 @@
+{
+ "complexity": [
+  [
+   "暴力拼字符串",
+   "时间 O(n^2)（串拼接要复制），空间 O(n)",
+   "n=2.1×10^9 时要 4GB 内存，n=10^7 时也要约 10^14 次拷贝，不可用"
+  ],
+  [
+   "逐个数数字符（不建串）",
+   "时间 O(n / 平均位数) ≈ 2×10^8 次，空间 O(1)",
+   "内存够了但依然超时，重复在「同位数的一批数被一个个数」"
+  ],
+  [
+   "主解法：整组减 + 除余定位",
+   "时间 O(log n)（≤9 次循环 + 两三次算术），空间 O(1)",
+   "把上一步的重复计数整批消掉，剩下组内定位是 O(1)"
+  ]
+ ],
+ "decisions": [
+  [
+   "整组跳过，不逐位扫描",
+   "一次减掉 digitCount*numberCount 位，把 10^8~10^9 次单步变成 ≤9 次大跳，这是复杂度的分水岭"
+  ],
+  [
+   "所有计数器都用 long",
+   "9 位数那组的整组位数是 8.1×10^9，int 装不下；只有 charAt 的下标才转 int（最大 8，安全）"
+  ],
+  [
+   "循环条件用 > 而不是 >=",
+   "remaining 恰好等于整组位数时，答案就是这一组最后一位，减过头会落到下一组的第 0 位并越界"
+  ],
+  [
+   "组内用除法+取余，不再写第二层循环",
+   "同组数字等长，位置可以直接算；再套一层 while 等于把 O(1) 退回 O(10^8)"
+  ],
+  [
+   "最后转字符串取字符，而不是反复剥数字",
+   "位数 ≤9，转字符串直观不易错；用 %10 和 /10 剥位容易把顺序写反，还要额外处理"
+  ]
+ ],
+ "evolution": "第一步（最笨）：真的按 1,2,3… 拼字符串，拼到长度 ≥ n 再 charAt(n-1)。n=10^7 时长度就是 10^7，而且 Java 里反复 String 拼接每次都复制整串，退化成 O(n^2) ≈ 10^14 次字符拷贝；n=2.1×10^9 时更要 4GB 内存，直接 OOM。\n第二步（省内存）：不建串，改成逐个数字「数字符」——从 1 开始，看当前数有几位，够就减，不够就下一个数。空间降到 O(1)，但时间还是 O(n/平均位数)：n=2×10^9、平均约 9 位，仍要 2×10^8 次循环。这里的重复工作很扎眼：1~9 全是 1 位、10~99 全是 2 位，这些结构完全相同的一批数被一个一个地数了上亿遍。\n第三步（消除重复，主解法）：发现同位数的一批数等长，于是整组算：1 位数 9 个占 9 位，2 位数 90 个占 180 位，3 位数 900 个占 2700 位……用不超过 9 次减法就把 n 压成「某一组内的第几位」，一次性消掉 10^8 量级的逐个数操作。\n第四步（收尾也消掉）：进组之后数字仍然等长，所以根本不用再扫描——(remaining-1)/digitCount 一步算出组内第几个数，(remaining-1)%digitCount 一步算出这个数的第几个字符，最后剩下的 O(10^8) 也压成 O(1)。总时间 O(n^2) → O(n) → O(log n)。",
+ "hook": "整组减位，除法定数，余数定字",
+ "idea": "无限序列可以按位数切成 9、90、900… 个数字的组，每组占多少位能直接算出来；先用减法把 n 落到某一组，再用一次除法和一次取余，直接跳到那个数字的那一位。",
+ "java": "class Solution {\n    public int findNthDigit(int n) {\n        // 当前正在考察的是几位数：1 位数、2 位数、3 位数……\n        long digitCount = 1;\n        // 这一组里有多少个数字：1 位数有 9 个，2 位数有 90 个，3 位数有 900 个\n        long numberCount = 9;\n        // 这一组的第一个数字：1 位数从 1 开始，2 位数从 10 开始，3 位数从 100 开始\n        long startNumber = 1;\n        // 用 long 承接 n，后面要减去大量位数，int 会溢出\n        long remaining = n;\n\n        // 整组位数 = digitCount * numberCount，例如 2 位数这一组占 2*90 = 180 位\n        // 整组都不够消耗，说明答案不在这一组：整组减掉，参数整体推进到下一组\n        while (remaining > digitCount * numberCount) {\n            remaining = remaining - digitCount * numberCount;\n            digitCount = digitCount + 1;\n            numberCount = numberCount * 10;\n            startNumber = startNumber * 10;\n        }\n\n        // 此时 remaining 是「在当前这一组里的第几位」，从 1 开始数\n        // 同组数字等长，所以 (remaining-1)/digitCount 直接就是组内偏移了几个数字\n        long targetNumber = startNumber + (remaining - 1) / digitCount;\n\n        // 再取余，得到答案是这个数字内部的下标，从 0 开始数\n        int offsetInNumber = (int) ((remaining - 1) % digitCount);\n\n        // 位数最多 9 位，转成字符串按下标取字符最直观\n        String numberText = String.valueOf(targetNumber);\n        char targetChar = numberText.charAt(offsetInNumber);\n\n        // 字符减 '0' 才是数值 0~9，直接强转会拿到 ASCII 码\n        return targetChar - '0';\n    }\n}",
+ "mainSolution": "按位数分组 + 除余定位",
+ "pitfalls": [
+  [
+   "计数用 int，整组位数溢出",
+   "错误：int numberCount = 9; ... remaining - digitCount * numberCount；正确：digitCount、numberCount、remaining 全部声明为 long",
+   "9 位数这一组的整组位数是 9 × 9×10^8 = 8.1×10^9，远超 int 上限 2.1×10^9，会变成负数，while 判断直接失效，死循环或算出错误数字"
+  ],
+  [
+   "循环条件写成 >=",
+   "错误：while (remaining >= digitCount * numberCount)；正确：while (remaining > digitCount * numberCount)",
+   "n=9 时 remaining=9 正好等于整组位数，>= 会把整组减光，remaining 变成 0 并推进到 2 位数组，随后 (0-1)%2 = -1，charAt(-1) 抛 StringIndexOutOfBoundsException；等号本来就代表答案在当前组最后一位，必须停在本组"
+  ],
+  [
+   "定位时忘了减 1",
+   "错误：targetNumber = startNumber + remaining / digitCount，offset = remaining % digitCount；正确：两处都用 (remaining - 1)",
+   "remaining 是从 1 开始的序号，第 1 位对应组内第一个数字的第 0 个字符。n=11 时错误写法给出数字 10 + 2/2 = 11、下标 0，返回 1；正确答案是 \"10\" 的下标 1，即 0"
+  ],
+  [
+   "char 直接当数字返回",
+   "错误：return numberText.charAt(offsetInNumber)；正确：return numberText.charAt(offsetInNumber) - '0'",
+   "charAt 返回 char，自动转 int 得到的是 ASCII 码 48~57，不是 0~9，示例 2 会输出 48"
+  ]
+ ],
+ "range": "n 最大 2^31-1 ≈ 2.1×10^9。整个序列光是拼到第 2.1×10^9 个字符就需要约 4GB（Java 的 char 占 2 字节），所以「造字符串再 charAt」的 O(n) 做法直接 OOM；O(n) 的逐位扫描也要 10^8 次以上循环，同样超时。反过来说，答案所在数字最多 9 位：9 位数这一组共有 9×10^8 个数字、合计 9×10^8×9 ≈ 8.1×10^9 位 > 2.1×10^9，所以答案一定落在 1~9 位数之间，外层 while 最多转 9 次。主解法时间 O(log n) 由这个 while 的整组减法贡献（每次跳一整组，共 ≤9 次），组内定位是两次算术运算 O(1)；空间 O(1)，只有几个 long 和一个 ≤9 字符的字符串。约束给到 2^31-1，就要求解法必须是指数级压缩的数学定位，O(n) 与 O(n log n) 都不可接受。",
+ "selfTest": [
+  "n = 10 时答案是多少？请不用代码，靠「哪一组、第几个数、第几个字符」三步口算。（参考要点：前 9 位是 1~9，第 10 位落在 2 位数组第 1 位，即数字 10 的第 0 个字符，答案 1）",
+  "为什么定位数字和定位下标都要用 (remaining - 1) 而不是 remaining？用 n=11 算一遍验证。（参考要点：remaining 从 1 开始数，而组内偏移和字符下标都从 0 开始；n=11 时 remaining=2，(2-1)/2=0 得数字 10，(2-1)%2=1 得下标 1，答案 0；直接用 2 会算成数字 11 的下标 0，输出 1）",
+  "把循环条件从 > 改成 >=，n=9 时会发生什么？为什么等号必须停在本组？（参考要点：9>=9 成立，remaining 减成 0 并推进到 2 位数组，(0-1)%2=-1，charAt(-1) 抛 StringIndexOutOfBoundsException；等号意味着答案就是本组最后一位）",
+  "n 最大 2^31-1，为什么循环最多只跑到 9 位数？给出数字依据。（参考要点：累计到 8 位数结束共 788888889 位，不够 2.1×10^9；9 位数这一组自己就占 8.1×10^9 位，一定装得下）",
+  "如果面试官禁止用 String.valueOf，怎么改？复杂度和易错点分别是什么？（参考要点：反复 %10 把字符存进长度 9 的数组，再按 digitCount-1-offset 倒序取；复杂度仍是 O(1)，易错点是从低位往高位剥，下标要反算）"
+ ],
+ "signals": [
+  "题面是「无限的拼接序列 + 返回第 n 位」，没有真实数组可索引，说明必须靠数学公式定位，不能靠遍历。",
+  "看到 1~9、10~99、100~999 这种「同位数成批」的规律，且每批的位数总量是 9、180、2700 能直接算，就该整组整组跳过。",
+  "n 上限到 2^31-1（10^9 量级），而答案所在数字只有 O(log n) 位：说明正解必须是 O(log n) 的数学题，任何 O(n) 循环都过不了。"
+ ],
+ "spaceComplexity": "O(1)：几个 long 计数器，外加一个最多 9 个字符的字符串",
+ "timeComplexity": "O(log n)，准确说是 O(位数)：外层 while 每次跳一整组，n ≤ 2^31-1 时最多循环 9 次",
+ "trace": [
+  "初始化：digitCount=1，numberCount=9，startNumber=1，remaining=11（用示例 n=11 走一遍）。",
+  "判断 11 > 1*9 = 9 成立：remaining 变成 11-9=2，三个参数一起推进到 2 位数这一组（digitCount=2，numberCount=90，startNumber=10）。",
+  "再判断 2 > 2*90 = 180 不成立：答案就落在 2 位数这一组的第 2 位，循环停。",
+  "算组内第几个数：(2-1)/2 = 0，向下取整，targetNumber = 10 + 0 = 10。",
+  "算数字内部下标：(2-1)%2 = 1，即 \"10\" 的下标 1。",
+  "numberText = \"10\"，charAt(1) = '0'，减 '0' 得 0，返回 0，与示例一致。"
+ ],
+ "variants": "换皮一：把拼接序列改成奇数序列 1,3,5,7… 或 9,99,999…，问第 n 位——识别信号一样（给下标 + 序列成批规则），照旧先算每组个数和每组占的位数。换皮二：反向题「数字 x 第一次出现在序列的哪个下标」，把前面所有组的位数累加再加组内偏移，就是本题的逆运算。换皮三：LeetCode 233「数字 1 的个数」，同样按位分组（高位/当前位/低位），但问的是某位出现几次而不是第几位是什么，套路同源、公式不同。"
+}

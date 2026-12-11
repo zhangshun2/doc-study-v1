@@ -21,7 +21,7 @@ primaryPattern: "二分查找"
 topics: ["二分查找","数组"]
 priority: "P0"
 sourceProblem: "题目/二分查找/33-Search-in-Rotated-Sorted-Array.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

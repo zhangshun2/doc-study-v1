@@ -7,15 +7,16 @@ titleCn: "字符串解码"
 titleEn: "Decode String"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/decode-string/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "b28c5573a3b8d241d0efc6f1aec6d349eff633faf39730073e80d6d7fc457dc1"
-sourceFactsSha256: "c7e4cf68f9c555fe0db0eb04593c0cb91d40e6b2811b6da9b9f409bb29e934a5"
+sourceFactsSha256: "25234be1373bf14d05c4018b5f2901e8dc5e781848921a94d2964ad7df3854e9"
 sourceSectionHashes:
-  description: "862e9bf50c7a2b949f9a82b5844c6b732cdb21b626f66a15207af9a467cc50dc"
-  examples: "df2818bd717f9c9b9fbf41f29e3f3abfce76c46609e34eddfe3a5f8d0cad918e"
-  constraints: "ee0384554972944d672898154b002a9eac1efe0807c4dc3749cad1c4328e4bfd"
+  description: "888a4bba81aea876e7dea1429ad690dfc49deb58d399cd48772f915c316a5604"
+  examples: "3da3e5689bb86d718fda461272fdfa16717e802d88225713cc5a8f4b55b6c54f"
+  constraints: "01cf0c24f4933ea38fefc20ed1f107bebc245ec4f69f9f49e2cd799b1ce9e280"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "08bf2080a20cf58e66ab3ac59839be48b676afc033bd3f49c8ea79af9142f51a"
+  tags: "ec1ca33bcfe0e5a1fe093e46876dc4b5b0f042614d5da8eec13eee8899141b55"
   signature: "72f76310ddea028be1190ea17296be2d35f5abfcb8ec9304e09ecf2a9779bc9b"
   javaTemplate: "5f3e1c297ceefe719a8c4d0752677b0f24426257119529785edffcacb1940f90"
 primaryPattern: "栈"
@@ -23,7 +24,7 @@ topics: ["栈","递归","字符串"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Stack 栈"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给定一个经过编码的字符串，返回它解码后的字符串。
@@ -63,7 +63,6 @@ independentAttempts: 0
 测试用例保证输出的长度不会超过 `10^5`。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -95,7 +94,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= s.length <= 30`
 
 - `s` 由小写英文字母、数字和方括号 `'[]'` 组成
@@ -105,7 +103,6 @@ independentAttempts: 0
 - `s` 中所有整数的取值范围为 `[1, 300]`
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

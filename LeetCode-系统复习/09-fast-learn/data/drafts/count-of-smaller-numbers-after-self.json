@@ -1,0 +1,88 @@
+{
+ "complexity": [
+  [
+   "暴力",
+   "时间 O(n^2)，空间 O(1)",
+   "n=10^5 时约 5×10^9 次比较，必超时"
+  ],
+  [
+   "归并排序",
+   "时间 O(n log n)，空间 O(n)",
+   "能过，但合并时的下标与计数细节多"
+  ],
+  [
+   "主解法 树状数组",
+   "时间 O(n log V)，V=20001 约 15 步；空间 O(V+n)",
+   "n=10^5 实测 5ms，代码最短"
+  ]
+ ],
+ "decisions": [
+  [
+   "用树状数组而不是归并排序",
+   "本题只做「加点」和「查前缀和」两种操作，树状数组刚好够用，也不用在合并时同步维护下标映射，代码短一半、更难写错"
+  ],
+  [
+   "用固定偏移 +10001 而不是离散化",
+   "值域只有 20001 个可能取值，直接平移即可，省掉排序、去重、二分查找三步共二十来行代码"
+  ],
+  [
+   "从右往左扫而不是从左往右",
+   "答案定义的是「右侧」，从右扫时树里天然全是右侧元素，不需要再拿总数做减法；从左扫求的是「左侧更小」，跟题目正好相反"
+  ],
+  [
+   "答案先存 int[]，最后统一转 List",
+   "避免在循环里往 List<Integer> 里 add 触发自动装箱，也让逆序填充 counts[i] 更自然"
+  ]
+ ],
+ "evolution": "第一步（暴力）：对每个 i 再扫一遍 i+1..n-1，n=10^5 时约 5×10^9 次比较，跑几十秒，超时。第二步（归并排序）：分治时合并两个有序段，若右段元素先出队，就说明左边剩下的每个元素都比它大，顺手把计数加上；每层 O(n)、共 log n 层，降到约 1.7×10^6 次，但合并时要同步维护下标数组和「右边剩余元素个数」的减法，细节容易写错。第三步（树状数组，主解法）：发现查询只有两种动作——「插入一个值」和「数一下比 x 小的有多少个」，正是树状数组的强项。暴力之所以慢，是因为对每个 i 都把右侧重扫一遍；这里右侧元素只在被扫到时插入一次，之后所有左边的查询都复用同一棵树，重复遍历被彻底消除，单次代价从 O(n) 变成 15 步。",
+ "hook": "右往左扫，值当下标查前缀",
+ "idea": "本质是给每个位置做一次「右侧有多少个比我小」的计数。值域只有 2 万宽，直接把值当下标，从右往左扫，树状数组里只剩右侧元素，插入前先查前缀和。",
+ "java": "import java.util.*;\n\nclass Solution {\n    public List<Integer> countSmaller(int[] nums) {\n        int n = nums.length;\n        int offset = 10001;      // 把值域 [-10000, 10000] 平移到下标 [1, 20001]\n        int[] tree = new int[20002];\n        int[] counts = new int[n];\n\n        // 从右往左扫：树状数组里始终只有「当前元素的右侧」那些数\n        for (int i = n - 1; i >= 0; i--) {\n            int rank = nums[i] + offset;\n            // 查比当前值小的个数，就是前缀和 [1, rank-1]\n            counts[i] = query(tree, rank - 1);\n            // 把当前值登记进树状数组，供更左边的元素来查\n            update(tree, rank, 1);\n        }\n\n        List<Integer> result = new ArrayList<Integer>();\n        for (int i = 0; i < n; i++) {\n            result.add(counts[i]);\n        }\n        return result;\n    }\n\n    private int query(int[] tree, int index) {\n        int sum = 0;\n        while (index > 0) {\n            sum += tree[index];\n            int lowBit = index & (-index);\n            index -= lowBit;\n        }\n        return sum;\n    }\n\n    private void update(int[] tree, int index, int delta) {\n        int lastIndex = tree.length - 1;\n        while (index <= lastIndex) {\n            tree[index] += delta;\n            int lowBit = index & (-index);\n            index += lowBit;\n        }\n    }\n}",
+ "mainSolution": "树状数组按值计数",
+ "pitfalls": [
+  [
+   "counts[i] = query(tree, rank)",
+   "counts[i] = query(tree, rank - 1)",
+   "把「等于自己」也数了进去。示例 [-1,-1] 会输出 [1,0] 而不是 [0,0]，因为第二个 -1 插入后落在同一个下标"
+  ],
+  [
+   "从左往右扫，先 update 再 query",
+   "从右往左扫，先 query 再 update",
+   "先插入自己会把自己算进去；而且从左扫得到的是「左侧比我小」，正好和题目相反，越改越乱"
+  ],
+  [
+   "update(tree, nums[i], 1)，直接用原值当下标",
+   "int rank = nums[i] + 10001; update(tree, rank, 1);",
+   "nums[i] 可能是 -10000 或 0，直接当数组下标会抛 ArrayIndexOutOfBoundsException"
+  ],
+  [
+   "int[] tree = new int[20001]，update 写 while (index < tree.length)",
+   "int[] tree = new int[20002]，update 写 while (index <= tree.length - 1)",
+   "下标最大要写到 20001（值 10000 平移后），开 20001 只能用到 20000，最大值永远插不进去，答案偏小"
+  ]
+ ],
+ "range": "n ≤ 10^5，值域只有 2×10^4 宽。结论：O(n^2) 的「每个 i 再扫右边」是 5×10^9 级比较，必然超时；O(n log n) 或 O(n log V) 才是安全区。主解法时间 O(n log V)：外层 for 走 n 次，每次一次 query 加一次 update，各走 O(log 20001)≈15 步（由下标二进制位数决定），合计约 3×10^6 次操作，n=10^5 实测 5ms。空间 O(V+n)：tree 固定 20002 个 int，counts 数组 n 个 int，与输入同阶。",
+ "selfTest": [
+  "为什么查询是 query(rank-1) 而不是 query(rank)？请用 [-1,-1] 分别手摇两种写法，说出各自输出。",
+  "如果把值域换成 [-10^9, 10^9]，这份代码哪一行最先崩？你会怎么改（只说改法，不写完整代码）？",
+  "树状数组里存的是「值的出现次数」还是「原数组下标」？如果把扫描方向换成从左往右，你算出来的数在语义上变成了什么？",
+  "一次 query 或 update 的 while 循环为什么是 O(log 20001)？循环次数由下标的哪一部分决定？",
+  "数组全部相同时，答案应该是什么？你的代码靠哪一步保证不会把相等元素算进去？"
+ ],
+ "signals": [
+  "题目逐位置问「右侧（或左侧）有多少个更小/更大的数」——这是典型的一维偏序计数，第一反应树状数组或归并排序",
+  "值域是 [-10^4, 10^4]，只有 20001 个可能取值——可以直接用值当下标，省掉离散化这一步",
+  "n ≤ 10^5，两两比较约 5×10^9 次必然超时——必须把「查一次右侧」从 O(n) 压到 O(log)"
+ ],
+ "spaceComplexity": "O(V + n)，V = 20001 为固定值域，实际内存约 88KB",
+ "timeComplexity": "O(n log V)，V = 20001≈2×10^4，每次 query/update 约 15 步，总操作约 3×10^6",
+ "trace": [
+  "先把答案数组 counts 全置 0，树状数组 tree 也全为 0，准备从最后一个元素开始往左走。",
+  "i=3，num=1，rank=1+10001=10002；查前缀和到 10001，树是空的，得 0，counts[3]=0；再把下标 10002 加 1。",
+  "i=2，num=6，rank=10007；查前缀和到 10006，只有 1 落在里面，得 1，counts[2]=1；再把 10007 加 1。",
+  "i=1，num=2，rank=10003；查前缀和到 10002，仍只有 1，得 1，counts[1]=1；再把 10003 加 1。",
+  "i=0，num=5，rank=10006；查前缀和到 10005，命中 1 和 2 两个，得 2，counts[0]=2。",
+  "扫完得到 [2,1,1,0]，再顺序拷进 List 返回。"
+ ],
+ "variants": "换皮方向一：求「右侧大于当前元素的个数」——树状数组不变，查询改成「已插入总数 - 前缀和到 rank」，或直接把值域前后颠倒。方向二：求整个数组的逆序对总数——同一棵树，把每个 query(rank-1) 累加成答案，不再逐位置存。方向三：值域很大时先排序去重、用二分求 rank，即「离散化 + 树状数组」，识别信号是「值域 10^9 但 n 只有 10^5」。方向四：归并排序版，识别信号是面试官要求不许开值域大小的数组。"
+}

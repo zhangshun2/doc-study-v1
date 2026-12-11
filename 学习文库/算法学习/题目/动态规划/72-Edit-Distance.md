@@ -7,15 +7,16 @@ titleCn: "编辑距离"
 titleEn: "Edit Distance"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/edit-distance/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "63317bbfbad0793fc267d5754924ebba57da320e2b4245340717a3c498ad0bbc"
-sourceFactsSha256: "b75d25569208671c52ad174890774d9439da8c5b0ccef7813fcf2ff6d632cf0d"
+sourceFactsSha256: "7873c3359248fe8d4dfc05fc3b18347c9a6da03a5e2ae698a8ee32c60d4b0113"
 sourceSectionHashes:
-  description: "b9c2e32afb9cb79b4d35a35aec63577a14634df82b316378d6f94584752610e6"
-  examples: "26516ea515c3f91e665b0c97eac0b153229494cbdcb12feecc565b9549dd52b1"
-  constraints: "93aa5148c9c25b3c091f939aa3b25edbc589876c579f74ae8ece13caa7da5d0f"
+  description: "14c9194188a2aa527e330e05799a34ad78a8d48042588ee99a41da084d273b5b"
+  examples: "4a003475e79fe088329b426aa58a3f79577a859d982c5a6d95309a510386bd27"
+  constraints: "5b875010c9d4dbdd530fafb51d0a713eac2f147e4eee1781e09d069b227a417f"
+  advanced: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "0c3725f3a9eda160d1531ea68892a11b576f4018ad825e6ead3e3fd5c3b4acf3"
+  tags: "69fc3815b46a92996ffa05fcd406074e4936b92c424072a5334e8a55b68e6a32"
   signature: "d724fb20941b3588823880728ffe7807a851a9e1eeb26449d053364050da05f3"
   javaTemplate: "3487bd9f17f98b5493ea49860e019013c662a0fe7fae44f08b889f0e24900f9b"
 primaryPattern: "动态规划"
@@ -23,7 +24,7 @@ topics: ["动态规划","字符串"]
 priority: "P1"
 checklistPriorities: ["P1"]
 checklistTags: ["String 字符串"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你两个单词 `word1` 和 `word2`， *请返回将 `word1` 转换成 `word2` 所使用的最少操作数*  。
@@ -63,7 +63,6 @@ independentAttempts: 0
 - 替换一个字符
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -91,13 +90,11 @@ exection -> execution (插入 'u')
 
 ## 官方约束
 
-
 - `0 <= word1.length, word2.length <= 500`
 
 - `word1` 和 `word2` 由小写英文字母组成
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

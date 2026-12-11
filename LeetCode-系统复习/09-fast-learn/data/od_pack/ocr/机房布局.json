@@ -1,0 +1,18 @@
+{
+ "file": "机房布局",
+ "title": "机房布局",
+ "slug": "机房布局",
+ "md_name": "机房布局.md",
+ "lang_tag": null,
+ "date": "2023-08-08",
+ "sections": {
+  "题目描述": "小明正在规划一个大型数据中心机房，为了使得机柜上的机器都能正常满负荷工作，需要确保在每个机柜边上至少要有一个电着。\n为了简化题目，假设这个机房是一整排，M表示机柜，1表示间隔，请你返回这整排机柜，至少需要多少个电箱。如果无解请返回-1。",
+  "输入描述": "元",
+  "用例": "MIIM\n输入\n2\n输出",
+  "说明": "无\nJava\n1"
+ },
+ "code": "import java.util.Scanner;\npublic class Main (\npublic static void main(String[] args){\nScanner SC = new Scanner(System.in);\nString str= sc.next();\nSystem.out.println(getResult(str));\npublic static int getResult(string str){\nintn= str.length();\n// ans 记录用\"几个用稻\nint ans=0;\nfor (inti=O;i<n; itt){\n// 如果当前是机柜\nif(str.charAt(i)==\"M'){\n// 则优先将电籍放到该机柜所右边,如果机柜右边有间阿I的话\nif(1+1<n&& str.charAt(1+1)==エ){\nans+t;\n//如果成成功厂,即当丽第i个位置是机柜,第1+1个位置是 电福,那么第i+2个应置无论是机柜还是阿缛部无所谓,下次我们目\ni+= 2;// 这里i+= 2结合下耗for循环的i+t,威是i+= 3\n1/ 则优先将电籍放到该机柜的右边,如果机柜右边有间际I的话\nif(i+1<n && str.charAt(i+1)=='エ'){\nans++;\n//如果成成功了,即当前第i个位冒是机柜,第1+1个位冒是 电箱,那么第i+2个位置无论是机柜还是间肠都无所谓,下次我们\ni += 2;// 这里i+= 2结合下轮for循环所i++,就是i+=3\n//如果当前第1位置所机柜右边无法成入电稻,则只能将电稍成到其左边第i-1位置,但是第i-1位置必须是同限I\nelse if(i-1 >=0 && str.charAt(i- 1)==\"T'){\nans++;\n//如果当前机柜左石都无法成入电箱,则返回-1\nelse {\nans=-1;\nbreak;\n子\nreturn ans;\n)",
+ "code_lang": "java",
+ "raw": "华为OD机试-机房布局 （Java）\n清水乐园\nJava\n题目描述\n小明正在规划一个大型数据中心机房，为了使得机柜上的机器都能正常满负荷工作，需要确保在每个机柜边上至少要有一个电着。\n为了简化题目，假设这个机房是一整排，M表示机柜，1表示间隔，请你返回这整排机柜，至少需要多少个电箱。如果无解请返回-1。\n输入描述\n元\n输出描述\n用例\nMIIM\n输入\n2\n输出\n说明\n无\nJava\n1\nimport java.util.Scanner；\n2\n3\npublic class Main （\n4\npublic static void main（String［］ args）｛\nScanner SC = new Scanner（System.in）；\n6\n7\nString str= sc.next（）；\n9\nSystem.out.println（getResult（str））；\n10\n11\n12\npublic static int getResult（string str）｛\n13\nintn= str.length（）；\n14\n15\n// ans 记录用「几个用稻\n16\nint ans=0；\n17\nfor （inti=O;i<n; itt）｛\n18\n19\n// 如果当前是机柜\nif（str.charAt（i）==「M'）｛\n21\n// 则优先将电籍放到该机柜所右边，如果机柜右边有间阿I的话\n22\nif（1+1<n&& str.charAt（1+1）==エ）｛\n23\nans+t；\n24\n//如果成成功厂，即当丽第i个位置是机柜，第1+1个位置是 电福，那么第i+2个应置无论是机柜还是阿缛部无所谓，下次我们目\n25\ni+= 2；// 这里i+= 2结合下耗for循环的i+t，威是i+= 3\n1/ 则优先将电籍放到该机柜的右边，如果机柜右边有间际I的话\n21\nif（i+1<n && str.charAt（i+1）=='エ'）｛\n22\n23\nans++；\n//如果成成功了，即当前第i个位冒是机柜，第1+1个位冒是 电箱，那么第i+2个位置无论是机柜还是间肠都无所谓，下次我们\n24\ni += 2;// 这里i+= 2结合下轮for循环所i++，就是i+=3\n25\n26\n27\n//如果当前第1位置所机柜右边无法成入电稻，则只能将电稍成到其左边第i-1位置，但是第i-1位置必须是同限I\n28\nelse if（i-1 >=0 && str.charAt（i- 1）==\"T'）｛\n29\nans++；\n30\n31\n//如果当前机柜左石都无法成入电箱，则返回-1\n32\nelse ｛\nans=-1；\n33\nbreak；\n34\n35\n36\n子\n37\n38\n39\nreturn ans；\n40\n41\n） 文育知识点与官方知识档案匹配，可进一步学习相关知河",
+ "origin_title": "机房布局"
+}

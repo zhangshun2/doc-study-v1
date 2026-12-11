@@ -1,0 +1,20 @@
+{
+ "file": "预订酒店",
+ "title": "预订酒店",
+ "slug": "预订酒店",
+ "md_name": "预订酒店.md",
+ "lang_tag": null,
+ "date": "2023-08-01",
+ "sections": {
+  "题目描述": "放暑假了，小明决定到某旅游景点游玩，他在网上搜索到了各种价位的酒店（长度为n的数组A），他的心理价位是x元，请帮他筛选出k\n个最接近x元的酒店（n>=k>0），并由低到高打印酒店的价格。",
+  "输入描述": "第一行：n,k, x\n第二行：A［O］ A［1］ A［2］...A［n-1］",
+  "输出描述": "从低到高打印筛选出的酒店价格",
+  "备注": "1. 酒店价格数组A和小明的心理价位x均为整型数据\n2. 优先选择价格最接近心理价位的酒店，若两家酒店距离心理价位差价相同，则选择价格较低的酒店。（比如100元和300元距离心理\n价位200元同样接近，此时选择100元）\n3.酒店价格可能相同重复",
+  "用例": "1056\n输入\n12345678910\n45678\n输出",
+  "说明": "无\n1046\n输入\n10987654321\n4567\n输出"
+ },
+ "code": "import java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Scanner;\nimport java.util.StringJoiner;\npublic class Main (\npublic static void main(string[] args){\nScanner SC= new Scanner(System.in);\nint n= sc.nextInt();\nint k= sc.nextInt();\nint x= sc.nextInt();\n搜索 评论 笔记\nint[] prices= new int[n];\nfor (int i=0,1<n; 1t+){\nprices[i]= sc.nextInt();\nSystem.out.printIn(getResult(n, k,X,prices));\n*@param n 长度为n的价位数组\n* @param k 缔选出个最接通x元的酒店\n*@param x 心理价位是X元\n* @param prices 价位数组\n*@return 缔选H个最接通x兀所酒店(n>=R>0),并由低到高打印酒店所价格\npublic static String getResult(int n, int k, int x,int[] prices){\nArrayList<int[]> tmp = new ArrayList<>();\nfor (int p:prices){\ntmp.add(new int[] {P, Math.abs(p- x)});\ntmp.sort((a,b)-> a[1] |= b[1]？ a[1]- b[1]:a[e]- b[o]);\nStringJoiner sj = new StringJoiner(\"\");\nInteger[] ans = tmp.stream().1imit(K).map(arr -> arr[o]).toArray(Integer[]::new);\nArrays.sort(ans);\nfor (Integer an:ans){\nsj.add(an + \"\");\nreturn sj.tostring();\n8 小育知汇占上吉广ケ汇炒安习哥 马体\"作受习柏米与口\n强 文章知识点与官方知识档案匹配,可进一步学习相关知识\n算法技能树〉首页〉概览50921 人正在系统学习中",
+ "code_lang": "java",
+ "raw": "华为OD机试 -预订酒店 （Java）\n清水乐园\n● 于2023-08-0122:03:19 发布 •9食收藏\njava\n开发语言 算法机考\nOD\n华为OD机考 专栏收录该内容\n题目描述\n放暑假了，小明决定到某旅游景点游玩，他在网上搜索到了各种价位的酒店（长度为n的数组A），他的心理价位是x元，请帮他筛选出k\n个最接近x元的酒店（n>=k>0），并由低到高打印酒店的价格。\n输入描述\n第一行：n,k, x\n第二行：A［O］ A［1］ A［2］...A［n-1］\n输出描述\n从低到高打印筛选出的酒店价格\n备注\n1. 酒店价格数组A和小明的心理价位x均为整型数据\n2. 优先选择价格最接近心理价位的酒店，若两家酒店距离心理价位差价相同，则选择价格较低的酒店。（比如100元和300元距离心理\n价位200元同样接近，此时选择100元）\n3.酒店价格可能相同重复\n用例\n1056\n输入\n12345678910\n45678\n输出\n说明\n无\n1046\n输入\n10987654321\n4567\n输出\n说明\n无\n63 1000\n输入\n3030 200 500 70 300\n输出\n200 300 500\n无\n说明\nJava\n无\n说明\nJava\n1\nimport java.util.ArrayList；\n2\nimport java.util.Arrays；\nimport java.util.Scanner；\n4\nimport java.util.StringJoiner；\n5\n6\npublic class Main （\n7\npublic static void main（string［］ args）｛\n8\nScanner SC= new Scanner（System.in）；\n9\nint n= sc.nextInt（）；\n10\nint k= sc.nextInt（）；\n11\n12\nint x= sc.nextInt（）；\n13\n搜索 评论 笔记\n14\nint［］ prices= new int［n］；\n15\nfor （int i=0,1<n; 1t+）｛\nprices［i］= sc.nextInt（）；\n16\n17\n18\n19\nSystem.out.printIn（getResult（n, k,X,prices））；\n20\n21\n22\n*@param n 长度为n的价位数组\n23\n* @param k 缔选出个最接通x元的酒店\n24\n*@param x 心理价位是X元\n25\n26\n* @param prices 价位数组\n27\n*@return 缔选H个最接通x兀所酒店（n>=R>0），并由低到高打印酒店所价格\n28\n29\npublic static String getResult（int n, int k, int x,int［］ prices）｛\n30\nArrayList<int［］> tmp = new ArrayList<>（）；\n31\n32\nfor （int p：prices）｛\n33\ntmp.add（new int［］ ｛P, Math.abs（p- x）｝）；\n34\n35\ntmp.sort（（a,b）-> a［1］ |= b［1］？ a［1］- b［1］：a［e］- b［o］）；\n36\n37\nStringJoiner sj = new StringJoiner（\"\"）；\n38\n39\n40\nInteger［］ ans = tmp.stream（）.1imit（K）.map（arr -> arr［o］）.toArray（Integer［］：：new）；\n41\nArrays.sort（ans）；\n42\nfor （Integer an：ans）｛\n43\nsj.add（an + \"\"）；\n44\n45\n46\nreturn sj.tostring（）；\n47\n48\n49\n8 小育知汇占上吉广ケ汇炒安习哥 马体」作受习柏米与口\n48\n49\n强 文章知识点与官方知识档案匹配，可进一步学习相关知识\n算法技能树〉首页〉概览50921 人正在系统学习中",
+ "origin_title": "预订酒店"
+}

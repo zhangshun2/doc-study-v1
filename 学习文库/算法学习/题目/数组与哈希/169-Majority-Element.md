@@ -7,15 +7,16 @@ titleCn: "多数元素"
 titleEn: "Majority Element"
 difficulty: "Easy"
 sourceUrl: "https://leetcode.cn/problems/majority-element/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "5f3d519528552f51ceb26f56d849350f83fc39a0c25db8ceb89efca46d79273b"
-sourceFactsSha256: "f4b192d33ee938da62f1e7a17cac42d054eac57ad4860753bf24378c42384cce"
+sourceFactsSha256: "40fb562f30a19872e6389eafe22d9873f03fd3dc12bb0706d33367f62dcf8703"
 sourceSectionHashes:
-  description: "56057bdd4a3353fe70eb7ba28ebeea81798a991f5a4cc842ffe6da336f763474"
-  examples: "1cd633ee0690114941cb148e288a1fe89fd4b3e0c036b53256b484365d397651"
-  constraints: "05b56e657f7366598f0bb6a1c31cb6dc6950cccb58bc56b48d144e2633ab323a"
+  description: "de05f48ad17eea5be58f46c073c893192d3826e01680300aaae952ade70827fe"
+  examples: "39a0d2efc4d7a1c0f7760cd74b7c72f7a204f31e9dfb441b9e651f19d892a536"
+  constraints: "6c14f9c620b21aa0b09eb65ffa089ce0d0c2b7487b83c8d5b5c2316bd1285e3e"
+  advanced: "384adddd28d737427c877bd95b5c82d34d2bdc62a54be8bb33ac2b68563bc7b0"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "a224555416a76648724f2d9ee0ca44235a4181bed6fecf01a16c0570583c4c5d"
+  tags: "ead096beffec00b5820cb8140c7d948702f2bdd5d6758b28ab456029520c84e0"
   signature: "78a34e93607e3236efcd4452b523be4fc600a68b058df4cf69743801dc54334a"
   javaTemplate: "b40312ca4d0b73043539b01226c1cc885660f1121944e961ab019b9165179291"
 primaryPattern: "数组与哈希"
@@ -23,7 +24,7 @@ topics: ["数组与哈希","数组","哈希表","分治","计数","排序","摩�
 priority: "P2"
 checklistPriorities: ["P2"]
 checklistTags: ["Counting 计数"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -49,7 +50,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给定一个大小为 `n`**的数组 `nums` ，返回其中的多数元素。多数元素是指在数组中出现次数 **大于** `⌊ n/2 ⌋` 的元素。
@@ -57,7 +57,6 @@ independentAttempts: 0
 你可以假设数组是非空的，并且给定的数组总是存在多数元素。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -75,7 +74,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `n == nums.length`
 
 - `1 <= n <= 5 * 10^4`
@@ -87,7 +85,6 @@ independentAttempts: 0
 **进阶：**尝试设计时间复杂度为 O(n)、空间复杂度为 O(1) 的算法解决此问题。
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

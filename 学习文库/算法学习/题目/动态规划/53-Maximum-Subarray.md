@@ -7,15 +7,16 @@ titleCn: "最大子数组和"
 titleEn: "Maximum Subarray"
 difficulty: "Medium"
 sourceUrl: "https://leetcode.cn/problems/maximum-subarray/"
-sourceCheckedAt: "2026-08-30"
+sourceCheckedAt: "2026-11-03"
 sourceContentSha256: "754da07fe14887e8e25531ffb64c92cd2b3f49838cc445c83ee9ec91ece31f71"
-sourceFactsSha256: "a50e13b9fc2f7998def4e76c16e28793a1251c6a3425ab49b51340ae767649a6"
+sourceFactsSha256: "0dc74190229ead38d0fafa1002d8a9569e99e63b0c38e6d9688fab3e5f064448"
 sourceSectionHashes:
-  description: "fd44980f98711233f9855c56dbf7022b2add9e06adf6080d1ade9a4e63374891"
-  examples: "88c4dd9b2611541e326541503dd7e322152603265c1075d4c08fc01362cab675"
-  constraints: "f3a680980a59a1e7add33ffda366c03b992c267b834a54efe8971c4145ed5458"
+  description: "7564acd2ed106ee8753f0dab64c07037a5217ba36aefb31da6cd7fe510337c23"
+  examples: "06025e16f68b2d916e184b861183d5996c98becebee763d8b5b1316979fd462e"
+  constraints: "3eaf7e60a44ad5c76c7d9085d6829f6b751e1168b4d393f77467ef4d8918bcb1"
+  advanced: "4e66863deb4714d94ecc9cc273ab15058b3eedd0bc6de58cbc7cc1e980e99bc9"
   hints: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-  tags: "f8870c07d439560962285e08e59c5da5c68c100c64a4b8480ef15714d9f0b322"
+  tags: "8dd48c8dd01ad345b175fb0aaeceb93d95a26839005f551138cd0cab30c6ae0e"
   signature: "9cf7a3f3a47beda43c810a339074fa1e0635499563b752227bd2943fcbba260d"
   javaTemplate: "19be4bca18aa43efdc1b6bc21a1afcacd2748b53eb1917a982c845b1ae325180"
 primaryPattern: "动态规划"
@@ -23,7 +24,7 @@ topics: ["动态规划","数组","分治"]
 priority: "P0"
 checklistPriorities: ["P0"]
 checklistTags: ["Array 数组","Divide and Conquer 分治"]
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null
@@ -50,7 +51,6 @@ independentAttempts: 0
 
 ## 官方题意（LeetCode 中文题面）
 
-
 > 以下题意由官方中文题面快照转换为 Markdown；来源、核验日期和内容哈希见上方元信息。
 
 给你一个整数数组 `nums` ，请你找出一个具有最大和的连续子数组（子数组最少包含一个元素），返回其最大和。
@@ -58,7 +58,6 @@ independentAttempts: 0
 **子数组**是数组中的一个连续部分。
 
 ## 官方示例
-
 
 **示例 1：**
 
@@ -84,7 +83,6 @@ independentAttempts: 0
 
 ## 官方约束
 
-
 - `1 <= nums.length <= 10^5`
 
 - `-10^4 <= nums[i] <= 10^4`
@@ -92,7 +90,6 @@ independentAttempts: 0
 **进阶：**如果你已经实现复杂度为 `O(n)` 的解法，尝试使用更为精妙的 **分治法** 求解。
 
 ## 官方额外提示
-
 
 - 当前官方接口未提供额外算法提示。
 

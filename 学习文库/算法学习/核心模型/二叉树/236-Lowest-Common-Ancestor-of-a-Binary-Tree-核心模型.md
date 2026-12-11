@@ -14,7 +14,7 @@ topics: ["二叉树", "树", "深度优先搜索", "最近公共祖先", "Binary
 priority: "P0"
 problemPath: "题目/二叉树/236-Lowest-Common-Ancestor-of-a-Binary-Tree.md"
 deepDivePath: "建模专题/T0/236-Lowest-Common-Ancestor-of-a-Binary-Tree-直观建模.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

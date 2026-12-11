@@ -1,0 +1,94 @@
+{
+ "complexity": [
+  [
+   "暴力排序",
+   "O(mn log(mn)) 时间，O(mn) 额外空间；1 万元素约 1.3×10^5 次比较，还要装箱和写比较器"
+  ],
+  [
+   "收集后反转",
+   "O(mn) 时间但每个元素被搬两遍，额外空间 O(mn)"
+  ],
+  [
+   "主解法（按编号扫描）",
+   "O(mn) 时间，额外空间 O(1)"
+  ],
+  [
+   "理论下界",
+   "每个元素至少读一次、写一次，所以 Ω(mn) 已是极限，主解法最优"
+  ]
+ ],
+ "decisions": [
+  [
+   "外层枚举 diagonal = row+col",
+   "不维护 (row, col) 加方向布尔量：后者撞墙要分右上撞右边界、撞上边界、左下撞左边界、撞下边界四种情况改坐标，分支多易写漏"
+  ],
+  [
+   "起点用 Math.min 一次夹紧",
+   "不从 (0, diagonal) 出发再用 while 往回退，省掉整段试探代码，也不会退过头"
+  ],
+  [
+   "方向交替由 diagonal 奇偶直接决定",
+   "不额外存 up 变量，避免「忘了翻转 up」这类 bug"
+  ],
+  [
+   "直接写进 int[]，不用 List 收集再反转",
+   "省 O(mn) 额外空间和一遍搬运，数组下标天然就是输出顺序"
+  ],
+  [
+   "每条线的 while 只判两个边界",
+   "偶数条判 row>=0 与 col<colCount，奇数条判 row<rowCount 与 col>=0；起点已夹在合法范围，另一个方向天然不越界，多判只增加阅读负担"
+  ]
+ ],
+ "evolution": "第一步（最笨，排序）：把每个格子连同它的 i+j 装进对象，再按（i+j，偶数条行降序 / 奇数条行升序）排序。元素 1 万个时要约 1.3×10^5 次比较，还要装箱、写比较器、开对象数组，空间直接翻倍。问题在于：排序干的是「反复比较来重新确定顺序」，而顺序本来就能算出来。\n第二步（次笨，收集后反转）：按 i+j 把每条对角线装进 List，偶数号再 reverse。时间仍是 O(mn)，但每个元素被搬两遍（装一次、翻一次），额外空间 O(mn)。这里浪费的是纯搬运——方向只是「读的顺序」不同，没必要真的把元素挪位置。\n第三步（主解法，起点公式 + 边走边写）：由 diagonal 一次算出该线起点，偶数条 startRow = min(diagonal, rowCount-1)，奇数条 startCol = min(diagonal, colCount-1)，然后沿线走、走到哪写到哪。这一步同时消除两处重复：排序的比较、反转的搬运。1 万个元素只被读一次、写一次，额外空间降到 6 个 int。",
+ "hook": "按 i+j 分条，偶上奇下",
+ "idea": "同一斜线上的格子 row+col 相同，于是把 row+col 当对角线编号：外层枚举编号，内层沿线一次走完；偶数号从下往上、奇数号从上往下，交替方向不用额外变量。",
+ "java": "class Solution {\n    public int[] findDiagonalOrder(int[][] mat) {\n        int rowCount = mat.length;\n        int colCount = mat[0].length;\n        int[] result = new int[rowCount * colCount];\n        int resultIndex = 0;\n\n        // 对角线编号 diagonal = row + col，同一条线上的格子编号相同，共 rowCount + colCount - 1 条\n        for (int diagonal = 0; diagonal <= rowCount + colCount - 2; diagonal++) {\n            if (diagonal % 2 == 0) {\n                // 偶数条：方向是左下 -> 右上，起点行尽量大，所以夹到 rowCount - 1\n                int startRow = Math.min(diagonal, rowCount - 1);\n                int startCol = diagonal - startRow;\n                int row = startRow;\n                int col = startCol;\n                // 行减列加，直到走出上边或右边\n                while (row >= 0 && col < colCount) {\n                    result[resultIndex] = mat[row][col];\n                    resultIndex++;\n                    row--;\n                    col++;\n                }\n            } else {\n                // 奇数条：方向是右上 -> 左下，起点列尽量大，所以夹到 colCount - 1\n                int startCol = Math.min(diagonal, colCount - 1);\n                int startRow = diagonal - startCol;\n                int row = startRow;\n                int col = startCol;\n                // 行加列减，直到走出下边或左边\n                while (row < rowCount && col >= 0) {\n                    result[resultIndex] = mat[row][col];\n                    resultIndex++;\n                    row++;\n                    col--;\n                }\n            }\n        }\n        return result;\n    }\n}",
+ "mainSolution": "按 i+j 编号逐条扫描",
+ "pitfalls": [
+  [
+   "偶数条起点：`int startRow = diagonal;`",
+   "偶数条起点：`int startRow = Math.min(diagonal, rowCount - 1);`",
+   "3×3 时 diagonal=4 会让 startRow=4 直接越界；编号超过最后一行后，起点必须贴在最下面一行"
+  ],
+  [
+   "奇数条起点：`int startCol = diagonal; int startRow = diagonal - startCol;`",
+   "奇数条起点：`int startCol = Math.min(diagonal, colCount - 1); int startRow = diagonal - startCol;`",
+   "不夹紧时 startRow 恒为 0，起点跑到矩阵外；必须先把列夹到右边界，剩下的才给行"
+  ],
+  [
+   "偶数条 while 条件写成 `row >= 0 && col >= 0`",
+   "偶数条 while 条件写成 `row >= 0 && col < colCount`",
+   "这条线列只增不减，要防的是右边；漏掉 col < colCount 会一路写到数组外"
+  ],
+  [
+   "偶数条写成行递增（从 (0, diagonal) 往下）",
+   "偶数条行递减（从 min(diagonal, rowCount-1) 往上）",
+   "方向搞反后拿到的是奇数条的顺序，整份输出全错；用 3×3 的 d=2 必须是 7,5,3 自查"
+  ]
+ ],
+ "range": "维度虽给到 10^4，但 m*n ≤ 10^4，真正的规模是「元素总数最多 1 万个」，别被维度吓到。\n元素 1 万个时，O(mn)=10^4 次基本操作几乎瞬时；连 O(mn log(mn))≈1.3×10^5 次比较也能过，所以本题瓶颈不在复杂度，而在「方向与边界写对」。\n下界：每个元素至少要读一次并写出一次，Ω(mn) 是理论下界，主解法已经达到，不可能更优。\n主解法时间 O(mn)：外层 m+n-1 条对角线，内层 while 合计访问的格子数恰好 mn（每条线只走自己的格子，不重不漏），复杂度由这两层嵌套贡献。\n主解法额外空间 O(1)：只有 diagonal、startRow、startCol、row、col、resultIndex 六个 int；输出数组 O(mn) 是题目要求，不计入。\n元素值域 ±10^5 用 int 足够，不影响算法选择；m=1 或 n=1 时外层仍是 m+n-1 条长度 1 的线，代码无需任何特判。",
+ "selfTest": [
+  "3×3 矩阵里编号 d=2 的对角线是哪三个格子？为什么起点必须是 (2,0)？若从 (0,2) 出发会得到什么顺序？",
+  "m=1、n=5 时 d=3 走奇数分支，startCol 和 startRow 各是多少？为什么此时不会越界？",
+  "外层循环为什么到 rowCount+colCount-2 就停？上界写成 +1 会多出一条什么样的线，result 会怎样？",
+  "主解法每条线只判两个边界条件，另一个方向凭什么不用判？把这条理由说清，等于讲明白了起点夹紧的作用。",
+  "改成「先装 List、偶数条再 reverse」后，时间不变但具体多做了哪些动作？mn=10^4 时大约多搬多少个元素？"
+ ],
+ "signals": [
+  "题目要求按「对角线」输出，且相邻两条对角线方向一上一下交替。",
+  "矩阵位置能写成 row+col 的形式，同一组内元素斜向相邻，可以沿线枚举。",
+  "要求一次线性输出、不许排序或建图，说明应按编号直接定位起点，而不是先收集再重排。"
+ ],
+ "spaceComplexity": "O(1) 额外空间（6 个 int 下标）；输出数组 O(mn) 由题意决定，不计入。",
+ "timeComplexity": "O(m*n)：m+n-1 条对角线，内层 while 合计恰好访问 mn 个格子。",
+ "trace": [
+  "先取 rowCount、colCount，开长度 rowCount*colCount 的 result，写指针 resultIndex 置 0。",
+  "外层 diagonal 从 0 走到 rowCount+colCount-2，每个值就是一条对角线。",
+  "偶数条：起点行夹到 min(diagonal, rowCount-1)，起点列等于 diagonal 减起点行，于是起点尽量靠下。",
+  "偶数条从起点出发，每写一格就 row 减一、col 加一，直到 row<0 或 col 到右边界。",
+  "奇数条：起点列夹到 min(diagonal, colCount-1)，起点行等于 diagonal 减起点列，于是起点尽量靠右。",
+  "奇数条从起点出发，每写一格就 row 加一、col 减一，直到 row 到底边或 col<0。",
+  "所有对角线走完，result 正好填满 mn 个位置，直接返回。"
+ ],
+ "variants": "螺旋矩阵（54 / 59）：信号是「一圈一圈由外向内」，方向按右下左上循环，用四条边界收缩而不是 row+col 分组。\n之字形层序遍历（103）：信号是「一层正、一层反」，交替逻辑与本題同源，只是结构从矩阵换成队列里的树节点。\n上三角 / 下三角按对角线输出：同样用 row+col 分组，只是把范围限制在 row<=col 或 row>=col，起点公式再加一层夹紧。\n更易背但更啰嗦的写法：维护 (row, col) 加 up 布尔量，撞墙再修正坐标；分支多、边界四种，考场不建议。"
+}

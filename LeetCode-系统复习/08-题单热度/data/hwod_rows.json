@@ -1,0 +1,1622 @@
+[
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "整理学生编号",
+  "url": "https://www.codeseeking.com/problem/OD_1218",
+  "term": "11-01",
+  "score": "100分",
+  "similar": "[简单 URL 路径提取器](https://www.codeseeking.com/problem/OD_1205) / [字符串分组求和](https://www.codeseeking.com/problem/OD_1204)",
+  "hot": "[字母异位词分组](https://leetcode.cn/problems/group-anagrams/description/)"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "字符串分组求和",
+  "url": "https://www.codeseeking.com/problem/OD_1204",
+  "term": "09-20",
+  "score": "100分",
+  "similar": "[整理学生编号](https://www.codeseeking.com/problem/OD_1218)",
+  "hot": "—"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "查找幸运数",
+  "url": "https://www.codeseeking.com/problem/OD_1189",
+  "term": "09-02",
+  "score": "100分",
+  "similar": "[查找能被整除的最大整数](https://www.codeseeking.com/problem/OD_1093)",
+  "hot": "—"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "小牛牛超市选品",
+  "url": "https://www.codeseeking.com/problem/OD_1181",
+  "term": "08-23",
+  "score": "100分",
+  "similar": "[基站低能耗时段统计](https://www.codeseeking.com/problem/OD_1177)",
+  "hot": "[最小覆盖子串](https://leetcode.cn/problems/minimum-window-substring/description/)"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "最长不连续子串",
+  "url": "https://www.codeseeking.com/problem/OD_1165",
+  "term": "08-05",
+  "score": "100分",
+  "similar": "[美观的灯笼](https://www.codeseeking.com/problem/OD_1090) / [Skill执行链完整性检测](https://www.codeseeking.com/problem/OD_1106)",
+  "hot": "—"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "语义化版本号对比",
+  "url": "https://www.codeseeking.com/problem/OD_1163",
+  "term": "08-02",
+  "score": "100分",
+  "similar": "[日期格式统一与排序](https://www.codeseeking.com/problem/OD_1148)",
+  "hot": "—"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "不同Tag类型统计",
+  "url": "https://www.codeseeking.com/problem/OD_1153",
+  "term": "07-22",
+  "score": "100分",
+  "similar": "[循环内存存取计算](https://www.codeseeking.com/problem/OD_1091)",
+  "hot": "—"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "日期格式统一与排序",
+  "url": "https://www.codeseeking.com/problem/OD_1148",
+  "term": "07-15",
+  "score": "100分",
+  "similar": "[语义化版本号对比](https://www.codeseeking.com/problem/OD_1163) / [准备生日礼物](https://www.codeseeking.com/problem/OD_1087)",
+  "hot": "—"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "字符串压缩编码",
+  "url": "https://www.codeseeking.com/problem/OD_1144",
+  "term": "07-12",
+  "score": "100分",
+  "similar": "[API日志去重合并统计](https://www.codeseeking.com/problem/OD_1067)",
+  "hot": "[字符串解码](https://leetcode.cn/problems/decode-string/description/)"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "字符串处理",
+  "url": "https://www.codeseeking.com/problem/OD_1123",
+  "term": "06-17",
+  "score": "100分",
+  "similar": "[酒店服务记录分析](https://www.codeseeking.com/problem/OD_1150)",
+  "hot": "[划分字母区间](https://leetcode.cn/problems/partition-labels/description/)"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "字符串格式调整",
+  "url": "https://www.codeseeking.com/problem/OD_1120",
+  "term": "06-14",
+  "score": "100分",
+  "similar": "[设备重排SN](https://www.codeseeking.com/problem/OD_1117)",
+  "hot": "—"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "设备重排SN",
+  "url": "https://www.codeseeking.com/problem/OD_1117",
+  "term": "06-10",
+  "score": "100分",
+  "similar": "[整理学生编号](https://www.codeseeking.com/problem/OD_1218) / [字符串格式调整](https://www.codeseeking.com/problem/OD_1120)",
+  "hot": "—"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "查找温度记录统计信息",
+  "url": "https://www.codeseeking.com/problem/OD_1118",
+  "term": "06-10",
+  "score": "100分",
+  "similar": "[数据中心最佳维护窗口](https://www.codeseeking.com/problem/OD_1124) / [小花获胜的奶茶](https://www.codeseeking.com/problem/OD_1186)",
+  "hot": "—"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "内网IP有效性校验",
+  "url": "https://www.codeseeking.com/problem/OD_1115",
+  "term": "06-07",
+  "score": "100分",
+  "similar": "[IP地址分类识别](https://www.codeseeking.com/problem/OD_1096) / [IPv4 等长子网划分与自动分配系统](https://www.codeseeking.com/problem/OD_1167)",
+  "hot": "—"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "Skill执行链完整性检测",
+  "url": "https://www.codeseeking.com/problem/OD_1106",
+  "term": "05-27",
+  "score": "100分",
+  "similar": "[美观的灯笼](https://www.codeseeking.com/problem/OD_1090) / [最长不连续子串](https://www.codeseeking.com/problem/OD_1165)",
+  "hot": "—"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "简单表达式运算",
+  "url": "https://www.codeseeking.com/problem/OD_1102",
+  "term": "05-24",
+  "score": "100分",
+  "similar": "[信道资源分配与掩码运算](https://www.codeseeking.com/problem/OD_1175) / [日志规则逆波兰转换](https://www.codeseeking.com/problem/OD_1215)",
+  "hot": "—"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "IP地址分类识别",
+  "url": "https://www.codeseeking.com/problem/OD_1096",
+  "term": "05-17",
+  "score": "100分",
+  "similar": "[内网IP有效性校验](https://www.codeseeking.com/problem/OD_1115) / [IPv4 等长子网划分与自动分配系统](https://www.codeseeking.com/problem/OD_1167)",
+  "hot": "—"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "查找能被整除的最大整数",
+  "url": "https://www.codeseeking.com/problem/OD_1093",
+  "term": "05-13",
+  "score": "100分",
+  "similar": "[查找幸运数](https://www.codeseeking.com/problem/OD_1189)",
+  "hot": "—"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "美观的灯笼",
+  "url": "https://www.codeseeking.com/problem/OD_1090",
+  "term": "05-10",
+  "score": "100分",
+  "similar": "[最长不连续子串](https://www.codeseeking.com/problem/OD_1165) / [Skill执行链完整性检测](https://www.codeseeking.com/problem/OD_1106)",
+  "hot": "—"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "匹配命令行前缀的关键字",
+  "url": "https://www.codeseeking.com/problem/OD_1081",
+  "term": "05-06",
+  "score": "100分",
+  "similar": "[简单 URL 路径提取器](https://www.codeseeking.com/problem/OD_1205)",
+  "hot": "[实现 Trie (前缀树)](https://leetcode.cn/problems/implement-trie-prefix-tree/description/)"
+ },
+ {
+  "cat": "数组和字符串（21 题）",
+  "name": "失灵的键盘",
+  "url": "https://www.codeseeking.com/problem/OD_1066",
+  "term": "04-15",
+  "score": "100分",
+  "similar": "[日志文件异常检测](https://www.codeseeking.com/problem/OD_1078) / [仓库盘点](https://www.codeseeking.com/problem/OD_1135)",
+  "hot": "[前 K 个高频元素](https://leetcode.cn/problems/top-k-frequent-elements/description/)"
+ },
+ {
+  "cat": "哈希表（14 题）",
+  "name": "均衡调度",
+  "url": "https://www.codeseeking.com/problem/OD_1210",
+  "term": "09-27",
+  "score": "100分",
+  "similar": "[双系统资源类型调配](https://www.codeseeking.com/problem/OD_1119) / [终端设备档位差异统计](https://www.codeseeking.com/problem/OD_1129)",
+  "hot": "[两数之和](https://leetcode.cn/problems/two-sum/description/)"
+ },
+ {
+  "cat": "哈希表（14 题）",
+  "name": "简单 URL 路径提取器",
+  "url": "https://www.codeseeking.com/problem/OD_1205",
+  "term": "09-20",
+  "score": "100分",
+  "similar": "[空间占用计算](https://www.codeseeking.com/problem/OD_1084) / [匹配命令行前缀的关键字](https://www.codeseeking.com/problem/OD_1081)",
+  "hot": "[实现 Trie (前缀树)](https://leetcode.cn/problems/implement-trie-prefix-tree/description/)"
+ },
+ {
+  "cat": "哈希表（14 题）",
+  "name": "酒店服务记录分析",
+  "url": "https://www.codeseeking.com/problem/OD_1150",
+  "term": "07-19",
+  "score": "100分",
+  "similar": "[文档特征提取](https://www.codeseeking.com/problem/OD_1072) / [字符串处理](https://www.codeseeking.com/problem/OD_1123)",
+  "hot": "—"
+ },
+ {
+  "cat": "哈希表（14 题）",
+  "name": "谁没交卷",
+  "url": "https://www.codeseeking.com/problem/OD_1147",
+  "term": "07-15",
+  "score": "100分",
+  "similar": "—",
+  "hot": "[缺失的第一个正数](https://leetcode.cn/problems/first-missing-positive/description/)"
+ },
+ {
+  "cat": "哈希表（14 题）",
+  "name": "仓库盘点",
+  "url": "https://www.codeseeking.com/problem/OD_1135",
+  "term": "07-01",
+  "score": "100分",
+  "similar": "[日志文件异常检测](https://www.codeseeking.com/problem/OD_1078) / [失灵的键盘](https://www.codeseeking.com/problem/OD_1066) / [快递驿站计费系统](https://www.codeseeking.com/problem/OD_1187)",
+  "hot": "[前 K 个高频元素](https://leetcode.cn/problems/top-k-frequent-elements/description/)"
+ },
+ {
+  "cat": "哈希表（14 题）",
+  "name": "终端设备档位差异统计",
+  "url": "https://www.codeseeking.com/problem/OD_1129",
+  "term": "06-24",
+  "score": "100分",
+  "similar": "[均衡调度](https://www.codeseeking.com/problem/OD_1210)",
+  "hot": "[两数之和](https://leetcode.cn/problems/two-sum/description/)"
+ },
+ {
+  "cat": "哈希表（14 题）",
+  "name": "日志关键词统计",
+  "url": "https://www.codeseeking.com/problem/OD_1126",
+  "term": "06-22",
+  "score": "100分",
+  "similar": "[日志文件异常检测](https://www.codeseeking.com/problem/OD_1078)",
+  "hot": "—"
+ },
+ {
+  "cat": "哈希表（14 题）",
+  "name": "双系统资源类型调配",
+  "url": "https://www.codeseeking.com/problem/OD_1119",
+  "term": "06-10",
+  "score": "200分",
+  "similar": "[均衡调度](https://www.codeseeking.com/problem/OD_1210)",
+  "hot": "—"
+ },
+ {
+  "cat": "哈希表（14 题）",
+  "name": "小学生班长选举",
+  "url": "https://www.codeseeking.com/problem/OD_1105",
+  "term": "05-27",
+  "score": "100分",
+  "similar": "[小学生班长选举增强版](https://www.codeseeking.com/problem/OD_1074)",
+  "hot": "[多数元素](https://leetcode.cn/problems/majority-element/description/)"
+ },
+ {
+  "cat": "哈希表（14 题）",
+  "name": "日志文件异常检测",
+  "url": "https://www.codeseeking.com/problem/OD_1078",
+  "term": "04-29",
+  "score": "100分",
+  "similar": "[仓库盘点](https://www.codeseeking.com/problem/OD_1135) / [失灵的键盘](https://www.codeseeking.com/problem/OD_1066) / [快递驿站计费系统](https://www.codeseeking.com/problem/OD_1187)",
+  "hot": "[前 K 个高频元素](https://leetcode.cn/problems/top-k-frequent-elements/description/)"
+ },
+ {
+  "cat": "哈希表（14 题）",
+  "name": "文档特征提取",
+  "url": "https://www.codeseeking.com/problem/OD_1072",
+  "term": "04-22",
+  "score": "100分",
+  "similar": "[酒店服务记录分析](https://www.codeseeking.com/problem/OD_1150)",
+  "hot": "[字母异位词分组](https://leetcode.cn/problems/group-anagrams/description/)"
+ },
+ {
+  "cat": "哈希表（14 题）",
+  "name": "小学生班长选举增强版",
+  "url": "https://www.codeseeking.com/problem/OD_1074",
+  "term": "04-22",
+  "score": "200分",
+  "similar": "[小学生班长选举](https://www.codeseeking.com/problem/OD_1105)",
+  "hot": "[多数元素](https://leetcode.cn/problems/majority-element/description/)"
+ },
+ {
+  "cat": "哈希表（14 题）",
+  "name": "准备生日礼物",
+  "url": "https://www.codeseeking.com/problem/OD_1087",
+  "term": "04-08",
+  "score": "100分",
+  "similar": "[日期格式统一与排序](https://www.codeseeking.com/problem/OD_1148)",
+  "hot": "[两数之和](https://leetcode.cn/problems/two-sum/description/)"
+ },
+ {
+  "cat": "哈希表（14 题）",
+  "name": "空间占用计算",
+  "url": "https://www.codeseeking.com/problem/OD_1084",
+  "term": "04-01",
+  "score": "100分",
+  "similar": "[简单 URL 路径提取器](https://www.codeseeking.com/problem/OD_1205) / [部门绩效汇总](https://www.codeseeking.com/problem/OD_1185) / [告警抑制编排](https://www.codeseeking.com/problem/OD_1242)",
+  "hot": "[实现 Trie (前缀树)](https://leetcode.cn/problems/implement-trie-prefix-tree/description/)"
+ },
+ {
+  "cat": "排序算法（11 题）",
+  "name": "近邻向量检索",
+  "url": "https://www.codeseeking.com/problem/OD_1243",
+  "term": "11-15",
+  "score": "100分",
+  "similar": "[分辨率排序](https://www.codeseeking.com/problem/OD_1070) / [库存补货优先级排序](https://www.codeseeking.com/problem/OD_1240)",
+  "hot": "[前 K 个高频元素](https://leetcode.cn/problems/top-k-frequent-elements/description/)"
+ },
+ {
+  "cat": "排序算法（11 题）",
+  "name": "管线同类区段归并",
+  "url": "https://www.codeseeking.com/problem/OD_1237",
+  "term": "11-11",
+  "score": "100分",
+  "similar": "[螳螂领地争霸](https://www.codeseeking.com/problem/OD_1190) / [智能广播合并台号](https://www.codeseeking.com/problem/OD_1166)",
+  "hot": "[合并区间](https://leetcode.cn/problems/merge-intervals/description/)"
+ },
+ {
+  "cat": "排序算法（11 题）",
+  "name": "工具慢调用均值",
+  "url": "https://www.codeseeking.com/problem/OD_1238",
+  "term": "11-11",
+  "score": "100分",
+  "similar": "[仓库盘点](https://www.codeseeking.com/problem/OD_1135) / [日志文件异常检测](https://www.codeseeking.com/problem/OD_1078)",
+  "hot": "—"
+ },
+ {
+  "cat": "排序算法（11 题）",
+  "name": "分组字符串排序",
+  "url": "https://www.codeseeking.com/problem/OD_1224",
+  "term": "10-14",
+  "score": "100分",
+  "similar": "[区分奇偶的数组排序](https://www.codeseeking.com/problem/OD_1156) / [货运装载顺序校验](https://www.codeseeking.com/problem/OD_1232)",
+  "hot": "—"
+ },
+ {
+  "cat": "排序算法（11 题）",
+  "name": "库存补货优先级排序",
+  "url": "https://www.codeseeking.com/problem/OD_1240",
+  "term": "10-11",
+  "score": "100分",
+  "similar": "[分辨率排序](https://www.codeseeking.com/problem/OD_1070) / [省超足球比赛获胜队伍计算](https://www.codeseeking.com/problem/OD_1138) / [近邻向量检索](https://www.codeseeking.com/problem/OD_1243)",
+  "hot": "—"
+ },
+ {
+  "cat": "排序算法（11 题）",
+  "name": "螳螂领地争霸",
+  "url": "https://www.codeseeking.com/problem/OD_1190",
+  "term": "09-02",
+  "score": "100分",
+  "similar": "[统计不重叠区间的个数](https://www.codeseeking.com/problem/OD_1133) / [智能广播合并台号](https://www.codeseeking.com/problem/OD_1166) / [管线同类区段归并](https://www.codeseeking.com/problem/OD_1237)",
+  "hot": "[合并区间](https://leetcode.cn/problems/merge-intervals/description/)"
+ },
+ {
+  "cat": "排序算法（11 题）",
+  "name": "智能广播合并台号",
+  "url": "https://www.codeseeking.com/problem/OD_1166",
+  "term": "08-05",
+  "score": "100分",
+  "similar": "[螳螂领地争霸](https://www.codeseeking.com/problem/OD_1190) / [管线同类区段归并](https://www.codeseeking.com/problem/OD_1237)",
+  "hot": "[最长连续序列](https://leetcode.cn/problems/longest-consecutive-sequence/description/)"
+ },
+ {
+  "cat": "排序算法（11 题）",
+  "name": "区分奇偶的数组排序",
+  "url": "https://www.codeseeking.com/problem/OD_1156",
+  "term": "07-26",
+  "score": "100分",
+  "similar": "[链表数字游戏](https://www.codeseeking.com/problem/OD_1108) / [分组字符串排序](https://www.codeseeking.com/problem/OD_1224)",
+  "hot": "—"
+ },
+ {
+  "cat": "排序算法（11 题）",
+  "name": "最小极差分组",
+  "url": "https://www.codeseeking.com/problem/OD_1132",
+  "term": "06-28",
+  "score": "100分",
+  "similar": "—",
+  "hot": "—"
+ },
+ {
+  "cat": "排序算法（11 题）",
+  "name": "统计不重叠区间的个数",
+  "url": "https://www.codeseeking.com/problem/OD_1133",
+  "term": "06-28",
+  "score": "100分",
+  "similar": "[螳螂领地争霸](https://www.codeseeking.com/problem/OD_1190) / [最大化游戏试玩资格分发](https://www.codeseeking.com/problem/OD_1076) / [LLM推理批次最大化](https://www.codeseeking.com/problem/OD_1171)",
+  "hot": "[合并区间](https://leetcode.cn/problems/merge-intervals/description/)"
+ },
+ {
+  "cat": "排序算法（11 题）",
+  "name": "分辨率排序",
+  "url": "https://www.codeseeking.com/problem/OD_1070",
+  "term": "04-19",
+  "score": "100分",
+  "similar": "[省超足球比赛获胜队伍计算](https://www.codeseeking.com/problem/OD_1138) / [库存补货优先级排序](https://www.codeseeking.com/problem/OD_1240) / [近邻向量检索](https://www.codeseeking.com/problem/OD_1243)",
+  "hot": "—"
+ },
+ {
+  "cat": "链表（2 题）",
+  "name": "手机桌面整理",
+  "url": "https://www.codeseeking.com/problem/OD_1198",
+  "term": "09-13",
+  "score": "100分",
+  "similar": "[操作历史管理器的撤销/重做能力](https://www.codeseeking.com/problem/OD_1079)",
+  "hot": "[LRU 缓存](https://leetcode.cn/problems/lru-cache/description/)"
+ },
+ {
+  "cat": "链表（2 题）",
+  "name": "操作历史管理器的撤销/重做能力",
+  "url": "https://www.codeseeking.com/problem/OD_1079",
+  "term": "04-29",
+  "score": "100分",
+  "similar": "[手机桌面整理](https://www.codeseeking.com/problem/OD_1198)",
+  "hot": "[LRU 缓存](https://leetcode.cn/problems/lru-cache/description/)"
+ },
+ {
+  "cat": "深度优先搜索（3 题）",
+  "name": "单词搜索计数",
+  "url": "https://www.codeseeking.com/problem/OD_1188",
+  "term": "08-30",
+  "score": "200分",
+  "similar": "[勇攀数字高峰](https://www.codeseeking.com/problem/OD_1086)",
+  "hot": "[单词搜索](https://leetcode.cn/problems/word-search/description/)"
+ },
+ {
+  "cat": "深度优先搜索（3 题）",
+  "name": "抗洪救灾",
+  "url": "https://www.codeseeking.com/problem/OD_1182",
+  "term": "08-23",
+  "score": "200分",
+  "similar": "[炸弹人的雷区数量](https://www.codeseeking.com/problem/OD_1158) / [路由器网络连通性检测](https://www.codeseeking.com/problem/OD_1200)",
+  "hot": "[岛屿数量](https://leetcode.cn/problems/number-of-islands/description/)"
+ },
+ {
+  "cat": "深度优先搜索（3 题）",
+  "name": "WiFi 设备网络规划",
+  "url": "https://www.codeseeking.com/problem/OD_1071",
+  "term": "04-19",
+  "score": "200分",
+  "similar": "[云服务安全策略最优选择](https://www.codeseeking.com/problem/OD_1131) / [智能家居模式调度优化](https://www.codeseeking.com/problem/OD_1176)",
+  "hot": "[N 皇后](https://leetcode.cn/problems/n-queens/description/)"
+ },
+ {
+  "cat": "广度优先搜索（5 题）",
+  "name": "小菊的寻宝之旅",
+  "url": "https://www.codeseeking.com/problem/OD_1208",
+  "term": "09-23",
+  "score": "100分",
+  "similar": "[直捣黄龙](https://www.codeseeking.com/problem/OD_1089) / [迷宫相遇](https://www.codeseeking.com/problem/OD_1143) / [毕业旅行](https://www.codeseeking.com/problem/OD_1149)",
+  "hot": "[腐烂的橘子](https://leetcode.cn/problems/rotting-oranges/description/)"
+ },
+ {
+  "cat": "广度优先搜索（5 题）",
+  "name": "软件依赖树",
+  "url": "https://www.codeseeking.com/problem/OD_1146",
+  "term": "07-12",
+  "score": "200分",
+  "similar": "[项目模块依赖构建顺序规划](https://www.codeseeking.com/problem/OD_1077) / [返回所有加载的AGENTS.md文件ID列表](https://www.codeseeking.com/problem/OD_1112)",
+  "hot": "[二叉树的层序遍历](https://leetcode.cn/problems/binary-tree-level-order-traversal/description/)"
+ },
+ {
+  "cat": "广度优先搜索（5 题）",
+  "name": "迷宫相遇",
+  "url": "https://www.codeseeking.com/problem/OD_1143",
+  "term": "07-08",
+  "score": "200分",
+  "similar": "[直捣黄龙](https://www.codeseeking.com/problem/OD_1089) / [小菊的寻宝之旅](https://www.codeseeking.com/problem/OD_1208)",
+  "hot": "[腐烂的橘子](https://leetcode.cn/problems/rotting-oranges/description/)"
+ },
+ {
+  "cat": "广度优先搜索（5 题）",
+  "name": "社交网络相同爱好好友查询",
+  "url": "https://www.codeseeking.com/problem/OD_1095",
+  "term": "05-13",
+  "score": "200分",
+  "similar": "[社交网络消息转发](https://www.codeseeking.com/problem/OD_1216) / [小菊的寻宝之旅](https://www.codeseeking.com/problem/OD_1208)",
+  "hot": "[腐烂的橘子](https://leetcode.cn/problems/rotting-oranges/description/)"
+ },
+ {
+  "cat": "广度优先搜索（5 题）",
+  "name": "直捣黄龙",
+  "url": "https://www.codeseeking.com/problem/OD_1089",
+  "term": "04-08",
+  "score": "200分",
+  "similar": "[小菊的寻宝之旅](https://www.codeseeking.com/problem/OD_1208) / [迷宫相遇](https://www.codeseeking.com/problem/OD_1143)",
+  "hot": "[腐烂的橘子](https://leetcode.cn/problems/rotting-oranges/description/)"
+ },
+ {
+  "cat": "二分查找（5 题）",
+  "name": "港口运输",
+  "url": "https://www.codeseeking.com/problem/OD_1231",
+  "term": "10-21",
+  "score": "100分",
+  "similar": "[末世分配资源包](https://www.codeseeking.com/problem/OD_1173) / [数据包分段传输的最小最大延迟](https://www.codeseeking.com/problem/OD_1128) / [园区基站节能部署规划](https://www.codeseeking.com/problem/OD_1203)",
+  "hot": "—"
+ },
+ {
+  "cat": "二分查找（5 题）",
+  "name": "坚果巧克力",
+  "url": "https://www.codeseeking.com/problem/OD_1212",
+  "term": "09-27",
+  "score": "200分",
+  "similar": "[园区基站节能部署规划](https://www.codeseeking.com/problem/OD_1203) / [相机对焦区域最优选择](https://www.codeseeking.com/problem/OD_1223)",
+  "hot": "—"
+ },
+ {
+  "cat": "二分查找（5 题）",
+  "name": "园区基站节能部署规划",
+  "url": "https://www.codeseeking.com/problem/OD_1203",
+  "term": "09-16",
+  "score": "200分",
+  "similar": "[末世分配资源包](https://www.codeseeking.com/problem/OD_1173) / [数据包分段传输的最小最大延迟](https://www.codeseeking.com/problem/OD_1128) / [坚果巧克力](https://www.codeseeking.com/problem/OD_1212)",
+  "hot": "—"
+ },
+ {
+  "cat": "二分查找（5 题）",
+  "name": "末世分配资源包",
+  "url": "https://www.codeseeking.com/problem/OD_1173",
+  "term": "08-12",
+  "score": "200分",
+  "similar": "[数据包分段传输的最小最大延迟](https://www.codeseeking.com/problem/OD_1128) / [园区基站节能部署规划](https://www.codeseeking.com/problem/OD_1203) / [港口运输](https://www.codeseeking.com/problem/OD_1231)",
+  "hot": "—"
+ },
+ {
+  "cat": "二分查找（5 题）",
+  "name": "数据包分段传输的最小最大延迟",
+  "url": "https://www.codeseeking.com/problem/OD_1128",
+  "term": "06-22",
+  "score": "200分",
+  "similar": "[末世分配资源包](https://www.codeseeking.com/problem/OD_1173) / [园区基站节能部署规划](https://www.codeseeking.com/problem/OD_1203) / [港口运输](https://www.codeseeking.com/problem/OD_1231)",
+  "hot": "—"
+ },
+ {
+  "cat": "普通树（11 题）",
+  "name": "山区救援路线规划",
+  "url": "https://www.codeseeking.com/problem/OD_1220",
+  "term": "11-01",
+  "score": "200分",
+  "similar": "[盘丝洞破阵寻珠](https://www.codeseeking.com/problem/OD_1134)",
+  "hot": "[路径总和 III](https://leetcode.cn/problems/path-sum-iii/description/)"
+ },
+ {
+  "cat": "普通树（11 题）",
+  "name": "深度奇偶前序筛选",
+  "url": "https://www.codeseeking.com/problem/OD_1230",
+  "term": "10-21",
+  "score": "100分",
+  "similar": "[盘丝洞破阵寻珠](https://www.codeseeking.com/problem/OD_1134) / [企业内部部门的最大层级](https://www.codeseeking.com/problem/OD_1109)",
+  "hot": "[二叉树的中序遍历](https://leetcode.cn/problems/binary-tree-inorder-traversal/description/)"
+ },
+ {
+  "cat": "普通树（11 题）",
+  "name": "告警抑制编排",
+  "url": "https://www.codeseeking.com/problem/OD_1242",
+  "term": "10-11",
+  "score": "200分",
+  "similar": "[返回所有加载的AGENTS.md文件ID列表](https://www.codeseeking.com/problem/OD_1112) / [空间占用计算](https://www.codeseeking.com/problem/OD_1084)",
+  "hot": "—"
+ },
+ {
+  "cat": "普通树（11 题）",
+  "name": "部门绩效汇总",
+  "url": "https://www.codeseeking.com/problem/OD_1185",
+  "term": "08-26",
+  "score": "200分",
+  "similar": "[空间占用计算](https://www.codeseeking.com/problem/OD_1084) / [点亮战争迷雾](https://www.codeseeking.com/problem/OD_1179)",
+  "hot": "[二叉树的直径](https://leetcode.cn/problems/diameter-of-binary-tree/description/)"
+ },
+ {
+  "cat": "普通树（11 题）",
+  "name": "获取二叉树第k层的数值",
+  "url": "https://www.codeseeking.com/problem/OD_1172",
+  "term": "08-12",
+  "score": "100分",
+  "similar": "[企业内部部门的最大层级](https://www.codeseeking.com/problem/OD_1109) / [返回所有加载的AGENTS.md文件ID列表](https://www.codeseeking.com/problem/OD_1112)",
+  "hot": "[二叉树的层序遍历](https://leetcode.cn/problems/binary-tree-level-order-traversal/description/)"
+ },
+ {
+  "cat": "普通树（11 题）",
+  "name": "二叉树两节点间的最小跳数",
+  "url": "https://www.codeseeking.com/problem/OD_1140",
+  "term": "07-05",
+  "score": "200分",
+  "similar": "[企业内部部门的最大层级](https://www.codeseeking.com/problem/OD_1109)",
+  "hot": "[二叉树的最近公共祖先](https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/description/)"
+ },
+ {
+  "cat": "普通树（11 题）",
+  "name": "盘丝洞破阵寻珠",
+  "url": "https://www.codeseeking.com/problem/OD_1134",
+  "term": "06-28",
+  "score": "200分",
+  "similar": "[山区救援路线规划](https://www.codeseeking.com/problem/OD_1220) / [深度奇偶前序筛选](https://www.codeseeking.com/problem/OD_1230)",
+  "hot": "[路径总和 III](https://leetcode.cn/problems/path-sum-iii/description/)"
+ },
+ {
+  "cat": "普通树（11 题）",
+  "name": "返回所有加载的AGENTS.md文件ID列表",
+  "url": "https://www.codeseeking.com/problem/OD_1112",
+  "term": "06-03",
+  "score": "100分",
+  "similar": "[获取二叉树第k层的数值](https://www.codeseeking.com/problem/OD_1172) / [软件依赖树](https://www.codeseeking.com/problem/OD_1146) / [告警抑制编排](https://www.codeseeking.com/problem/OD_1242)",
+  "hot": "[二叉树的层序遍历](https://leetcode.cn/problems/binary-tree-level-order-traversal/description/)"
+ },
+ {
+  "cat": "普通树（11 题）",
+  "name": "企业内部部门的最大层级",
+  "url": "https://www.codeseeking.com/problem/OD_1109",
+  "term": "05-31",
+  "score": "100分",
+  "similar": "[获取二叉树第k层的数值](https://www.codeseeking.com/problem/OD_1172) / [二叉树两节点间的最小跳数](https://www.codeseeking.com/problem/OD_1140)",
+  "hot": "[二叉树的最大深度](https://leetcode.cn/problems/maximum-depth-of-binary-tree/description/)"
+ },
+ {
+  "cat": "普通树（11 题）",
+  "name": "输出二叉树后序遍历结果",
+  "url": "https://www.codeseeking.com/problem/OD_1098",
+  "term": "05-17",
+  "score": "200分",
+  "similar": "—",
+  "hot": "[从前序与中序遍历序列构造二叉树](https://leetcode.cn/problems/construct-binary-tree-from-preorder-and-inorder-traversal/description/)"
+ },
+ {
+  "cat": "普通树（11 题）",
+  "name": "寻找重复子数据",
+  "url": "https://www.codeseeking.com/problem/OD_1083",
+  "term": "05-06",
+  "score": "200分",
+  "similar": "[部门绩效汇总](https://www.codeseeking.com/problem/OD_1185)",
+  "hot": "[对称二叉树](https://leetcode.cn/problems/symmetric-tree/description/)"
+ },
+ {
+  "cat": "图（12 题）",
+  "name": "流水线最短总时间",
+  "url": "https://www.codeseeking.com/problem/OD_1245",
+  "term": "11-15",
+  "score": "200分",
+  "similar": "[小花的AI Workflow设计](https://www.codeseeking.com/problem/OD_1228) / [项目模块依赖构建顺序规划](https://www.codeseeking.com/problem/OD_1077)",
+  "hot": "[课程表](https://leetcode.cn/problems/course-schedule/description/)"
+ },
+ {
+  "cat": "图（12 题）",
+  "name": "小花的AI Workflow设计",
+  "url": "https://www.codeseeking.com/problem/OD_1228",
+  "term": "10-18",
+  "score": "100分",
+  "similar": "[勇攀数字高峰](https://www.codeseeking.com/problem/OD_1086) / [项目模块依赖构建顺序规划](https://www.codeseeking.com/problem/OD_1077) / [流水线最短总时间](https://www.codeseeking.com/problem/OD_1245)",
+  "hot": "[课程表](https://leetcode.cn/problems/course-schedule/description/)"
+ },
+ {
+  "cat": "图（12 题）",
+  "name": "路由器网络连通性检测",
+  "url": "https://www.codeseeking.com/problem/OD_1200",
+  "term": "09-13",
+  "score": "200分",
+  "similar": "[炸弹人的雷区数量](https://www.codeseeking.com/problem/OD_1158) / [分析电网负载均衡](https://www.codeseeking.com/problem/OD_1122) / [计算碳排放减少量](https://www.codeseeking.com/problem/OD_1142)",
+  "hot": "[岛屿数量](https://leetcode.cn/problems/number-of-islands/description/)"
+ },
+ {
+  "cat": "图（12 题）",
+  "name": "图的遍历",
+  "url": "https://www.codeseeking.com/problem/OD_1196",
+  "term": "09-09",
+  "score": "100分",
+  "similar": "[寻找孤立水站](https://www.codeseeking.com/problem/OD_1092)",
+  "hot": "—"
+ },
+ {
+  "cat": "图（12 题）",
+  "name": "炸弹人的雷区数量",
+  "url": "https://www.codeseeking.com/problem/OD_1158",
+  "term": "07-26",
+  "score": "200分",
+  "similar": "[路由器网络连通性检测](https://www.codeseeking.com/problem/OD_1200) / [分析电网负载均衡](https://www.codeseeking.com/problem/OD_1122) / [计算碳排放减少量](https://www.codeseeking.com/problem/OD_1142)",
+  "hot": "[岛屿数量](https://leetcode.cn/problems/number-of-islands/description/)"
+ },
+ {
+  "cat": "图（12 题）",
+  "name": "毕业旅行",
+  "url": "https://www.codeseeking.com/problem/OD_1149",
+  "term": "07-15",
+  "score": "200分",
+  "similar": "[小菊的寻宝之旅](https://www.codeseeking.com/problem/OD_1208)",
+  "hot": "—"
+ },
+ {
+  "cat": "图（12 题）",
+  "name": "计算碳排放减少量",
+  "url": "https://www.codeseeking.com/problem/OD_1142",
+  "term": "07-08",
+  "score": "100分",
+  "similar": "[分析电网负载均衡](https://www.codeseeking.com/problem/OD_1122) / [炸弹人的雷区数量](https://www.codeseeking.com/problem/OD_1158) / [路由器网络连通性检测](https://www.codeseeking.com/problem/OD_1200)",
+  "hot": "[岛屿数量](https://leetcode.cn/problems/number-of-islands/description/)"
+ },
+ {
+  "cat": "图（12 题）",
+  "name": "SQL记录拆分",
+  "url": "https://www.codeseeking.com/problem/OD_1139",
+  "term": "07-05",
+  "score": "100分",
+  "similar": "[路由器网络连通性检测](https://www.codeseeking.com/problem/OD_1200) / [炸弹人的雷区数量](https://www.codeseeking.com/problem/OD_1158)",
+  "hot": "[划分字母区间](https://leetcode.cn/problems/partition-labels/description/)"
+ },
+ {
+  "cat": "图（12 题）",
+  "name": "分析电网负载均衡",
+  "url": "https://www.codeseeking.com/problem/OD_1122",
+  "term": "06-14",
+  "score": "200分",
+  "similar": "[计算碳排放减少量](https://www.codeseeking.com/problem/OD_1142) / [炸弹人的雷区数量](https://www.codeseeking.com/problem/OD_1158) / [路由器网络连通性检测](https://www.codeseeking.com/problem/OD_1200)",
+  "hot": "[岛屿数量](https://leetcode.cn/problems/number-of-islands/description/)"
+ },
+ {
+  "cat": "图（12 题）",
+  "name": "资源二分类隔离判定",
+  "url": "https://www.codeseeking.com/problem/OD_1113",
+  "term": "06-03",
+  "score": "200分",
+  "similar": "—",
+  "hot": "—"
+ },
+ {
+  "cat": "图（12 题）",
+  "name": "寻找孤立水站",
+  "url": "https://www.codeseeking.com/problem/OD_1092",
+  "term": "05-10",
+  "score": "200分",
+  "similar": "[社交网络消息转发](https://www.codeseeking.com/problem/OD_1216) / [图的遍历](https://www.codeseeking.com/problem/OD_1196)",
+  "hot": "[腐烂的橘子](https://leetcode.cn/problems/rotting-oranges/description/)"
+ },
+ {
+  "cat": "图（12 题）",
+  "name": "项目模块依赖构建顺序规划",
+  "url": "https://www.codeseeking.com/problem/OD_1077",
+  "term": "04-26",
+  "score": "200分",
+  "similar": "[软件依赖树](https://www.codeseeking.com/problem/OD_1146) / [魔法咒语组合](https://www.codeseeking.com/problem/OD_1141) / [流水线最短总时间](https://www.codeseeking.com/problem/OD_1245)",
+  "hot": "[课程表](https://leetcode.cn/problems/course-schedule/description/) / [全排列](https://leetcode.cn/problems/permutations/description/)"
+ },
+ {
+  "cat": "前缀和（6 题）",
+  "name": "寻找服务器组的最小差值下标",
+  "url": "https://www.codeseeking.com/problem/OD_1234",
+  "term": "11-08",
+  "score": "100分",
+  "similar": "[查找最佳充电策略](https://www.codeseeking.com/problem/OD_1168)",
+  "hot": "[除自身以外数组的乘积](https://leetcode.cn/problems/product-of-array-except-self/description/)"
+ },
+ {
+  "cat": "前缀和（6 题）",
+  "name": "相机对焦区域最优选择",
+  "url": "https://www.codeseeking.com/problem/OD_1223",
+  "term": "11-04",
+  "score": "200分",
+  "similar": "[坚果巧克力](https://www.codeseeking.com/problem/OD_1212)",
+  "hot": "—"
+ },
+ {
+  "cat": "前缀和（6 题）",
+  "name": "获取利润第K大的值",
+  "url": "https://www.codeseeking.com/problem/OD_1219",
+  "term": "11-01",
+  "score": "100分",
+  "similar": "[统计盈利目标区间](https://www.codeseeking.com/problem/OD_1111) / [仓库查询](https://www.codeseeking.com/problem/OD_1183) / [货运装载顺序校验](https://www.codeseeking.com/problem/OD_1232)",
+  "hot": "[数组中的第K个最大元素](https://leetcode.cn/problems/kth-largest-element-in-an-array/description/)"
+ },
+ {
+  "cat": "前缀和（6 题）",
+  "name": "数据中心最佳维护时间窗",
+  "url": "https://www.codeseeking.com/problem/OD_1211",
+  "term": "09-27",
+  "score": "100分",
+  "similar": "[数据中心最佳维护窗口](https://www.codeseeking.com/problem/OD_1124) / [基于上报数据的实时最大值](https://www.codeseeking.com/problem/OD_1160) / [矿区最短开采段](https://www.codeseeking.com/problem/OD_1239)",
+  "hot": "[滑动窗口最大值](https://leetcode.cn/problems/sliding-window-maximum/description/)"
+ },
+ {
+  "cat": "前缀和（6 题）",
+  "name": "统计盈利目标区间",
+  "url": "https://www.codeseeking.com/problem/OD_1111",
+  "term": "06-03",
+  "score": "100分",
+  "similar": "[魔法阵的能量收集](https://www.codeseeking.com/problem/OD_1110) / [获取利润第K大的值](https://www.codeseeking.com/problem/OD_1219)",
+  "hot": "[和为 K 的子数组](https://leetcode.cn/problems/subarray-sum-equals-k/description/)"
+ },
+ {
+  "cat": "前缀和（6 题）",
+  "name": "魔法阵的能量收集",
+  "url": "https://www.codeseeking.com/problem/OD_1110",
+  "term": "05-31",
+  "score": "200分",
+  "similar": "[统计盈利目标区间](https://www.codeseeking.com/problem/OD_1111)",
+  "hot": "[和为 K 的子数组](https://leetcode.cn/problems/subarray-sum-equals-k/description/)"
+ },
+ {
+  "cat": "滑动窗口和双指针（13 题）",
+  "name": "矿区最短开采段",
+  "url": "https://www.codeseeking.com/problem/OD_1239",
+  "term": "11-11",
+  "score": "200分",
+  "similar": "[数据中心最佳维护时间窗](https://www.codeseeking.com/problem/OD_1211) / [基站低能耗时段统计](https://www.codeseeking.com/problem/OD_1177) / [快递传送带分拣](https://www.codeseeking.com/problem/OD_1241)",
+  "hot": "[滑动窗口最大值](https://leetcode.cn/problems/sliding-window-maximum/description/)"
+ },
+ {
+  "cat": "滑动窗口和双指针（13 题）",
+  "name": "HTTP 访问日志峰值请求数",
+  "url": "https://www.codeseeking.com/problem/OD_1235",
+  "term": "11-08",
+  "score": "100分",
+  "similar": "[基站低能耗时段统计](https://www.codeseeking.com/problem/OD_1177) / [统计能源使用时段](https://www.codeseeking.com/problem/OD_1154)",
+  "hot": "[无重复字符的最长子串](https://leetcode.cn/problems/longest-substring-without-repeating-characters/description/)"
+ },
+ {
+  "cat": "滑动窗口和双指针（13 题）",
+  "name": "汽车出行路线重复检测",
+  "url": "https://www.codeseeking.com/problem/OD_1221",
+  "term": "11-04",
+  "score": "100分",
+  "similar": "[小学英语老师批改作文](https://www.codeseeking.com/problem/OD_1099) / [统计能源使用时段](https://www.codeseeking.com/problem/OD_1154)",
+  "hot": "[无重复字符的最长子串](https://leetcode.cn/problems/longest-substring-without-repeating-characters/description/)"
+ },
+ {
+  "cat": "滑动窗口和双指针（13 题）",
+  "name": "快递传送带分拣",
+  "url": "https://www.codeseeking.com/problem/OD_1241",
+  "term": "10-11",
+  "score": "100分",
+  "similar": "[矿区最短开采段](https://www.codeseeking.com/problem/OD_1239) / [数据中心最佳维护时间窗](https://www.codeseeking.com/problem/OD_1211)",
+  "hot": "[滑动窗口最大值](https://leetcode.cn/problems/sliding-window-maximum/description/)"
+ },
+ {
+  "cat": "滑动窗口和双指针（13 题）",
+  "name": "小花获胜的奶茶",
+  "url": "https://www.codeseeking.com/problem/OD_1186",
+  "term": "08-30",
+  "score": "100分",
+  "similar": "[数据中心最佳维护窗口](https://www.codeseeking.com/problem/OD_1124) / [查找最佳充电策略](https://www.codeseeking.com/problem/OD_1168)",
+  "hot": "[找到字符串中所有字母异位词](https://leetcode.cn/problems/find-all-anagrams-in-a-string/description/)"
+ },
+ {
+  "cat": "滑动窗口和双指针（13 题）",
+  "name": "字符串回文判断",
+  "url": "https://www.codeseeking.com/problem/OD_1184",
+  "term": "08-26",
+  "score": "100分",
+  "similar": "—",
+  "hot": "[最长回文子串](https://leetcode.cn/problems/longest-palindromic-substring/description/)"
+ },
+ {
+  "cat": "滑动窗口和双指针（13 题）",
+  "name": "基站低能耗时段统计",
+  "url": "https://www.codeseeking.com/problem/OD_1177",
+  "term": "08-19",
+  "score": "100分",
+  "similar": "[统计能源使用时段](https://www.codeseeking.com/problem/OD_1154) / [小牛牛超市选品](https://www.codeseeking.com/problem/OD_1181) / [HTTP 访问日志峰值请求数](https://www.codeseeking.com/problem/OD_1235)",
+  "hot": "[无重复字符的最长子串](https://leetcode.cn/problems/longest-substring-without-repeating-characters/description/)"
+ },
+ {
+  "cat": "滑动窗口和双指针（13 题）",
+  "name": "查找最佳充电策略",
+  "url": "https://www.codeseeking.com/problem/OD_1168",
+  "term": "08-09",
+  "score": "100分",
+  "similar": "[数据中心最佳维护窗口](https://www.codeseeking.com/problem/OD_1124) / [小花获胜的奶茶](https://www.codeseeking.com/problem/OD_1186) / [寻找服务器组的最小差值下标](https://www.codeseeking.com/problem/OD_1234)",
+  "hot": "[找到字符串中所有字母异位词](https://leetcode.cn/problems/find-all-anagrams-in-a-string/description/)"
+ },
+ {
+  "cat": "滑动窗口和双指针（13 题）",
+  "name": "统计能源使用时段",
+  "url": "https://www.codeseeking.com/problem/OD_1154",
+  "term": "07-22",
+  "score": "100分",
+  "similar": "[小学英语老师批改作文](https://www.codeseeking.com/problem/OD_1099) / [基站低能耗时段统计](https://www.codeseeking.com/problem/OD_1177) / [HTTP 访问日志峰值请求数](https://www.codeseeking.com/problem/OD_1235)",
+  "hot": "[无重复字符的最长子串](https://leetcode.cn/problems/longest-substring-without-repeating-characters/description/)"
+ },
+ {
+  "cat": "滑动窗口和双指针（13 题）",
+  "name": "奇偶三数之和",
+  "url": "https://www.codeseeking.com/problem/OD_1136",
+  "term": "07-01",
+  "score": "100分",
+  "similar": "—",
+  "hot": "[三数之和](https://leetcode.cn/problems/3sum/description/)"
+ },
+ {
+  "cat": "滑动窗口和双指针（13 题）",
+  "name": "收集灵草",
+  "url": "https://www.codeseeking.com/problem/OD_1137",
+  "term": "07-01",
+  "score": "200分",
+  "similar": "[战士技能规划设计](https://www.codeseeking.com/problem/OD_1164)",
+  "hot": "[最大子数组和](https://leetcode.cn/problems/maximum-subarray/description/)"
+ },
+ {
+  "cat": "滑动窗口和双指针（13 题）",
+  "name": "数据中心最佳维护窗口",
+  "url": "https://www.codeseeking.com/problem/OD_1124",
+  "term": "06-17",
+  "score": "100分",
+  "similar": "[查找最佳充电策略](https://www.codeseeking.com/problem/OD_1168) / [小花获胜的奶茶](https://www.codeseeking.com/problem/OD_1186) / [数据中心最佳维护时间窗](https://www.codeseeking.com/problem/OD_1211)",
+  "hot": "[找到字符串中所有字母异位词](https://leetcode.cn/problems/find-all-anagrams-in-a-string/description/)"
+ },
+ {
+  "cat": "滑动窗口和双指针（13 题）",
+  "name": "小学英语老师批改作文",
+  "url": "https://www.codeseeking.com/problem/OD_1099",
+  "term": "05-20",
+  "score": "100分",
+  "similar": "[统计能源使用时段](https://www.codeseeking.com/problem/OD_1154) / [汽车出行路线重复检测](https://www.codeseeking.com/problem/OD_1221)",
+  "hot": "[无重复字符的最长子串](https://leetcode.cn/problems/longest-substring-without-repeating-characters/description/)"
+ },
+ {
+  "cat": "队列与栈（8 题）",
+  "name": "河流水系流量评估",
+  "url": "https://www.codeseeking.com/problem/OD_1222",
+  "term": "11-04",
+  "score": "100分",
+  "similar": "[日志规则逆波兰转换](https://www.codeseeking.com/problem/OD_1215)",
+  "hot": "[字符串解码](https://leetcode.cn/problems/decode-string/description/)"
+ },
+ {
+  "cat": "队列与栈（8 题）",
+  "name": "日志规则逆波兰转换",
+  "url": "https://www.codeseeking.com/problem/OD_1215",
+  "term": "10-28",
+  "score": "100分",
+  "similar": "[简单表达式运算](https://www.codeseeking.com/problem/OD_1102) / [河流水系流量评估](https://www.codeseeking.com/problem/OD_1222)",
+  "hot": "[字符串解码](https://leetcode.cn/problems/decode-string/description/)"
+ },
+ {
+  "cat": "队列与栈（8 题）",
+  "name": "AI推理任务并行额度最大值",
+  "url": "https://www.codeseeking.com/problem/OD_1217",
+  "term": "10-28",
+  "score": "200分",
+  "similar": "[物流仓库货物调配优化](https://www.codeseeking.com/problem/OD_1082)",
+  "hot": "[柱状图中最大的矩形](https://leetcode.cn/problems/largest-rectangle-in-histogram/description/)"
+ },
+ {
+  "cat": "队列与栈（8 题）",
+  "name": "仓储货物有序出库",
+  "url": "https://www.codeseeking.com/problem/OD_1192",
+  "term": "09-06",
+  "score": "100分",
+  "similar": "[消消乐-能量对撞](https://www.codeseeking.com/problem/OD_1159)",
+  "hot": "—"
+ },
+ {
+  "cat": "队列与栈（8 题）",
+  "name": "消消乐-能量对撞",
+  "url": "https://www.codeseeking.com/problem/OD_1159",
+  "term": "07-29",
+  "score": "100分",
+  "similar": "[仓储货物有序出库](https://www.codeseeking.com/problem/OD_1192)",
+  "hot": "[有效的括号](https://leetcode.cn/problems/valid-parentheses/description/)"
+ },
+ {
+  "cat": "队列与栈（8 题）",
+  "name": "查找满足条件的数据包",
+  "url": "https://www.codeseeking.com/problem/OD_1145",
+  "term": "07-12",
+  "score": "100分",
+  "similar": "[数据包优先级窗口查找](https://www.codeseeking.com/problem/OD_1094) / [端口流量统计](https://www.codeseeking.com/problem/OD_1075)",
+  "hot": "[每日温度](https://leetcode.cn/problems/daily-temperatures/description/)"
+ },
+ {
+  "cat": "队列与栈（8 题）",
+  "name": "数据包优先级窗口查找",
+  "url": "https://www.codeseeking.com/problem/OD_1094",
+  "term": "05-13",
+  "score": "100分",
+  "similar": "[端口流量统计](https://www.codeseeking.com/problem/OD_1075) / [查找满足条件的数据包](https://www.codeseeking.com/problem/OD_1145)",
+  "hot": "[每日温度](https://leetcode.cn/problems/daily-temperatures/description/)"
+ },
+ {
+  "cat": "队列与栈（8 题）",
+  "name": "端口流量统计",
+  "url": "https://www.codeseeking.com/problem/OD_1075",
+  "term": "04-26",
+  "score": "100分",
+  "similar": "[数据包优先级窗口查找](https://www.codeseeking.com/problem/OD_1094) / [查找满足条件的数据包](https://www.codeseeking.com/problem/OD_1145)",
+  "hot": "[每日温度](https://leetcode.cn/problems/daily-temperatures/description/)"
+ },
+ {
+  "cat": "堆（2 题）",
+  "name": "仓库查询",
+  "url": "https://www.codeseeking.com/problem/OD_1183",
+  "term": "08-26",
+  "score": "100分",
+  "similar": "[优化充电桩调度算法](https://www.codeseeking.com/problem/OD_1104)",
+  "hot": "[数据流的中位数](https://leetcode.cn/problems/find-median-from-data-stream/description/)"
+ },
+ {
+  "cat": "堆（2 题）",
+  "name": "优化充电桩调度算法",
+  "url": "https://www.codeseeking.com/problem/OD_1104",
+  "term": "05-24",
+  "score": "200分",
+  "similar": "[路口等待时间](https://www.codeseeking.com/problem/OD_1161) / [仓库查询](https://www.codeseeking.com/problem/OD_1183)",
+  "hot": "[数组中的第K个最大元素](https://leetcode.cn/problems/kth-largest-element-in-an-array/description/)"
+ },
+ {
+  "cat": "递归和分治（8 题）",
+  "name": "货运装载顺序校验",
+  "url": "https://www.codeseeking.com/problem/OD_1232",
+  "term": "10-21",
+  "score": "200分",
+  "similar": "[获取利润第K大的值](https://www.codeseeking.com/problem/OD_1219) / [分组字符串排序](https://www.codeseeking.com/problem/OD_1224)",
+  "hot": "[排序链表](https://leetcode.cn/problems/sort-list/description/)"
+ },
+ {
+  "cat": "递归和分治（8 题）",
+  "name": "递增差排列",
+  "url": "https://www.codeseeking.com/problem/OD_1206",
+  "term": "09-20",
+  "score": "200分",
+  "similar": "[魔法咒语组合](https://www.codeseeking.com/problem/OD_1141)",
+  "hot": "[全排列](https://leetcode.cn/problems/permutations/description/)"
+ },
+ {
+  "cat": "递归和分治（8 题）",
+  "name": "统计特殊数字",
+  "url": "https://www.codeseeking.com/problem/OD_1201",
+  "term": "09-16",
+  "score": "100分",
+  "similar": "—",
+  "hot": "[组合总和](https://leetcode.cn/problems/combination-sum/description/)"
+ },
+ {
+  "cat": "递归和分治（8 题）",
+  "name": "受限任务分配",
+  "url": "https://www.codeseeking.com/problem/OD_1197",
+  "term": "09-09",
+  "score": "200分",
+  "similar": "—",
+  "hot": "—"
+ },
+ {
+  "cat": "递归和分治（8 题）",
+  "name": "智能家居模式调度优化",
+  "url": "https://www.codeseeking.com/problem/OD_1176",
+  "term": "08-16",
+  "score": "200分",
+  "similar": "[云服务安全策略最优选择](https://www.codeseeking.com/problem/OD_1131) / [WiFi 设备网络规划](https://www.codeseeking.com/problem/OD_1071)",
+  "hot": "[子集](https://leetcode.cn/problems/subsets/description/)"
+ },
+ {
+  "cat": "递归和分治（8 题）",
+  "name": "魔法咒语组合",
+  "url": "https://www.codeseeking.com/problem/OD_1141",
+  "term": "07-08",
+  "score": "100分",
+  "similar": "[递增差排列](https://www.codeseeking.com/problem/OD_1206) / [项目模块依赖构建顺序规划](https://www.codeseeking.com/problem/OD_1077)",
+  "hot": "[全排列](https://leetcode.cn/problems/permutations/description/)"
+ },
+ {
+  "cat": "递归和分治（8 题）",
+  "name": "云服务安全策略最优选择",
+  "url": "https://www.codeseeking.com/problem/OD_1131",
+  "term": "06-24",
+  "score": "200分",
+  "similar": "[WiFi 设备网络规划](https://www.codeseeking.com/problem/OD_1071) / [智能家居模式调度优化](https://www.codeseeking.com/problem/OD_1176)",
+  "hot": "[子集](https://leetcode.cn/problems/subsets/description/)"
+ },
+ {
+  "cat": "递归和分治（8 题）",
+  "name": "麻将基本胡牌型判断",
+  "url": "https://www.codeseeking.com/problem/OD_1097",
+  "term": "05-17",
+  "score": "100分",
+  "similar": "—",
+  "hot": "[组合总和](https://leetcode.cn/problems/combination-sum/description/)"
+ },
+ {
+  "cat": "贪心算法（4 题）",
+  "name": "视频监控系统",
+  "url": "https://www.codeseeking.com/problem/OD_1214",
+  "term": "10-25",
+  "score": "100分",
+  "similar": "—",
+  "hot": "—"
+ },
+ {
+  "cat": "贪心算法（4 题）",
+  "name": "LLM推理批次最大化",
+  "url": "https://www.codeseeking.com/problem/OD_1171",
+  "term": "08-12",
+  "score": "100分",
+  "similar": "[最大化游戏试玩资格分发](https://www.codeseeking.com/problem/OD_1076) / [统计不重叠区间的个数](https://www.codeseeking.com/problem/OD_1133)",
+  "hot": "[合并区间](https://leetcode.cn/problems/merge-intervals/description/)"
+ },
+ {
+  "cat": "贪心算法（4 题）",
+  "name": "物流仓库货物调配优化",
+  "url": "https://www.codeseeking.com/problem/OD_1082",
+  "term": "05-07",
+  "score": "100分",
+  "similar": "[AI推理任务并行额度最大值](https://www.codeseeking.com/problem/OD_1217)",
+  "hot": "[柱状图中最大的矩形](https://leetcode.cn/problems/largest-rectangle-in-histogram/description/)"
+ },
+ {
+  "cat": "贪心算法（4 题）",
+  "name": "最大化游戏试玩资格分发",
+  "url": "https://www.codeseeking.com/problem/OD_1076",
+  "term": "04-26",
+  "score": "100分",
+  "similar": "[LLM推理批次最大化](https://www.codeseeking.com/problem/OD_1171) / [统计不重叠区间的个数](https://www.codeseeking.com/problem/OD_1133)",
+  "hot": "[合并区间](https://leetcode.cn/problems/merge-intervals/description/)"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "社交网络消息转发",
+  "url": "https://www.codeseeking.com/problem/OD_1216",
+  "term": "10-28",
+  "score": "100分",
+  "similar": "[寻找孤立水站](https://www.codeseeking.com/problem/OD_1092) / [社交网络相同爱好好友查询](https://www.codeseeking.com/problem/OD_1095)",
+  "hot": "[腐烂的橘子](https://leetcode.cn/problems/rotting-oranges/description/)"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "社区赢手机比赛",
+  "url": "https://www.codeseeking.com/problem/OD_1229",
+  "term": "10-18",
+  "score": "200分",
+  "similar": "[最小代价完成论文评审](https://www.codeseeking.com/problem/OD_1155)",
+  "hot": "[子集](https://leetcode.cn/problems/subsets/description/)"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "世界杯徽章换购",
+  "url": "https://www.codeseeking.com/problem/OD_1207",
+  "term": "09-23",
+  "score": "100分",
+  "similar": "[物流运输队列调度优化](https://www.codeseeking.com/problem/OD_1227)",
+  "hot": "—"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "受限序列重排",
+  "url": "https://www.codeseeking.com/problem/OD_1199",
+  "term": "09-13",
+  "score": "100分",
+  "similar": "[获取大写字母瓷砖拼出独特图案数量](https://www.codeseeking.com/problem/OD_1080)",
+  "hot": "[全排列](https://leetcode.cn/problems/permutations/description/)"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "嵌入式传感器寄存器数据解析",
+  "url": "https://www.codeseeking.com/problem/OD_1194",
+  "term": "09-06",
+  "score": "200分",
+  "similar": "[8位LED控制器](https://www.codeseeking.com/problem/OD_1069)",
+  "hot": "—"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "大整数位序反转",
+  "url": "https://www.codeseeking.com/problem/OD_1178",
+  "term": "08-19",
+  "score": "100分",
+  "similar": "[数字系统转换器](https://www.codeseeking.com/problem/OD_1157)",
+  "hot": "[两数相加](https://leetcode.cn/problems/add-two-numbers/description/)"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "电池充电时间计算",
+  "url": "https://www.codeseeking.com/problem/OD_1174",
+  "term": "08-16",
+  "score": "100分",
+  "similar": "[计算电动车续航里程](https://www.codeseeking.com/problem/OD_1162)",
+  "hot": "—"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "信道资源分配与掩码运算",
+  "url": "https://www.codeseeking.com/problem/OD_1175",
+  "term": "08-16",
+  "score": "100分",
+  "similar": "[8位LED控制器](https://www.codeseeking.com/problem/OD_1069) / [简单表达式运算](https://www.codeseeking.com/problem/OD_1102)",
+  "hot": "—"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "IPv4 等长子网划分与自动分配系统",
+  "url": "https://www.codeseeking.com/problem/OD_1167",
+  "term": "08-05",
+  "score": "200分",
+  "similar": "[IP地址分类识别](https://www.codeseeking.com/problem/OD_1096) / [内网IP有效性校验](https://www.codeseeking.com/problem/OD_1115)",
+  "hot": "—"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "计算电动车续航里程",
+  "url": "https://www.codeseeking.com/problem/OD_1162",
+  "term": "08-02",
+  "score": "100分",
+  "similar": "[电池充电时间计算](https://www.codeseeking.com/problem/OD_1174)",
+  "hot": "—"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "数字系统转换器",
+  "url": "https://www.codeseeking.com/problem/OD_1157",
+  "term": "07-26",
+  "score": "100分",
+  "similar": "[大整数位序反转](https://www.codeseeking.com/problem/OD_1178) / [进制转换后自定义排序](https://www.codeseeking.com/problem/OD_1121)",
+  "hot": "[两数相加](https://leetcode.cn/problems/add-two-numbers/description/)"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "最小代价完成论文评审",
+  "url": "https://www.codeseeking.com/problem/OD_1155",
+  "term": "07-22",
+  "score": "200分",
+  "similar": "[云南菌子加工](https://www.codeseeking.com/problem/OD_1170) / [无人机巡检航线规划](https://www.codeseeking.com/problem/OD_1191) / [社区赢手机比赛](https://www.codeseeking.com/problem/OD_1229)",
+  "hot": "[子集](https://leetcode.cn/problems/subsets/description/)"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "预测新能源发电量",
+  "url": "https://www.codeseeking.com/problem/OD_1127",
+  "term": "06-22",
+  "score": "100分",
+  "similar": "—",
+  "hot": "—"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "数组按二进制比特排序",
+  "url": "https://www.codeseeking.com/problem/OD_1125",
+  "term": "06-17",
+  "score": "200分",
+  "similar": "[矩阵螺旋遍历与二进制特征](https://www.codeseeking.com/problem/OD_1202) / [等距二进制判断](https://www.codeseeking.com/problem/OD_1100)",
+  "hot": "—"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "进制转换后自定义排序",
+  "url": "https://www.codeseeking.com/problem/OD_1121",
+  "term": "06-14",
+  "score": "100分",
+  "similar": "[数字系统转换器](https://www.codeseeking.com/problem/OD_1157)",
+  "hot": "—"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "等距二进制判断",
+  "url": "https://www.codeseeking.com/problem/OD_1100",
+  "term": "05-20",
+  "score": "100分",
+  "similar": "[数组按二进制比特排序](https://www.codeseeking.com/problem/OD_1125)",
+  "hot": "—"
+ },
+ {
+  "cat": "位运算和数学（17 题）",
+  "name": "8位LED控制器",
+  "url": "https://www.codeseeking.com/problem/OD_1069",
+  "term": "04-19",
+  "score": "100分",
+  "similar": "[嵌入式传感器寄存器数据解析](https://www.codeseeking.com/problem/OD_1194) / [信道资源分配与掩码运算](https://www.codeseeking.com/problem/OD_1175)",
+  "hot": "—"
+ },
+ {
+  "cat": "动态规划基础模型（3 题）",
+  "name": "自由摄影师的最大收益",
+  "url": "https://www.codeseeking.com/problem/OD_1209",
+  "term": "09-23",
+  "score": "200分",
+  "similar": "[最佳任务统筹](https://www.codeseeking.com/problem/OD_1116) / [多模型版本的最优调度](https://www.codeseeking.com/problem/OD_1101)",
+  "hot": "[分割等和子集](https://leetcode.cn/problems/partition-equal-subset-sum/description/)"
+ },
+ {
+  "cat": "动态规划基础模型（3 题）",
+  "name": "最佳任务统筹",
+  "url": "https://www.codeseeking.com/problem/OD_1116",
+  "term": "06-07",
+  "score": "200分",
+  "similar": "[自由摄影师的最大收益](https://www.codeseeking.com/problem/OD_1209) / [多模型版本的最优调度](https://www.codeseeking.com/problem/OD_1101)",
+  "hot": "[分割等和子集](https://leetcode.cn/problems/partition-equal-subset-sum/description/)"
+ },
+ {
+  "cat": "动态规划基础模型（3 题）",
+  "name": "多模型版本的最优调度",
+  "url": "https://www.codeseeking.com/problem/OD_1101",
+  "term": "05-20",
+  "score": "200分",
+  "similar": "[最佳任务统筹](https://www.codeseeking.com/problem/OD_1116) / [自由摄影师的最大收益](https://www.codeseeking.com/problem/OD_1209)",
+  "hot": "[零钱兑换](https://leetcode.cn/problems/coin-change/description/)"
+ },
+ {
+  "cat": "线性 & 区间问题（5 题）",
+  "name": "少儿爬山闯关积分游戏",
+  "url": "https://www.codeseeking.com/problem/OD_1193",
+  "term": "09-06",
+  "score": "100分",
+  "similar": "[直线冲刺](https://www.codeseeking.com/problem/OD_1180) / [充电桩最优布局规划](https://www.codeseeking.com/problem/OD_1107)",
+  "hot": "[爬楼梯](https://leetcode.cn/problems/climbing-stairs/description/)"
+ },
+ {
+  "cat": "线性 & 区间问题（5 题）",
+  "name": "战士技能规划设计",
+  "url": "https://www.codeseeking.com/problem/OD_1164",
+  "term": "08-02",
+  "score": "200分",
+  "similar": "[收集灵草](https://www.codeseeking.com/problem/OD_1137)",
+  "hot": "[除了自身以外数组的乘积](https://leetcode.cn/problems/product-of-array-except-self/description/)"
+ },
+ {
+  "cat": "线性 & 区间问题（5 题）",
+  "name": "小明的顺风车",
+  "url": "https://www.codeseeking.com/problem/OD_1152",
+  "term": "07-19",
+  "score": "200分",
+  "similar": "[最大化游戏试玩资格分发](https://www.codeseeking.com/problem/OD_1076) / [LLM推理批次最大化](https://www.codeseeking.com/problem/OD_1171)",
+  "hot": "[打家劫舍](https://leetcode.cn/problems/house-robber/description/)"
+ },
+ {
+  "cat": "线性 & 区间问题（5 题）",
+  "name": "充电桩最优布局规划",
+  "url": "https://www.codeseeking.com/problem/OD_1107",
+  "term": "05-27",
+  "score": "200分",
+  "similar": "[最小请求间隔限流策略](https://www.codeseeking.com/problem/OD_1103) / [少儿爬山闯关积分游戏](https://www.codeseeking.com/problem/OD_1193)",
+  "hot": "[打家劫舍](https://leetcode.cn/problems/house-robber/description/)"
+ },
+ {
+  "cat": "线性 & 区间问题（5 题）",
+  "name": "最小请求间隔限流策略",
+  "url": "https://www.codeseeking.com/problem/OD_1103",
+  "term": "05-24",
+  "score": "100分",
+  "similar": "[充电桩最优布局规划](https://www.codeseeking.com/problem/OD_1107)",
+  "hot": "[最长递增子序列](https://leetcode.cn/problems/longest-increasing-subsequence/description/)"
+ },
+ {
+  "cat": "状压、计数 & 数位问题（6 题）",
+  "name": "订单配送路径规划",
+  "url": "https://www.codeseeking.com/problem/OD_1236",
+  "term": "11-08",
+  "score": "200分",
+  "similar": "[无人机巡检航线规划](https://www.codeseeking.com/problem/OD_1191) / [云南菌子加工](https://www.codeseeking.com/problem/OD_1170) / [进化长廊展示](https://www.codeseeking.com/problem/OD_1233)",
+  "hot": "—"
+ },
+ {
+  "cat": "状压、计数 & 数位问题（6 题）",
+  "name": "进化长廊展示",
+  "url": "https://www.codeseeking.com/problem/OD_1233",
+  "term": "10-25",
+  "score": "200分",
+  "similar": "[无人机巡检航线规划](https://www.codeseeking.com/problem/OD_1191) / [云南菌子加工](https://www.codeseeking.com/problem/OD_1170)",
+  "hot": "—"
+ },
+ {
+  "cat": "状压、计数 & 数位问题（6 题）",
+  "name": "模减合并方案数",
+  "url": "https://www.codeseeking.com/problem/OD_1226",
+  "term": "10-14",
+  "score": "200分",
+  "similar": "—",
+  "hot": "—"
+ },
+ {
+  "cat": "状压、计数 & 数位问题（6 题）",
+  "name": "无人机巡检航线规划",
+  "url": "https://www.codeseeking.com/problem/OD_1191",
+  "term": "09-02",
+  "score": "200分",
+  "similar": "[订单配送路径规划](https://www.codeseeking.com/problem/OD_1236) / [云南菌子加工](https://www.codeseeking.com/problem/OD_1170) / [进化长廊展示](https://www.codeseeking.com/problem/OD_1233)",
+  "hot": "—"
+ },
+ {
+  "cat": "状压、计数 & 数位问题（6 题）",
+  "name": "云南菌子加工",
+  "url": "https://www.codeseeking.com/problem/OD_1170",
+  "term": "08-09",
+  "score": "200分",
+  "similar": "[无人机巡检航线规划](https://www.codeseeking.com/problem/OD_1191) / [最小代价完成论文评审](https://www.codeseeking.com/problem/OD_1155) / [进化长廊展示](https://www.codeseeking.com/problem/OD_1233)",
+  "hot": "—"
+ },
+ {
+  "cat": "状压、计数 & 数位问题（6 题）",
+  "name": "获取大写字母瓷砖拼出独特图案数量",
+  "url": "https://www.codeseeking.com/problem/OD_1080",
+  "term": "04-29",
+  "score": "200分",
+  "similar": "[受限序列重排](https://www.codeseeking.com/problem/OD_1199)",
+  "hot": "[全排列](https://leetcode.cn/problems/permutations/description/)"
+ },
+ {
+  "cat": "树形、图上、概率 & 博弈问题（2 题）",
+  "name": "点亮战争迷雾",
+  "url": "https://www.codeseeking.com/problem/OD_1179",
+  "term": "08-19",
+  "score": "200分",
+  "similar": "[部门绩效汇总](https://www.codeseeking.com/problem/OD_1185)",
+  "hot": "[二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum/description/)"
+ },
+ {
+  "cat": "树形、图上、概率 & 博弈问题（2 题）",
+  "name": "勇攀数字高峰",
+  "url": "https://www.codeseeking.com/problem/OD_1086",
+  "term": "04-01",
+  "score": "200分",
+  "similar": "[单词搜索计数](https://www.codeseeking.com/problem/OD_1188) / [小花的AI Workflow设计](https://www.codeseeking.com/problem/OD_1228)",
+  "hot": "[不同路径](https://leetcode.cn/problems/unique-paths/description/)"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "卡车货物装载",
+  "url": "https://www.codeseeking.com/problem/OD_1244",
+  "term": "11-15",
+  "score": "100分",
+  "similar": "—",
+  "hot": "—"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "乘车顺序",
+  "url": "https://www.codeseeking.com/problem/OD_1213",
+  "term": "10-25",
+  "score": "100分",
+  "similar": "—",
+  "hot": "[轮转数组](https://leetcode.cn/problems/rotate-array/description/)"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "物流运输队列调度优化",
+  "url": "https://www.codeseeking.com/problem/OD_1227",
+  "term": "10-18",
+  "score": "100分",
+  "similar": "[世界杯徽章换购](https://www.codeseeking.com/problem/OD_1207)",
+  "hot": "—"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "物流配送路线规划",
+  "url": "https://www.codeseeking.com/problem/OD_1225",
+  "term": "10-14",
+  "score": "100分",
+  "similar": "—",
+  "hot": "—"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "矩阵螺旋遍历与二进制特征",
+  "url": "https://www.codeseeking.com/problem/OD_1202",
+  "term": "09-16",
+  "score": "100分",
+  "similar": "[数组按二进制比特排序](https://www.codeseeking.com/problem/OD_1125)",
+  "hot": "[螺旋矩阵](https://leetcode.cn/problems/spiral-matrix/description/)"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "数列求值",
+  "url": "https://www.codeseeking.com/problem/OD_1195",
+  "term": "09-09",
+  "score": "100分",
+  "similar": "[计算数列位置N的值](https://www.codeseeking.com/problem/OD_1085)",
+  "hot": "—"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "快递驿站计费系统",
+  "url": "https://www.codeseeking.com/problem/OD_1187",
+  "term": "08-30",
+  "score": "100分",
+  "similar": "[计费时段计算](https://www.codeseeking.com/problem/OD_1073) / [日志文件异常检测](https://www.codeseeking.com/problem/OD_1078)",
+  "hot": "[前 K 个高频元素](https://leetcode.cn/problems/top-k-frequent-elements/description/)"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "直线冲刺",
+  "url": "https://www.codeseeking.com/problem/OD_1180",
+  "term": "08-23",
+  "score": "100分",
+  "similar": "[少儿爬山闯关积分游戏](https://www.codeseeking.com/problem/OD_1193)",
+  "hot": "[跳跃游戏 II](https://leetcode.cn/problems/jump-game-ii/description/)"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "灯带颜色变换",
+  "url": "https://www.codeseeking.com/problem/OD_1169",
+  "term": "08-09",
+  "score": "100分",
+  "similar": "—",
+  "hot": "[环形链表 II](https://leetcode.cn/problems/linked-list-cycle-ii/description/)"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "基于上报数据的实时最大值",
+  "url": "https://www.codeseeking.com/problem/OD_1160",
+  "term": "07-29",
+  "score": "100分",
+  "similar": "[数据中心最佳维护时间窗](https://www.codeseeking.com/problem/OD_1211)",
+  "hot": "[滑动窗口最大值](https://leetcode.cn/problems/sliding-window-maximum/description/)"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "路口等待时间",
+  "url": "https://www.codeseeking.com/problem/OD_1161",
+  "term": "07-29",
+  "score": "200分",
+  "similar": "[优化充电桩调度算法](https://www.codeseeking.com/problem/OD_1104)",
+  "hot": "—"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "物流仓储多维度成本利润综合查询系统",
+  "url": "https://www.codeseeking.com/problem/OD_1151",
+  "term": "07-19",
+  "score": "100分",
+  "similar": "—",
+  "hot": "—"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "省超足球比赛获胜队伍计算",
+  "url": "https://www.codeseeking.com/problem/OD_1138",
+  "term": "07-05",
+  "score": "100分",
+  "similar": "[分辨率排序](https://www.codeseeking.com/problem/OD_1070) / [库存补货优先级排序](https://www.codeseeking.com/problem/OD_1240)",
+  "hot": "—"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "设计能量管理系统",
+  "url": "https://www.codeseeking.com/problem/OD_1130",
+  "term": "06-24",
+  "score": "100分",
+  "similar": "[计费时段计算](https://www.codeseeking.com/problem/OD_1073)",
+  "hot": "[合并区间](https://leetcode.cn/problems/merge-intervals/description/)"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "网络数据包收发处理",
+  "url": "https://www.codeseeking.com/problem/OD_1114",
+  "term": "06-07",
+  "score": "100分",
+  "similar": "[配置操作失败数量统计](https://www.codeseeking.com/problem/OD_1088)",
+  "hot": "—"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "链表数字游戏",
+  "url": "https://www.codeseeking.com/problem/OD_1108",
+  "term": "05-31",
+  "score": "100分",
+  "similar": "[区分奇偶的数组排序](https://www.codeseeking.com/problem/OD_1156)",
+  "hot": "[颜色分类](https://leetcode.cn/problems/sort-colors/description/)"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "循环内存存取计算",
+  "url": "https://www.codeseeking.com/problem/OD_1091",
+  "term": "05-10",
+  "score": "100分",
+  "similar": "[不同Tag类型统计](https://www.codeseeking.com/problem/OD_1153)",
+  "hot": "—"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "计费时段计算",
+  "url": "https://www.codeseeking.com/problem/OD_1073",
+  "term": "04-22",
+  "score": "100分",
+  "similar": "[快递驿站计费系统](https://www.codeseeking.com/problem/OD_1187) / [设计能量管理系统](https://www.codeseeking.com/problem/OD_1130)",
+  "hot": "—"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "API日志去重合并统计",
+  "url": "https://www.codeseeking.com/problem/OD_1067",
+  "term": "04-15",
+  "score": "100分",
+  "similar": "[字符串压缩编码](https://www.codeseeking.com/problem/OD_1144)",
+  "hot": "—"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "小猫钓鱼纸牌游戏",
+  "url": "https://www.codeseeking.com/problem/OD_1068",
+  "term": "04-15",
+  "score": "200分",
+  "similar": "—",
+  "hot": "—"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "配置操作失败数量统计",
+  "url": "https://www.codeseeking.com/problem/OD_1088",
+  "term": "04-08",
+  "score": "100分",
+  "similar": "[网络数据包收发处理](https://www.codeseeking.com/problem/OD_1114)",
+  "hot": "—"
+ },
+ {
+  "cat": "模拟（22 题）",
+  "name": "计算数列位置N的值",
+  "url": "https://www.codeseeking.com/problem/OD_1085",
+  "term": "04-01",
+  "score": "100分",
+  "similar": "[数列求值](https://www.codeseeking.com/problem/OD_1195)",
+  "hot": "[滑动窗口最大值](https://leetcode.cn/problems/sliding-window-maximum/description/)"
+ }
+]

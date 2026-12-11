@@ -21,7 +21,7 @@ primaryPattern: "二叉树"
 topics: ["二叉树","树","深度优先搜索","最近公共祖先","Binary Lifting"]
 priority: "P0"
 sourceProblem: "题目/二叉树/236-Lowest-Common-Ancestor-of-a-Binary-Tree.md"
-mastery: "已理解"
+mastery: "未学"
 reviewStatus: "未安排"
 nextReview: null
 lastReviewed: null

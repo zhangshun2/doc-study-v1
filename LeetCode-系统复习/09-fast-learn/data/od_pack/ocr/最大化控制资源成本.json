@@ -1,0 +1,20 @@
+{
+ "file": "最大化控制资源成本",
+ "title": "最大化控制资源成本",
+ "slug": "最大化控制资源成本",
+ "md_name": "最大化控制资源成本.md",
+ "lang_tag": null,
+ "date": "2023-08-12",
+ "sections": {
+  "题目描述": "公司创新买验室正在研究如何最小化资源成本，最大化资源利用率，请你设计算法帮他们解决一个任务混部问题：\n有taskNum项任务，每个任务有开始时间（startTime），结束时间 （endTime），并行度（parallelism）三个属性，\n并行度是指这个任务运行时将会占用的服务體Q数量，一个服务器在每个时刻可以被任意任务使用但最多被一个任务占用，任务运行完\n成立即释放（结束时刻不占用）。\n任务混部问题是指给定一批任务，让这批任务由同一批服务器承载运行，\n请你计算完成这批任务混部最少需要多少服务器，从而最大化控制资源成本。",
+  "输入描述": "第一行输入为taskNum，表示有taskNum项任务\n接下来taskNum行，每行三个整数，表示每个任务的\n开始时间（startTime），結束时间（endTime ），并行度 （parallelism）",
+  "输出描述": "一个整数，表示最少需要的服务数量",
+  "备注": "• 1〈= taskNum〈=100000\n•0〈= startTime 《 endTime 〈=50000\n• 1 〈= parallelism 〈=100",
+  "用例": "3\n231\n输入\n692\n051\n2\n输出\n一共有三个任务，\n第一个任务在时间区间［2,3］运行，占用1个服务路，",
+  "说明": "第二个任务在时间区间［6，9］运行，占用2个服务，\n第三个任务在时间区间［0，5］运行，占用1个服务器，\n需要最多服务器的时间区间为［2,3］和［6，9］，需要2个服务器。\n2\n392\n输入\n需要最多服务器的时间区间为［2,3］和［6,9］，需要2个服务器。\n2\n输入\n392\n473\n5\n输出\n一共两个任务，\n第一个任务在时间区间［3，9］运行，占用2个服务器，"
+ },
+ "code": "import java.util.Arrays;\nimport java.util.PriorityQueue;\nimport java.util.Scanner;\n5 public class Main {\npublic static void main(String[] args){\nScanner sc= new Scanner(System.in);\nintn= sc.nextInt();\nint[I[] ranges= new iint[n][3];\nfor (inti=0;ikn; itt){\nranges[1][o]= sc.nextInt();\nranges[1][1]= sc.nextInt();\nranges[i][2]= sc.nextInt();\n}\nSystem.out.printIn(getResult(ranges));\npublic static int getResult(int[][] ranges) {\nArrays.sort(ranges,(a,b)-> a[e]- b[o]);\nPriorityQueue<Integer[]> end= new PriorityQueue<>((a,b)->a[o]- o[o]);\nint max= 0;\nint sum = 0;\nfor (int[] range: ranges){\nint s= range[o];\nint e= range[1];\nInt p = rangeL2\";\nwhile (end.size()>0){\nInteger[] top = end.peek();\nif (top[o]<=s){\nInteger[] poll = end.pol1();\nsum -= pol1[1];\n}else{\nbreak;\n1f (top[e]<=s){\nInteger[] poll = end.pol1();\nsum -= pol1[1];\ns else {\nbreak;\nend.offer(new Integer[l (e, P});\nsum += P;\nif(sum >max){\nmax = sum;\nreturn max;\n品 文章知识点与官方知识档案匹配,可进一步学习相关知识",
+ "code_lang": "java",
+ "raw": "华为OD机试 - 最大化控制资源成本 （Java）\n原创】清水乐园●于2023-08-12 10:41:59发布 •3多收藏\nOD\n华为OD机考 专栏收录该内容\n题目描述\n公司创新买验室正在研究如何最小化资源成本，最大化资源利用率，请你设计算法帮他们解决一个任务混部问题：\n有taskNum项任务，每个任务有开始时间（startTime），结束时间 （endTime），并行度（parallelism）三个属性，\n并行度是指这个任务运行时将会占用的服务體Q数量，一个服务器在每个时刻可以被任意任务使用但最多被一个任务占用，任务运行完\n成立即释放（结束时刻不占用）。\n任务混部问题是指给定一批任务，让这批任务由同一批服务器承载运行，\n请你计算完成这批任务混部最少需要多少服务器，从而最大化控制资源成本。\n输入描述\n第一行输入为taskNum，表示有taskNum项任务\n接下来taskNum行，每行三个整数，表示每个任务的\n开始时间（startTime），結束时间（endTime ），并行度 （parallelism）\n输出描述\n一个整数，表示最少需要的服务数量\n备注\n• 1〈= taskNum〈=100000\n•0〈= startTime 《 endTime 〈=50000\n• 1 〈= parallelism 〈=100\n用例\n3\n231\n输入\n692\n051\n2\n输出\n一共有三个任务，\n第一个任务在时间区间［2,3］运行，占用1个服务路，\n说明\n第二个任务在时间区间［6，9］运行，占用2个服务，\n第三个任务在时间区间［0，5］运行，占用1个服务器，\n需要最多服务器的时间区间为［2,3］和［6，9］，需要2个服务器。\n2\n392\n输入\n需要最多服务器的时间区间为［2,3］和［6,9］，需要2个服务器。\n2\n输入\n392\n473\n5\n输出\n一共两个任务，\n第一个任务在时间区间［3，9］运行，占用2个服务器，\n说明\n第二个任务在时间区间［4，不］运行，占用3个服务器，\n需要最多服务器的时间区间为［4，7］，需要5个服务器。\nJava\n1\nimport java.util.Arrays；\n2\nimport java.util.PriorityQueue；\n3\nimport java.util.Scanner；\n4\n5 public class Main ｛\npublic static void main（String［］ args）｛\n6\nScanner sc= new Scanner（System.in）；\n7\n8\n9\nintn= sc.nextInt（）；\n10\nint［I［］ ranges= new iint［n］［3］；\n11\n12\n13\nfor （inti=0;ikn; itt）｛\n14\nranges［1］［o］= sc.nextInt（）；\n15\nranges［1］［1］= sc.nextInt（）；\n16\nranges［i］［2］= sc.nextInt（）；\n17\n｝\n18\nSystem.out.printIn（getResult（ranges））；\n19\n20\n21\n22\npublic static int getResult（int［］［］ ranges） ｛\n23\nArrays.sort（ranges，（a,b）-> a［e］- b［o］）；\n24\n25\nPriorityQueue<Integer［］> end= new PriorityQueue<>（（a,b）->a［o］- o［o］）；\n26\n27\nint max= 0；\nint sum = 0；\n28\n29\nfor （int［］ range： ranges）｛\n30\nint s= range［o］；\nint e= range［1］；\n31\n32\nInt p = rangeL2」；\n33\n34\nwhile （end.size（）＞0）｛\n35\nInteger［］ top = end.peek（）；\n36\n37\nif （top［o］<=s）｛\n38\nInteger［］ poll = end.pol1（）；\n39\nsum -= pol1［1］；\n40\n｝else｛\n41\nbreak；\n1f （top［e］<=s）｛\nInteger［］ poll = end.pol1（）；\nsum -= pol1［1］；\ns else ｛\nbreak；\n44\n45\nend.offer（new Integer［l （e, P｝）；\n46\nsum += P；\n47\n48\nif（sum >max）｛\nmax = sum；\n49\n50\n51\n52\nreturn max；\n53\n54\n品 文章知识点与官方知识档案匹配，可进一步学习相关知识",
+ "origin_title": "最大化控制资源成本"
+}

@@ -4,11 +4,21 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { flattenProblemBank } from "./problem-schema.mjs";
+
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const libraryRoot = path.resolve(scriptDirectory, "..");
-const manifest = JSON.parse(await readFile(path.join(libraryRoot, "problems.json"), "utf8"));
+const manifest = flattenProblemBank(
+  JSON.parse(await readFile(path.join(libraryRoot, "problems.json"), "utf8")),
+);
 const tempRoot = await mkdtemp(path.join(os.tmpdir(), "official-examples-"));
 const failures = [];
+const eligibleProblems = manifest.problems.filter((problem) => problem.relativePath);
+const skippedProblems = manifest.problems.length - eligibleProblems.length;
+const eligibleExamples = eligibleProblems.reduce(
+  (sum, problem) => sum + problem.officialExamples.length,
+  0,
+);
 let verifiedExamples = 0;
 
 function splitTopLevel(value, delimiter = ",") {
@@ -425,7 +435,7 @@ class OfficialExampleTest {
 `;
 
 try {
-  for (const problem of manifest.problems) {
+  for (const problem of eligibleProblems) {
     try {
       const filePath = path.join(libraryRoot, ...problem.relativePath.split("/"));
       const markdown = await readFile(filePath, "utf8");
@@ -458,12 +468,16 @@ try {
   await rm(tempRoot, { recursive: true, force: true });
 }
 
-console.log(`Problems tested: ${manifest.problems.length - failures.length}/${manifest.problems.length}`);
-console.log(`Official examples verified: ${verifiedExamples}/${manifest.problems.reduce((sum, problem) => sum + problem.officialExamples.length, 0)}`);
+console.log(
+  `Problems with local submissions: ${eligibleProblems.length}/${manifest.problems.length}`,
+);
+console.log(`Problems skipped without local submission: ${skippedProblems}`);
+console.log(`Problems passed: ${eligibleProblems.length - failures.length}/${eligibleProblems.length}`);
+console.log(`Official examples verified: ${verifiedExamples}/${eligibleExamples}`);
 console.log(`Official example failures: ${failures.length}`);
 if (failures.length) {
   for (const failure of failures) console.error(`\n- ${failure}`);
   process.exitCode = 1;
 } else {
-  console.log("All structured official examples passed against the submission code.");
+  console.log("All structured official examples for local submissions passed.");
 }

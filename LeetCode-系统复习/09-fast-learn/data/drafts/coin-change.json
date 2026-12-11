@@ -1,0 +1,89 @@
+{
+ "complexity": [
+  [
+   "暴力 DFS 枚举组合",
+   "指数级",
+   "amount=10^4 时完全不可行，瓶颈是「同一金额被不同顺序反复求解」。"
+  ]
+ ],
+ "decisions": [
+  [
+   "一维 dp 而非二维 dp[硬币种类][金额]",
+   "本题只问最少个数、硬币无限，每个金额只依赖更小的金额，一维顺序推就够；空间从 10^4×12 降到 10^4。"
+  ],
+  [
+   "外层金额、内层枚举硬币",
+   "这样写最短，金额递增天然保证 dp[money-coin] 已算好；本题不数方案数，不怕「顺序不同被算两次」。"
+  ],
+  [
+   "哨兵取 amount+1 而不是 Integer.MAX_VALUE",
+   "最多只需 amount 枚 1 元，amount+1 必然比任何真答案大；同时 dp[rest]+1 绝不会溢出成负数被误当成更优解。"
+  ],
+  [
+   "不排序、不加剪枝",
+   "coins.length 最多 12，排序与提前 break 省下的常数远小于写错边界的风险。"
+  ],
+  [
+   "不写 BFS 求层数",
+   "BFS 按硬币数分层也能求最少硬币，但最坏同样访问 10^4 个状态 ×12 条边，代码却更长，不如 DP 直白好背。"
+  ]
+ ],
+ "evolution": "第一步，暴力 DFS：每步任选一枚硬币往下试，凑到 0 记一次、超过金额回退。coins=[1,2]、amount=10^4 时搜索树是 2^10000 量级节点，跑不完。\n第二步，找重复：「还剩 7」这个子问题会被 1+2+2+2、2+2+2+1、5+1+1……无数条不同顺序的路径各算一遍，但真正的不同子问题只有 amount+1 = 10^4 个 —— 重复的根源是同一金额被反复求解。\n第三步，DP：开 dp[money] 存凑出 money 的最少硬币数，转移 dp[money] = min(dp[money-coin]+1)。money-coin 必然更小，金额从小到大填则每格只算一次，总代价 10^4×12 = 1.2×10^5，把指数级重复搜索压成十万次比较。\n第四步，压空间：原本可写二维表，但每层只依赖同一行更小的列，于是能压成一维边填边用，空间从 10^4×12 降到 10^4。\n分水岭：本题只要最少个数、不在乎顺序；一旦改成求方案数（零钱兑换 II），就必须外层硬币、内层金额，否则同一组合会按不同顺序重复计数。",
+ "hook": "金额从小到大，枚最后一枚币",
+ "idea": "凑出 x 元的最少硬币数，只取决于「凑出 x 减去某一枚硬币」的最少硬币数再加 1。把所有金额的最优解按金额从小到大存进一张表，每个金额只算一次，重复搜索被彻底消掉。",
+ "java": "import java.util.Arrays;\n\nclass Solution {\n    public int coinChange(int[] coins, int amount) {\n        // 哨兵取 amount+1：真实答案最多是 amount 枚 1 元硬币，所以它一定比任何合法答案大\n        int impossible = amount + 1;\n        int[] dp = new int[amount + 1];\n\n        // 一开始把所有金额都当成「凑不出」\n        Arrays.fill(dp, impossible);\n\n        // 凑出 0 元不需要任何硬币，这是整个递推的起点\n        dp[0] = 0;\n\n        // 金额从小到大推，保证用到 dp[money - coin] 时它已经算好\n        for (int money = 1; money <= amount; money++) {\n            // 枚举「最后一枚硬币」是谁，谁的方案硬币数最少就留谁\n            for (int coin : coins) {\n                // 硬币比目标金额还大，它不可能出现在方案里，跳过也顺便避免下标为负\n                if (coin > money) {\n                    continue;\n                }\n                int rest = money - coin;\n                // 剩下的钱本身都凑不出，再加这一枚也凑不出\n                if (dp[rest] == impossible) {\n                    continue;\n                }\n                int candidate = dp[rest] + 1;\n                if (candidate < dp[money]) {\n                    dp[money] = candidate;\n                }\n            }\n        }\n\n        // 走完还是哨兵，说明这个金额根本凑不出来\n        if (dp[amount] == impossible) {\n            return -1;\n        }\n        return dp[amount];\n    }\n}",
+ "mainSolution": "一维完全背包 DP 求最小",
+ "pitfalls": [
+  [
+   "错误：`int[] dp = new int[amount + 1];` 开完直接用默认 0",
+   "正确：`Arrays.fill(dp, amount + 1); dp[0] = 0;`",
+   "dp 默认 0 等于宣称「任何金额 0 枚就能凑出」，答案直接变 0；只有 dp[0]=0 是真的。"
+  ],
+  [
+   "错误：哨兵用 `Integer.MAX_VALUE`，再写 `dp[rest] + 1`",
+   "正确：哨兵用 `amount + 1`，或在相加前判 `dp[rest] == 哨兵` 后 continue",
+   "MAX_VALUE + 1 溢出成负数，负数比任何候选都小，会被当成「更优解」写进 dp。"
+  ],
+  [
+   "错误：外层金额从 amount 递减到 1，或下标由大到小递推",
+   "正确：金额必须 1 → amount 递增",
+   "要用的 dp[money-coin] 是更小的金额，递减时它还是哨兵，整张表全错。"
+  ],
+  [
+   "错误：不判 `if (coin > money)`，直接算 `dp[money - coin]`",
+   "正确：先判断硬币是否超过当前金额，再取下标",
+   "coins[i] 可达 2^31-1，money-coin 为负会抛 ArrayIndexOutOfBoundsException。"
+  ],
+  [
+   "错误：直接 `return dp[amount];`",
+   "正确：`if (dp[amount] == impossible) return -1; return dp[amount];`",
+   "凑不出时 dp 里是哨兵 amount+1，直接返回会输出 10001 这种错误数字。"
+  ]
+ ],
+ "range": "constraints 翻译：amount ≤ 10^4 说明状态最多 10^4 个，coins.length ≤ 12 说明每状态转移最多 12 次，乘起来 1.2×10^5，时间上完全放得开（连 O(amount^2)=10^8 都勉强能跑），所以重点不在优化而在写对。\n暴力 DFS 是「每层最多 12 个分支、最多 10^4 层」，指数级；光 coins=[1,2] 方案数就是 2^11 量级，amount=10^4 直接爆炸，所以必须用 DP 换掉重复枚举。\ncoins[i] 可达 2^31-1，远大于 amount：这类硬币一次也用不上，靠 `coin > money` 的 continue 自然排除，同时避免 money-coin 变负导致越界。\n复杂度落点：时间 O(amount × n) 完全由「外层金额循环 × 内层硬币循环」贡献；空间 O(amount) 由 dp 数组贡献。",
+ "selfTest": [
+  "把哨兵换成 Integer.MAX_VALUE 后，哪个表达式出错、最终会写出什么值？",
+  "coins=[2]、amount=3 时，dp[1]、dp[2]、dp[3] 各是多少？dp[3] 为什么没被 dp[1]+1 更新？",
+  "为什么金额要从小到大？若改成外层硬币、内层金额，本题答案会不会变？换成求方案数呢？",
+  "为什么哨兵取 amount+1 就够，不用更大？请用「最少硬币数的上界」论证。",
+  "若每种硬币最多用一次，内层金额方向怎么改？为什么改方向就能防重复使用？"
+ ],
+ "signals": [
+  "题面出现「每种硬币数量无限」+ 求「最少个数」：完全背包求最小值，一维 dp 从金额小往大顺序推。",
+  "求的是「最少/最多数量」而不是「方案总数」：dp 存 min 或 max，不是累加，也不需要用 long 防溢出。",
+  "数据是「目标值 ≤ 10^4、物品数 ≤ 12」：状态数×转移数只有 10^5 量级，一维 dp 稳过，二维也不会 TLE。",
+  "题面要求「凑不出返回 -1」：必须准备哨兵值并在返回前判哨兵，不能直接返回 dp[amount]。"
+ ],
+ "spaceComplexity": "O(amount)。只用了一个长度 amount+1 的 int 数组（10^4 个 int，约 40KB），无递归栈、无二维表。",
+ "timeComplexity": "O(amount × n)，n = coins.length。外层金额循环跑 amount 次，内层对每枚硬币做一次常数比较，合计不超过 10^4 × 12 = 1.2×10^5 次操作。",
+ "trace": [
+  "（以 coins=[1,2,5]、amount=11 为例）建 dp 长度 12，12 个格子全填 12，然后把 dp[0] 改成 0。",
+  "money=1：coin=1 可用，dp[0]=0，candidate=1，dp[1] 从 12 改成 1；coin=2、5 比 1 大被跳过。",
+  "money=2：coin=1 给 1+1=2；coin=2 取 dp[0] 给 1，dp[2]=1。",
+  "money=3：coin=1 给 dp[2]+1=2，coin=2 也给 dp[1]+1=2，dp[3] 保持 2。",
+  "money=5：coin=1、2 分别给 4 和 3，coin=5 取 dp[0] 给 1，dp[5]=1。",
+  "money=11：coin=1 给 dp[10]+1=3，coin=2 给 dp[9]+1=4，coin=5 给 dp[6]+1=3，最小留 3。",
+  "最后 dp[11]=3 不等于哨兵 12，返回 3。"
+ ],
+ "variants": "① 零钱兑换 II（518）：求方案总数，dp 变累加，且必须外层硬币、内层金额，否则同一组合按不同顺序重复计数。② 完全平方数（279）：硬币换成 1,4,9,16… 的平方数，代码一字不改、只换 coins。③ 单词拆分（139）：金额换成「前缀长度」、硬币换成「字典单词」，同为「前面可达则后面可达」的 dp。④ 每种硬币限用一次 → 0/1 背包，内层金额从 amount 往 coin 倒着推。识别信号：看到「无限取 + 求最少/最多数量」就是本题的皮。"
+}

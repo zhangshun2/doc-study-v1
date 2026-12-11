@@ -1,0 +1,101 @@
+{
+ "complexity": [
+  [
+   "暴力 DFS（无记忆）",
+   "指数级",
+   "O(mn) 递归栈",
+   "50×50 全递增时单起点约 6×10^28 条路径，跑不完"
+  ],
+  [
+   "排序 + 拓扑 DP",
+   "O(mn log(mn))",
+   "O(mn)",
+   "按值排序后从大到小填表，无递归但要多排序"
+  ],
+  [
+   "记忆化 DFS（主解法）",
+   "O(mn)",
+   "O(mn)",
+   "4mn ≈ 1.6×10^5 次邻居检查，memo 占 4×10^4 个 int"
+  ]
+ ],
+ "decisions": [
+  [
+   "记忆化 DFS",
+   "选用「从这格出发」的 DFS + memo，不用「到这格为止」的递推"
+  ],
+  [
+   "为什么",
+   "出发方向只依赖更大的邻居，图天然无环，递归返回顺序就是逆拓扑序，不用排序也不用建图"
+  ],
+  [
+   "memo 存长度而不是 visited 布尔值",
+   "visited 只能防重复走，救不了子问题重复；memo 能把这格答案直接抄给所有前驱"
+  ],
+  [
+   "不排序做拓扑 DP",
+   "排序要 O(mn log(mn))，记忆化 DFS 是 O(mn)，代码还更短更好背"
+  ],
+  [
+   "方向数组设成 static final",
+   "4 万次递归若每帧都 new 一个 4×2 数组，就是 4 万个垃圾对象"
+  ],
+  [
+   "用 0 当「未计算」哨兵",
+   "合法答案最小是 1，0 不会和真实长度冲突，省掉一个 boolean 数组"
+  ]
+ ],
+ "evolution": "① 最笨：对每个格子做一次纯 DFS，枚举所有递增路径。50×50 全递增矩阵，光左上角一个起点就有 C(98,49) ≈ 6×10^28 条路径——不是慢，是根本跑不完。\n② 看出重复：不同起点、不同前驱走到同一格以后，剩下的走法完全一样，dfs(r,c) 被重复算了几万次。这份重复就是全部的浪费。\n③ 加 memo 消掉它：第一次算完就把长度写进 memo[r][c]，之后再问到直接返回。每个格子从此只展开一次，总工作量从「路径条数」降到「格子数 × 4」≈ 1.6×10^5。\n④ 再省一点：方向数组提成 static final，避免 4 万个递归帧各 new 一个二维数组；外层只留一个 answer 变量，不额外开数组。",
+ "hook": "只往大走，算过就抄",
+ "idea": "网格是一张有向无环图：每格只连向严格更大的邻居。用 memo 把「从这格出发还能走多长」算一次、给所有前驱复用，指数级搜索就塌缩成一次遍历。",
+ "java": "class Solution {\n    // 四个方向：下、上、右、左\n    private static final int[][] DIRECTIONS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n\n    public int longestIncreasingPath(int[][] matrix) {\n        int rowCount = matrix.length;\n        int colCount = matrix[0].length;\n        // memo[r][c] 存「从 (r,c) 出发能走出的最长递增路径长度」，0 表示还没算过\n        int[][] memo = new int[rowCount][colCount];\n        int answer = 0;\n        // 每个格子都当一次起点，取最大值\n        for (int row = 0; row < rowCount; row++) {\n            for (int col = 0; col < colCount; col++) {\n                int lengthFromHere = dfs(matrix, memo, row, col);\n                if (lengthFromHere > answer) {\n                    answer = lengthFromHere;\n                }\n            }\n        }\n        return answer;\n    }\n\n    private int dfs(int[][] matrix, int[][] memo, int row, int col) {\n        // 这一格以前算过，直接抄结果，不再往下搜\n        if (memo[row][col] != 0) {\n            return memo[row][col];\n        }\n        int bestLength = 1;   // 最差也能只站住自己这一格\n        for (int[] direction : DIRECTIONS) {\n            int nextRow = row + direction[0];\n            int nextCol = col + direction[1];\n            // 越界的邻居直接跳过\n            if (nextRow < 0 || nextRow >= matrix.length) {\n                continue;\n            }\n            if (nextCol < 0 || nextCol >= matrix[0].length) {\n                continue;\n            }\n            // 只往严格更大的格子走：保证路径递增，也保证不会绕回自己\n            if (matrix[nextRow][nextCol] <= matrix[row][col]) {\n                continue;\n            }\n            int lengthThroughNext = 1 + dfs(matrix, memo, nextRow, nextCol);\n            if (lengthThroughNext > bestLength) {\n                bestLength = lengthThroughNext;\n            }\n        }\n        // 算完立刻存档，后面别的格子问到同一格就能直接返回\n        memo[row][col] = bestLength;\n        return bestLength;\n    }\n}",
+ "mainSolution": "记忆化 DFS + 二维 memo",
+ "pitfalls": [
+  [
+   "dfs 里先递归邻居，最后才看 memo（甚至不写 memo）",
+   "进门第一行就 if (memo[row][col] != 0) return memo[row][col];",
+   "memo 的意义就是「第二次进来直接拿结果」。放后面等于每次都重算，复杂度退化回指数级，200×200 全递增必超时"
+  ],
+  [
+   "int bestLength = 0;",
+   "int bestLength = 1;",
+   "邻居可能全比它小（比如全局最大值那格），真实长度是 1；初始化 0 会返回 0，而 0 又是「未计算」的哨兵，这格会被反复重算"
+  ],
+  [
+   "matrix[nextRow][nextCol] < matrix[row][col] 才跳过（等值放行）",
+   "matrix[nextRow][nextCol] <= matrix[row][col] 就跳过，只有严格更大才递归",
+   "题目要求严格递增，[[2,2],[2,2]] 放行等值会互相递归到栈溢出，答案也会从 1 变成 2"
+  ],
+  [
+   "只写 if (nextRow < 0 || nextRow >= matrix.length) 就往下走",
+   "行、列各判上下界，四个条件齐全",
+   "题目是 m×n 矩形不是正方形，漏判列在 2×3 这类矩阵上直接数组越界"
+  ]
+ ],
+ "range": "m、n 均 ≤ 200，格子总数 m×n ≤ 4×10^4；每格最多 4 条出边，总边数 ≤ 1.6×10^5。数值最大到 2^31-1，但代码只做比较、不做加减，不用 long。\n→ 由此可知：O((mn)^2) ≈ 1.6×10^9 不可行；O(mn) 和 O(mn log(mn)) 都安全，O(mn) 余量最大。\n→ 主解法时间 O(mn)：外层双重循环把每个格子当起点，但 memo 保证每个格子只真正展开一次，每次展开只扫 4 个方向，总邻居检查次数 = 4mn ≈ 1.6×10^5。\n→ 主解法空间 O(mn)：memo 表 4×10^4 个 int；递归栈深度最大等于最长路径长度，最坏 m*n = 4×10^4 层（200×200 蛇形严格递增矩阵实测不爆栈）。",
+ "selfTest": [
+  "这题为什么不需要 visited 数组？如果把题目改成「可走任意相邻格，求最长简单路径」，还需要吗？为什么？",
+  "memo 存的是「从这格出发」还是「到这格为止」？若换成后者，还能边 DFS 边填吗？",
+  "全矩阵值都相等时，外层循环对每个格子都调用了一次 dfs，为什么总时间仍是 O(mn) 而不是 O((mn)^2)？",
+  "把 <= 改成 <，用 [[2,2],[2,2]] 手推一遍，具体在哪一步崩掉？",
+  "若允许 8 个方向（加斜角），代码改哪一处？时间、空间复杂度变了吗？"
+ ],
+ "signals": [
+  "网格题 + 只能走向值更大（或更小）的相邻格 + 求最长路径 → 直接想记忆化 DFS，不要想 BFS。",
+  "大小关系是严格单向的，图里不可能有环 → 不需要 visited 数组，也不需要显式拓扑排序（递归返回的顺序就是逆拓扑序）。",
+  "同一个格子会被不同起点、不同路径反复经过，子问题明显重复 → 立刻加 memo，复杂度从指数级降到 O(mn)。"
+ ],
+ "spaceComplexity": "O(mn)：memo 表 m×n 个 int（4×10^4），外加递归栈深度 = 最长路径长度（最坏 4×10^4 层）",
+ "timeComplexity": "O(mn)：每个格子只展开一次，每次扫 4 个方向，总邻居检查约 4mn = 1.6×10^5 次",
+ "trace": [
+  "从 (0,0)=9 起步，memo 全是 0；上下左右都不比 9 大，bestLength 停在 1，存 memo[0][0]=1。",
+  "(0,1)=9 同理得 1；(0,2)=4 看到右边 (1,2)=8 更大，钻进 8 去算。",
+  "(1,2)=8 的邻居 4、6、1 都比它小，返回 1 并记下 memo[1][2]=1，于是 4 得到 1+1=2，memo[0][2]=2。",
+  "(1,0)=6 的邻居里只有 (0,0)=9 更大，而 memo[0][0] 已存好 1，直接读，得 2，memo[1][0]=2。",
+  "(1,1)=6 看向 (0,1)=9 和 (1,2)=8，两格 memo 都是 1，直接读，得 2，memo[1][1]=2。",
+  "(2,0)=2 看向 (1,0)=6，memo 给出 2，于是得 3，memo[2][0]=3。",
+  "(2,1)=1 看向 (2,0)=2 和 (1,1)=6，读到 3 和 2，取大的 3 再加 1，得 4，answer 更新为 4。",
+  "剩下的 (2,2)=1 得 2，(0,1) 等早已存好，循环扫完，answer 停在 4。"
+ ],
+ "variants": "换皮：① 滑雪场最长滑坡（把「递增」换成「下降」，代码一字不改）；② 矩阵中的最长递减路径；③ 俄罗斯套娃信封 / 最长数对链（一维版的「DAG 求最长链」，先排序再 DP）；④ 网格最短路（反过来求最短，用 BFS 而不是 DFS）。识别信号都是「相邻格之间有大小 / 包含关系 + 求最长链」。若担心递归栈，可改成按值排序后从大到小填表：时间 O(mn log(mn))、空间 O(mn)，无递归。"
+}

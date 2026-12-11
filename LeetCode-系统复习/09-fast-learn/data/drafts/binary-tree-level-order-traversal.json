@@ -1,0 +1,47 @@
+{
+ "hook": "队列一层带一层，进队前先记 size",
+ "idea": "层序遍历的关键是「一次只处理完当前这一层」。用一个队列保存待访问节点，每轮先记下队列里现有元素个数，那个数就是本层节点数，只弹这么多次，弹出来的子节点自然构成下一层。",
+ "signals": [
+  "题目要求按层输出，而不是单纯的前中后序",
+  "需要知道「当前在第几层」或「每层有多少个」",
+  "树的广度优先（BFS）几乎必用队列"
+ ],
+ "mainSolution": "BFS 队列 + 每层定长出队",
+ "timeComplexity": "O(n)",
+ "spaceComplexity": "O(n)",
+ "java": "import java.util.ArrayList;\nimport java.util.LinkedList;\nimport java.util.List;\nimport java.util.Queue;\n\nclass Solution {\n    public List<List<Integer>> levelOrder(TreeNode root) {\n        List<List<Integer>> result = new ArrayList<>();\n        if (root == null) {\n            return result;\n        }\n\n        Queue<TreeNode> queue = new LinkedList<>();\n        queue.offer(root);\n\n        while (!queue.isEmpty()) {\n            // 本层有多少个节点，就在这一轮只处理这么多个\n            int levelSize = queue.size();\n            List<Integer> currentLevel = new ArrayList<>();\n\n            for (int i = 0; i < levelSize; i++) {\n                TreeNode node = queue.poll();\n                currentLevel.add(node.val);\n\n                // 子节点入队，它们会成为下一层的成员\n                if (node.left != null) {\n                    queue.offer(node.left);\n                }\n                if (node.right != null) {\n                    queue.offer(node.right);\n                }\n            }\n\n            result.add(currentLevel);\n        }\n\n        return result;\n    }\n}",
+ "trace": [
+  "空树直接返回空列表。",
+  "把根节点放进队列。",
+  "队列非空时进入一轮：先记下 levelSize = queue.size()，这就是本层节点数。",
+  "循环 levelSize 次：每次弹出一个节点，把它记进本层列表，再把它的左右子节点入队。",
+  "这一轮结束后，本层列表加入结果，队列里正好是下一层的全部节点。",
+  "重复直到队列为空。"
+ ],
+ "range": "节点数 0 ≤ n ≤ 2000，节点值 ±1000。\n\n- n 只有 2000，递归或迭代都够用，`O(n)` 时间是最优，无法更快（每个节点都要输出）。\n- 空间：队列在最宽的一层最多装 O(n) 个节点（完全二叉树的最后一层约 n/2），所以空间 O(n)。\n- 主解法时间 O(n)：每个节点恰好入队一次、出队一次。",
+ "evolution": "**最笨：按层号递归查找。** 先求树高 h，然后对每一层 d 调用一次「收集第 d 层节点」的递归，每次都要从根重新走一遍。总时间 O(n · h)，最坏（链状树）退化成 O(n^2)。\n\n**第一步优化：让节点自己带层号。** 用一个队列存 (节点, 层号)，出队时把值放进对应层的列表。这样每个节点只访问一次，时间降到 O(n)，但要多存层号，且要先判断列表是否创建。\n\n**第二步优化：用「本层节点数」代替层号。** 关键观察：BFS 的队列在同一时刻，装的恰好是「当前层的剩余节点 + 下一层的已入队节点」。如果在进入新一轮前记下队列大小，这个数就是当前层节点数，只弹这么多次，就能干净地分开两层。\n\n这样不需要额外存层号，也不需要预先知道树高，每层处理完自然切换。\n\n**为什么正确：** 同一层的节点在队列里是连续的，且都在下一层节点之前（因为它们先入队）。所以「弹出前记录的数量」正好圈定本层，弹出的子节点全部落在下一层。",
+ "decisions": [
+  ["用递归还是迭代", "迭代 BFS", "递归做层序需要传层号并处理列表创建，反而更绕"],
+  ["怎么区分层", "每轮先记 queue.size()", "比给节点额外存层号更省，也不用预先求树高"],
+  ["队列用什么实现", "LinkedList", "支持 O(1) 入队出队；ArrayDeque 也行且更快，但 LinkedList 更常见"],
+  ["空树怎么处理", "提前返回空列表", "避免在循环里对 null 取 val"]
+ ],
+ "complexity": [
+  ["每层递归查找", "O(n · h)", "O(h)", "最坏链状树退化成 O(n^2)"],
+  ["队列存 (节点, 层号)", "O(n)", "O(n)", "可行，但多存了层号"],
+  ["队列 + 每层定长（主解法）", "O(n)", "O(n)", "最优，代码也最清晰"]
+ ],
+ "pitfalls": [
+  ["在 for 循环里用 queue.size() 当条件", "先把 size 存进 levelSize", "队列在这轮会不断变长，边循环边取 size 会导致死循环或跨层"],
+  ["忘记判空 root", "开头直接返回", "root 为 null 时 queue.offer(null) 会抛空指针"],
+  ["子节点判空写反", "if (node.left != null) 才入队", "把 null 入队后，下一次 poll 出来取 val 就崩"],
+  ["结果列表每层复用同一个", "每层都 new 一个 ArrayList", "复用会把前面层的内容一起改掉"]
+ ],
+ "selfTest": [
+  "为什么一定要在进入 for 循环之前记录 queue.size()？",
+  "如果要求「之字形层序」（102 的进阶题 103），代码要改哪里？",
+  "队列里最多会同时存在多少个节点？用完全二叉树说明。",
+  "如果改成输出每一层的最大值，改动大吗？"
+ ],
+ "variants": "| 变形 | 区别 | 做法 |\n|---|---|---|\n| 103 二叉树的锯齿形层序遍历 | 偶数层要反向 | 每层按层号决定是否反转 |\n| 199 二叉树的右视图 | 只要每层最后一个 | 出队时判断 i == levelSize - 1 |\n| 637 二叉树的层平均值 | 每层求平均 | 累加本层和再除以个数 |\n| 107 二叉树的层序遍历 II | 自底向上 | 最后把结果列表反转 |\n\n识别信号：题目出现「每一层」「按层」→ 队列 + 记录本层节点数，几乎是唯一模板。"
+}

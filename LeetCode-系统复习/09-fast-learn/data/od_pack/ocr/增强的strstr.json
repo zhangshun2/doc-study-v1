@@ -1,0 +1,19 @@
+{
+ "file": "增强的strstr（Java）",
+ "title": "增强的strstr",
+ "slug": "增强的strstr",
+ "md_name": "增强的strstr.md",
+ "lang_tag": "Java",
+ "date": "2023-08-27",
+ "sections": {
+  "题目描述": "C 语言有一个库函数Q：char *strstr（const char *haystack, const char *needle），实现在字符串 haystack 中查找第一次出现字符串\nneedle的位置，如果未我到则返回 null。\n现要求实现一个strstr的增强函数，可以使用带可选段的字符串来模糊查询，与strstr一样返回首次查找到的字符串位置。\n可选段使用“『”标识，表示该位置是可选段中任意一个字符即可满足匹配条件。比如“a［bc］表示可以匹配“ab“或“ac”。\n注意目标字符串中可选段可能出现多次。",
+  "输入描述": "与strstr函数一样，输入参数是两个字符串指针，分别是源字符串和目标字符串。",
+  "输出描述": "与strstr函数Q不同，返回的是源字符串中，匹配子字符串相对于源字符串地址的偏移（从O开始算），如果没有匹配返回-1。\n补充",
+  "说明": "源字符串中必定不包含『；目标字符串中『必定成对出现，且不会出现嵌套。\n输入的字符串长度在［1,100］之间。",
+  "用例": "abcd\n输入\nb［cd］\n1\n输出"
+ },
+ "code": "import java.util.Scanner;\nimport java.util.regex.Matcher;\n3 import java.util.regex.Pattern;\npublic class Main {\npublic static void main(String[] args){\nScanner sC= new Scanner(System.in);\nString src = sc.nextLine();\nString tar= sc.nextLine();\nSystem.out.printIn(getResult(src, tar));\npublic static int getResult(String src, String tar){\nString tar= sc.nextLine()i\nSystem.out.printIn(getResult(src,tar));\npublic static int getResult(String src, String tar){\nMatcher matcher= Pattern.compile(tar) .matcher(src);\nif (matcher,find()){\nreturn src.indexof(matcher.group());\n} else{\nreturn -1;\n影 文章知识点与官方知识档案匹配,可进一步学习相关知识\n127286 人正在系统学习中\nJava技能树〉首页>概览\n清水乐园\n已关注\n★口洋半\n专栏目录",
+ "code_lang": "java",
+ "raw": "华为OD机试 -增强的strstr （Java）\n原创清水乐园●于2023-08-27 22:43:12 发布 •15食收藏\n题目描述\nC 语言有一个库函数Q：char *strstr（const char *haystack, const char *needle），实现在字符串 haystack 中查找第一次出现字符串\nneedle的位置，如果未我到则返回 null。\n现要求实现一个strstr的增强函数，可以使用带可选段的字符串来模糊查询，与strstr一样返回首次查找到的字符串位置。\n可选段使用“『”标识，表示该位置是可选段中任意一个字符即可满足匹配条件。比如“a［bc］表示可以匹配“ab“或“ac”。\n注意目标字符串中可选段可能出现多次。\n输入描述\n与strstr函数一样，输入参数是两个字符串指针，分别是源字符串和目标字符串。\n输出描述\n与strstr函数Q不同，返回的是源字符串中，匹配子字符串相对于源字符串地址的偏移（从O开始算），如果没有匹配返回-1。\n补充说明：源字符串中必定不包含『；目标字符串中『必定成对出现，且不会出现嵌套。\n输入的字符串长度在［1,100］之间。\n用例\nabcd\n输入\nb［cd］\n1\n输出\n说明\n相当于是在源字符串中查找bc或者bd，bc子字符串相对于abcd的偏移是1\nJava\nimport java.util.Scanner；\n2\nimport java.util.regex.Matcher；\n3 import java.util.regex.Pattern；\n5\npublic class Main ｛\npublic static void main（String［］ args）｛\nScanner sC= new Scanner（System.in）；\nString src = sc.nextLine（）；\nString tar= sc.nextLine（）；\n10\n11\n12\nSystem.out.printIn（getResult（src, tar））；\n13\n14\n15\npublic static int getResult（String src, String tar）｛\n10\nString tar= sc.nextLine（）i\n11\nSystem.out.printIn（getResult（src,tar））；\n12\n13\n14\npublic static int getResult（String src, String tar）｛\n15\n16\nMatcher matcher= Pattern.compile（tar） .matcher（src）；\n17\n18\nif （matcher,find（））｛\nreturn src.indexof（matcher.group（））；\n19\n20\n｝ else｛\nreturn -1；\n21\n22\n23\n24\n影 文章知识点与官方知识档案匹配，可进一步学习相关知识\n127286 人正在系统学习中\nJava技能树〉首页＞概览\n清水乐园\n已关注\n★口洋半\n专栏目录",
+ "origin_title": "增强的strstr"
+}

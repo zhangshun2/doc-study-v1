@@ -1,0 +1,20 @@
+{
+ "file": "单词倒序",
+ "title": "单词倒序",
+ "slug": "单词倒序",
+ "md_name": "单词倒序.md",
+ "lang_tag": null,
+ "date": "2023-08-09",
+ "sections": {
+  "题目描述": "输入单行英文句子，里面包含英文字母Q，空格以及，？三种标点符号，请将句子内每个单词进行倒序，并输出倒序后的语句。",
+  "输入描述": "输入字符串QS, S的长度1≤N≤100",
+  "输出描述": "输出倒序后的字符串Q",
+  "备注": "•标点符号左右的空格≥0，单词间空格>0",
+  "用例": "yM eman si boB.\n输入\n输出\nMy name is Bob.\n无",
+  "说明": "输入\nwoh era uoy ?I ma enif.\n输出\nhow are you ?lam fine.\n无"
+ },
+ "code": "import java.util.ArrayList;\nimport java.util.Scanner;\npublic class Main {\npublic static void main(String[] args){\nScanner SC = new Scanner(System.in);\nString str = sc.nextLine();\nsystem.out.printIn(getResult(str));\n子\npublic static String getResult(String str){\nArrayList<Integer> idxs = new ArrayList<>();\nidxs.add(-1);\nfor(inti=g.ik strengtn(・1ト+)、\npublic static String getResult(String str){\nArrayList<Integer> idxs = new ArrayList<>();\nidxs.add (-1);\nfor (int i= 0;i< str.length(); i++){\nif(\",.？\".indexof(str.charAt(i))!= -1){\n1qxs.add (1);\nidxs.add(str.length());\nchar[] chars= str.tocharArray();\nfor (int i= O; i< idxs.size()- 1; i++){\nint 1= idxs.get(i)+ 1;\nint r= idxs.get(i+ 1)- 1;\nwhile(1<r){\nchar tmp = chars[1];\nchars[1]= chars[r];\nchars[r]= tmp;\n1++;\nr--;\nStringBuilder sb = new StringBuilder();\nfor(char c: chars){\nsb.append(c);\n}\nreturn sb.tostring();\n文章知识点与官方知识档案匹配,可进一步学习相关知识\n算法技能树〉首页>概览50921 人正在系统学习中",
+ "code_lang": "java",
+ "raw": "华为OD机试 -单词倒序 （Java）\n原创】清水乐园 ●于2023-08-09 19:54:36发布•9食收藏\n题目描述\n输入单行英文句子，里面包含英文字母Q，空格以及，？三种标点符号，请将句子内每个单词进行倒序，并输出倒序后的语句。\n输入描述\n输入字符串QS, S的长度1≤N≤100\n输出描述\n输出倒序后的字符串Q\n备注\n•标点符号左右的空格≥0，单词间空格>0\n用例\nyM eman si boB.\n输入\n输出\nMy name is Bob.\n无\n说明\n输入\nwoh era uoy ?I ma enif.\n输出\nhow are you ?lam fine.\n无\n说明\nJava\nimport java.util.ArrayList；\n2\nimport java.util.Scanner；\n4\npublic class Main ｛\n5\npublic static void main（String［］ args）｛\n6\nScanner SC = new Scanner（System.in）；\n7\n8\nString str = sc.nextLine（）；\n9\nsystem.out.printIn（getResult（str））；\n10\n子\n11\npublic static String getResult（String str）｛\n12\nArrayList<Integer> idxs = new ArrayList<>（）；\n13\n14\n15\nidxs.add（-1）；\n16\nfor（inti=g.ik strengtn（・1ト+）、\n11\n12\npublic static String getResult（String str）｛\nArrayList<Integer> idxs = new ArrayList<>（）；\n13\n14\n15\nidxs.add （-1）；\n16\nfor （int i= 0;i< str.length（）； i++）｛\n17\nif（\"，.？\".indexof（str.charAt（i））！= -1）｛\n18\n1qxs.add （1）；\n19\n20\n21\nidxs.add（str.length（））；\n22\n23\nchar［］ chars= str.tocharArray（）；\n24\n25\nfor （int i= O; i< idxs.size（）- 1; i++）｛\n26\nint 1= idxs.get（i）+ 1；\n27\nint r= idxs.get（i+ 1）- 1；\n28\n29\nwhile（1<r）｛\n30\nchar tmp = chars［1］；\nchars［1］= chars［r］；\n31\n32\nchars［r］= tmp；\n1++；\n33\n34\nr--；\n35\n36\n37\nStringBuilder sb = new StringBuilder（）；\n38\n39\nfor（char c： chars）｛\n40\nsb.append（c）；\n｝\n41\nreturn sb.tostring（）；\n文章知识点与官方知识档案匹配，可进一步学习相关知识\n算法技能树〉首页＞概览50921 人正在系统学习中",
+ "origin_title": "单词倒序"
+}

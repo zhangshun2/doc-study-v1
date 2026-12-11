@@ -1,0 +1,19 @@
+{
+ "file": "新员工座位",
+ "title": "新员工座位",
+ "slug": "新员工座位",
+ "md_name": "新员工座位.md",
+ "lang_tag": null,
+ "date": "2023-08-09",
+ "sections": {
+  "题目描述": "工位由序列F1,F2...Fn组成，Fi值为0、1或2。其中0代表空置，1代表有人，2代表障碍物。\n1、某—空位的友好度为左右连续老员工数之和，\n2、为方便新员工学习求助，优先安排友好度高的空位，\n给出工位字列，求所有空位中友好度最大值。",
+  "输入描述": "第一行为工位序列：F1, F2...Fn组成，\n1<=n<=10000，Fi值为0、1或2。其中0代表空置，1代表有人，2代表障碍物。",
+  "输出描述": "所有空位中友好度的最大值Q。如果没有空位，返回0。",
+  "用例": "输入\n010\n1\n输出\n第1个位置和第3个位置，友好度均为1。",
+  "说明": "1101210\n输入\n3\n输出"
+ },
+ "code": "import java.util.HashMap;\nimport java.util.Scanner;\npublic class Main {\npublic static void main(String[] args){\nScanner sc = new Scanner(System.in);\nString[] arr = sc.nextLine().split(\"\");\nSystem.out.printin(getResult(arr));\npublic static int getResult(String[] arr){\n// 记录空位友好度\nSystem.out.printIn(getResult(arr));\npublic static int getResult(String[] arr){\n// 记录至位友好度\nHashMap<Integer,Integer> ep= new HashMap<>();\nint friendShip = o;\n// 从左向右遍历,记录每个空位左边舶友好度\nfor (inti= O;i< arr.length; 1++){\nswitch (arr[i]) {\ncase \"o\":\nep.put(1,frienaShip);\nfriendShip= 0;\nbreak;\ncase \"1\":\nfriendShip++;\nbreak;\ncase \"2\":\nfriendship= 0;\nbreak;\nfriendShip = 0;\nint ans= 0;\n// 从右向左遍历,累加每个空位右边所友好度,这样就得到了每个空位的友好度,取最大值即可\nfor(inti = arr.length- 1;i >= 0;i--){\nswitch (arr[i]) {\ncase \"o\":\nans= Math.max(ans, ep.get(i)+ friendShip);\nfriendship=0;\nbreak;\ncase \"1\":\nfriendship++;\nbreak;\ncase \"2\":\nfriendShip =0;\nbreak;\nreturn ans;\n影 文章知识点与官方知识档案匹配,可进一步学习相关知识\nJava技能树>首页〉概览 127291 人正在系统学习中",
+ "code_lang": "java",
+ "raw": "华为OD机试 - 新员工座位 （Java）\n●于2023-08-09 19:39:41发布●5★收藏\n原创清水乐园\nJava\n华为OD机考 专栏收录该内容\nOD\n题目描述\n工位由序列F1,F2...Fn组成，Fi值为0、1或2。其中0代表空置，1代表有人，2代表障碍物。\n1、某—空位的友好度为左右连续老员工数之和，\n2、为方便新员工学习求助，优先安排友好度高的空位，\n给出工位字列，求所有空位中友好度最大值。\n输入描述\n第一行为工位序列：F1, F2...Fn组成，\n1<=n<=10000，Fi值为0、1或2。其中0代表空置，1代表有人，2代表障碍物。\n输出描述\n所有空位中友好度的最大值Q。如果没有空位，返回0。\n用例\n输入\n010\n1\n输出\n第1个位置和第3个位置，友好度均为1。\n说明\n1101210\n输入\n3\n输出\n说明\n第3个位置友好度为3。因障碍物隔断，左边得2分，右边只能得1分。\nJava\nimport java.util.HashMap；\n2\nimport java.util.Scanner；\n4\npublic class Main ｛\npublic static void main（String［］ args）｛\nScanner sc = new Scanner（System.in）；\n6\nString［］ arr = sc.nextLine（）.split（\"\"）；\n10\nSystem.out.printin（getResult（arr））；\n11\n12\n13\npublic static int getResult（String［］ arr）｛\n14\n// 记录空位友好度\n9\nSystem.out.printIn（getResult（arr））；\n10\n11\n12\n13\npublic static int getResult（String［］ arr）｛\n// 记录至位友好度\n14\n15\nHashMap<Integer,Integer> ep= new HashMap<>（）；\n16\nint friendShip = o；\n17\n// 从左向右遍历，记录每个空位左边舶友好度\n18\nfor （inti= O;i< arr.length; 1++）｛\n19\n20\nswitch （arr［i］） ｛\ncase \"o\"：\n21\nep.put（1,frienaShip）；\n22\nfriendShip= 0；\n23\nbreak；\n24\ncase \"1\"：\n25\nfriendShip++；\n26\n27\nbreak；\ncase \"2\"：\n28\nfriendship= 0；\n29\n30\nbreak；\n31\n32\n33\nfriendShip = 0；\n34\n35\nint ans= 0；\n// 从右向左遍历，累加每个空位右边所友好度，这样就得到了每个空位的友好度，取最大值即可\n36\n37\nfor（inti = arr.length- 1;i >= 0;i--）｛\n38\nswitch （arr［i］） ｛\ncase \"o\"：\n39\n40\nans= Math.max（ans, ep.get（i）+ friendShip）；\n41\nfriendship=0；\n42\nbreak；\ncase \"1\"：\n43\n44\nfriendship++；\n45\nbreak；\ncase \"2\"：\n46\nfriendShip =0；\n47\n48\nbreak；\n49\n50\n51\n52\nreturn ans；\n53\n54\n影 文章知识点与官方知识档案匹配，可进一步学习相关知识\nJava技能树＞首页〉概览 127291 人正在系统学习中",
+ "origin_title": "新员工座位"
+}
