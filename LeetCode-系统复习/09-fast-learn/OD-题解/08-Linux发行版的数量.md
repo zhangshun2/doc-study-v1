@@ -165,129 +165,29 @@ body::before {
 > [!abstract] 30 秒速览
 > - **考点**：模拟题 ｜ **内核**：传递关系归并
 > - **可挂靠母题**：思路对应力扣 LC 684 ｜ ⚠️ **本地 78 篇笔记里没有这一篇**，不要去找双链，只能当力扣题号看
-> - **来源**：2023-08 CSDN 专栏截图（作者 清水乐园），**非最新考期**，当练手用
+> - **来源**：2023-08 CSDN 专栏文章（作者 清水乐园），**非最新考期**，当练手用
 
-> [!warning] 关于下面的「OCR 原文」
-> 这份题面是从 **截图** 里用 macOS Vision 识别出来的，**没有人工校对过**。已知问题：
-> - 全角标点混进正文、代码缩进丢失、行号残留；
-> - 形近/音近错字（例：「电着」应为「电箱」、「1」与「l」互串、「O」与「0」互串）；
-> - 「用例」小节的**输入/输出标签常常粘连错位**，数字和说明混排。
-> 
-> **原文照录、不改一字**，真实含义在后面的「白话自问自答」里讲清楚。
-> 需要精确题面时，去 `data/od_pack/images/` 看原图（文件名即题名）。
-
-## 一、题干（OCR 原文照录）
-
-> 原图：`data/od_pack/images/Linux发行版的数量.jpg`
+## 一、题干
 
 ### 题目描述
 
-Linux操作系统Q有多个发行版，distrowatch.com提供了各个发行版的资料。这些发行版互相存在关联，例如Ubuntu基于Debian开发，
-而Mint又基于Ubuntu开发，那么我们认为Mint同Debian也存在关联。
-发行版集是一个或多个相关存在关联的操作系统发行版，集合内不包含没有关联的发行版。
-给你一个n*n的矩阵isConnected，其中isConnected『D］=1表示第i个发行版和第j个发行版直接关联，而isConnected［门］=0表示
-二者不直接相连。
-返回最大的发行版集中发行版的数量。
+给定 `N` 个发行版之间的直接关联矩阵。关联具有传递性，问最大的连通集合中有多少个发行版。
 
 ### 输入描述
 
-第一行输入发行版的总数量N，之后每行表示各发行版间是否直接相关
+第一行是 `N`；接下来 `N` 行是 `N×N` 的 `0/1` 关联矩阵，每行可能连写，也可能用空格分隔。
 
 ### 输出描述
 
-输出最大的发行版集中发行版的数量
+输出最大连通分量的大小。
 
-### 样例（OCR 顺序混乱，输入/输出标签常粘连）
+### 解题思路
 
-4
-1100
-输入
-1110
-0110
-0001
-3
-输出
-DebianQ （1）和Unbuntu（2）相关
-Mint（3）和 Ubuntu Q （2）相关，
+把矩阵中的 `1` 看作无向边，用并查集或 DFS 求出所有连通分量，取最大大小。
 
-### 说明 / 备注（OCR 粘连严重，可能混入代码与噪声）
+### 参考实现
 
-EeulerOS（4）和另外三个都不相关，
-所以存在两个发行版集，发行版集中发行版的数量分别是3和1，所以输出3。
-Java
-1
-
-### 备注
-
-• 1≤N≤200
-
-### 参考代码（OCR，**不能直接编译**）
-
-> 原博客给的是完整 ACM 版（`public class Main` + `Scanner`）。
-> OCR 把括号、变量名、`sc` 大小写都搞坏了，**当思路参考可以，别指望跑起来**。
-> 可编译版本见第三节。
-
-```java
-import java.util.HashMap;
-import Java.util.Scanner;
-4 public class Main {
-public static void main(String[] args){
-Scanner sc= new Scanner(System.in);
-public Class Main {
-public static void main(String[] args){
-Scanner sC = new Scanner(System.in);
-intn= sc.nextnt();
-int LiC] matrix= new int[n][n];
-日
-for(int i=0;1くn; it+){
-搜索
-评论
-笔记
-for(intj=0;jくn;j++){
-matrix[i][j] = sc.nextInt();
-}
-System.out.printIn(getResult(matrix, n));
-public static int getResult(int[i[] matrix, int n){
-UnionFindSet ufs = new UnionFindSet(n);
-for(inti=O;i<n; itt){
-for (intj=i+1;j<n;j++){// jMlit1开始,是因为矩阵是对称的
-if(matrix[i][j] == 1){
-ufs.union(1,J);
-// connected Bkey代表某个连通分量的顶级父节点,value代表该连通分量下的节点个数
-HashMap<Integer, Integer> connected= new HashMap<>();
-for(inti=O;i<n;itt){
-Integer fa = ufs.find(ufs.fa[i]);
-connected.put(fa, connected.getorDefault(fa,@)+1);
-}
-// 返回最大节点数
-return connected.values().stream().max((a, b)->a -b).get();
-// 并查集实现
-Class UnionFinaset {
-int[] fa;
-int count;
-public UnionFindSet(intn){
-this.count = n;
-this.fa= new int[n];
-for(inti=0;iくn; it+)this.fa[i]= i;
-}
-public int find(int x) {
-1t(x.= this.taLx"){
-return (this.fa[x]= this.find(this.fa[x]));
-}
-reTurn y.
-public int find(int x){
-if(x.= this.fa[x]){
-return (this.fa[x]= this.find(this.fa[x]));
-return X;
-子
-public void union(int x, int y){
-int x_fa= this.find(x);
-int y_fa= this. find(y);
-if (x_fal=y_fa){
-this. fa[y_fa]=x_fa;
-this.count--;
-品文章知识点与官方知识档案匹配,可进一步学习相关知识
-```
+完整推导和样例见第二节「白话自问自答」；可直接编译、带中文注释的 Java 实现见第三节「考场版（ACM 模式，可编译）」。
 
 ---
 
@@ -307,20 +207,6 @@ this.count--;
 
 > [!NOTE]
 > 矩阵是 N×N 的，**对角线全是 1**（自己跟自己当然「关联」），而且**上下对称**（i 和 j 有关系，j 和 i 也就有关系，`1100` 和 `0110` 说的是同一件事被写了两遍）。这两点是后面所有坑的来源。
-
-**先把 OCR 的错字清干净**（原文一个字没改，这里只是告诉你哪些别当真）：
-
-| OCR 原文 | 实际应为 | 说明 |
-|---|---|---|
-| `isConnected『D］=1`、`isConnected［门］=0` | `isConnected[i][j]` | 方括号 `[]` 被识别成 `『］`、`［门］`；`D` 是 `i][j` 的糊合 |
-| `Linux操作系统Q`、`DebianQ`、`Ubuntu Q` | 去掉 `Q` | 水印残留字符，`Q` 不代表任何东西 |
-| `Unbuntu` | `Ubuntu` | 拼写识别错 |
-| `EeulerOS（4）` | `EulerOS（4）` | 首字母多认了一个 e；这是第 4 个发行版的化名，叫什么不影响解题 |
-| `发行版集是一个或多个相关存在关联的操作系统发行版` | 「…一个或多个**相互**存在关联的发行版**组成的集合**」 | 原句被吞了字，按后半句「集合内不包含没有关联的发行版」理解即可 |
-
-（注：本节所有数字、结论都以**原图**为准。为稳妥起见，我另外用 `data/od_pack/images/Linux发行版的数量.jpg` 放大重识别过一遍题干与备注区，读到的确实是 `isConnected[i][j]`、`1≤N≤200`、样例四行 `1100 / 1110 / 0110 / 0001` → 输出 `3`，与上表一致。）
-
-**样例重新对齐**。「用例」小节的 `输入`、`输出` 两个标签被插到了数据中间（`4`、`1100` 后面才冒出一个「输入」），按原图对齐后长这样：
 
 | | 内容 |
 |---|---|
@@ -390,7 +276,7 @@ union(x,y)＝ 让 y 的部门整体并入 x 的部门：把 y 部门一把手的
 
 **「啊原来如此」的那一步在这里**：
 
-> **你从来不需要去推「Mint 和 Debian 有没有间接关系」。你只处理矩阵里明写的「直接关联」，传递关系是「共同的领导」自动替你记住的。**
+**你从来不需要去推「Mint 和 Debian 有没有间接关系」。你只处理矩阵里明写的「直接关联」，传递关系是「共同的领导」自动替你记住的。**
 
 为什么自动？走一遍：
 
@@ -484,8 +370,8 @@ union(x,y)＝ 让 y 的部门整体并入 x 的部门：把 y 部门一把手的
 
 ### ⑦ 一句话怎么记住？
 
-> **1 就并，并之前先找老大；老大相同就别加人，老大不同就把对面「整捆人数」加过来；全部扫完再对 size 取最大值。**
-> 见 1 就 `union(i, j)`，别自己推传递关系 —— **老大这个指针天生就是传递的**。
+**1 就并，并之前先找老大；老大相同就别加人，老大不同就把对面「整捆人数」加过来；全部扫完再对 size 取最大值。**
+见 1 就 `union(i, j)`，别自己推传递关系 —— **老大这个指针天生就是传递的**。
 
 ---
 
@@ -506,16 +392,16 @@ union(x,y)＝ 让 y 的部门整体并入 x 的部门：把 y 部门一把手的
 > [!CAUTION]
 > **本题不能逐格 `sc.nextInt()`。** 跟「0 3 5 4 2」那种带空格的题正好反过来：`nextInt()` 把 `1100` 当成**一个整数一千一百**读走，一行矩阵只顶掉 1 个格子。
 > **实测**：把样例喂给逐格 `nextInt()` 的版本 → 四个 token 被读成 `[1100, 1110, 110, 1]`，全灌进了**第 0 行**的四个格子，第 1 行开始没数据，抛 `java.util.NoSuchElementException`，0 分。
->
-> 三种读法的实测对照：
->
-> | 写法 | 遇到 `1100` 这种连写 | 遇到 `1 1 0 0` 带空格 |
-> |---|---|---|
-> | 逐格 `sc.nextInt()` | ❌ 崩（`NoSuchElementException`） | ✅ |
-> | `sc.next()` 取整串 + `charAt(j)` | ✅ | ❌ 只拿到 `"1"`，长度不够 |
-> | **`sc.next()` 取 token + 只抠 `'0'`/`'1'` 字符** | ✅ | ✅ 两种形态通吃 |
->
-> 所以主代码用第三种：`sc.next()` 一次拿一个 token，把里面凡是 `0` 或 `1` 的字符按顺序收集，**凑够 N×N 个就停**。写成这样你就永久不用赌考场给哪种形态了；矩阵行里万一夹了逗号（`1,1,0,0`）也照样能吃下（**实测**：同样输出 3）。
+
+三种读法的实测对照：
+
+| 写法 | 遇到 `1100` 这种连写 | 遇到 `1 1 0 0` 带空格 |
+|---|---|---|
+| 逐格 `sc.nextInt()` | ❌ 崩（`NoSuchElementException`） | ✅ |
+| `sc.next()` 取整串 + `charAt(j)` | ✅ | ❌ 只拿到 `"1"`，长度不够 |
+| **`sc.next()` 取 token + 只抠 `'0'`/`'1'` 字符** | ✅ | ✅ 两种形态通吃 |
+
+所以主代码用第三种：`sc.next()` 一次拿一个 token，把里面凡是 `0` 或 `1` 的字符按顺序收集，**凑够 N×N 个就停**。写成这样你就永久不用赌考场给哪种形态了；矩阵行里万一夹了逗号（`1,1,0,0`）也照样能吃下（**实测**：同样输出 3）。
 
 > [!WARNING]
 > 另一个经典坑：`nextInt()` 之后紧接着用 `sc.nextLine()` 读矩阵行。**实测**：`nextLine()` 会先返回 `nextInt()` 剩下那个换行，拿到的是**空串** `len=0`，接着 `charAt(2)` 抛 `StringIndexOutOfBoundsException`。要真用 `nextLine()`，中间必须补一句 `sc.nextLine();` 把行尾吃掉（实测补了之后能正确读到 `1100`）。**但主代码用 `next()` 就完全绕开了这个问题**——`next()` 天然跳过所有空白。
